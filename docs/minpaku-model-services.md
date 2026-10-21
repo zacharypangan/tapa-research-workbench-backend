@@ -4,6 +4,10 @@ For the current hosting, concurrency, API access, data retention and failure flo
 see [Document services and information flow](document-services-and-data-flow.md)
 and its [machine-readable inventory](document-services-map.json).
 
+For document-graph extraction quality, Graphify and related research, see
+[Document knowledge-graph research and improvement plan](document-knowledge-graph-research.md)
+and the [replicable evaluation protocol](document-kg-evaluation-protocol.json).
+
 Assessed 21 October 2026. This runbook distinguishes working application code,
 observed live state, and infrastructure that still needs provisioning. It does
 not claim a self-hosted model is already connected to production.

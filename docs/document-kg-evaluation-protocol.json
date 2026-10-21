@@ -1,0 +1,159 @@
+{
+  "protocol_version": "document-kg-evaluation/1",
+  "status": "design_only_not_executed",
+  "review_date": "2026-10-21",
+  "purpose": "Compare document graph construction quality without replacing source evidence or production routing",
+  "report": "document-knowledge-graph-research.md",
+  "baseline_backend_commit": "e605ed266e2b8e34ba13976709e3e4e43f5ea1fd",
+  "external_reference": {
+    "name": "Graphify",
+    "repository": "https://github.com/Graphify-Labs/graphify",
+    "commit": "b90b9df7949bd04a15b40a1624af85d0a9cfdf04",
+    "package_name": "graphifyy",
+    "package_version": "0.9.93",
+    "inspection": "static_source_review_only",
+    "installed_by_this_review": false
+  },
+  "corpus": {
+    "material_status": "existing_materials_referenced_benchmark_units_not_selected_or_adjudicated",
+    "supplied_pdf_names": [
+      "台湾地区树皮布石拍初探_邓聪.pdf",
+      "史前蒙古人种海洋扩散研究_岭南树皮布文化发现及其意义_邓聪.pdf",
+      "广西与越南发现的早期石拍研究_谢莉.pdf",
+      "广西发现的史前石拍初探_谢莉.pdf"
+    ],
+    "additional_sources": [
+      "Registered English archaeological document passages, including the Sulawesi development example",
+      "Separately registered, seed-linked external page snapshots with current eligibility"
+    ],
+    "target_passages": 40,
+    "target_tuning_passages": 20,
+    "target_held_out_passages": 20,
+    "split_policy": "Assign document and duplicate-content families before tuning; freeze exact source/unit locators and hashes; known development examples cannot count as held-out tests",
+    "strata": [
+      "simplified_and_traditional_chinese",
+      "mixed_english_chinese",
+      "native_text_and_ocr",
+      "reading_order_and_table_or_caption_context",
+      "physical_object_vs_type_vs_assemblage",
+      "date_referent_calendar_and_approximation",
+      "negation_uncertainty_and_author_attribution",
+      "cross_source_alias_alignment_and_false_identity"
+    ],
+    "required_manifest_fields": [
+      "source_id", "original_sha256", "representation_sha256", "acquisition_method",
+      "original_locator", "unit_id", "page_or_segment_locator", "start_char",
+      "end_char", "exact_text_sha256", "source_family_id", "split", "eligibility"
+    ]
+  },
+  "annotation": {
+    "status": "pending",
+    "review": "Independent annotation and adjudication by two qualified readers; Chinese source competence required for Chinese passages",
+    "records": [
+      "verbatim_mentions_with_original_offsets",
+      "entity_type_and_object_category_distinction",
+      "source_supported_relations_with_direction_and_evidence",
+      "date_referent_scope_polarity_and_epistemic_status",
+      "equivalent_fact_variants",
+      "cross_source_matches_nonmatches_and_uncertain_pairs",
+      "ontology_gaps_and_unreadable_or_ambiguous_source_content"
+    ],
+    "novel_valid_output": "Pool novel proposals across all variants; blind method identity during adjudication against original evidence; freeze one common reference version and rescore all variants. Do not automatically count every missing gold triple as a false positive or use held-out feedback for tuning",
+    "known_development_regressions": [
+      "Do not normalize Chinese glyphs or OCR spacing inside label_original",
+      "Do not select an unrelated English evidence span for a Chinese mention",
+      "Do not invent ProductionCase scope IDs",
+      "Do not represent c. alone as the dated referent",
+      "Do not attach the Sulawesi adoption date to the island itself",
+      "Do not create sixteen identified objects from an assemblage count",
+      "Do not merge distinct physical objects or source-specific typology schemes"
+    ]
+  },
+  "variants": [
+    {"id": "baseline", "method": "Current pinned provider and validator", "status": "existing_implementation"},
+    {"id": "compact_staged", "method": "Verbatim mention selection, typing and relations in bounded separate steps", "status": "proposed_adapter"},
+    {"id": "compact_staged_qa", "method": "Compact staged extraction plus one capped uncovered-fact question pass", "status": "proposed_ablation"},
+    {"id": "compact_staged_verify", "method": "Compact staged extraction plus semantic diagnostics for endpoints, dates and scope", "status": "proposed_ablation"},
+    {"id": "graphify_standard", "method": "Pinned external standard extraction and separately audited evidence adapter", "status": "requires_dependency_approval_and_compatibility_check"},
+    {"id": "graphify_deep", "method": "Pinned external deep extraction, scored as a separate inference proposal layer", "status": "optional_requires_dependency_approval"},
+    {"id": "kggen_library", "method": "A separately pinned faithful KGGen implementation; report separately from inspired adaptations", "status": "optional_requires_dependency_approval_and_version_pin"}
+  ],
+  "execution": {
+    "ready_for_execution": false,
+    "first_step": "Register and adjudicate the benchmark; no inference until required source, split, model and method identities are populated",
+    "phases": [
+      "Six development passages for baseline versus compact staged smoke comparison",
+      "Development-only QA/verification ablations; keep only useful variants within budget",
+      "Freeze method and compare baseline versus selected method on the held-out split",
+      "Optional isolated external tools and full-document staging trials after approval"
+    ],
+    "same_input_model_budget_comparison": true,
+    "model_digest": null,
+    "provider_policy_hash": null,
+    "frozen_limits": {
+      "max_calls_per_passage": null,
+      "max_total_input_tokens_per_passage": null,
+      "max_total_output_tokens_per_passage": null,
+      "max_repair_calls": null,
+      "max_qa_calls": null,
+      "repeat_count": null,
+      "repeat_subset_unit_ids": null,
+      "seeds_or_explicit_unsupported_reason": null
+    },
+    "required_preflight": "Executor must reject unpopulated manifest, annotations, model/method identities, numerical limits, repeatability settings or reference version; freeze them on development data before setting ready_for_execution",
+    "explicit_provider_required": true,
+    "cloud_fallback_enabled": false,
+    "current_staging_context_tokens": 16384,
+    "current_staging_max_output_tokens_per_call": 4096,
+    "current_staging_text_deadline_seconds_including_queue": 80,
+    "heavy_inference_concurrency": 1,
+    "per_variant_call_and_total_token_budget": "Set and freeze on development data; cap repair and recall separately; count failed requests and all pipeline phases",
+    "incomplete_output": "Keep failed, truncated and unprocessed units in coverage denominators; never reinterpret them as no facts",
+    "reference_identity": [
+      "source_and_representation_hashes", "source_provenance_and_eligibility_hash", "ontology_and_prompt_hashes", "adapter_code_hash",
+      "model_tag_and_digest", "provider_and_runtime_versions", "generation_options",
+      "requested_and_effective_request_hashes", "effective_gateway_policy", "random_seed_when_supported"
+    ],
+    "preserve": [
+      "raw_tool_output", "adapted_output", "attempts_and_rejections", "semantic_diagnostics",
+      "exact_evidence_selections", "coverage_and_unprocessed_reasons", "tokens_calls_and_latency",
+      "manual_intervention", "reviewer_decisions"
+    ],
+    "cache_reuse": "Only exact identity matches; revalidate candidates on replay; never reuse outputs solely because file text matches"
+  },
+  "metrics": [
+    {"id": "entity_precision_recall", "unit": "Adjudicated referents and types, with equivalent labels allowed"},
+    {"id": "relation_precision_recall", "unit": "Strict qualified claims with correct endpoints, predicate, direction, value/date referent, scope, polarity, attribution and uncertainty"},
+    {"id": "qualifier_accuracy", "unit": "Correct date referent, scope, negation, attribution and uncertainty"},
+    {"id": "evidence_anchoring", "unit": "Original source slices supporting imported candidates"},
+    {"id": "false_identity_merges", "unit": "Incorrect merges of physical objects or incompatible source-specific categories"},
+    {"id": "alignment_precision_recall", "unit": "Adjudicated cross-source correspondence proposals, not automatic identity"},
+    {"id": "coverage", "unit": "Readable relevant units, processed units, incomplete units and supported facts recovered"},
+    {"id": "efficiency", "unit": "All calls/tokens, end-to-end latency and supported claims per measured GPU-minute"},
+    {"id": "repeatability", "unit": "Variation across repeated runs on a fixed subset with complete method identity"}
+  ],
+  "external_tool_scoring": {
+    "semantic_correctness": "Review all candidate claims against original sources, including ones the adapter cannot anchor",
+    "importability": "Separately report candidates with verifiable original evidence and Workbench-compatible semantics",
+    "prohibited": "Do not fabricate quotation offsets, suppress failed anchoring or treat tool confidence scores as empirical precision"
+  },
+  "pilot_adoption_gates": {
+    "status": "targets_not_achieved",
+    "imported_assertion_evidence_anchoring": 1.0,
+    "observed_false_physical_object_merges": 0,
+    "relation_precision": "No regression in strict qualified claim precision against the baseline under common-reference adjudicated scoring, including dates, values, scope, polarity and attribution",
+    "recall": "Measurable held-out improvement under the frozen budget; report denominators and uncertainty",
+    "scientific_acceptance": "Separate researcher review remains required; zero observed errors does not prove zero population risk",
+    "staging": "Complete source-linked graphs for at least one Chinese and one English document before a production decision"
+  },
+  "constraints": [
+    "Do not modify hash-pinned pipeline, translation or representation implementation for the experiment",
+    "New adapter identity must enter immutable run configuration as well as audit metadata",
+    "No automatic physical identity merges, inferred fact transfer or graph-density targets",
+    "Keep translations, image captions, source reports and hypotheses distinguishable",
+    "Unresolved mentions remain in the proposal register outside the graph; only declared entity types may enter validated output",
+    "Retain all parallel source-specific claims even if an exploration view collapses edges",
+    "No dependency, schema, authentication, environment or deployment change authorized by this protocol",
+    "Existing source eligibility and retention rules remain in force"
+  ]
+}
