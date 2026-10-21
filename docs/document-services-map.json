@@ -1,0 +1,1126 @@
+{
+  "schema": "research-workbench-service-inventory/1",
+  "descriptive_only": true,
+  "verified_code_commit": "e565159dac39d511a5e1d4fab672e8b0fb5c1313",
+  "documented_at_jst": "2026-10-21T09:58:42.849156+09:00",
+  "documentation": "document-services-and-data-flow.md",
+  "routing": {
+    "local_frontend": "http://127.0.0.1:5173",
+    "staging_api": "https://tapa-research-workbench-backend-graph-staging.up.railway.app/api/v1",
+    "production_frontend": "https://tapa-research-workbench-frontend.vercel.app",
+    "production_api": "https://tapa-research-workbench-backend-production.up.railway.app/api/v1",
+    "model_listener": "http://127.0.0.1:11437",
+    "model_listener_public": false,
+    "mac_tunnel_required_for_hosted_requests": false,
+    "api_spec_path_at_origin": "/openapi.json",
+    "api_documentation_path_at_origin": "/docs"
+  },
+  "hosts": [
+    {
+      "id": "browser",
+      "location": "researcher browser",
+      "role": "UI and graph visualization",
+      "frontend_asset_delivery": {
+        "production": "Vercel",
+        "current_staging_view": "local Vite at 127.0.0.1:5173"
+      }
+    },
+    {
+      "id": "railway",
+      "location": "Railway backend and persistent storage",
+      "role": "API, CPU processing, queues, repository SQLite/FTS and artifacts"
+    },
+    {
+      "id": "minpaku",
+      "location": "Minpaku workstation, Slurm GPU allocation",
+      "role": "outbound inference worker and loopback Ollama"
+    },
+    {
+      "id": "production_cloud",
+      "location": "configured production cloud providers",
+      "role": "current production model requests; no Minpaku cutover"
+    },
+    {
+      "id": "external_sources",
+      "location": "eligible public web/API sources",
+      "role": "optional separately attributed augmentation"
+    }
+  ],
+  "services": [
+    {
+      "id": "ui",
+      "host": "browser",
+      "responsibility": "User actions and visualization",
+      "uses": null,
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "repository_api",
+      "host": "railway",
+      "responsibility": "File/metadata and research API",
+      "uses": null,
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "cpu_extraction",
+      "host": "railway",
+      "responsibility": "Native extraction and selective OCR",
+      "uses": null,
+      "concurrency_or_limits": {
+        "pdf_processes_per_api_process": 2
+      }
+    },
+    {
+      "id": "preparation_scheduler",
+      "host": "railway",
+      "responsibility": "extract -> queue graph -> text_index -> image_index",
+      "uses": null,
+      "concurrency_or_limits": {
+        "optional_stage": "image_describe",
+        "default_jobs_per_api_process": 2
+      }
+    },
+    {
+      "id": "translation",
+      "host": "railway",
+      "responsibility": "Source chunk planning, checkpointing and English reading-copy assembly",
+      "uses": "text_model",
+      "concurrency_or_limits": {
+        "units_per_job": 1,
+        "unit_characters_max": 2000,
+        "jobs_per_api_process": 2
+      }
+    },
+    {
+      "id": "graph_extraction",
+      "host": "railway",
+      "responsibility": "Source snapshots, ontology request, validation, review and release",
+      "uses": "text_model",
+      "concurrency_or_limits": {
+        "consumers_per_api_process": 2
+      }
+    },
+    {
+      "id": "image_description",
+      "host": "railway",
+      "responsibility": "OCR first; image plus context to vision; separate generated attribution",
+      "uses": "vision_model",
+      "concurrency_or_limits": {
+        "standalone_images_per_job": 1,
+        "image_index_row_preparation_concurrency": 6
+      }
+    },
+    {
+      "id": "embedding_index",
+      "host": "railway",
+      "responsibility": "Span planning, vector validation and SQLite persistence",
+      "uses": "embedding_model",
+      "concurrency_or_limits": {
+        "requests_per_invocation": 3,
+        "text_rows_per_batch": 12,
+        "span_characters": 2000,
+        "span_overlap": 160
+      }
+    },
+    {
+      "id": "search",
+      "host": "railway",
+      "responsibility": "FTS/CJK lexical search and optional cosine/RRF retrieval",
+      "uses": "embedding_model",
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "assisted_review",
+      "host": "railway",
+      "responsibility": "Retrieved evidence -> text model -> cited draft",
+      "uses": "text_model",
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "web_augmentation",
+      "host": "railway",
+      "responsibility": "Seeded frontier, collection snapshots and registered external evidence",
+      "uses": "text_model",
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "graph_composition",
+      "host": "railway",
+      "responsibility": "Saved graph combination and deterministic proposals",
+      "uses": null,
+      "concurrency_or_limits": {
+        "llm_required": false
+      }
+    },
+    {
+      "id": "model_gateway",
+      "host": "railway",
+      "responsibility": "Authenticated admission, effective policy and bounded response validation",
+      "uses": null,
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "model_task_store",
+      "host": "railway",
+      "responsibility": "File-locked queue, leases, deadline scheduling and transient envelopes",
+      "uses": null,
+      "concurrency_or_limits": {
+        "max_pending": 32
+      }
+    },
+    {
+      "id": "gpu_worker",
+      "host": "minpaku",
+      "responsibility": "Outbound claim/heartbeat/result loop",
+      "uses": null,
+      "concurrency_or_limits": {
+        "tasks_per_worker": 1,
+        "configured_worker_processes_per_allocation": 1
+      }
+    },
+    {
+      "id": "ollama",
+      "host": "minpaku",
+      "responsibility": "Loopback-only model execution",
+      "uses": null,
+      "concurrency_or_limits": {
+        "parallel_inference": 1,
+        "loaded_models": 1,
+        "internal_queue_limit": 2
+      }
+    },
+    {
+      "id": "text_model",
+      "host": "minpaku",
+      "responsibility": "Translation, graph candidates and assisted answers",
+      "uses": "qwen3:8b",
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "vision_model",
+      "host": "minpaku",
+      "responsibility": "Machine observable image labels/descriptions",
+      "uses": "qwen3-vl:8b-instruct",
+      "concurrency_or_limits": {}
+    },
+    {
+      "id": "embedding_model",
+      "host": "minpaku",
+      "responsibility": "Text embeddings including image-evidence text",
+      "uses": "qwen3-embedding:0.6b",
+      "concurrency_or_limits": {}
+    }
+  ],
+  "flows": [
+    {
+      "from": "ui",
+      "to": "repository_api",
+      "data": "files, user actions, queries, responses"
+    },
+    {
+      "from": "repository_api",
+      "to": "preparation_scheduler",
+      "data": "source-bound durable job"
+    },
+    {
+      "from": "preparation_scheduler",
+      "to": "cpu_extraction",
+      "data": "original document and parser metadata"
+    },
+    {
+      "from": "cpu_extraction",
+      "to": "translation",
+      "data": "original source units"
+    },
+    {
+      "from": "cpu_extraction",
+      "to": "graph_extraction",
+      "data": "original source units and exact evidence"
+    },
+    {
+      "from": "cpu_extraction",
+      "to": "embedding_index",
+      "data": "extracted text"
+    },
+    {
+      "from": "cpu_extraction",
+      "to": "image_description",
+      "data": "image bytes, OCR and nearby context"
+    },
+    {
+      "from": "image_description",
+      "to": "embedding_index",
+      "data": "OCR/caption/observation text, not direct pixels"
+    },
+    {
+      "from": "translation",
+      "to": "model_gateway",
+      "data": "bounded source text translation request"
+    },
+    {
+      "from": "graph_extraction",
+      "to": "model_gateway",
+      "data": "ontology, registered source spans and output schema"
+    },
+    {
+      "from": "image_description",
+      "to": "model_gateway",
+      "data": "bounded image plus source context"
+    },
+    {
+      "from": "embedding_index",
+      "to": "model_gateway",
+      "data": "text spans"
+    },
+    {
+      "from": "search",
+      "to": "model_gateway",
+      "data": "query embedding request"
+    },
+    {
+      "from": "search",
+      "to": "assisted_review",
+      "data": "ranked source evidence"
+    },
+    {
+      "from": "assisted_review",
+      "to": "model_gateway",
+      "data": "question and retrieved evidence"
+    },
+    {
+      "from": "model_gateway",
+      "to": "model_task_store",
+      "data": "hashed bounded task"
+    },
+    {
+      "from": "gpu_worker",
+      "to": "model_task_store",
+      "data": "outbound authenticated claim, heartbeat and result"
+    },
+    {
+      "from": "gpu_worker",
+      "to": "ollama",
+      "data": "local fixed-loopback inference request"
+    },
+    {
+      "from": "ollama",
+      "to": "text_model",
+      "data": "one model selected for request"
+    },
+    {
+      "from": "ollama",
+      "to": "vision_model",
+      "data": "one model selected for request"
+    },
+    {
+      "from": "ollama",
+      "to": "embedding_model",
+      "data": "one model selected for request"
+    },
+    {
+      "from": "graph_extraction",
+      "to": "web_augmentation",
+      "data": "source-derived concepts and research questions"
+    },
+    {
+      "from": "web_augmentation",
+      "to": "graph_extraction",
+      "data": "separate external evidence snapshots"
+    },
+    {
+      "from": "graph_extraction",
+      "to": "graph_composition",
+      "data": "saved candidates/review/release and provenance"
+    },
+    {
+      "from": "graph_composition",
+      "to": "ui",
+      "data": "network snapshot and evidence references"
+    }
+  ],
+  "runtime_release": {
+    "version": "0.40.6",
+    "checked_on": "2026-10-21",
+    "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.6",
+    "archive_url": "https://github.com/ollama/ollama/releases/download/v0.40.6/ollama-linux-amd64.tar.zst",
+    "archive_size": 1438364593,
+    "archive_sha256": "c164ab8b1b28e2a247c29719b8e404c423c5b83ae64c3ab4e59d50c7ff7fc5e0",
+    "budget_bytes": 25000000000,
+    "models": [
+      "qwen3:8b",
+      "qwen3-vl:8b-instruct",
+      "qwen3-embedding:0.6b"
+    ]
+  },
+  "execution_controls": {
+    "slurm_gpu_request": 1,
+    "slurm_cpu_request": 4,
+    "slurm_host_memory_request": "16G",
+    "slurm_max_seconds": 7200,
+    "disk_cutoff_bytes": 24000000000,
+    "context_tokens_runtime_default": 4096,
+    "context_tokens_gateway": 16384,
+    "max_output_tokens": 4096,
+    "keep_alive": 0,
+    "deadline_seconds_including_queue": {
+      "text": 80,
+      "vision": 50,
+      "embedding": 55
+    },
+    "lease_seconds": 20,
+    "heartbeat_seconds": 5,
+    "broker_max_claims": 3,
+    "broker_storage_max_bytes": 67108864,
+    "broker_free_reserve_bytes": 8388608,
+    "gateway_max_body_bytes": 8388608,
+    "worker_max_body_bytes": 8000000,
+    "max_images": 4,
+    "image_max_bytes": 4194304,
+    "image_total_max_bytes": 6291456,
+    "scheduler": "earliest absolute deadline, then creation time and ID",
+    "exactly_once_inference": false,
+    "client_disconnect_cancels_task": false,
+    "same_worker_id_for_multiple_processes_supported": false,
+    "launcher_guard_deadline_seconds": 7100,
+    "logical_expiry_guarantees_instant_gpu_cancellation": false,
+    "requested_graph_output_schema_limits": {
+      "entities": 6,
+      "assertions": 6,
+      "evidence_references_per_candidate": 2,
+      "independent_gateway_result_count_enforcement": false
+    }
+  },
+  "readiness": {
+    "worker_max_age_seconds": 35,
+    "matching_model_success_max_age_seconds": 300,
+    "health_submits_inference": false,
+    "idle_can_be_execution_unverified": true,
+    "proof_is_scientific_quality": false
+  },
+  "security": {
+    "application_user_project_auth_implemented": false,
+    "model_gateway_auth_env_name": "MODEL_GATEWAY_TOKEN",
+    "model_worker_auth_env_name": "MODEL_WORKER_TOKEN",
+    "both_tokens_required_distinct_min_chars": 32,
+    "credentials_in_this_document": false,
+    "cors_is_authorization": false,
+    "application_calls_can_request_gpu_work_without_per_user_authorization": true
+  },
+  "storage": {
+    "repository_database": "SQLite under STORAGE_ROOT/repository.sqlite",
+    "separate_gis_database": "DuckDB via app/db.py",
+    "vector_storage": "JSON span vectors in repository SQLite",
+    "originals": "STORAGE_ROOT/files",
+    "extracted_images": "STORAGE_ROOT/images",
+    "representations": [
+      "STORAGE_ROOT/representations",
+      "STORAGE_ROOT/graph_representations"
+    ],
+    "derivations": [
+      "STORAGE_ROOT/derived/image_descriptions",
+      "STORAGE_ROOT/derived/image_ocr"
+    ],
+    "research_artifacts": [
+      "STORAGE_ROOT/processing_jobs",
+      "STORAGE_ROOT/translations",
+      "STORAGE_ROOT/research_runs",
+      "STORAGE_ROOT/graph_networks"
+    ],
+    "model_task_envelopes": "STORAGE_ROOT/model-tasks",
+    "minpaku_project": "/home/zachary/workbench-inference",
+    "default_research_artifact_ttl_seconds": null,
+    "terminal_task_eligible_for_deletion_after_seconds": 300,
+    "task_cleanup_trigger": "subsequent enqueue, claim or status sweep",
+    "material_delete_purges_all_derivations": false,
+    "runtime_logs_automatic_ttl": false
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "symbol": "health_check",
+      "source_file": "main.py",
+      "source_line": 63,
+      "authentication": "none_in_application_route",
+      "source_family": "application",
+      "route_declaration_path": "/health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials",
+      "symbol": "create_material",
+      "source_file": "app/api/repository.py",
+      "source_line": 2890,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials",
+      "symbol": "list_materials",
+      "source_file": "app/api/repository.py",
+      "source_line": 2941,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}",
+      "symbol": "get_material",
+      "source_file": "app/api/repository.py",
+      "source_line": 3033,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/repository/materials/{material_id}",
+      "symbol": "update_material",
+      "source_file": "app/api/repository.py",
+      "source_line": 3065,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/repository/materials/{material_id}",
+      "symbol": "delete_material",
+      "source_file": "app/api/repository.py",
+      "source_line": 3105,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/files",
+      "symbol": "add_file",
+      "source_file": "app/api/repository.py",
+      "source_line": 3123,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/files"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/files/{file_id}",
+      "symbol": "download_file",
+      "source_file": "app/api/repository.py",
+      "source_line": 3188,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/files/{file_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/images/{image_id}",
+      "symbol": "download_image_evidence",
+      "source_file": "app/api/repository.py",
+      "source_line": 3210,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/images/{image_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/extract",
+      "symbol": "extract_material_text",
+      "source_file": "app/api/repository.py",
+      "source_line": 3247,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/extract"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/extracted",
+      "symbol": "get_material_extracted",
+      "source_file": "app/api/repository.py",
+      "source_line": 3650,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/extracted"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/ai/status",
+      "symbol": "get_ai_status",
+      "source_file": "app/api/repository.py",
+      "source_line": 3725,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/index",
+      "symbol": "build_semantic_index",
+      "source_file": "app/api/repository.py",
+      "source_line": 3780,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/index"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/image-index",
+      "symbol": "build_image_index",
+      "source_file": "app/api/repository.py",
+      "source_line": 3802,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/image-index"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/image-index/start",
+      "symbol": "start_image_index_job",
+      "source_file": "app/api/repository.py",
+      "source_line": 3830,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/image-index/start"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/ai/image-index/jobs/{job_id}",
+      "symbol": "get_image_index_job",
+      "source_file": "app/api/repository.py",
+      "source_line": 3840,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/image-index/jobs/{job_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/semantic-search",
+      "symbol": "semantic_search",
+      "source_file": "app/api/repository.py",
+      "source_line": 3852,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/semantic-search"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/multimodal-search",
+      "symbol": "multimodal_search",
+      "source_file": "app/api/repository.py",
+      "source_line": 3869,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/multimodal-search"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/ask",
+      "symbol": "ask_corpus",
+      "source_file": "app/api/repository.py",
+      "source_line": 3911,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/ask"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/ai/evidence-report",
+      "symbol": "generate_ai_evidence_report",
+      "source_file": "app/api/repository.py",
+      "source_line": 3970,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/ai/evidence-report"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/observations",
+      "symbol": "list_material_observations",
+      "source_file": "app/api/repository.py",
+      "source_line": 4134,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/observations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/observations",
+      "symbol": "create_material_observation",
+      "source_file": "app/api/repository.py",
+      "source_line": 4169,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/observations"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/repository/materials/{material_id}/observations/{observation_id}",
+      "symbol": "update_material_observation",
+      "source_file": "app/api/repository.py",
+      "source_line": 4264,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/observations/{observation_id}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/repository/materials/{material_id}/observations/{observation_id}",
+      "symbol": "delete_material_observation",
+      "source_file": "app/api/repository.py",
+      "source_line": 4341,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/observations/{observation_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/auto-keywords",
+      "symbol": "generate_material_auto_keywords",
+      "source_file": "app/api/repository.py",
+      "source_line": 4374,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/auto-keywords"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/search/report",
+      "symbol": "generate_search_report",
+      "source_file": "app/api/repository.py",
+      "source_line": 4431,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/search/report"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/search",
+      "symbol": "search_extracted_text",
+      "source_file": "app/api/repository.py",
+      "source_line": 4537,
+      "authentication": "none_in_application_route",
+      "source_family": "repository",
+      "route_declaration_path": "/api/v1/repository/search"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/process",
+      "symbol": "process_material",
+      "source_file": "app/api/processing.py",
+      "source_line": 18,
+      "authentication": "none_in_application_route",
+      "source_family": "processing",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/process"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/processing",
+      "symbol": "material_processing",
+      "source_file": "app/api/processing.py",
+      "source_line": 29,
+      "authentication": "none_in_application_route",
+      "source_family": "processing",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/processing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/processing-jobs/{job_id}",
+      "symbol": "get_processing_job",
+      "source_file": "app/api/processing.py",
+      "source_line": 42,
+      "authentication": "none_in_application_route",
+      "source_family": "processing",
+      "route_declaration_path": "/api/v1/repository/processing-jobs/{job_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/processing-jobs/{job_id}/retry",
+      "symbol": "retry_processing_job",
+      "source_file": "app/api/processing.py",
+      "source_line": 50,
+      "authentication": "none_in_application_route",
+      "source_family": "processing",
+      "route_declaration_path": "/api/v1/repository/processing-jobs/{job_id}/retry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/materials/{material_id}/translations",
+      "symbol": "create_translation",
+      "source_file": "app/api/translations.py",
+      "source_line": 19,
+      "authentication": "none_in_application_route",
+      "source_family": "translations",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/translations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/materials/{material_id}/translations",
+      "symbol": "material_translations",
+      "source_file": "app/api/translations.py",
+      "source_line": 27,
+      "authentication": "none_in_application_route",
+      "source_family": "translations",
+      "route_declaration_path": "/api/v1/repository/materials/{material_id}/translations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/translation-jobs/{job_id}",
+      "symbol": "translation_job",
+      "source_file": "app/api/translations.py",
+      "source_line": 40,
+      "authentication": "none_in_application_route",
+      "source_family": "translations",
+      "route_declaration_path": "/api/v1/repository/translation-jobs/{job_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repository/translation-jobs/{job_id}/retry",
+      "symbol": "retry_translation",
+      "source_file": "app/api/translations.py",
+      "source_line": 48,
+      "authentication": "none_in_application_route",
+      "source_family": "translations",
+      "route_declaration_path": "/api/v1/repository/translation-jobs/{job_id}/retry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repository/translation-jobs/{job_id}/artifact",
+      "symbol": "translation_artifact",
+      "source_file": "app/api/translations.py",
+      "source_line": 56,
+      "authentication": "none_in_application_route",
+      "source_family": "translations",
+      "route_declaration_path": "/api/v1/repository/translation-jobs/{job_id}/artifact"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs",
+      "symbol": "create_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 143,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research-runs",
+      "symbol": "list_runs",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 159,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/from-extraction",
+      "symbol": "create_extraction_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 165,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/from-extraction"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research-runs/capabilities",
+      "symbol": "get_capabilities",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 181,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research-runs/ontologies/{template_id}",
+      "symbol": "get_ontology",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 226,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/ontologies/{template_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research-runs/{run_id}",
+      "symbol": "get_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 232,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research-runs/{run_id}/artifacts/{name}",
+      "symbol": "download_artifact",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 240,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/artifacts/{name:path}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/resume",
+      "symbol": "resume_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 249,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/resume"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/retry",
+      "symbol": "retry_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 260,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/retry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/improve",
+      "symbol": "improve_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 277,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/improve"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/annotations",
+      "symbol": "submit_annotations",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 302,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/annotations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/frontier",
+      "symbol": "submit_frontier",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 312,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/frontier"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/discover",
+      "symbol": "discover_run_sources",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 320,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/discover"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/skip-enrichment",
+      "symbol": "skip_enrichment",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 329,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/skip-enrichment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/review",
+      "symbol": "review_candidates",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 337,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/review"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research-runs/{run_id}/release",
+      "symbol": "release_run",
+      "source_file": "app/api/research_runs.py",
+      "source_line": 345,
+      "authentication": "none_in_application_route",
+      "source_family": "research_runs",
+      "route_declaration_path": "/api/v1/research-runs/{run_id}/release"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/graph-networks",
+      "symbol": "list_networks",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 29,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/graph-networks",
+      "symbol": "create_network",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 37,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/graph-networks/{network_id}",
+      "symbol": "get_network",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 45,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks/{network_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/graph-networks/{network_id}/refresh",
+      "symbol": "refresh_network",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 53,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks/{network_id}/refresh"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/graph-networks/{network_id}/graph",
+      "symbol": "network_graph",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 62,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks/{network_id}/graph"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/graph-networks/{network_id}/export",
+      "symbol": "export_network",
+      "source_file": "app/api/graph_networks.py",
+      "source_line": 70,
+      "authentication": "none_in_application_route",
+      "source_family": "graph_networks",
+      "route_declaration_path": "/api/v1/graph-networks/{network_id}/export"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-gateway/api/{operation}",
+      "symbol": "model_gateway",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 365,
+      "authentication": "MODEL_GATEWAY_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-gateway/api/{operation}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-workers/claim",
+      "symbol": "claim_model_task",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 386,
+      "authentication": "MODEL_WORKER_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-workers/claim"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-workers/heartbeat",
+      "symbol": "heartbeat_model_task",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 405,
+      "authentication": "MODEL_WORKER_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-workers/heartbeat"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-workers/result",
+      "symbol": "complete_model_task",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 415,
+      "authentication": "MODEL_WORKER_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-workers/result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/model-workers/failure",
+      "symbol": "fail_model_task",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 444,
+      "authentication": "MODEL_WORKER_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-workers/failure"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/model-workers/status",
+      "symbol": "model_worker_status",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 457,
+      "authentication": "MODEL_GATEWAY_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-workers/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/model-gateway/health",
+      "symbol": "model_gateway_health",
+      "source_file": "app/api/model_tasks.py",
+      "source_line": 463,
+      "authentication": "MODEL_GATEWAY_TOKEN",
+      "source_family": "model_tasks",
+      "route_declaration_path": "/api/v1/model-gateway/health"
+    }
+  ],
+  "live_observation_files": [
+    "../../SampleReports/platform_services_2026-10-21/service-flow-routing.json",
+    "../../SampleReports/platform_services_2026-10-21/service-flow-runtime-health.json",
+    "../../SampleReports/platform_services_2026-10-21/service-flow-live-status.json"
+  ],
+  "live_observation_summary": {
+    "worker": "fresh heartbeat, zero queued/running, success proofs older than five minutes at 09:50 JST",
+    "gpu_thermal_and_pressure_telemetry": "not obtained; temporary SSH control connection unavailable",
+    "staging_material_catalog_unauthenticated_http": 200,
+    "staging_private_model_health_unauthenticated_http": 401
+  },
+  "not_yet_implemented": [
+    "continuous GPU allocation and supervision",
+    "user/project/object authorization",
+    "coordinated derived-data purge",
+    "interactive-vs-bulk priority/fairness and cancellation",
+    "continuous GPU/host thermal/memory/storage telemetry",
+    "complete durable gateway audit capture in pinned graph adapter",
+    "scientific accuracy certification"
+  ],
+  "scope": "Research document services; flows describe staging Minpaku routing",
+  "provider_routes": {
+    "staging": {
+      "generation": "qwen3:8b",
+      "vision": "qwen3-vl:8b-instruct",
+      "embedding": "qwen3-embedding:0.6b"
+    },
+    "production_observed": {
+      "provider": "ollama-cloud",
+      "chat_model": "gpt-oss:120b",
+      "embedding_provider": "gemini",
+      "embedding_model": "gemini:gemini-embedding-001:768",
+      "vision_model": "llava"
+    },
+    "observed_at_jst": "2026-10-21T09:53:46.217470+09:00"
+  },
+  "translation_reading_copy_automatically_in_source_search_index": false
+}

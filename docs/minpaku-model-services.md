@@ -1,5 +1,9 @@
 # Reliable document services and the Minpaku GPU
 
+For the current hosting, concurrency, API access, data retention and failure flow,
+see [Document services and information flow](document-services-and-data-flow.md)
+and its [machine-readable inventory](document-services-map.json).
+
 Assessed 21 October 2026. This runbook distinguishes working application code,
 observed live state, and infrastructure that still needs provisioning. It does
 not claim a self-hosted model is already connected to production.
