@@ -69,6 +69,11 @@ class ResearchRunApiTests(unittest.TestCase):
         self.assertTrue(self.client.get("/api/v1/research-runs").json()["items"][0]["has_saved_candidates"])
         self.assertEqual(len(graph["entities"]), 2)
         self.assertEqual(len(graph["assertions"]), 1)
+        analysis = self.client.get(endpoint + "/research-analysis")
+        self.assertEqual(analysis.status_code, 200, analysis.text)
+        self.assertTrue(analysis.json()["read_only"])
+        self.assertEqual(analysis.json()["new_assertions"], 0)
+        self.assertEqual(self.client.get("/api/v1/research-runs/00000000-0000-0000-0000-000000000000/research-analysis").status_code, 404)
         self.assertEqual(graph["sources"][0]["source_locator"],
                          f"workbench:material/{body['documents'][0]['material_id']}/file/{body['documents'][0]['file_id']}")
         preview = self.client.post(endpoint + "/release", json={"allow_pending": True})
@@ -112,7 +117,8 @@ class ResearchRunApiTests(unittest.TestCase):
     def test_versioned_ontology_templates_and_best_effort_capabilities(self):
         capability = self.client.get("/api/v1/research-runs/capabilities").json()
         self.assertTrue(capability["extraction"]["processing_version"])
-        self.assertEqual({row["id"] for row in capability["ontology_templates"]}, {"general", "tapa"})
+        self.assertEqual(capability["extraction"]["atomic_research_candidate_provider"]["adapter_version"], "atomic-research-candidates/4")
+        self.assertEqual({row["id"] for row in capability["ontology_templates"]}, {"general", "tapa", "research"})
         general = self.client.get("/api/v1/research-runs/ontologies/general")
         self.assertEqual(general.status_code, 200, general.text)
         self.assertIn("Person", general.json()["entity_types"])
@@ -121,6 +127,27 @@ class ResearchRunApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/v1/research-runs/ontologies/tapa").status_code, 200)
         self.assertEqual(self.client.get("/api/v1/research-runs/ontologies/unknown").status_code, 422)
         validate_config({"ontology": general.json()})
+        research = self.client.get("/api/v1/research-runs/ontologies/research")
+        self.assertEqual(research.status_code, 200, research.text)
+        self.assertIn("ResearchQuestion", research.json()["entity_types"])
+        validate_config({"ontology": research.json()})
+
+    def test_atomic_create_and_retry_keep_the_selected_method_and_bounded_profile(self):
+        body, _ = self.create()
+        body["graph_method"] = "atomic_research_v4"
+        body["config"]["processing"] = {"mode": "ollama", "batch_chars": 6000}
+        created = self.client.post("/api/v1/research-runs", json=body, headers={"Idempotency-Key": "atomic"})
+        self.assertEqual(created.status_code, 201, created.text)
+        run_id = created.json()["run_id"]
+        config = read_json(self.scheduler.store.path(run_id) / "inputs.json")["config"]
+        self.assertEqual(config["processing"]["batch_chars"], 1000)
+        self.assertEqual(config["ontology"]["extraction_guidance"]["candidate_provider"]["adapter_version"], "atomic-research-candidates/4")
+        retried = self.client.post(f"/api/v1/research-runs/{run_id}/retry", json={})
+        self.assertEqual(retried.status_code, 201, retried.text)
+        retry_config = read_json(self.scheduler.store.path(retried.json()["run_id"]) / "inputs.json")["config"]
+        self.assertEqual(retry_config, config)
+        body["graph_method"] = "unknown_method"
+        self.assertEqual(self.client.post("/api/v1/research-runs", json=body).status_code, 422)
 
     def test_relationship_focused_generation_creates_bounded_pinned_draft_without_editing_parent(self):
         _, original = self.create()

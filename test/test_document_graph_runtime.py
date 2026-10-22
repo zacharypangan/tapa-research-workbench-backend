@@ -12,6 +12,7 @@ from app.api import repository
 from app.repository import document_graph_candidates as candidates
 from app.repository import document_graph_candidates_v2 as candidates_v2
 from app.repository import document_graph_english as english
+from app.repository import document_graph_atomic as atomic
 from app.repository import document_graph_runtime as runtime
 from app.repository.inference_activity import is_active
 from app.repository.knowledge_pipeline import jobs
@@ -34,6 +35,7 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
             patch.object(candidates, "provider", self.staged_provider),
             patch.object(candidates_v2, "provider", self.staged_provider),
             patch.object(english, "provider", self.staged_provider),
+            patch.object(atomic, "provider", self.staged_provider),
         ]
         for patcher in self.patchers:
             patcher.start()
@@ -95,6 +97,31 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(candidates, "provider", side_effect=AssertionError("v1 selected")), patch.object(candidates_v2, "provider", side_effect=AssertionError("v2 selected")):
             self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
         self.staged_provider.assert_awaited_once()
+
+    async def test_atomic_provider_is_pinned_and_receives_managed_document_cache(self):
+        ontology = self.ontology()
+        identity = runtime.atomic_research_candidate_identity()
+        self.assertEqual(identity["adapter_version"], "atomic-research-candidates/4")
+        self.assertEqual(identity["method"], "atomic_research_claims")
+        ontology["extraction_guidance"]["candidate_provider"] = identity
+        units = [{**self.units[0], "locator": {"kind": "pdf_page"}}]
+        with patch.object(english, "provider", side_effect=AssertionError("English method selected for atomic run")):
+            result = await runtime.configured_pipeline(self.store).provider(units, ontology)
+        self.assertEqual(result, {"staged": True})
+        self.staged_provider.assert_awaited_once_with(
+            units, ontology, self.base, "test-model:1", {"X-Test": "local-fixture"},
+            cache_dir=Path(repository.STORAGE_ROOT) / "graph_translation_cache")
+
+    async def test_pre_atomic_runtime_identities_remain_resumable_for_all_prior_methods(self):
+        for identity in (runtime.candidate_identity(), runtime.experimental_candidate_identity(),
+                         runtime.english_first_candidate_identity()):
+            with self.subTest(adapter=identity["adapter_version"]):
+                ontology = self.ontology()
+                ontology["extraction_guidance"]["candidate_provider"] = identity
+                ontology["extraction_guidance"]["execution_identity"]["runtime_code_sha256"] = runtime._PRE_ATOMIC_RUNTIME_CODE_SHA256
+                self.pipeline.provider = self.legacy_provider
+                self.assertEqual(await runtime.configured_pipeline(self.store).provider(self.units, ontology), {"staged": True})
+        self.assertEqual(self.staged_provider.await_count, 3)
 
     async def test_pre_english_v2_runtime_identity_remains_resumable(self):
         ontology = self.ontology()

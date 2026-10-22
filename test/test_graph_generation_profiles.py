@@ -10,7 +10,7 @@ from app.repository.graph_generation_profiles import (
     prepare_generation_config,
     prepare_derived_generation_config,
 )
-from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, english_first_candidate_identity
+from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, english_first_candidate_identity, atomic_research_candidate_identity
 from app.repository.knowledge_pipeline.ontologies import ontology_template
 from app.repository.knowledge_pipeline.processing import extraction_prompt, extraction_schema
 from app.repository.knowledge_pipeline.service import validate_config, verify_implementation
@@ -88,6 +88,16 @@ class GraphGenerationProfilesTest(unittest.TestCase):
         self.assertNotEqual(digest(english), digest(experimental))
         self.assertEqual(prepare_derived_generation_config(english), english)
         self.assertEqual(prepare_derived_generation_config(experimental), experimental)
+
+    def test_atomic_method_is_explicit_bounded_and_preserved_on_derive(self):
+        config = {"ontology": ontology_template("tapa"), "processing": {"mode": "ollama", "batch_chars": 6000}}
+        atomic = prepare_generation_config(config, atomic_research=True)
+        self.assertEqual(atomic["processing"]["batch_chars"], 1000)
+        self.assertEqual(atomic["ontology"]["extraction_guidance"]["candidate_provider"], atomic_research_candidate_identity())
+        self.assertEqual(prepare_derived_generation_config(atomic), atomic)
+        self.assertNotEqual(digest(atomic), digest(prepare_generation_config(config)))
+        manual = {**config, "processing": {"mode": "manual"}}
+        self.assertEqual(prepare_generation_config(manual, atomic_research=True), validate_config(manual))
 
     def test_invalid_configuration_and_predicate_constraints_still_fail(self):
         for config in ({"processing": {"mode": "unknown"}},

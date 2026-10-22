@@ -26,7 +26,7 @@ class RunCreate(BaseModel):
     documents: list[DocumentRef] = Field(min_length=1, max_length=20)
     config: dict = Field(default_factory=dict)
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    graph_method: Literal["standard", "graphify_v2", "english_first_v3"] = "standard"
+    graph_method: Literal["standard", "graphify_v2", "english_first_v3", "atomic_research_v4"] = "standard"
 
 
 class RetryRunRequest(BaseModel):
@@ -43,7 +43,7 @@ class ExtractionRunCreate(BaseModel):
     file_ids: list[str] | None = Field(default=None, min_length=1, max_length=20)
     config: dict = Field(default_factory=dict)
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    graph_method: Literal["standard", "graphify_v2", "english_first_v3"] = "standard"
+    graph_method: Literal["standard", "graphify_v2", "english_first_v3", "atomic_research_v4"] = "standard"
 
 
 class AnnotationSubmission(BaseModel):
@@ -145,7 +145,7 @@ async def queue_run(run_id: str) -> dict:
 @router.post("", status_code=201)
 async def create_run(body: RunCreate, idempotency_key: str | None = Header(default=None, max_length=255)):
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3")
+        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
         documents = await run_in_threadpool(resolve_documents, body.documents)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -169,7 +169,7 @@ async def create_extraction_run(body: ExtractionRunCreate, idempotency_key: str 
     """Use registered text for any extracted format; preserve its original file attribution."""
     from app.repository.knowledge_pipeline.registered_extraction import registered_documents
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3")
+        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
         documents = await run_in_threadpool(registered_documents, body.material_id, body.file_ids)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -186,8 +186,8 @@ def get_capabilities():
     from app.repository.knowledge_pipeline.runtime import APPROVED_LOCAL_RUNTIME
     configured = repository.ai_chat_configured()
     from app.repository.knowledge_pipeline.processing import provider_capabilities, PROMPT_VERSION
-    from app.repository.knowledge_pipeline.ontologies import ONTOLOGY_TEMPLATES
-    from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, english_first_candidate_identity, execution_identity, pipeline_identity
+    from app.repository.research_ontology import ontology_templates
+    from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, english_first_candidate_identity, atomic_research_candidate_identity, execution_identity, pipeline_identity
     compatibility = provider_capabilities(repository.effective_ollama_base_url())
     collection_available = (find_spec("bs4") is not None and find_spec("httpx") is not None) or APPROVED_LOCAL_RUNTIME.is_file()
     return {
@@ -198,6 +198,7 @@ def get_capabilities():
             "candidate_provider": candidate_identity(),
             "experimental_candidate_provider": experimental_candidate_identity(),
             "english_first_candidate_provider": english_first_candidate_identity(),
+            "atomic_research_candidate_provider": atomic_research_candidate_identity(),
             "execution_identity": execution_identity(),
             "pipeline_implementation_sha256": pipeline_identity(),
             "processing_version": PROMPT_VERSION,
@@ -220,7 +221,7 @@ def get_capabilities():
         "retry": {"creates_derived_run": True, "preserves_original": True},
         "relationship_generation": {"version": GENERATION_PROFILE_VERSION, "preserves_original": True,
                                     "endpoint": "/research-runs/{run_id}/improve", "default_batch_budget": 4},
-        "ontology_templates": ONTOLOGY_TEMPLATES,
+        "ontology_templates": ontology_templates(),
         "evidence_selections": ["span_id", "character_offsets", "exact_quote"],
         "limits": {"max_documents": 20, "max_document_bytes": 50 * 1024 * 1024,
                    "max_input_bytes": 100 * 1024 * 1024, "max_pages": 25, "default_pages": 5},
@@ -241,8 +242,8 @@ async def get_extraction_inventory(material_id: str):
 
 
 @router.get("/ontologies/{template_id}")
-def get_ontology(template_id: Literal["general", "tapa"]):
-    from app.repository.knowledge_pipeline.ontologies import ontology_template
+def get_ontology(template_id: Literal["general", "tapa", "research"]):
+    from app.repository.research_ontology import ontology_template
     return generation_ontology(ontology_template(template_id))
 
 
@@ -363,5 +364,17 @@ def review_candidates(run_id: str, body: ReviewSubmission):
 def release_run(run_id: str, body: ReleaseRequest):
     try:
         return pipeline_for().release(run_id, ACTOR, body.allow_pending)
+    except (ValueError, FileNotFoundError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/{run_id}/research-analysis")
+async def get_research_analysis(run_id: str):
+    """Read grounded graph structure without changing candidates or acceptance."""
+    from app.repository.graph_networks import load_saved_graph
+    from app.repository.graph_research_analysis import analyze_graph
+    try:
+        graph, _ = await run_in_threadpool(load_saved_graph, pipeline_for().store, run_id)
+        return await run_in_threadpool(analyze_graph, graph)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc

@@ -15,6 +15,7 @@ _PRE_CACHE_RUNTIME_CODE_SHA256 = "c092bd18b3b2e1abd67a17f3a5f3e3ac01f5e6f8530c31
 _ENGLISH_RUNTIME_CODE_SHA256 = "2aa23f1d70a891b3056a58bfa0148c536c4e0d7593e1a778a07bc86b7727a02c"
 _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256 = "c51bce17b5925180e3001825ac93d8c3bd0f0d67963560869620b116c90c8587"
 _PRE_ACTIVITY_RUNTIME_CODE_SHA256 = "24738ee75634dbc0bd0d6b6235d265e7b9adbb871c2520bdcd35688012971b45"
+_PRE_ATOMIC_RUNTIME_CODE_SHA256 = "8d67b6e3e9a1c42062f65096ac1ae09384b05cd37ad8d1a58e9db30f0067d1d2"
 
 
 def document_translation_cache_eligible(unit):
@@ -63,6 +64,13 @@ def english_first_candidate_identity():
             "method": "english_grounded_claims", "requires_review": True}
 
 
+def atomic_research_candidate_identity():
+    from .document_graph_atomic import profile_identity
+    identity = profile_identity()
+    return {**identity, "version": identity["adapter_version"],
+            "method": "atomic_research_claims", "requires_review": True}
+
+
 def legacy_candidate_identity():
     return candidate_identity()
 
@@ -103,15 +111,18 @@ def configured_pipeline(store):
         # Old immutable runs keep their original extraction protocol.
         if selected is None:
             return await old_provider(units, ontology)
-        if selected == english_first_candidate_identity():
-            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_ENGLISH_RUNTIME_CODE_SHA256, _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256)]]
+        if selected == atomic_research_candidate_identity():
+            expected_executions = [execution_identity()]
+            from .document_graph_atomic import provider as staged_provider
+        elif selected == english_first_candidate_identity():
+            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_ENGLISH_RUNTIME_CODE_SHA256, _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
             from .document_graph_english import provider as staged_provider
         elif selected == experimental_candidate_identity():
-            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256)]]
+            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
             from .document_graph_candidates_v2 import provider as staged_provider
         elif selected == candidate_identity():
             expected_executions = [execution_identity(), legacy_execution_identity(),
-                                   *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256)]]
+                                   *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
             from .document_graph_candidates import provider as staged_provider
         else:
             raise ValueError("Candidate provider changed; create a new graph run to preserve its method identity")
@@ -123,7 +134,7 @@ def configured_pipeline(store):
         storage = Path(repository.STORAGE_ROOT)
         if storage.is_dir() and shutil.disk_usage(storage).free < checkpoint_headroom_bytes():
             raise OSError(errno.ENOSPC, "Graph processing paused because checkpoint storage is low")
-        options = ({"cache_dir": storage / "graph_translation_cache"} if selected == english_first_candidate_identity()
+        options = ({"cache_dir": storage / "graph_translation_cache"} if selected in (english_first_candidate_identity(), atomic_research_candidate_identity())
                    and all(document_translation_cache_eligible(unit) for unit in units) else {})
         from .inference_activity import inference_activity
         base_url = repository.effective_ollama_base_url()
