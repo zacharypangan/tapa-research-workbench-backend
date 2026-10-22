@@ -1,4 +1,5 @@
 """Provider dispatch and immutable routing checks; no live model or network."""
+import asyncio
 import copy
 import hashlib
 from pathlib import Path
@@ -10,7 +11,9 @@ from unittest.mock import AsyncMock, patch
 from app.api import repository
 from app.repository import document_graph_candidates as candidates
 from app.repository import document_graph_candidates_v2 as candidates_v2
+from app.repository import document_graph_english as english
 from app.repository import document_graph_runtime as runtime
+from app.repository.inference_activity import is_active
 from app.repository.knowledge_pipeline import jobs
 from app.repository.knowledge_pipeline.store import RunStore, digest, read_json
 
@@ -30,6 +33,7 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
             patch.object(repository, "ollama_headers", return_value={"X-Test": "local-fixture"}),
             patch.object(candidates, "provider", self.staged_provider),
             patch.object(candidates_v2, "provider", self.staged_provider),
+            patch.object(english, "provider", self.staged_provider),
         ]
         for patcher in self.patchers:
             patcher.start()
@@ -83,6 +87,71 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(candidates, "provider", side_effect=AssertionError("v1 selected for experimental run")):
             self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
         self.staged_provider.assert_awaited_once()
+
+    async def test_english_provider_uses_its_own_pinned_identity(self):
+        ontology = self.ontology()
+        ontology["extraction_guidance"]["candidate_provider"] = runtime.english_first_candidate_identity()
+        configured = runtime.configured_pipeline(self.store)
+        with patch.object(candidates, "provider", side_effect=AssertionError("v1 selected")), patch.object(candidates_v2, "provider", side_effect=AssertionError("v2 selected")):
+            self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
+        self.staged_provider.assert_awaited_once()
+
+    async def test_pre_english_v2_runtime_identity_remains_resumable(self):
+        ontology = self.ontology()
+        ontology["extraction_guidance"]["candidate_provider"] = runtime.experimental_candidate_identity()
+        ontology["extraction_guidance"]["execution_identity"]["runtime_code_sha256"] = runtime._V2_RUNTIME_CODE_SHA256
+        self.assertEqual(await runtime.configured_pipeline(self.store).provider(self.units, ontology), {"staged": True})
+
+    async def test_pre_activity_v1_and_v2_runtime_identities_remain_resumable(self):
+        for identity in (runtime.candidate_identity(), runtime.experimental_candidate_identity()):
+            with self.subTest(adapter=identity["adapter_version"]):
+                ontology = self.ontology()
+                ontology["extraction_guidance"]["candidate_provider"] = identity
+                ontology["extraction_guidance"]["execution_identity"]["runtime_code_sha256"] = runtime._PRE_ACTIVITY_RUNTIME_CODE_SHA256
+                self.pipeline.provider = self.legacy_provider
+                result = await runtime.configured_pipeline(self.store).provider(self.units, ontology)
+                self.assertEqual(result, {"staged": True})
+        self.assertEqual(self.staged_provider.await_count, 2)
+        self.legacy_provider.assert_not_awaited()
+
+    async def test_loopback_activity_spans_provider_await_and_clears_on_exception(self):
+        base = "http://127.0.0.1:11434/api"
+        for fail in (False, True):
+            with self.subTest(provider_raises=fail):
+                async def staged(*args, **kwargs):
+                    self.assertTrue(is_active(base))
+                    await asyncio.sleep(0)
+                    self.assertTrue(is_active(base))
+                    if fail:
+                        raise RuntimeError("interrupted fixture batch")
+                    return {"staged": True}
+                with patch.object(repository, "effective_ollama_base_url", return_value=base), \
+                        patch.object(candidates, "provider", new=AsyncMock(side_effect=staged)) as provider:
+                    ontology = self.ontology()
+                    ontology["extraction_guidance"]["execution_identity"] = runtime.execution_identity()
+                    self.pipeline.provider = self.legacy_provider
+                    configured = runtime.configured_pipeline(self.store)
+                    self.assertFalse(is_active(base))
+                    if fail:
+                        with self.assertRaisesRegex(RuntimeError, "interrupted fixture batch"):
+                            await configured.provider(self.units, ontology)
+                    else:
+                        self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
+                    self.assertFalse(is_active(base))
+                    provider.assert_awaited_once()
+
+    async def test_english_document_units_use_managed_translation_cache(self):
+        ontology = self.ontology()
+        ontology["extraction_guidance"]["candidate_provider"] = runtime.english_first_candidate_identity()
+        units = [{**self.units[0], "locator": {"kind": "text_span"}}]
+        await runtime.configured_pipeline(self.store).provider(units, ontology)
+        self.assertEqual(self.staged_provider.await_args.kwargs,
+                         {"cache_dir": Path(repository.STORAGE_ROOT) / "graph_translation_cache"})
+
+    def test_cache_resolves_batched_document_locators_without_caching_web_units(self):
+        self.assertTrue(runtime.document_translation_cache_eligible({"locator": {"parent_locator": {"kind": "pdf_page"}}}))
+        self.assertFalse(runtime.document_translation_cache_eligible({"locator": "web:example"}))
+        self.assertFalse(runtime.document_translation_cache_eligible({"locator": {"kind": "pdf_page"}, "seed_ids": ["web-seed"]}))
 
     async def test_candidate_code_or_limit_drift_fails_closed_without_legacy_fallback(self):
         configured = runtime.configured_pipeline(self.store)

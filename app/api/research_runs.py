@@ -12,7 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.repository.document_graph_runtime import get_scheduler
 from app.repository.knowledge_pipeline.service import ResearchPipeline
-from app.repository.graph_generation_profiles import prepare_generation_config, generation_ontology, GENERATION_PROFILE_VERSION
+from app.repository.graph_generation_profiles import prepare_generation_config, prepare_derived_generation_config, generation_ontology, GENERATION_PROFILE_VERSION
 
 router = APIRouter(prefix="/research-runs", tags=["research-knowledge-graphs"])
 
@@ -26,7 +26,7 @@ class RunCreate(BaseModel):
     documents: list[DocumentRef] = Field(min_length=1, max_length=20)
     config: dict = Field(default_factory=dict)
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    graph_method: Literal["standard", "graphify_v2"] = "standard"
+    graph_method: Literal["standard", "graphify_v2", "english_first_v3"] = "standard"
 
 
 class RetryRunRequest(BaseModel):
@@ -43,7 +43,7 @@ class ExtractionRunCreate(BaseModel):
     file_ids: list[str] | None = Field(default=None, min_length=1, max_length=20)
     config: dict = Field(default_factory=dict)
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    graph_method: Literal["standard", "graphify_v2"] = "standard"
+    graph_method: Literal["standard", "graphify_v2", "english_first_v3"] = "standard"
 
 
 class AnnotationSubmission(BaseModel):
@@ -145,7 +145,7 @@ async def queue_run(run_id: str) -> dict:
 @router.post("", status_code=201)
 async def create_run(body: RunCreate, idempotency_key: str | None = Header(default=None, max_length=255)):
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2")
+        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3")
         documents = await run_in_threadpool(resolve_documents, body.documents)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -169,7 +169,7 @@ async def create_extraction_run(body: ExtractionRunCreate, idempotency_key: str 
     """Use registered text for any extracted format; preserve its original file attribution."""
     from app.repository.knowledge_pipeline.registered_extraction import registered_documents
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2")
+        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3")
         documents = await run_in_threadpool(registered_documents, body.material_id, body.file_ids)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -187,7 +187,7 @@ def get_capabilities():
     configured = repository.ai_chat_configured()
     from app.repository.knowledge_pipeline.processing import provider_capabilities, PROMPT_VERSION
     from app.repository.knowledge_pipeline.ontologies import ONTOLOGY_TEMPLATES
-    from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, execution_identity, pipeline_identity
+    from app.repository.document_graph_runtime import candidate_identity, experimental_candidate_identity, english_first_candidate_identity, execution_identity, pipeline_identity
     compatibility = provider_capabilities(repository.effective_ollama_base_url())
     collection_available = (find_spec("bs4") is not None and find_spec("httpx") is not None) or APPROVED_LOCAL_RUNTIME.is_file()
     return {
@@ -197,6 +197,7 @@ def get_capabilities():
             "configured": configured,
             "candidate_provider": candidate_identity(),
             "experimental_candidate_provider": experimental_candidate_identity(),
+            "english_first_candidate_provider": english_first_candidate_identity(),
             "execution_identity": execution_identity(),
             "pipeline_implementation_sha256": pipeline_identity(),
             "processing_version": PROMPT_VERSION,
@@ -281,7 +282,7 @@ async def retry_run(run_id: str, body: RetryRunRequest,
         metadata = await run_in_threadpool(retry_source_metadata, pipeline.store, run_id)
         from app.repository.knowledge_pipeline.store import read_json
         selected = body.config if body.config is not None else read_json(pipeline.store.path(run_id) / "inputs.json")["config"]
-        config = prepare_generation_config(selected)
+        config = prepare_derived_generation_config(selected)
         run = await run_in_threadpool(pipeline.store.derive, run_id, ACTOR, config, body.title, idempotency_key, metadata)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
@@ -301,7 +302,7 @@ async def improve_run(run_id: str, body: ImproveRunRequest,
     try:
         pipeline = pipeline_for()
         inputs = read_json(pipeline.store.path(run_id) / "inputs.json")
-        config = prepare_generation_config({**inputs["config"], "processing": {
+        config = prepare_derived_generation_config({**inputs["config"], "processing": {
             **inputs["config"].get("processing", {}), "mode": "ollama",
             "batch_chars": min(inputs["config"].get("processing", {}).get("batch_chars", 6000), 6000),
             "max_auto_batches": body.max_auto_batches}})

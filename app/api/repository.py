@@ -20,7 +20,7 @@ import httpx
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from app.repository import embedding_index, image_descriptions, lexical_search
-from app.repository.service_readiness import local_ocr_runtime, service_capabilities
+from app.repository.service_readiness import READINESS_DEFERRED_PREFIX, deferred_probe_verification, local_ocr_runtime, service_capabilities
 from app.repository.schemas import (
     AskCorpusRequest,
     BuildSemanticIndexRequest,
@@ -801,6 +801,10 @@ async def _probe_ollama_generation_readiness() -> tuple[bool, str]:
     if bridge is not None:
         return bridge
     try:
+        from app.repository.inference_activity import is_loopback
+        local_limits = ({"think": False, "keep_alive": 0,
+                         "options": {"num_ctx": 4096, "num_predict": 4}}
+                        if is_loopback(effective_ollama_base_url()) else {})
         async with httpx.AsyncClient(timeout=20.0) as client:
             response = await client.post(
                 ollama_endpoint("generate"),
@@ -809,6 +813,7 @@ async def _probe_ollama_generation_readiness() -> tuple[bool, str]:
                     "model": OLLAMA_RETRIEVAL_MODEL,
                     "prompt": "Reply with OK.",
                     "stream": False,
+                    **local_limits,
                 },
             )
         if response.status_code == 200:
@@ -847,7 +852,16 @@ async def _cached_readiness(kind: str, key: tuple, probe) -> tuple[bool, str]:
         return await probe()  # Metadata only: do not cache a worker past lease freshness.
     cache_key = (kind, key)
     cached = _READINESS_CACHE.get(cache_key)
-    if cached and time.monotonic() - cached[0] < (60 if cached[1][0] else 10):
+    now = time.monotonic()
+    fresh = bool(cached and 0 <= now - cached[0] < (60 if cached[1][0] else 10))
+    from app.repository.inference_activity import is_active
+    local_model = kind == "generation" or (kind == "embedding" and active_embedding_provider() == "ollama")
+    if local_model and is_active(effective_ollama_base_url()):
+        deferred = READINESS_DEFERRED_PREFIX
+        if fresh:
+            return cached[1][0], deferred + f"Cached check from {int(now - cached[0])} seconds ago: {cached[1][1]}"
+        return False, deferred + "Readiness is unverified until a fresh health check can run."
+    if fresh:
         return cached[1]
     task_key = (id(asyncio.get_running_loop()), cache_key)
     task = _QUERY_INFLIGHT.get(task_key)
@@ -3766,7 +3780,9 @@ async def get_ai_status():
         "coverage_note": "Current full-coverage span indexes only; legacy truncated vectors remain searchable while reindexing.",
         "default_mode": "evidence_only",
         "status_message": (
-            f"{provider_label} generation and {active_embedding_provider()} embeddings are ready."
+            f"{provider_label} is processing a document batch. Health probes are deferred; exact search and observations remain available."
+            if deferred_probe_verification(chat_status_detail) or deferred_probe_verification(embedding_status_detail)
+            else f"{provider_label} generation and {active_embedding_provider()} embeddings are ready."
             if is_chat_available and is_embedding_available
             else f"{provider_label} generation is ready. Assisted review can use keyword matching; semantic and image similarity are unavailable."
             if is_chat_available

@@ -42,6 +42,35 @@ class ServiceCapabilitiesTests(unittest.TestCase):
         self.assertFalse(service["ready"])
         self.assertIn("HTTP 404", service["detail"])
 
+    def test_deferred_local_checks_are_busy_and_unverified_without_a_cached_result(self):
+        detail = service_readiness.READINESS_DEFERRED_PREFIX + "Readiness is unverified until a fresh health check can run."
+        services = self.snapshot(generation_ready=False, generation_detail=detail,
+                                 embedding_ready=False, embedding_detail=detail, embedding_provider="ollama")
+        for key in ("generation", "embeddings", "translation", "graph_extraction"):
+            self.assertEqual(services[key]["state"], "busy")
+            self.assertIsNone(services[key]["ready"])
+            self.assertIn("probe_deferred", services[key]["verification"])
+        self.assertIsNone(services["graph_extraction"]["dependency_ready"])
+        self.assertTrue(services["keyword_search"]["ready"])
+
+    def test_busy_service_retains_fresh_cached_status_without_claiming_a_new_probe(self):
+        for previous_ready in (False, True):
+            with self.subTest(previous_ready=previous_ready):
+                detail = service_readiness.READINESS_DEFERRED_PREFIX + "Cached check from 5 seconds ago: previous check."
+                services = self.snapshot(generation_ready=previous_ready, generation_detail=detail)
+                generation = services["generation"]
+                self.assertEqual(generation["state"], "busy")
+                self.assertIs(generation["ready"], previous_ready)
+                self.assertEqual(generation["verification"], "cached_probe_deferred")
+                self.assertIsNone(services["translation"]["ready"])
+                self.assertEqual(services["translation"]["verification"], "generation_cached_probe_deferred")
+
+    def test_busy_private_worker_metadata_retains_existing_verification_semantics(self):
+        detail = "Private model worker heartbeat is fresh; successful chat execution was verified 2 seconds ago. Queue: 2 waiting, 1 running."
+        generation = self.snapshot(generation_ready=True, generation_detail=detail)["generation"]
+        self.assertEqual(generation["state"], "ready")
+        self.assertEqual(generation["verification"], "provider_probe")
+
     def test_missing_configuration_is_distinct_from_failed_model(self):
         services = self.snapshot(generation_configured=False, generation_ready=False,
                                  vision_configured=False)
@@ -142,6 +171,23 @@ class RepositoryReadinessTests(unittest.TestCase):
         self.assertNotIn("Cloud", response["status_message"])
         self.assertNotIn("http://", str(response["services"]))
         vision.assert_not_awaited()
+
+    def test_status_summary_distinguishes_an_active_batch_from_an_outage(self):
+        detail = service_readiness.READINESS_DEFERRED_PREFIX + "Readiness is unverified until a fresh health check can run."
+        with patch.object(repository, "check_ollama_generation_readiness", new=AsyncMock(return_value=(False, detail))), \
+                patch.object(repository, "check_embedding_readiness", new=AsyncMock(return_value=(False, detail))), \
+                patch.object(repository, "ai_chat_configured", return_value=True), \
+                patch.object(repository, "ai_embedding_configured", return_value=True), \
+                patch.object(repository, "OLLAMA_REPOSITORY_BASE_URL", "http://127.0.0.1:11434"), \
+                patch.object(repository, "local_ocr_runtime", new=AsyncMock(return_value={"engine_version": "5.5.0", "installed": ["eng"]})):
+            response = asyncio.run(repository.get_ai_status())
+        self.assertFalse(response["provider_configured"])
+        self.assertFalse(response["chat_configured"])
+        self.assertFalse(response["embedding_configured"])
+        self.assertIn("processing a document batch", response["status_message"])
+        self.assertNotIn("not ready", response["status_message"])
+        self.assertEqual(response["services"]["generation"]["state"], "busy")
+        self.assertIsNone(response["services"]["generation"]["ready"])
 
     def test_query_embedding_cache_is_partitioned_by_endpoint_without_changing_persisted_model_key(self):
         with patch.object(repository, "EMBEDDING_PROVIDER", "ollama"), \

@@ -91,7 +91,7 @@ existing backend jobs can run translation and graph extraction sequentially
 on a shared GPU worker; simultaneous loading should be governed by worker
 capacity, not by the frontend request.
 
-This document describes an integration design and a local probe. It does not
-change the database schema, API, provider routing, translation jobs or hosted
-site. A full pilot should start with one reviewed page from each of the four
-papers before adopting English-first analysis as the default.
+The subsequent [implemented pilot](english-first-kg-implementation.md) adds an
+opt-in English-first adapter and UI method selection, while preserving original
+evidence and existing saved translation jobs. A full evaluation should cover
+reviewed pages from all four papers before adopting it as the default.

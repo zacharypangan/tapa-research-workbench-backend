@@ -11,8 +11,21 @@ import time
 
 
 OCR_LANGUAGES = ("eng", "chi_sim", "chi_tra", "jpn")
+READINESS_DEFERRED_PREFIX = "Local model is processing a document batch; readiness probe deferred. "
 _OCR_RUNTIME_CACHE: dict = {}
 _OCR_RUNTIME_LOCK = threading.Lock()
+
+
+def deferred_probe_verification(detail: str) -> str | None:
+    """Recognize only the backend's local batch-deferral status message.
+
+    Legacy readiness returns a bool/detail pair. Keep those booleans fail-closed
+    while distinguishing an intentionally deferred check in service metadata.
+    """
+    if not detail.startswith(READINESS_DEFERRED_PREFIX):
+        return None
+    return ("cached_probe_deferred" if detail[len(READINESS_DEFERRED_PREFIX):].startswith("Cached check from ")
+            else "probe_deferred")
 
 
 def _cached_ocr_runtime() -> dict:
@@ -65,10 +78,11 @@ def service_capabilities(*, generation_configured: bool, generation_ready: bool,
                          vision_failure: dict | None = None,
                          ocr_runtime: dict | None = None) -> dict:
     def probed(configured, ready, provider, model, detail):
-        return {"configured": configured, "ready": ready,
-                "state": "ready" if ready else "unavailable" if configured else "not_configured",
+        deferred = deferred_probe_verification(detail)
+        return {"configured": configured, "ready": None if deferred == "probe_deferred" else ready,
+                "state": "busy" if deferred else "ready" if ready else "unavailable" if configured else "not_configured",
                 "provider": provider, "model": model, "detail": detail,
-                "verification": "provider_probe"}
+                "verification": deferred or "provider_probe"}
 
     generation = probed(generation_configured, generation_ready, generation_provider,
                         generation_model, generation_detail)
@@ -77,11 +91,13 @@ def service_capabilities(*, generation_configured: bool, generation_ready: bool,
     services = {"generation": generation, "embeddings": embeddings}
     for key, task in (("translation", "Document translation"),
                       ("graph_extraction", "Evidence-grounded graph extraction")):
-        services[key] = {**generation, "ready": None if generation_ready else False,
-                         "state": "unverified" if generation_ready else generation["state"],
-                         "depends_on": ["generation"], "dependency_ready": generation_ready,
-                         "verification": "generation_probe_only",
-                         "detail": (f"{task} is implemented. The text model responds; an actual task and its output validation have not been tested by this health check."
+        busy = generation["state"] == "busy"
+        services[key] = {**generation, "ready": None if busy or generation_ready else False,
+                         "state": "busy" if busy else "unverified" if generation_ready else generation["state"],
+                         "depends_on": ["generation"], "dependency_ready": generation["ready"],
+                         "verification": "generation_" + generation["verification"] if busy else "generation_probe_only",
+                         "detail": (f"{task} is implemented. {generation_detail} Task output still requires validation."
+                                    if busy else f"{task} is implemented. The text model responds; an actual task and its output validation have not been tested by this health check."
                                     if generation_ready else f"{task} requires the text model. {generation_detail}")}
     services["image_description"] = {
         "configured": vision_configured,

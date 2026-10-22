@@ -29,10 +29,10 @@ def _key(entity):
 
 
 def _graph(result):
-    entities = {row["local_id"]: _key(row) for row in result["entities"]}
+    entities = {(row.get("entity_id") or row["local_id"]): _key(row) for row in result["entities"]}
     nodes = sorted({value for value in entities.values()})
-    edges = sorted({(entities.get(row["subject"], ()), row.get("predicate"),
-                     entities.get(row.get("object"), ()), str(row.get("value")),
+    edges = sorted({(entities.get(row.get("subject_id", row.get("subject")), ()), row.get("predicate"),
+                     entities.get(row.get("object_id", row.get("object")), ()), str(row.get("value")),
                      row.get("polarity"), row.get("epistemic_kind"))
                     for row in result["assertions"]})
     return nodes, edges
