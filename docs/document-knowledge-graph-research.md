@@ -10,6 +10,8 @@ The accompanying [evaluation protocol](document-kg-evaluation-protocol.json)
 records the proposed experiment in a machine-readable form. Operational hosting
 and access are documented in [Document services and information
 flow](document-services-and-data-flow.md).
+The later [Graphify codebase audit](graphify-codebase-comparison.md) traces its
+auxiliary modules and maps specific integration points to the current Workbench.
 
 ## Recommendation
 
