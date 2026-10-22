@@ -9,6 +9,7 @@ from unittest.mock import AsyncMock, patch
 
 from app.api import repository
 from app.repository import document_graph_candidates as candidates
+from app.repository import document_graph_candidates_v2 as candidates_v2
 from app.repository import document_graph_runtime as runtime
 from app.repository.knowledge_pipeline import jobs
 from app.repository.knowledge_pipeline.store import RunStore, digest, read_json
@@ -28,6 +29,7 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
             patch.object(repository, "effective_ollama_base_url", return_value=self.base),
             patch.object(repository, "ollama_headers", return_value={"X-Test": "local-fixture"}),
             patch.object(candidates, "provider", self.staged_provider),
+            patch.object(candidates_v2, "provider", self.staged_provider),
         ]
         for patcher in self.patchers:
             patcher.start()
@@ -59,6 +61,28 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
             self.units, ontology, self.base, "test-model:1", {"X-Test": "local-fixture"})
         self.assertEqual(ontology, before)
         self.legacy_provider.assert_not_awaited()
+
+    async def test_old_pinned_run_still_uses_v1_provider(self):
+        self.assertEqual(runtime.legacy_candidate_identity()["code_sha256"],
+                         "7d6b4f8af0b4d29dcbe3673b32d2bf34d04a37cf1e4cf1916be91301eea41ff8")
+        self.assertEqual(runtime.legacy_execution_identity()["runtime_code_sha256"],
+                         "7305af214d4fb7728727576219805100b5261984b339443e4b725edc12107a88")
+        ontology = {"version": "test", "extraction_guidance": {
+            "candidate_provider": runtime.legacy_candidate_identity(),
+            "execution_identity": runtime.legacy_execution_identity()}}
+        configured = runtime.configured_pipeline(self.store)
+        with patch.object(candidates_v2, "provider", side_effect=AssertionError("v2 selected for v1 run")):
+            self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
+        self.staged_provider.assert_awaited_once()
+        self.legacy_provider.assert_not_awaited()
+
+    async def test_experimental_provider_is_selected_only_by_its_pinned_identity(self):
+        ontology = self.ontology()
+        ontology["extraction_guidance"]["candidate_provider"] = runtime.experimental_candidate_identity()
+        configured = runtime.configured_pipeline(self.store)
+        with patch.object(candidates, "provider", side_effect=AssertionError("v1 selected for experimental run")):
+            self.assertEqual(await configured.provider(self.units, ontology), {"staged": True})
+        self.staged_provider.assert_awaited_once()
 
     async def test_candidate_code_or_limit_drift_fails_closed_without_legacy_fallback(self):
         configured = runtime.configured_pipeline(self.store)
@@ -132,11 +156,11 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.staged_provider.assert_awaited_once()
 
     def test_storage_headroom_tracks_call_and_response_limits_with_minimum_floor(self):
-        with patch.dict(candidates.LIMITS, {"max_calls": 20, "response_bytes": 2 * 1024 * 1024,
+        with patch.dict(candidates_v2.LIMITS, {"max_calls": 20, "response_bytes": 2 * 1024 * 1024,
                                            "prompt_bytes": 11000}):
             self.assertEqual(runtime.checkpoint_headroom_bytes(),
                              2 * 20 * (4 * 2 * 1024 * 1024 + 2 * 11000) + 16 * 1024 * 1024)
-        with patch.dict(candidates.LIMITS, {"max_calls": 1, "response_bytes": 1, "prompt_bytes": 1}):
+        with patch.dict(candidates_v2.LIMITS, {"max_calls": 1, "response_bytes": 1, "prompt_bytes": 1}):
             self.assertEqual(runtime.checkpoint_headroom_bytes(), 128 * 1024 * 1024)
 
     async def test_equivalent_trailing_slash_does_not_change_provider_identity(self):

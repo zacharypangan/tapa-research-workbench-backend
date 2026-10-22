@@ -67,6 +67,36 @@ def network_graph(network_id: str):
         raise mapped_error(exc) from exc
 
 
+@router.get("/{network_id}/search")
+def search_network(network_id: str, q: str = Query(min_length=1, max_length=200),
+                   limit: int = Query(default=10, ge=1, le=50)):
+    from app.repository.graph_exploration import search_entities
+    try:
+        return search_entities(shared_network_store().get(network_id)["graph"], q, limit)
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/{network_id}/path")
+def network_path(network_id: str, source_id: str = Query(min_length=1, max_length=255),
+                 target_id: str = Query(min_length=1, max_length=255),
+                 max_depth: int = Query(default=3, ge=1, le=4)):
+    from app.repository.graph_exploration import explain_path
+    try:
+        return explain_path(shared_network_store().get(network_id)["graph"], source_id, target_id, max_depth)
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/{network_id}/diagnostics")
+def network_diagnostics(network_id: str):
+    from app.repository.graph_exploration import diagnose_graph
+    try:
+        return diagnose_graph(shared_network_store().get(network_id)["graph"])
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
 @router.get("/{network_id}/export")
 def export_network(network_id: str):
     try:

@@ -9,10 +9,12 @@ import shutil
 from app.repository.knowledge_pipeline import jobs
 from app.repository.knowledge_pipeline.store import digest
 
+_V1_RUNTIME_CODE_SHA256 = "7305af214d4fb7728727576219805100b5261984b339443e4b725edc12107a88"
+
 
 def checkpoint_headroom_bytes():
     """Conservative admission allowance, not a reservation on shared storage."""
-    from .document_graph_candidates import LIMITS
+    from .document_graph_candidates_v2 import LIMITS
     # Each stage saves its provider envelope and parsed response in the attempt
     # audit. Allow twice their compact size for pretty JSON, plus request JSON.
     # Two jobs can already be in flight in this API process. Other processes,
@@ -27,6 +29,21 @@ def candidate_identity():
     identity = profile_identity()
     return {**identity, "version": identity["adapter_version"],
             "method": "staged_document_claims", "requires_review": True}
+
+
+def experimental_candidate_identity():
+    from .document_graph_candidates_v2 import profile_identity
+    identity = profile_identity()
+    return {**identity, "version": identity["adapter_version"],
+            "method": "staged_document_claims", "requires_review": True}
+
+
+def legacy_candidate_identity():
+    return candidate_identity()
+
+
+def legacy_execution_identity():
+    return {**execution_identity(), "runtime_code_sha256": _V1_RUNTIME_CODE_SHA256}
 
 
 def execution_identity():
@@ -61,14 +78,19 @@ def configured_pipeline(store):
         # Old immutable runs keep their original extraction protocol.
         if selected is None:
             return await old_provider(units, ontology)
-        if selected != candidate_identity():
+        if selected == experimental_candidate_identity():
+            expected_executions = [execution_identity()]
+            from .document_graph_candidates_v2 import provider as staged_provider
+        elif selected == candidate_identity():
+            expected_executions = [execution_identity(), legacy_execution_identity()]
+            from .document_graph_candidates import provider as staged_provider
+        else:
             raise ValueError("Candidate provider changed; create a new graph run to preserve its method identity")
-        if guidance.get("execution_identity") != execution_identity():
+        if not any(guidance.get("execution_identity") == expected for expected in expected_executions):
             raise ValueError("Graph model routing changed; create a new graph run with the current model")
         if pause_reason:
             raise RuntimeError("Model processing paused after a provider availability failure; saved checkpoints remain resumable")
         from app.api import repository
-        from .document_graph_candidates import provider as staged_provider
         storage = Path(repository.STORAGE_ROOT)
         if storage.is_dir() and shutil.disk_usage(storage).free < checkpoint_headroom_bytes():
             raise OSError(errno.ENOSPC, "Graph processing paused because checkpoint storage is low")

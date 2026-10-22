@@ -57,7 +57,7 @@ _INSTRUCTIONS = (
 )
 
 
-def generation_ontology(ontology: dict) -> dict:
+def generation_ontology(ontology: dict, *, experimental_graphify: bool = False) -> dict:
     """Return a validated semantic copy with the current advisory reading profile.
 
     The existing extraction prompt includes the complete ontology JSON. Therefore
@@ -79,12 +79,13 @@ def generation_ontology(ontology: dict) -> dict:
         "requires_researcher_review": True,
         "instructions": list(_INSTRUCTIONS),
     }
-    from .document_graph_runtime import candidate_identity, execution_identity
-    result["extraction_guidance"].update(candidate_provider=candidate_identity(), execution_identity=execution_identity())
+    from .document_graph_runtime import candidate_identity, experimental_candidate_identity, execution_identity
+    provider = experimental_candidate_identity() if experimental_graphify else candidate_identity()
+    result["extraction_guidance"].update(candidate_provider=provider, execution_identity=execution_identity())
     return result
 
 
-def prepare_generation_config(config: dict) -> dict:
+def prepare_generation_config(config: dict, *, experimental_graphify: bool = False) -> dict:
     """Validate a new/derived run config and profile assisted extraction only.
 
     Manual configurations retain their exact validated semantics. Never call this
@@ -92,7 +93,7 @@ def prepare_generation_config(config: dict) -> dict:
     """
     result = copy.deepcopy(validate_config(copy.deepcopy(config)))
     if result["processing"]["mode"] == "ollama":
-        result["ontology"] = generation_ontology(result["ontology"])
+        result["ontology"] = generation_ontology(result["ontology"], experimental_graphify=experimental_graphify)
         # The source pipeline preserves parent offsets when splitting; smaller
         # batches bound multi-stage requests without silently dropping passages.
         result["processing"]["batch_chars"] = min(result["processing"]["batch_chars"], 1500)

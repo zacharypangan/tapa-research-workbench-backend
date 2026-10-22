@@ -110,6 +110,51 @@ class GraphNetworkTests(unittest.TestCase):
         self.assertIn("attachment", exported.headers["content-disposition"])
         self.assertEqual(exported.json()["network"]["network_id"], network["network_id"])
 
+    def test_exploration_keeps_parallel_claims_and_quotations_separate(self):
+        run_id, _, _, _, graph = self.create_run()
+        additional = copy.deepcopy(graph["assertions"][0])
+        additional.update(assertion_id="A3", predicate="compared_with")
+        graph["assertions"].append(additional)
+        write_json(self.runs.path(run_id) / "graph_input.json", graph)
+        network = self.networks.create("Parallel claims", [run_id], infer_connections=False)
+        path = f"/api/v1/graph-networks/{network['network_id']}"
+        search = self.client.get(path + "/search", params={"q": "stone beater"})
+        self.assertEqual(search.status_code, 200, search.text)
+        self.assertEqual(search.json()["items"][0]["source_title"], "Barkcloth paper")
+        prefix = f"RUN:{run_id}:"
+        found = self.client.get(path + "/path", params={"source_id": prefix + "E1", "target_id": prefix + "E2"})
+        self.assertEqual(found.status_code, 200, found.text)
+        claims = found.json()["hops"][0]["claims"]
+        self.assertEqual({claim["assertion_id"] for claim in claims}, {prefix + "A1", prefix + "A3"})
+        self.assertTrue(all(claim["evidence"][0]["text"] == "stone beater" for claim in claims))
+        self.assertTrue(all(claim["review_status"] == "needs_specialist_review" for claim in claims))
+        diagnostics = self.client.get(path + "/diagnostics")
+        self.assertEqual(diagnostics.status_code, 200, diagnostics.text)
+        self.assertEqual(diagnostics.json()["parallel_claim_count"], 1)
+        self.assertEqual(diagnostics.json()["assertions_with_registered_evidence"], 3)
+        self.assertEqual(self.client.get(path + "/path", params={"source_id": "unknown", "target_id": prefix + "E2"}).status_code, 422)
+
+    def test_exploration_does_not_traverse_rejected_origin_claim(self):
+        run_id, _, _, _, _ = self.create_run()
+        write_json(self.runs.path(run_id) / "decisions.json", [
+            {"candidate_id": "A1", "decision": "reject", "at": "2026-10-22T00:00:00Z"}])
+        network = self.networks.create("Reviewed", [run_id], infer_connections=False)
+        path = f"/api/v1/graph-networks/{network['network_id']}"
+        prefix = f"RUN:{run_id}:"
+        result = self.client.get(path + "/path", params={"source_id": prefix + "E1", "target_id": prefix + "E2"})
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertFalse(result.json()["found"])
+        self.assertEqual(self.client.get(path + "/diagnostics").json()["active_assertion_count"], 1)
+
+    def test_exploration_searches_ocr_spaced_chinese_without_merging(self):
+        from app.repository.graph_exploration import search_entities
+        graph = {"sources": [{"source_id": "S1", "title": "Paper"}],
+                 "entities": [{"entity_id": "E1", "source_id": "S1", "label_original": "树 皮 布 石 拍",
+                               "entity_type": "ToolForm", "evidence_ids": ["Q1"]}],
+                 "evidence": [{"evidence_id": "Q1", "source_id": "S1", "text": "树 皮 布 石 拍"}],
+                 "assertions": []}
+        self.assertEqual(search_entities(graph, "树皮布石拍")["items"][0]["entity_id"], "E1")
+
     def test_library_snapshot_includes_missing_documents_and_only_best_graph(self):
         first, material, _, _, graph = self.create_run(partial=True)
         _, missing, _ = self.source("Unprocessed paper")
