@@ -11,6 +11,7 @@ The backend supports:
 - full-text search and search context reports
 - source-linked observations for terms, motifs, places, materials, and processes
 - optional evidence-only AI retrieval using embeddings and cited corpus passages
+- the opt-in [Micronesian turmeric pilot](docs/micronesian-turmeric-pilot.md), with reviewed editions and GIS feeds
 
 This repo can be pushed and tracked independently while still integrating with the original backend through the files listed in `INTEGRATION.md`.
 

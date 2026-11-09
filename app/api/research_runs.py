@@ -12,7 +12,11 @@ from starlette.concurrency import run_in_threadpool
 
 from app.repository.document_graph_runtime import get_scheduler
 from app.repository.knowledge_pipeline.service import ResearchPipeline
+from app.repository.knowledge_pipeline.store import read_json
 from app.repository.graph_generation_profiles import prepare_generation_config, prepare_derived_generation_config, generation_ontology, GENERATION_PROFILE_VERSION
+from app.repository.turmeric_pilot.editions import is_turmeric, source_only
+
+from .turmeric_pilot import router as turmeric_router
 
 router = APIRouter(prefix="/research-runs", tags=["research-knowledge-graphs"])
 
@@ -58,6 +62,7 @@ class FrontierItem(BaseModel):
     query: str = Field(default="", max_length=2000)
     discovery_locator: str = Field(default="", max_length=4096)
     selectors: str | None = Field(default=None, max_length=2000)
+    reuse_status: Literal["unverified", "citation_only", "cleared"] | None = None
 
 
 class FrontierSubmission(BaseModel):
@@ -145,7 +150,7 @@ async def queue_run(run_id: str) -> dict:
 @router.post("", status_code=201)
 async def create_run(body: RunCreate, idempotency_key: str | None = Header(default=None, max_length=255)):
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
+        config = prepare_generation_config(source_only(body.config), experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
         documents = await run_in_threadpool(resolve_documents, body.documents)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -169,7 +174,7 @@ async def create_extraction_run(body: ExtractionRunCreate, idempotency_key: str 
     """Use registered text for any extracted format; preserve its original file attribution."""
     from app.repository.knowledge_pipeline.registered_extraction import registered_documents
     try:
-        config = prepare_generation_config(body.config, experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
+        config = prepare_generation_config(source_only(body.config), experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
         documents = await run_in_threadpool(registered_documents, body.material_id, body.file_ids)
         pipeline = pipeline_for()
         run = await run_in_threadpool(pipeline.store.create, documents, config, ACTOR, idempotency_key, body.title)
@@ -242,7 +247,7 @@ async def get_extraction_inventory(material_id: str):
 
 
 @router.get("/ontologies/{template_id}")
-def get_ontology(template_id: Literal["general", "tapa", "research"]):
+def get_ontology(template_id: Literal["general", "tapa", "research", "turmeric"]):
     from app.repository.research_ontology import ontology_template
     return generation_ontology(ontology_template(template_id))
 
@@ -250,7 +255,10 @@ def get_ontology(template_id: Literal["general", "tapa", "research"]):
 @router.get("/{run_id}")
 def get_run(run_id: str):
     try:
-        return pipeline_for().store.describe(run_id)
+        store = pipeline_for().store
+        result = store.describe(run_id)
+        config = read_json(store.path(run_id) / "inputs.json")["config"]
+        return {**result, "ontology_id": config["ontology"].get("ontology_id")}
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
 
@@ -281,9 +289,8 @@ async def retry_run(run_id: str, body: RetryRunRequest,
     try:
         pipeline = pipeline_for()
         metadata = await run_in_threadpool(retry_source_metadata, pipeline.store, run_id)
-        from app.repository.knowledge_pipeline.store import read_json
         selected = body.config if body.config is not None else read_json(pipeline.store.path(run_id) / "inputs.json")["config"]
-        config = prepare_derived_generation_config(selected)
+        config = prepare_derived_generation_config(source_only(selected, strict=body.config is not None))
         run = await run_in_threadpool(pipeline.store.derive, run_id, ACTOR, config, body.title, idempotency_key, metadata)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
@@ -297,16 +304,17 @@ async def improve_run(run_id: str, body: ImproveRunRequest,
                       idempotency_key: str | None = Header(default=None, max_length=255)):
     """Generate a fresh, bounded source-relationship draft without editing its parent."""
     from app.api import repository
-    from app.repository.knowledge_pipeline.store import read_json
     if not repository.ai_chat_configured():
         raise HTTPException(422, "Assisted graph generation is not configured in this workspace.")
     try:
         pipeline = pipeline_for()
         inputs = read_json(pipeline.store.path(run_id) / "inputs.json")
-        config = prepare_derived_generation_config({**inputs["config"], "processing": {
+        selected = source_only({**inputs["config"], "processing": {
             **inputs["config"].get("processing", {}), "mode": "ollama",
             "batch_chars": min(inputs["config"].get("processing", {}).get("batch_chars", 6000), 6000),
-            "max_auto_batches": body.max_auto_batches}})
+            "max_auto_batches": body.max_auto_batches}}, strict=False)
+        config = (prepare_generation_config(selected, atomic_research=True) if is_turmeric(selected)
+                  else prepare_derived_generation_config(selected))
         metadata = await run_in_threadpool(retry_source_metadata, pipeline.store, run_id)
         title = (inputs.get("title") or "Document graph")[:165] + " — relationship-focused draft"
         run = await run_in_threadpool(pipeline.store.derive, run_id, ACTOR, config, title, idempotency_key, metadata)
@@ -330,7 +338,13 @@ def submit_annotations(run_id: str, body: AnnotationSubmission):
 @router.post("/{run_id}/frontier")
 def submit_frontier(run_id: str, body: FrontierSubmission):
     try:
-        return pipeline_for().submit_frontier(run_id, [item.model_dump() for item in body.frontier], ACTOR)
+        from app.repository.turmeric_pilot.augmentation import validate_frontier
+
+        pipeline = pipeline_for()
+        items = [item.model_dump(exclude={"reuse_status"} if item.reuse_status is None else set()) for item in body.frontier]
+        if is_turmeric(read_json(pipeline.store.path(run_id) / "inputs.json")["config"]):
+            validate_frontier(pipeline.store, run_id, items)
+        return pipeline.submit_frontier(run_id, items, ACTOR)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
 
@@ -338,7 +352,10 @@ def submit_frontier(run_id: str, body: FrontierSubmission):
 @router.post("/{run_id}/discover", status_code=202)
 async def discover_run_sources(run_id: str):
     try:
-        run = pipeline_for().request_discovery(run_id, ACTOR)
+        pipeline = pipeline_for()
+        if is_turmeric(read_json(pipeline.store.path(run_id) / "inputs.json")["config"]):
+            raise ValueError("Use the turmeric metadata lead finder and approve URLs before collection")
+        run = pipeline.request_discovery(run_id, ACTOR)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
     return {**run, **await queue_run(run_id)}
@@ -378,3 +395,6 @@ async def get_research_analysis(run_id: str):
         return await run_in_threadpool(analyze_graph, graph)
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
+
+
+router.include_router(turmeric_router)

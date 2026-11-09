@@ -1,0 +1,6 @@
+source_row,source_cells,Record,Form,Variety,Place,Use
+row 2,A2:E2,attestation,māko,Example Variety,Example Island,plant dye
+row 3,A3:E3,attestation,māko,Example Variety,Example Island,processed dye
+row 4,A4:E4,attestation,māko,Example Variety,Ambiguous Island,other plant dye
+row 5,A5:E5,attestation,navi,Example Variety,Other Island,prepared dye
+row 6,A6:E6,cultivation,local growing,,Example Island,living plant

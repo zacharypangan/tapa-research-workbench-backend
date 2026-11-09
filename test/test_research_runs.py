@@ -118,7 +118,7 @@ class ResearchRunApiTests(unittest.TestCase):
         capability = self.client.get("/api/v1/research-runs/capabilities").json()
         self.assertTrue(capability["extraction"]["processing_version"])
         self.assertEqual(capability["extraction"]["atomic_research_candidate_provider"]["adapter_version"], "atomic-research-candidates/4")
-        self.assertEqual({row["id"] for row in capability["ontology_templates"]}, {"general", "tapa", "research"})
+        self.assertEqual({row["id"] for row in capability["ontology_templates"]}, {"general", "tapa", "research", "turmeric"})
         general = self.client.get("/api/v1/research-runs/ontologies/general")
         self.assertEqual(general.status_code, 200, general.text)
         self.assertIn("Person", general.json()["entity_types"])

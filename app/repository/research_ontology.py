@@ -2,15 +2,20 @@
 from copy import deepcopy
 
 from .knowledge_pipeline.ontologies import ONTOLOGY_TEMPLATES, ontology_template as legacy_template
+from .turmeric_pilot.extraction import turmeric_ontology
 
 
 def ontology_templates():
     return [*deepcopy(ONTOLOGY_TEMPLATES), {
         "id": "research", "label": "Scientific research",
-        "description": "Questions, methods, datasets, metrics, hypotheses, authors and attributed results."}]
+        "description": "Questions, methods, datasets, metrics, hypotheses, authors and attributed results."}, {
+        "id": "turmeric", "label": "Micronesian turmeric",
+        "description": "Original word forms, attested senses, places and documented cultivation or trade."}]
 
 
 def ontology_template(template_id):
+    if template_id == "turmeric":
+        return turmeric_ontology()
     if template_id != "research":
         return legacy_template(template_id)
     ontology = deepcopy(legacy_template("general"))
