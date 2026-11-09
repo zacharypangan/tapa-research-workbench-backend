@@ -10,6 +10,9 @@ LocalKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_.:-]{0,12
 Year = Annotated[int, Field(strict=True, ge=-10000, le=9999)]
 SenseClass = Literal["plant", "processed_product", "other_referent", "unclear"]
 ContextKind = Literal["cultivation", "trade", "archaeology"]
+PlaceRole = Literal["cultivation", "trade_origin", "trade_destination", "trade_unspecified", "archaeology"]
+# Matches the ingest row limit so a fully transcribed table fits one edition.
+MAX_EDITION_RECORDS = 500
 
 
 class Contract(BaseModel):
@@ -72,14 +75,48 @@ class ContextInput(ReviewedRecord):
     label: Text
     place_ids: list[LocalKey] = Field(default_factory=list, max_length=20)
     place_label: Text | None = None
+    # Trade only: which listed places the source documents as origin or
+    # destination. Places in neither list keep an unspecified trade role.
+    origin_place_ids: list[LocalKey] = Field(default_factory=list, max_length=20)
+    destination_place_ids: list[LocalKey] = Field(default_factory=list, max_length=20)
     route_documented: bool = Field(default=False, strict=True)
+
+    @model_validator(mode="after")
+    def trade_roles(self):
+        origins, destinations = set(self.origin_place_ids), set(self.destination_place_ids)
+        if self.kind != "trade" and (origins or destinations):
+            raise ValueError("Origin and destination places apply only to trade records")
+        if not (origins | destinations) <= set(self.place_ids):
+            raise ValueError("Trade origins and destinations must also be listed in place_ids")
+        if origins & destinations:
+            raise ValueError("A place cannot be both the documented origin and destination of one trade record")
+        if self.route_documented and not (origins and destinations):
+            raise ValueError("A documented route requires at least one origin and one destination place")
+        return self
+
+
+class TensionRule(Contract):
+    """A pattern the study lead agrees would challenge the stated hypothesis."""
+
+    sense_class: SenseClass
+    place_role: PlaceRole
+    note: Text
+
+
+class Hypothesis(Contract):
+    """The study's predictions, recorded explicitly and sealed with the edition."""
+
+    statement: Text
+    agreed_by: Identifier
+    tension_rules: list[TensionRule] = Field(default_factory=list, max_length=20)
 
 
 class EditionInput(Contract):
     reviewed_by: Identifier
     baseline: EditionRef | None = None
-    attestations: list[AttestationInput] = Field(max_length=100)
-    contexts: list[ContextInput] = Field(max_length=100)
+    attestations: list[AttestationInput] = Field(max_length=MAX_EDITION_RECORDS)
+    contexts: list[ContextInput] = Field(max_length=MAX_EDITION_RECORDS)
+    hypothesis: Hypothesis | None = None
     embedding_allowed: bool = Field(default=False, strict=True)
     synthetic: bool = Field(default=False, strict=True)
 

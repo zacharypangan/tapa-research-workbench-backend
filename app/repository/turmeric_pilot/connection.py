@@ -14,6 +14,7 @@ METHOD = "turmeric-sense-retrieval/1"
 _MAX_VECTOR_REQUESTS = 120
 _MAX_CONCURRENCY = 3
 _TIMEOUT_SECONDS = 20
+_BUDGET_MESSAGE = "Sense corpus exceeds the interactive vector budget"
 
 
 def _sense_text(record: dict) -> str:
@@ -48,7 +49,7 @@ async def _semantic(query: str, candidates: list[tuple[dict, str]], embed) -> li
         + [(document_task, span) for _, spans in documents for span in spans]
     )
     if len(keys) > _MAX_VECTOR_REQUESTS:
-        raise ValueError("Sense corpus exceeds the interactive vector budget")
+        raise ValueError(_BUDGET_MESSAGE)
     semaphore = asyncio.Semaphore(_MAX_CONCURRENCY)
 
     async def vector(task_type, text):
@@ -102,6 +103,9 @@ async def related_records(
         "keyword": _top(keyword),
         "semantic": [],
         "semantic_status": "unavailable",
+        # Why semantic ranking is missing: disabled, no_candidates, over_budget,
+        # timeout, provider_error or invalid_response. None when ready.
+        "semantic_reason": "disabled" if embed is None else "no_candidates" if not candidates else None,
         "model": model,
         "method": METHOD,
     }
@@ -109,9 +113,14 @@ async def related_records(
         return result
     try:
         result["semantic"] = await _semantic(description, candidates, embed)
-    except (ExceptionGroup, TimeoutError, ValueError):
+    except (ExceptionGroup, TimeoutError, ValueError) as exc:
         # Provider error bodies may contain source text or credentials. The
-        # module returns a status only; task cancellation still propagates.
+        # module returns a coarse reason only; task cancellation still propagates.
+        result["semantic_reason"] = (
+            "over_budget" if isinstance(exc, ValueError) and str(exc) == _BUDGET_MESSAGE
+            else "timeout" if isinstance(exc, TimeoutError)
+            else "provider_error" if isinstance(exc, ExceptionGroup)
+            else "invalid_response")
         return result
     result["semantic_status"] = "ready"
     return result

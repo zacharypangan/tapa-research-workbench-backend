@@ -64,6 +64,7 @@ class RelatedRecordsTests(unittest.IsolatedAsyncioTestCase):
         lexical = await related_records(records[::-1], "0")
         self.assertEqual([hit["record"]["id"] for hit in lexical["keyword"]], list("12345"))
         self.assertEqual(lexical["semantic_status"], "unavailable")
+        self.assertEqual(lexical["semantic_reason"], "disabled")
 
         async def bad_dimension(text, *, task_type):
             return [1.0, 1.0] if task_type == "RETRIEVAL_QUERY" else [1.0]
@@ -72,6 +73,7 @@ class RelatedRecordsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(malformed["keyword"], lexical["keyword"])
         self.assertEqual(malformed["semantic"], [])
         self.assertEqual(malformed["semantic_status"], "unavailable")
+        self.assertEqual(malformed["semantic_reason"], "invalid_response")
 
         active = high_water = 0
 
@@ -109,7 +111,8 @@ class EvidenceComparisonTests(unittest.TestCase):
         self.assertEqual(result["by_sense"]["plant"]["island_ids"], ["fixture-island"])
         self.assertEqual(result["coverage"]["source_family_count"], 2)
         self.assertEqual(result["coverage"]["unresolved_place_ids"], ["unknown"])
-        self.assertEqual(result["coverage"]["unresolved_date_ids"], ["archaeology", "unknown"])
+        self.assertEqual(result["coverage"]["unresolved_date_ids"], ["unknown"])
+        self.assertEqual(result["coverage"]["open_ended_date_ids"], ["archaeology"])
         plant = [row for row in result["overlaps"] if row["attestation_id"] == "plant"]
         self.assertEqual({row["context_id"]: row["temporal_status"] for row in plant}, {
             "archaeology": "unknown", "cultivation": "overlap", "late-trade": "disjoint", "trade": "overlap",
@@ -118,10 +121,9 @@ class EvidenceComparisonTests(unittest.TestCase):
         self.assertEqual(family_pairs["cultivation"], [["study", "survey"]])
         self.assertEqual(family_pairs["trade"], [])
         self.assertEqual(result["conflicts"][0]["premise_ids"], ["plant", "processed", "restated"])
-        self.assertIn({
-            "kind": "processed_product_at_documented_cultivation_location",
-            "place_id": "fixture-island", "premise_ids": ["processed", "cultivation"],
-        }, result["counterexamples"])
+        # No registered hypothesis: describe the evidence, run no tension checks.
+        self.assertEqual(result["counterexamples"], [])
+        self.assertIn("No hypothesis predictions are registered, so no tension checks were run.", result["limitations"])
         self.assertEqual(analyze(attested[::-1], compared[::-1]), result)
 
     def test_baseline_comparison_retains_changed_referent_and_missing_date(self):
@@ -139,3 +141,86 @@ class EvidenceComparisonTests(unittest.TestCase):
         self.assertEqual(diff["added_overlap_ids"], [])
         self.assertEqual(augmented["coverage"]["unresolved_date_ids"], ["changed-referent"])
         self.assertFalse(augmented["conflicts"])
+
+
+def hypothesis(*rules):
+    return {"statement": "Synthetic prediction", "agreed_by": "fixture",
+            "tension_rules": [{"sense_class": sense, "place_role": role, "note": "synthetic"} for sense, role in rules]}
+
+
+class HypothesisAndDistributionTests(unittest.TestCase):
+    def test_exporting_island_is_not_a_tension_for_plant_terms(self):
+        """A plant term where turmeric is grown and exported fits a trade-diffusion reading."""
+        records = [
+            attestation("plant-high", "plant", "living plant", place_id="high-island"),
+            attestation("product-atoll", "processed_product", "dye cake", place_id="atoll"),
+        ]
+        contexts = [
+            context("trade", "trade", place_ids=["atoll", "high-island"],
+                    origin_place_ids=["high-island"], destination_place_ids=["atoll"]),
+            context("grown", "cultivation", place_ids=["high-island"]),
+        ]
+        spec = hypothesis(("plant", "trade_destination"), ("processed_product", "cultivation"))
+        result = analyze(records, contexts, spec)
+        self.assertEqual(result["counterexamples"], [])
+        roles = {(row["attestation_id"], row["place_role"]) for row in result["overlaps"]}
+        self.assertEqual(roles, {("plant-high", "trade_origin"), ("plant-high", "cultivation"),
+                                 ("product-atoll", "trade_destination")})
+        # The same plant term on the importing atoll is a tension under this rule.
+        flagged = analyze(records + [attestation("plant-atoll", "plant", "living plant", place_id="atoll")],
+                          contexts, spec)
+        self.assertEqual([(row["kind"], row["place_id"], row["premise_ids"]) for row in flagged["counterexamples"]],
+                         [("plant_at_trade_destination", "atoll", ["plant-atoll", "trade"])])
+        self.assertEqual(flagged["hypothesis"], spec)
+
+    def test_unspecified_trade_role_matches_only_its_own_rule(self):
+        records = [attestation("plant", "plant", "living plant")]
+        contexts = [context("trade", "trade")]
+        self.assertEqual(analyze(records, contexts, hypothesis(("plant", "trade_destination")))["counterexamples"], [])
+        matched = analyze(records, contexts, hypothesis(("plant", "trade_unspecified")))["counterexamples"]
+        self.assertEqual([row["kind"] for row in matched], ["plant_at_trade_unspecified"])
+
+    def test_undated_rule_matches_are_reported_separately(self):
+        records = [attestation("plant", "plant", "living plant", date=None)]
+        result = analyze(records, [context("grown", "cultivation")], hypothesis(("plant", "cultivation")))
+        self.assertEqual(result["counterexamples"], [])
+        self.assertEqual([row["temporal_status"] for row in result["undated_rule_matches"]], ["unknown"])
+
+    def test_distribution_separates_plant_product_and_both(self):
+        records = [
+            attestation("p1", "plant", "living plant", place_id="a"),
+            attestation("p2", "plant", "living plant", place_id="b"),
+            attestation("d2", "processed_product", "dye", place_id="b"),
+            attestation("d3", "processed_product", "dye", place_id="c"),
+            attestation("u4", "unclear", "turmeric", place_id="d"),
+            attestation("none", "plant", "living plant", place_id=None),
+        ]
+        contexts = [context("trade", "trade", place_ids=["b", "c"], origin_place_ids=["b"], destination_place_ids=["c"])]
+        result = analyze(records, contexts)["distribution"]
+        self.assertEqual(result["plant_only_island_ids"], ["a"])
+        self.assertEqual(result["processed_product_only_island_ids"], ["c"])
+        self.assertEqual(result["plant_and_processed_product_island_ids"], ["b"])
+        self.assertEqual(result["other_or_unclear_only_island_ids"], ["d"])
+        self.assertEqual(result["documented_roles_by_island"], {"b": ["trade_origin"], "c": ["trade_destination"]})
+
+    def test_open_ended_dates_prove_disjointness_but_not_overlap(self):
+        late = attestation("late", "plant", "living plant", date=years(1960, None))
+        early = attestation("early", "plant", "living plant", date=years(None, 1880))
+        maybe = attestation("maybe", "plant", "living plant", date=years(1900, None))
+        result = analyze([late, early, maybe], [context("grown", "cultivation", date=years(1890, 1950))])
+        status = {row["attestation_id"]: row["temporal_status"] for row in result["overlaps"]}
+        self.assertEqual(status, {"late": "disjoint", "early": "disjoint", "maybe": "unknown"})
+        self.assertEqual(result["coverage"]["open_ended_date_ids"], ["early", "late", "maybe"])
+
+    def test_comparison_reports_distribution_change_and_rejects_changed_hypothesis(self):
+        spec = hypothesis(("plant", "trade_destination"))
+        records = [attestation("p", "plant", "living plant", place_id="a")]
+        baseline = analyze(records, [], spec)
+        augmented = analyze(records + [attestation("d", "processed_product", "dye", place_id="a")], [], spec)
+        diff = compare(baseline, augmented)
+        self.assertEqual(diff["distribution"]["plant_only_island_ids"], {"added": [], "removed": ["a"]})
+        self.assertEqual(diff["distribution"]["plant_and_processed_product_island_ids"], {"added": ["a"], "removed": []})
+        with self.assertRaisesRegex(ValueError, "same registered hypothesis"):
+            compare(baseline, analyze(records, [], None))
+        with self.assertRaisesRegex(ValueError, "same turmeric inference method"):
+            compare({**baseline, "method": "turmeric-evidence-comparison/1"}, augmented)

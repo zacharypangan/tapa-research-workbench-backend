@@ -127,6 +127,11 @@ def build_layers(attestations, contexts, *, root_url, edition_id, graph_sha256, 
         }
         if layer == "attestations":
             properties.update({key: record[key] for key in ("original_form", "language_variety", "sense_class")})
+            properties["english_gloss"] = record.get("english_gloss")
+        elif layer == "trade":
+            properties["origin_place_ids"] = record.get("origin_place_ids") or []
+            properties["destination_place_ids"] = record.get("destination_place_ids") or []
+            properties["route_documented"] = bool(record.get("route_documented"))
         layers[layer].append({"type": "Feature", "id": record["id"], "geometry": location["geometry"],
                               "properties": properties})
     files = {}

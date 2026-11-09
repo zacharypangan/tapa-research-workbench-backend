@@ -10,6 +10,7 @@ from uuid import uuid4
 from app.repository.knowledge_pipeline.store import digest, file_hash, now, read_json, write_json
 
 from . import CONTRACT_VERSION, ONTOLOGY_ID
+from .contracts import MAX_EDITION_RECORDS
 from .gis import build_layers, validated_geometry
 
 _EDITION = re.compile(r"^[a-f0-9]{32}$")
@@ -169,8 +170,9 @@ def _bind_records(rows, graph, run_id, *, role, kind=None):
             is_line = location["geometry"]["type"] in {"LineString", "MultiLineString"}
             if is_line != (location["precision"] == "documented_route"):
                 raise ValueError("Use documented_route precision only for documented lines")
-        if "place_ids" in row:
-            row["place_ids"] = sorted(set(row["place_ids"]))
+        for key in ("place_ids", "origin_place_ids", "destination_place_ids"):
+            if key in row:
+                row[key] = sorted(set(row[key]))
         original = transcribed_locator(anchor["locator"])
         source_locator = source.get("source_locator")
         source_url = source_locator if role == "web" else None
@@ -219,14 +221,22 @@ def create_edition(store, run_id, body):
     if baseline and body.synthetic and not baseline["synthetic"]:
         raise ValueError("Synthetic records cannot extend a real research edition")
     synthetic = baseline["synthetic"] if baseline else body.synthetic
+    hypothesis = body.hypothesis.model_dump() if body.hypothesis else None
+    if baseline:
+        inherited = baseline.get("hypothesis")
+        if hypothesis is not None and hypothesis != inherited:
+            raise ValueError("An augmented edition keeps its baseline's hypothesis; "
+                             "register a new baseline edition to change the predictions")
+        hypothesis = inherited
     role = "web" if baseline else "primary"
     attestations = _bind_records(body.attestations, graph, run_id, role=role, kind="attestations")
     contexts = _bind_records(body.contexts, graph, run_id, role=role)
     if baseline:
         attestations.extend(baseline["attestations"])
         contexts.extend(baseline["contexts"])
-    if len(attestations) > 100 or len(contexts) > 100:
-        raise ValueError("An edition is limited to 100 attestations and 100 context records including its baseline")
+    if len(attestations) > MAX_EDITION_RECORDS or len(contexts) > MAX_EDITION_RECORDS:
+        raise ValueError(f"An edition is limited to {MAX_EDITION_RECORDS} attestations and "
+                         f"{MAX_EDITION_RECORDS} context records including its baseline")
     attestations.sort(key=lambda row: row["id"])
     contexts.sort(key=lambda row: row["id"])
     all_rows = attestations + contexts
@@ -241,13 +251,13 @@ def create_edition(store, run_id, body):
         family_by_source[key] = row["source_family"]
     core = {"contract_version": CONTRACT_VERSION, "run_id": run_id, "baseline": baseline_ref, "graph_sha256": graph_hash,
             "reviewed_by": body.reviewed_by, "synthetic": synthetic, "embedding_allowed": body.embedding_allowed,
-            "attestations": attestations, "contexts": contexts}
+            "hypothesis": hypothesis, "attestations": attestations, "contexts": contexts}
     identifier = digest(core)[:32]
     target = _edition_path(root, identifier)
     with store.lock(root.parent):
         if (target / "edition.json").is_file():
             return get_edition(store, run_id, identifier)
-        analysis = analyze(attestations, contexts)
+        analysis = analyze(attestations, contexts, hypothesis)
         manifest, layers = build_layers(
             attestations, contexts, edition_id=identifier, graph_sha256=graph_hash, baseline=baseline_ref, synthetic=synthetic,
             root_url=f"/api/v1/research-runs/{run_id}/turmeric/v1/editions/{identifier}/gis/",

@@ -102,6 +102,14 @@ the placeholder IDs with values from the accepted graph release:
   "reviewed_by": "Fixture reviewer",
   "synthetic": true,
   "embedding_allowed": false,
+  "hypothesis": {
+    "statement": "Agreed wording of the study's prediction",
+    "agreed_by": "Study lead",
+    "tension_rules": [
+      {"sense_class": "plant", "place_role": "trade_destination",
+       "note": "Plant term where turmeric is documented only as an import"}
+    ]
+  },
   "attestations": [
     {
       "evidence_id": "EXACT_GRAPH_EVIDENCE_ID",
@@ -128,8 +136,8 @@ the placeholder IDs with values from the accepted graph release:
   Keep different attestation rows at the same locator distinct with `row_slot`.
   Replaying the same evidence and review returns the same edition. Corrections
   create a new edition. No graph preview can serve as an edition. An edition
-  can contain up to 100 attestations and 100 context records, including any
-  inherited baseline.
+  can contain up to 500 attestations and 500 context records, including any
+  inherited baseline (the same limit as a prepared table).
 - Keep the reported name even if its identity is unclear. Use the same
   reconciled `place_id` across records only when they name the same island.
   Keep original descriptions, optional `use`, `referent`, and reviewed
@@ -143,6 +151,17 @@ the placeholder IDs with values from the accepted graph release:
   route also needs `route_documented: true` and accepted `trade_from` and
   `trade_to` claims for the same observation. Do not draw a line between two
   locations just because their terms look alike.
+- For trade, list the source's documented origins in `origin_place_ids` and
+  destinations in `destination_place_ids`; both must also appear in
+  `place_ids`. A place in neither list has the role `trade_unspecified`. The
+  analysis never treats an exporting island like an importing one.
+- `hypothesis` is optional and sealed with the edition. Write the statement
+  and each `tension_rule` (a sense class at a documented place role:
+  `cultivation`, `trade_origin`, `trade_destination`, `trade_unspecified`,
+  `archaeology`) with the study lead before sealing the baseline. Without a
+  hypothesis the report describes the evidence and runs no tension checks.
+  An augmented edition inherits the baseline's hypothesis and rejects a
+  different one; register a new baseline to change the predictions.
 
 | Method and suffix | Use |
 | --- | --- |
@@ -155,13 +174,23 @@ the placeholder IDs with values from the accepted graph release:
 Enable `embedding_allowed` only with permission to send the reviewed sense
 descriptions to the configured provider. Keyword stays available when the
 provider is off, unavailable, or over budget; semantic status remains
-incomplete. Have the study lead adjudicate a set of pairs and compare reviewed
+incomplete and `semantic_reason` says why (`disabled`, `no_candidates`,
+`over_budget`, `timeout`, `provider_error`, `invalid_response`). The
+interactive budget is 120 vectors per request, so a large edition reports
+`over_budget` until vectors are precomputed. Have the study lead adjudicate a set of pairs and compare reviewed
 top-five counts and plant/product false matches. The scores rank suggestions;
 they establish neither shared identity nor transmission.
 
-The report counts unique reviewed island IDs by sense class, links documented
-contexts and flags conflicting readings or potential counterexamples. A pair
-is contemporaneous only if both dated ranges are known and overlap. Report
+The report counts unique reviewed island IDs by sense class and gives the
+`distribution` the pilot question needs: islands with only plant terms, only
+processed-product terms, both, or only other/unclear senses, plus the
+documented context roles for each island. It links documented contexts with
+their place role and flags conflicting readings. `counterexamples` lists only
+matches to the registered tension rules where both date ranges are documented
+and overlap; matches with an unknown date are listed in `undated_rule_matches`.
+A pair is contemporaneous only if both dated ranges are fully known and
+overlap. A one-sided range (only `start_year` or only `end_year`) can still
+show that two records are disjoint; it is listed in `open_ended_date_ids`. Report
 undated or unresolved records and shared source families rather than counting
 them as confirmed corroboration. Do not read a blank layer or a corpus gap as
 historical absence. An outlying result should be checked against its premises.
@@ -231,7 +260,7 @@ edition. The tests use controlled source and provider fixtures; they do not
 measure scientific extraction accuracy or require the original study.
 
 ```sh
-.venv/bin/python -m unittest test.test_turmeric_ingest test.test_turmeric_analysis test.test_turmeric_pilot test.test_fetch_turmeric_gis -v
+.venv/bin/python -m unittest test.test_turmeric_ingest test.test_turmeric_analysis test.test_turmeric_contracts test.test_turmeric_pilot test.test_fetch_turmeric_gis -v
 ```
 
 Implementation verification: the 12 pilot tests passed, including the synthetic
@@ -240,6 +269,28 @@ run from table preparation through baseline, augmentation, and GIS. The wider
 runtime passed. The Workbench changes passed focused ESLint, the production build,
 and a Chromium smoke test with synthetic API responses. Repository-wide frontend
 lint still reports existing failures outside the changed files.
+
+Review fixes on branch `turmeric-pilot` (2026-11-10, Claude): trade records
+keep origin/destination roles; tension checks come only from an explicit
+hypothesis sealed with the edition (inference method
+`turmeric-evidence-comparison/2`); the report adds the plant/product
+`distribution`; open-ended dates can prove disjointness; the edition limit
+matches the 500-row ingest; ranking responses add `semantic_reason`; the
+`trade` GIS layer carries origin/destination IDs and attestation features
+carry the reviewed gloss. Editions sealed with method `/1` cannot be
+compared with `/2` editions; register them again. New and updated tests:
+`test_turmeric_contracts`, `test_turmeric_analysis` (16 pass without
+FastAPI) and the hypothesis assertions in `test_turmeric_pilot`, which must be
+run in the backend `.venv`.
+
+Remaining review items (not yet implemented): a draft-edition endpoint and a
+table column mapping to avoid re-entering transcribed rows; augmentation with
+newly registered documents (not only web pages) and without re-reviewing
+baseline claims; carrying match reviews into augmented editions; an
+edition-level place gazetteer with one reviewed geometry per place and
+external IDs; Glottocodes and a `language_area` precision; a CLDF Wordlist
+export; blind pooled adjudication for the ranking evaluation; a per-island
+summary GIS layer; and showing `distribution` in the Workbench panel.
 
 Coordinate changes in reviewable slices: A–C source-to-attestation, D–E
 augmentation and analysis, and F plus the frontend pilot panel. The backend

@@ -10,28 +10,61 @@ from itertools import combinations
 
 SENSE_CLASSES = ("plant", "processed_product", "other_referent", "unclear")
 CONTEXT_KINDS = ("cultivation", "trade", "archaeology")
-METHOD = "turmeric-evidence-comparison/1"
+# /2: trade places carry origin/destination roles, tension checks come only
+# from an explicit hypothesis, and open-ended dates can prove disjointness.
+METHOD = "turmeric-evidence-comparison/2"
+
+
+def _bounds(record: dict) -> tuple[int | None, int | None] | None:
+    """Documented (start, end) years; one side may be open. None when undated."""
+    date = record.get("date") or {}
+    start, end = date.get("start_year"), date.get("end_year")
+    start = start if type(start) is int else None
+    end = end if type(end) is int else None
+    if start is None and end is None:
+        return None
+    if start is not None and end is not None and start > end:
+        return None
+    return start, end
 
 
 def _period(record: dict) -> tuple[int, int] | None:
-    date = record.get("date") or {}
-    start, end = date.get("start_year"), date.get("end_year")
-    if type(start) is int and type(end) is int and start <= end:
-        return start, end
-    return None
+    bounds = _bounds(record)
+    if bounds is None or None in bounds:
+        return None
+    return bounds
 
 
 def _temporal(left: dict, right: dict) -> str:
-    first, second = _period(left), _period(right)
+    """Overlap needs both ranges fully documented; disjointness can be proven by one known edge."""
+    first, second = _bounds(left), _bounds(right)
     if first is None or second is None:
         return "unknown"
-    return "overlap" if max(first[0], second[0]) <= min(first[1], second[1]) else "disjoint"
+    (start_a, end_a), (start_b, end_b) = first, second
+    if (end_a is not None and start_b is not None and end_a < start_b) or (
+            end_b is not None and start_a is not None and end_b < start_a):
+        return "disjoint"
+    if None in first or None in second:
+        return "unknown"
+    return "overlap"
 
 
 def _place_ids(record: dict) -> list[str]:
     if "kind" in record:
         return sorted(set(record.get("place_ids") or []))
     return [record["place_id"]] if record.get("place_id") else []
+
+
+def _place_roles(context: dict) -> dict[str, str]:
+    """The documented role of each place in a context record."""
+    kind = context["kind"]
+    if kind != "trade":
+        return {place_id: kind for place_id in _place_ids(context)}
+    origins = set(context.get("origin_place_ids") or [])
+    destinations = set(context.get("destination_place_ids") or [])
+    return {place_id: "trade_origin" if place_id in origins else
+            "trade_destination" if place_id in destinations else "trade_unspecified"
+            for place_id in _place_ids(context)}
 
 
 def _id(*values: str) -> str:
@@ -67,20 +100,47 @@ def _check_differing_readings(attestations: list[dict]) -> list[dict]:
     return checks
 
 
-def analyze(attestations: list[dict], contexts: list[dict]) -> dict:
-    """Report distinct islands and independently sourced temporal overlap by sense."""
+def _distribution(attestations: list[dict], contexts: list[dict]) -> dict:
+    """Which reviewed islands have plant terms, product terms, or both."""
+    senses, roles = defaultdict(set), defaultdict(set)
+    for record in attestations:
+        for place_id in _place_ids(record):
+            senses[place_id].add(record["sense_class"])
+    for record in contexts:
+        for place_id, role in _place_roles(record).items():
+            roles[place_id].add(role)
+    plant = {place for place, found in senses.items() if "plant" in found}
+    product = {place for place, found in senses.items() if "processed_product" in found}
+    return {
+        "plant_only_island_ids": sorted(plant - product),
+        "processed_product_only_island_ids": sorted(product - plant),
+        "plant_and_processed_product_island_ids": sorted(plant & product),
+        "other_or_unclear_only_island_ids": sorted(set(senses) - plant - product),
+        "senses_by_island": {place: sorted(found) for place, found in sorted(senses.items())},
+        "documented_roles_by_island": {place: sorted(found) for place, found in sorted(roles.items())},
+    }
+
+
+def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | None = None) -> dict:
+    """Report distinct islands and independently sourced temporal overlap by sense.
+
+    Tension checks run only against rules in an explicit, study-agreed
+    hypothesis. Without one, the report describes the evidence and draws no
+    contrast with any prediction.
+    """
     attestations = sorted(attestations, key=lambda record: record["id"])
     contexts = sorted(contexts, key=lambda record: record["id"])
     all_records = attestations + contexts
     by_place = defaultdict(list)
     for record in contexts:
-        for place_id in _place_ids(record):
-            by_place[place_id].append(record)
+        for place_id, role in _place_roles(record).items():
+            by_place[place_id].append((record, role))
+    rules = (hypothesis or {}).get("tension_rules") or []
 
-    overlaps, counterexamples = [], []
+    overlaps, counterexamples, undated_matches = [], [], []
     for record in attestations:
         for place_id in _place_ids(record):
-            for context in by_place[place_id]:
+            for context, role in by_place[place_id]:
                 temporal_status = _temporal(record, context)
                 pair = sorted({record["source_family"], context["source_family"]})
                 finding = {
@@ -89,23 +149,28 @@ def analyze(attestations: list[dict], contexts: list[dict]) -> dict:
                     "context_id": context["id"],
                     "kind": context["kind"],
                     "place_id": place_id,
+                    "place_role": role,
                     "temporal_status": temporal_status,
                     "source_families": pair,
                     "independent_sources": len(pair) == 2,
                     "premise_ids": [record["id"], context["id"]],
                 }
                 overlaps.append(finding)
-                # A cross-context observation can qualify a simple geographic
-                # separation. It does not establish a counterexample to the
-                # study's distributional hypothesis on its own.
-                if temporal_status == "overlap" and (record["sense_class"], context["kind"]) in {
-                    ("plant", "trade"), ("processed_product", "cultivation")
-                }:
-                    counterexamples.append({
-                        "kind": f"{record['sense_class']}_at_documented_{context['kind']}_location",
+                for index, rule in enumerate(rules):
+                    if rule["sense_class"] != record["sense_class"] or rule["place_role"] != role:
+                        continue
+                    match = {
+                        "kind": f"{record['sense_class']}_at_{role}",
+                        "rule_index": index,
+                        "note": rule["note"],
                         "place_id": place_id,
+                        "temporal_status": temporal_status,
                         "premise_ids": finding["premise_ids"],
-                    })
+                    }
+                    if temporal_status == "overlap":
+                        counterexamples.append(match)
+                    elif temporal_status == "unknown":
+                        undated_matches.append(match)
 
     by_sense = {}
     for sense in SENSE_CLASSES:
@@ -138,9 +203,19 @@ def analyze(attestations: list[dict], contexts: list[dict]) -> dict:
             },
         }
     families = sorted({row["source_family"] for row in all_records})
+    limitations = [
+        "Counts reflect the reviewed corpus. Missing evidence does not establish absence.",
+        "Place overlap does not establish movement or causation. Temporal overlap requires both documented bounds.",
+        "Different source families do not guarantee independent evidence; check their citations.",
+        "Tension matches and differing readings require specialist interpretation.",
+    ]
+    if not hypothesis:
+        limitations.append("No hypothesis predictions are registered, so no tension checks were run.")
     return {
         "method": METHOD,
+        "hypothesis": hypothesis,
         "by_sense": by_sense,
+        "distribution": _distribution(attestations, contexts),
         "overlaps": overlaps,
         "coverage": {
             "attestation_count": len(attestations),
@@ -148,23 +223,24 @@ def analyze(attestations: list[dict], contexts: list[dict]) -> dict:
             "source_families": families,
             "source_family_count": len(families),
             "unresolved_place_ids": sorted(row["id"] for row in all_records if not _place_ids(row)),
-            "unresolved_date_ids": sorted(row["id"] for row in all_records if _period(row) is None),
+            "unresolved_date_ids": sorted(row["id"] for row in all_records if _bounds(row) is None),
+            "open_ended_date_ids": sorted(row["id"] for row in all_records
+                                          if _bounds(row) is not None and _period(row) is None),
         },
         "counterexamples": counterexamples,
+        "undated_rule_matches": undated_matches,
         "conflicts": _check_differing_readings(attestations),
-        "limitations": [
-            "Counts reflect the reviewed corpus. Missing evidence does not establish absence.",
-            "Place overlap does not establish movement or causation. Temporal overlap requires both documented bounds.",
-            "Different source families do not guarantee independent evidence; check their citations.",
-            "Cross-context observations and differing readings require specialist interpretation.",
-        ],
+        "limitations": limitations,
     }
 
 
 def compare(baseline_report: dict, augmented_report: dict) -> dict:
     """Compare two reports with the same inference method and stable record IDs."""
     if baseline_report["method"] != METHOD or augmented_report["method"] != METHOD:
-        raise ValueError("Reports must use the same turmeric inference method")
+        raise ValueError("Reports must use the same turmeric inference method; "
+                         "register the baseline edition again with the current method")
+    if baseline_report.get("hypothesis") != augmented_report.get("hypothesis"):
+        raise ValueError("Reports must test the same registered hypothesis")
     by_sense = {}
     for sense in SENSE_CLASSES:
         before = baseline_report["by_sense"][sense]
@@ -178,9 +254,16 @@ def compare(baseline_report: dict, augmented_report: dict) -> dict:
         }
     before = {item["id"]: item for item in baseline_report["overlaps"]}
     after = {item["id"]: item for item in augmented_report["overlaps"]}
+    distribution = {}
+    for key, values in augmented_report["distribution"].items():
+        if key.endswith("_island_ids"):
+            old, new = set(baseline_report["distribution"][key]), set(values)
+            distribution[key] = {"added": sorted(new - old), "removed": sorted(old - new)}
     return {
         "method": METHOD,
         "by_sense": by_sense,
+        "distribution": distribution,
+        "added_counterexample_count": len(augmented_report["counterexamples"]) - len(baseline_report["counterexamples"]),
         "added_overlap_ids": sorted(after.keys() - before.keys()),
         "removed_overlap_ids": sorted(before.keys() - after.keys()),
         "changed_overlap_ids": sorted(key for key in before.keys() & after.keys() if before[key] != after[key]),

@@ -158,7 +158,11 @@ class TurmericPilotTests(unittest.TestCase):
                              "english_gloss": "turmeric", "reported_place": ("Ambiguous Island" if row == "row 4"
                                  else "Other Island" if row == "row 5" else "Example Island"),
                              "place_id": None if row == "row 4" else "other-island" if row == "row 5" else "example-island"})
-        request = {"reviewed_by": "fixture", "synthetic": True, "embedding_allowed": True, "attestations": rows, "contexts": contexts}
+        prediction = {"statement": "Synthetic: product terms spread by trade, not local growing", "agreed_by": "fixture",
+                      "tension_rules": [{"sense_class": "processed_product", "place_role": "cultivation",
+                                         "note": "Synthetic tension rule"}]}
+        request = {"reviewed_by": "fixture", "synthetic": True, "embedding_allowed": True, "attestations": rows,
+                   "contexts": contexts, "hypothesis": prediction}
         self.post(api + "/editions", {**request, "attestations": [{**rows[0], "original_form": "Example"}]}, 422)
         mapped = next(row for row in rows if row.get("location"))
         for geometry in ({"type": "Point", "coordinates": [8.2, 139.5]},
@@ -168,6 +172,10 @@ class TurmericPilotTests(unittest.TestCase):
         baseline = self.post(api + "/editions", request, 201)
         repeated = self.post(api + "/editions", {**request, "attestations": rows[::-1]}, 201)
         self.assertEqual(baseline["edition_id"], repeated["edition_id"])
+        self.assertEqual(baseline["analysis"]["hypothesis"], prediction)
+        self.assertEqual(len(baseline["analysis"]["counterexamples"]), 1)
+        self.assertEqual(baseline["analysis"]["distribution"]["plant_and_processed_product_island_ids"], ["example-island"])
+        self.assertEqual(baseline["analysis"]["distribution"]["processed_product_only_island_ids"], ["other-island"])
         self.assertTrue(all(row["evidence"]["source_locator"] == locator for row in baseline["attestations"]))
         endpoint = api + "/editions/" + baseline["edition_id"]
         self.assertEqual(self.client.get(endpoint + "/related/missing").status_code, 404)
@@ -213,11 +221,18 @@ class TurmericPilotTests(unittest.TestCase):
         self.annotate(child_id, "augmented_batches.json", "awaiting_review")
         augmented_graph = self.release(child)
         web_claim = next(row for row in augmented_graph["assertions"] if row["source_id"] == "WEB_SYNTHETIC")
-        augmented = self.post(child_api + "/editions", {"reviewed_by": "fixture", "attestations": [], "contexts": [{
+        web_context = {
             "evidence_id": web_claim["evidence_ids"][0], "assertion_ids": [web_claim["assertion_id"]],
             "source_family": "synthetic-study", "kind": "cultivation", "label": "Reported cultivation",
             "place_ids": ["other-island"], "date": {"start_year": 1902, "end_year": 1908}
-        }]}, 201)
+        }
+        changed = {**prediction, "tension_rules": []}
+        self.post(child_api + "/editions", {"reviewed_by": "fixture", "attestations": [], "contexts": [web_context],
+                                            "hypothesis": changed}, 422)
+        augmented = self.post(child_api + "/editions", {"reviewed_by": "fixture", "attestations": [],
+                                                        "contexts": [web_context]}, 201)
+        self.assertEqual(augmented["hypothesis"], prediction)
+        self.assertEqual(augmented["comparison"]["added_counterexample_count"], 1)
         self.assertTrue(augmented["synthetic"])
         self.assertEqual(augmented["attestations"], baseline["attestations"])
         self.assertEqual(len(augmented["comparison"]["added_overlap_ids"]), 1)
