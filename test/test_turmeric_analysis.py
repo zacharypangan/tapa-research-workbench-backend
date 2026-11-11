@@ -427,6 +427,14 @@ class ContractV2AnalysisTests(unittest.TestCase):
                                   "distinct": (["survey-a", "survey-c"], True),
                                   "family": (["survey", "survey-a"], True)})
 
+    def test_reserved_set_name_cannot_collide_with_records_without_a_set(self):
+        for kwargs in ({"sets": [{"key": "unassigned", "label": "x", "assigned_by": "fixture", "note": None}]},
+                       {"reconstructions": [reconstruction("r9", "Proto-Synthetic", "unassigned")]}):
+            with self.subTest(kwargs=list(kwargs)), self.assertRaisesRegex(ValueError, "reserved"):
+                analyze(RECORDS, [], None, **kwargs)
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            analyze([in_set("x1", "unassigned", "plant", "atoll-1")], [])
+
     def test_reconstructions_grouping(self):
         self.assertEqual(full()["reconstructions"], {
             "count": 3,

@@ -145,6 +145,16 @@ class InputContractV2Tests(unittest.TestCase):
         self.assertEqual((body.sets, body.references, body.places, body.coverage, body.reconstructions),
                          ([], [], [], [], []))
 
+    def test_reserved_set_key_is_rejected_everywhere(self):
+        reserved = {"key": "unassigned", "label": "Reserved", "assigned_by": "fixture"}
+        claim = {"statement": "S", "agreed_by": "fixture",
+                 "extent_claims": [{"narrow_set": "set-a", "wide_set": "unassigned", "note": "n"}]}
+        for fields in ({"sets": [reserved]}, {"sets": SETS, "attestations": [attestation(etymological_set="unassigned")]},
+                       {"sets": SETS, "reconstructions": [reconstruction(etymological_set="unassigned")]},
+                       {"sets": SETS, "hypothesis": claim}):
+            with self.subTest(fields=list(fields)), self.assertRaisesRegex(ValidationError, "reserved"):
+                edition(**fields)
+
     def test_registry_keys_unique(self):
         for name, rows in [("sets", SETS), ("references", REFERENCES), ("places", PLACES)]:
             with self.subTest(name=name), self.assertRaisesRegex(ValidationError, f"Keys in {name} must be unique"):

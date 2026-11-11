@@ -2,12 +2,21 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
 LocalKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_.:-]{0,127}$")]
-SetKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_-]{0,31}$")]
+RESERVED_SET_KEY = "unassigned"  # the analysis groups records without a set under this name
+
+
+def _not_reserved(value: str) -> str:
+    if value == RESERVED_SET_KEY:
+        raise ValueError(f"'{RESERVED_SET_KEY}' is reserved for records without an etymological set")
+    return value
+
+
+SetKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_-]{0,31}$"), AfterValidator(_not_reserved)]
 Year = Annotated[int, Field(strict=True, ge=-10000, le=9999)]
 SenseClass = Literal["plant", "processed_product", "other_referent", "unclear"]
 ContextKind = Literal["cultivation", "trade", "archaeology"]

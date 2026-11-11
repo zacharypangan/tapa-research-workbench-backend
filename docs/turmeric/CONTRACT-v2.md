@@ -245,7 +245,9 @@ contract.
   zeros. Maps keyed by island type, set or proto-language list only keys that
   occur.
 - **`by_set` keys** are the declared sets plus any set used by an attestation
-  or reconstruction. Do not name a set `unassigned`.
+  or reconstruction. The key `unassigned` is reserved: the contract rejects
+  it wherever a set key is accepted, and `analyze` raises if it meets one
+  (found in the TUR-R1 review).
 - **`other_sets_with_sense`** lists every set other than the narrow one that
   has an attestation of that sense at the place, the wide set included, and
   `"unassigned"` when such an attestation has no set.

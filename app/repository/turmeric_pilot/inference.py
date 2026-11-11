@@ -344,6 +344,8 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
                            "against their cited source.")
     set_keys = {entry["key"] for entry in sets or []} | {row["etymological_set"] for row in attestations + reconstructions
                                                           if row.get("etymological_set")}
+    if UNASSIGNED in set_keys:
+        raise ValueError(f"'{UNASSIGNED}' is reserved for records without an etymological set")
     if any(not row.get("etymological_set") for row in attestations):
         set_keys.add(UNASSIGNED)
     return {
