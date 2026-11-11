@@ -3,8 +3,11 @@
 The pilot asks whether terms for the living plant and for processed turmeric
 have different geographic distributions. Workbench keeps attestations, web
 captures, linguistic judgments, and GIS layers traceable to the reviewed
-evidence. An unresolved result is valid. The original draft and source data
-have not been supplied; use only clearly labeled synthetic inputs for replay.
+evidence. An unresolved result is valid. Use the synthetic fixture for software
+replay. The supplied starting documents, Table 5 transcription, and curated
+augmentation candidates are private operator inputs kept outside this
+repository. The underlying source dataset and specialist review are still
+pending.
 
 ## Code map and data flow
 
@@ -30,6 +33,28 @@ an accepted graph release and seals the edition. A graph inclusion decision
 does not approve the research reading, identify a place, or clear a record for
 GIS. Pair reviews and hypothesis assessments are appended separately and do
 not modify an edition or the underlying graph.
+
+## Local intake of the supplied starting documents
+
+From the backend worktree, use a Python environment with the backend dependencies
+installed and supply absolute paths to the private inputs and a new, isolated
+storage directory. The PDF directory must contain exactly one PDF for each
+filename prefix `1a `, `1b `, and `2 `. The storage directory must not exist.
+Replace each placeholder with an absolute path; no documents are needed inside
+the repository. The scripts perform the intake and write to that storage.
+
+```sh
+cd /absolute/path/to/stling_backend
+PYTHONPATH="$PWD" /absolute/path/to/python scripts/turmeric_intake/stage_baseline.py \
+  /absolute/path/to/pdf-directory /absolute/path/to/new-storage \
+  --table5-review /absolute/path/to/table5-review.csv
+PYTHONPATH="$PWD" /absolute/path/to/python scripts/turmeric_intake/stage_leads.py \
+  /absolute/path/to/new-storage \
+  --augmentation-candidates /absolute/path/to/augmentation-candidates.json
+```
+
+The first command creates the local baseline and stops at manual annotation;
+the second registers citation-only leads in the same isolated storage.
 
 ## 1. Prepare and review the source baseline
 
