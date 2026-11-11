@@ -10,9 +10,15 @@ from itertools import combinations
 
 SENSE_CLASSES = ("plant", "processed_product", "other_referent", "unclear")
 CONTEXT_KINDS = ("cultivation", "trade", "archaeology")
+VERIFICATION_STATUSES = ("not_checked", "confirmed", "differs", "not_found")
+COVERAGE_STATUSES = ("form_recorded", "asked_none_recorded", "not_covered", "unknown")
+ABSENCE_BASES = ("other_term_recorded", "asked_none_recorded", "not_covered", "unknown")
+UNASSIGNED = "unassigned"
 # /2: trade places carry origin/destination roles, tension checks come only
 # from an explicit hypothesis, and open-ended dates can prove disjointness.
-METHOD = "turmeric-evidence-comparison/2"
+# /3: independence by cited references, per-set summaries, verification,
+# source coverage, set and extent claims, reconstructions (CONTRACT-v2).
+METHOD = "turmeric-evidence-comparison/3"
 
 
 def _bounds(record: dict) -> tuple[int | None, int | None] | None:
@@ -65,6 +71,19 @@ def _place_roles(context: dict) -> dict[str, str]:
     return {place_id: "trade_origin" if place_id in origins else
             "trade_destination" if place_id in destinations else "trade_unspecified"
             for place_id in _place_ids(context)}
+
+
+def _families(record: dict) -> list[str]:
+    """Cited references when recorded; otherwise the record's source family."""
+    return sorted(set(record.get("cited_references") or [])) or [record["source_family"]]
+
+
+def _status(record: dict) -> str:
+    return (record.get("verification") or {}).get("status") or "not_checked"
+
+
+def _set(record: dict) -> str:
+    return record.get("etymological_set") or UNASSIGNED
 
 
 def _id(*values: str) -> str:
@@ -121,7 +140,105 @@ def _distribution(attestations: list[dict], contexts: list[dict]) -> dict:
     }
 
 
-def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | None = None) -> dict:
+def _group(pairs) -> dict[str, list[str]]:
+    groups = defaultdict(set)
+    for key, value in pairs:
+        groups[key].add(value)
+    return {key: sorted(values) for key, values in sorted(groups.items())}
+
+
+def _by_set(attestations: list[dict], set_keys: list[str], island_type, reconstructions: list[dict]) -> dict:
+    report = {}
+    for key in set_keys:
+        records = [row for row in attestations if _set(row) == key]
+        places = sorted({place for row in records for place in _place_ids(row)})
+        report[key] = {
+            "attestation_ids": [row["id"] for row in records],
+            "attestation_count": len(records),
+            "sense_class_counts": {sense: sum(row["sense_class"] == sense for row in records) for sense in SENSE_CLASSES},
+            "place_ids": places,
+            "place_count": len(places),
+            "place_ids_by_sense": {sense: sorted({place for row in records if row["sense_class"] == sense
+                                                  for place in _place_ids(row)}) for sense in SENSE_CLASSES},
+            "island_type_place_ids": _group((island_type(place), place) for place in places),
+            "verification_counts": {status: sum(_status(row) == status for row in records)
+                                    for status in VERIFICATION_STATUSES},
+            "cited_references": sorted({ref for row in records for ref in row.get("cited_references") or []}),
+            "reconstruction_ids": sorted(row["id"] for row in reconstructions if _set(row) == key),
+        }
+    return report
+
+
+def _expected_sense(narrow: str, records: list[dict], claims: list[dict]) -> str | None:
+    """The narrow set's claimed sense, else its most frequent clear sense."""
+    for claim in claims:
+        if claim["etymological_set"] == narrow:
+            return claim["expected_sense"]
+    counts = {sense: sum(row["sense_class"] == sense for row in records) for sense in SENSE_CLASSES[:-1]}
+    best = max(counts.values(), default=0)
+    return next((sense for sense, n in counts.items() if n and n == best), None)
+
+
+def _extent_checks(attestations: list[dict], hypothesis: dict, island_type, coverage: list[dict]) -> list[dict]:
+    """Where the wide set occurs without the narrow set, and why that absence is (not) informative."""
+    claims = hypothesis.get("set_claims") or []
+    checks = []
+    for claim in hypothesis.get("extent_claims") or []:
+        narrow, wide = claim["narrow_set"], claim["wide_set"]
+        narrow_rows = [row for row in attestations if row.get("etymological_set") == narrow]
+        narrow_places = {place for row in narrow_rows for place in _place_ids(row)}
+        wide_places = {place for row in attestations if row.get("etymological_set") == wide
+                       for place in _place_ids(row)}
+        sense = _expected_sense(narrow, narrow_rows, claims)
+        rows = []
+        for place in sorted(wide_places - narrow_places):
+            # A term outside the narrow set with the same sense, including one
+            # with no set assigned, shows the place has another word for it.
+            others = sorted({_set(row) for row in attestations
+                             if row.get("etymological_set") != narrow
+                             and row["sense_class"] == sense and place in _place_ids(row)})
+            entries = sorted(({"reference": entry["reference"], "status": entry["status"]} for entry in coverage
+                              if entry["place_id"] == place and entry["sense_class"] == sense),
+                             key=lambda entry: (entry["reference"], entry["status"]))
+            statuses = {entry["status"] for entry in entries}
+            basis = ("other_term_recorded" if others else
+                     "asked_none_recorded" if "asked_none_recorded" in statuses else
+                     "not_covered" if statuses == {"not_covered"} else "unknown")
+            rows.append({"place_id": place, "island_type": island_type(place), "sense_class": sense,
+                         "other_sets_with_sense": others, "coverage": entries, "absence_basis": basis})
+        checks.append({
+            "narrow_set": narrow, "wide_set": wide, "note": claim["note"],
+            "narrow_place_ids": sorted(narrow_places),
+            "wide_place_ids": sorted(wide_places),
+            "shared_place_ids": sorted(narrow_places & wide_places),
+            "narrow_only_place_ids": sorted(narrow_places - wide_places),
+            "wide_only": rows,
+            "absence_basis_counts": {basis: sum(row["absence_basis"] == basis for row in rows)
+                                     for basis in ABSENCE_BASES},
+            "holds": bool(narrow_places) and not narrow_places - wide_places
+                     and len(narrow_places) < len(wide_places),
+        })
+    return sorted(checks, key=lambda check: (check["narrow_set"], check["wide_set"], check["note"]))
+
+
+def _set_sense_exceptions(attestations: list[dict], hypothesis: dict) -> list[dict]:
+    exceptions = [{
+        "etymological_set": claim["etymological_set"],
+        "expected_sense": claim["expected_sense"],
+        "attestation_id": row["id"],
+        "sense_class": row["sense_class"],
+        "kind": "unclear" if row["sense_class"] == "unclear" else "differs",
+        "note": claim["note"],
+        "premise_ids": [row["id"]],
+    } for claim in hypothesis.get("set_claims") or [] for row in attestations
+        if row.get("etymological_set") == claim["etymological_set"] and row["sense_class"] != claim["expected_sense"]]
+    return sorted(exceptions, key=lambda item: (item["etymological_set"], item["attestation_id"],
+                                                 item["expected_sense"], item["note"]))
+
+
+def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | None = None, *,
+            places: list[dict] | None = None, coverage: list[dict] | None = None,
+            sets: list[dict] | None = None, reconstructions: list[dict] | None = None) -> dict:
     """Report distinct islands and independently sourced temporal overlap by sense.
 
     Tension checks run only against rules in an explicit, study-agreed
@@ -130,6 +247,13 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
     """
     attestations = sorted(attestations, key=lambda record: record["id"])
     contexts = sorted(contexts, key=lambda record: record["id"])
+    reconstructions = sorted(reconstructions or [], key=lambda record: record["id"])
+    coverage = coverage or []
+    types = {place["key"]: place.get("island_type") or "unknown" for place in places or []}
+
+    def island_type(place_id: str) -> str:
+        return types.get(place_id, "undeclared")
+
     all_records = attestations + contexts
     by_place = defaultdict(list)
     for record in contexts:
@@ -142,7 +266,8 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
         for place_id in _place_ids(record):
             for context, role in by_place[place_id]:
                 temporal_status = _temporal(record, context)
-                pair = sorted({record["source_family"], context["source_family"]})
+                left, right = set(_families(record)), set(_families(context))
+                pair = sorted(left | right)
                 finding = {
                     "id": _id(record["id"], context["id"], place_id),
                     "attestation_id": record["id"],
@@ -152,12 +277,14 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
                     "place_role": role,
                     "temporal_status": temporal_status,
                     "source_families": pair,
-                    "independent_sources": len(pair) == 2,
+                    "independent_sources": not left & right,
                     "premise_ids": [record["id"], context["id"]],
                 }
                 overlaps.append(finding)
                 for index, rule in enumerate(rules):
                     if rule["sense_class"] != record["sense_class"] or rule["place_role"] != role:
+                        continue
+                    if rule.get("etymological_set") and rule["etymological_set"] != record.get("etymological_set"):
                         continue
                     match = {
                         "kind": f"{record['sense_class']}_at_{role}",
@@ -211,6 +338,14 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
     ]
     if not hypothesis:
         limitations.append("No hypothesis predictions are registered, so no tension checks were run.")
+    unconfirmed = sum(_status(row) != "confirmed" for row in attestations)
+    if unconfirmed:
+        limitations.append(f"{unconfirmed} of {len(attestations)} attestations are not confirmed "
+                           "against their cited source.")
+    set_keys = {entry["key"] for entry in sets or []} | {row["etymological_set"] for row in attestations + reconstructions
+                                                          if row.get("etymological_set")}
+    if any(not row.get("etymological_set") for row in attestations):
+        set_keys.add(UNASSIGNED)
     return {
         "method": METHOD,
         "hypothesis": hypothesis,
@@ -231,6 +366,25 @@ def analyze(attestations: list[dict], contexts: list[dict], hypothesis: dict | N
         "undated_rule_matches": undated_matches,
         "conflicts": _check_differing_readings(attestations),
         "limitations": limitations,
+        "by_set": _by_set(attestations, sorted(set_keys), island_type, reconstructions),
+        "island_types": {"by_sense": {
+            sense: _group((island_type(place), place) for row in attestations if row["sense_class"] == sense
+                          for place in _place_ids(row)) for sense in SENSE_CLASSES}},
+        "verification": {
+            "counts": {status: sum(_status(row) == status for row in all_records) for status in VERIFICATION_STATUSES},
+            "unverified_ids": sorted(row["id"] for row in all_records if _status(row) != "confirmed"),
+        },
+        "source_coverage": {
+            "entry_count": len(coverage),
+            "by_status": {status: sum(entry["status"] == status for entry in coverage) for status in COVERAGE_STATUSES},
+        },
+        "set_sense_exceptions": _set_sense_exceptions(attestations, hypothesis or {}),
+        "extent_checks": _extent_checks(attestations, hypothesis or {}, island_type, coverage),
+        "reconstructions": {
+            "count": len(reconstructions),
+            "by_set": _group((_set(row), row["id"]) for row in reconstructions),
+            "by_proto_language": _group((row["proto_language"], row["id"]) for row in reconstructions),
+        },
     }
 
 
@@ -259,6 +413,18 @@ def compare(baseline_report: dict, augmented_report: dict) -> dict:
         if key.endswith("_island_ids"):
             old, new = set(baseline_report["distribution"][key]), set(values)
             distribution[key] = {"added": sorted(new - old), "removed": sorted(old - new)}
+    by_set = {}
+    for key in sorted(baseline_report["by_set"].keys() | augmented_report["by_set"].keys()):
+        old_set = baseline_report["by_set"].get(key, {})
+        new_set = augmented_report["by_set"].get(key, {})
+        old_places, new_places = set(old_set.get("place_ids", [])), set(new_set.get("place_ids", []))
+        by_set[key] = {
+            "attestation_count_delta": new_set.get("attestation_count", 0) - old_set.get("attestation_count", 0),
+            "added_place_ids": sorted(new_places - old_places),
+            "removed_place_ids": sorted(old_places - new_places),
+        }
+    old_counts = baseline_report["verification"]["counts"]
+    new_counts = augmented_report["verification"]["counts"]
     return {
         "method": METHOD,
         "by_sense": by_sense,
@@ -267,4 +433,7 @@ def compare(baseline_report: dict, augmented_report: dict) -> dict:
         "added_overlap_ids": sorted(after.keys() - before.keys()),
         "removed_overlap_ids": sorted(before.keys() - after.keys()),
         "changed_overlap_ids": sorted(key for key in before.keys() & after.keys() if before[key] != after[key]),
+        "by_set": by_set,
+        "verification_counts_delta": {status: new_counts.get(status, 0) - old_counts.get(status, 0)
+                                      for status in sorted(old_counts.keys() | new_counts.keys())},
     }

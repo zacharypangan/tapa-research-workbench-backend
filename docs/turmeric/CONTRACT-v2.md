@@ -234,3 +234,43 @@ added_place_ids, removed_place_ids}}` over the union of set keys, and
 `verification_counts_delta: {status: n}`.
 
 Determinism: the report must not depend on input order; every list is sorted.
+
+## Implementation notes (TUR-05 and TUR-06, 11 November)
+
+Choices made where this specification was open. They are now part of the
+contract.
+
+- **Counts.** Count maps over a fixed vocabulary (sense classes, verification
+  statuses, coverage statuses, absence bases) list every value, including
+  zeros. Maps keyed by island type, set or proto-language list only keys that
+  occur.
+- **`by_set` keys** are the declared sets plus any set used by an attestation
+  or reconstruction. Do not name a set `unassigned`.
+- **`other_sets_with_sense`** lists every set other than the narrow one that
+  has an attestation of that sense at the place, the wide set included, and
+  `"unassigned"` when such an attestation has no set.
+- **`holds`** is false when the narrow set has no attested place.
+- **Several `set_claims` for one set:** the first in hypothesis order gives
+  the expected sense for `extent_checks`. With no usable sense the row's
+  `sense_class` is `None` and its basis is `unknown`.
+- **Order.** `extent_checks` sorts by (narrow, wide, note);
+  `set_sense_exceptions` by (set, attestation id, expected sense, note).
+- **Families in overlaps.** `source_families` is the union of both records'
+  families and may hold more than two entries.
+  `by_sense[...].source_families` and `coverage.source_families` still use
+  `source_family`.
+- **A date counts as supplied** only when at least one year is set.
+- **Augmented requests** are validated against their own registries first, so
+  a request must repeat, identically, any set or reference its new rows use.
+  After the merge the new rows are checked again against the merged
+  registries, which also enforces declared places once the baseline has them.
+- **Reconstructions** are inherited like the registries, keyed by `id`.
+- **GIS exclusion order:** no place, no geometry, `place_not_reviewed`, not
+  cleared. `island_type` and `place_kind` appear whenever the record names
+  exactly one declared place, whatever the geometry came from.
+- **Records sealed under contract 1** that lack the new keys read as
+  `not_checked`, with no cited references and no set.
+
+Not yet run: `create_edition` against the real store and
+`test.test_turmeric_pilot`, which need FastAPI. `EditionAssemblyTests` in
+`test/test_turmeric_contracts.py` walks the same steps without the store.

@@ -92,18 +92,26 @@ def citation_locator(locator, depth=0):
     return result or None
 
 
-def build_layers(attestations, contexts, *, root_url, edition_id, graph_sha256, baseline, synthetic):
+def build_layers(attestations, contexts, *, root_url, edition_id, graph_sha256, baseline, synthetic, places=None):
     layers = {name: [] for name in LAYERS}
     excluded = {name: Counter() for name in LAYERS}
+    declared = {place["key"]: place for place in places or []}
     for record in [*attestations, *contexts]:
         layer = record.get("kind", "attestations")
         place_ids = record.get("place_ids") or ([record["place_id"]] if record.get("place_id") else [])
-        location = record.get("location")
+        # A record's own reviewed geometry wins; otherwise its single declared place may supply one.
+        place = declared.get(place_ids[0]) if len(set(place_ids)) == 1 else None
+        location, basis = record.get("location"), "record"
+        if not location and place and place.get("location"):
+            location, basis = place["location"], "place"
         if not place_ids:
             excluded[layer]["unresolved_place"] += 1
             continue
         if not location:
             excluded[layer]["no_reviewed_geometry"] += 1
+            continue
+        if basis == "place" and place.get("match_status") != "reviewed":
+            excluded[layer]["place_not_reviewed"] += 1
             continue
         if not record["gis_cleared"]:
             excluded[layer]["not_cleared_for_gis"] += 1
@@ -123,11 +131,16 @@ def build_layers(attestations, contexts, *, root_url, edition_id, graph_sha256, 
             "place_ids": place_ids, "geometry_precision": location["precision"],
             "geometry_source": location["source"],
             "start_year": bounds.get("start_year"), "end_year": bounds.get("end_year"),
-            "citation": citation,
+            "citation": citation, "geometry_basis": basis,
+            "verification_status": (record.get("verification") or {}).get("status", "not_checked"),
+            "cited_references": record.get("cited_references") or [],
         }
+        if place:
+            properties.update({"island_type": place["island_type"], "place_kind": place["kind"]})
         if layer == "attestations":
             properties.update({key: record[key] for key in ("original_form", "language_variety", "sense_class")})
             properties["english_gloss"] = record.get("english_gloss")
+            properties["etymological_set"] = record.get("etymological_set")
         elif layer == "trade":
             properties["origin_place_ids"] = record.get("origin_place_ids") or []
             properties["destination_place_ids"] = record.get("destination_place_ids") or []

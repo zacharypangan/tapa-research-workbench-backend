@@ -10,13 +10,19 @@ from uuid import uuid4
 from app.repository.knowledge_pipeline.store import digest, file_hash, now, read_json, write_json
 
 from . import CONTRACT_VERSION, ONTOLOGY_ID
-from .contracts import MAX_EDITION_RECORDS
+from .contracts import MAX_EDITION_RECORDS, check_references
 from .gis import build_layers, validated_geometry
 
 _EDITION = re.compile(r"^[a-f0-9]{32}$")
 _ATTESTATION_PREDICATES = {"has_sense", "attested_in_variety", "records_word_form"}
 _CONTEXT_TYPES = {"cultivation": "CultivationObservation", "trade": "TradeObservation", "archaeology": "ArchaeologicalObservation"}
 _WORKBENCH_FILE = re.compile(r"^workbench:material/([^/]+)/file/([^/]+)$")
+_UNCHECKED = {"status": "not_checked", "reference": None, "checked_by": None, "locator": None, "note": None}
+_REGISTRY_KEYS = {
+    "sets": lambda row: row["key"], "references": lambda row: row["key"], "places": lambda row: row["key"],
+    "coverage": lambda row: (row["reference"], row["place_id"], row["sense_class"]),
+    "reconstructions": lambda row: row["id"],
+}
 
 
 def is_turmeric(config):
@@ -111,8 +117,49 @@ def _check_transcription_source(original, sources, checked):
     checked.add((locator, expected))
 
 
-def _bind_records(rows, graph, run_id, *, role, kind=None):
+def bind_registries(body):
+    """Plain, sorted registry dicts; place geometries are validated like record geometries."""
+    registries = {name: [row.model_dump() for row in getattr(body, name)]
+                  for name in ("sets", "references", "places", "coverage")}
+    for place in registries["places"]:
+        if place["location"]:
+            place["location"]["geometry"] = validated_geometry(place["location"]["geometry"], layer="places")
+    for name, rows in registries.items():
+        rows.sort(key=_REGISTRY_KEYS[name])
+    return registries
+
+
+def merge_registries(baseline, new):
+    """Inherit the baseline's registries; a repeated key must carry an identical entry."""
+    merged = {}
+    for name, key in _REGISTRY_KEYS.items():
+        entries = {key(row): row for row in baseline.get(name) or []}
+        for row in new.get(name) or []:
+            if entries.setdefault(key(row), row) != row:
+                raise ValueError(f"{name} entry {key(row)!r} differs from the baseline edition's entry")
+        merged[name] = [entries[item] for item in sorted(entries)]
+    return merged
+
+
+def _date_basis(row, references):
+    """Apply the spec's date rule: own date, else the single cited reference's fieldwork period."""
+    def dated(bounds):
+        return bool(bounds) and any(bounds.get(key) is not None for key in ("start_year", "end_year"))
+
+    if dated(row["date"]):
+        return "record"
+    cited = row["cited_references"]
+    fieldwork = (references.get(cited[0]) or {}).get("fieldwork") if len(cited) == 1 else None
+    if dated(fieldwork):
+        row["date"] = dict(fieldwork)
+        return "reference_fieldwork"
+    return None
+
+
+def _bind_records(rows, graph, run_id, *, role, kind=None, references=()):
     from .ingest import transcribed_locator
+
+    references = {row["key"]: row for row in references}
 
     evidence = {row["evidence_id"]: row for row in graph["evidence"]}
     sources = {row["source_id"]: row for row in graph["sources"]}
@@ -139,7 +186,7 @@ def _bind_records(rows, graph, run_id, *, role, kind=None):
         anchored = [claim for claim in chosen if anchor["evidence_id"] in claim["evidence_ids"]
                     and claim["polarity"] == "positive" and claim["epistemic_kind"] == "source_report"]
         layer = row.get("kind", kind)
-        if layer == "attestations":
+        if layer in {"attestations", "reconstructions"}:
             if row["original_form"] not in anchor["text"] or not any(
                 claim["predicate"] in _ATTESTATION_PREDICATES
                 and entities[claim["subject_id"]]["entity_type"] == "WordForm"
@@ -148,7 +195,7 @@ def _bind_records(rows, graph, run_id, *, role, kind=None):
                      or ("object_id" not in claim and claim.get("value") == row["original_form"]))
                 for claim in anchored
             ):
-                raise ValueError("An attestation requires its exact original form and an anchored lexical assertion")
+                raise ValueError(f"{'A reconstruction' if layer == 'reconstructions' else 'An attestation'} requires its exact original form and an anchored lexical assertion")
         elif not any(entities[claim["subject_id"]]["entity_type"] == _CONTEXT_TYPES[layer] for claim in anchored):
             raise ValueError("Context requires an anchored source report of the selected observation type")
         if row.get("route_documented"):
@@ -163,16 +210,19 @@ def _bind_records(rows, graph, run_id, *, role, kind=None):
                 {"trade_from", "trade_to"} <= predicates for predicates in ends.values()
             ):
                 raise ValueError("A documented route requires accepted origin and destination claims for the same trade observation")
-        location = row["location"]
+        location = row.get("location")
         if location:
             location["geometry"] = validated_geometry(location["geometry"], layer=layer,
                                                        route_documented=row.get("route_documented", False))
             is_line = location["geometry"]["type"] in {"LineString", "MultiLineString"}
             if is_line != (location["precision"] == "documented_route"):
                 raise ValueError("Use documented_route precision only for documented lines")
-        for key in ("place_ids", "origin_place_ids", "destination_place_ids"):
+        for key in ("place_ids", "origin_place_ids", "destination_place_ids", "cited_references"):
             if key in row:
                 row[key] = sorted(set(row[key]))
+        if layer != "reconstructions":
+            row["verification"] = row["verification"] or dict(_UNCHECKED)
+            row["date_basis"] = _date_basis(row, references)
         original = transcribed_locator(anchor["locator"])
         source_locator = source.get("source_locator")
         source_url = source_locator if role == "web" else None
@@ -229,17 +279,29 @@ def create_edition(store, run_id, body):
                              "register a new baseline edition to change the predictions")
         hypothesis = inherited
     role = "web" if baseline else "primary"
-    attestations = _bind_records(body.attestations, graph, run_id, role=role, kind="attestations")
-    contexts = _bind_records(body.contexts, graph, run_id, role=role)
+    registries = bind_registries(body)
+    if baseline:
+        registries = merge_registries(baseline, registries)
+        # Keys declared only in the baseline are valid here; new records are checked against the merged registries.
+        check_references(**body.model_dump(include={"attestations", "contexts", "reconstructions"}),
+                         hypothesis=hypothesis, sets=registries["sets"], references=registries["references"],
+                         places=registries["places"], coverage=registries["coverage"])
+    references = registries["references"]
+    attestations = _bind_records(body.attestations, graph, run_id, role=role, kind="attestations", references=references)
+    contexts = _bind_records(body.contexts, graph, run_id, role=role, references=references)
+    reconstructions = _bind_records(body.reconstructions, graph, run_id, role=role, kind="reconstructions")
     if baseline:
         attestations.extend(baseline["attestations"])
         contexts.extend(baseline["contexts"])
-    if len(attestations) > MAX_EDITION_RECORDS or len(contexts) > MAX_EDITION_RECORDS:
-        raise ValueError(f"An edition is limited to {MAX_EDITION_RECORDS} attestations and "
-                         f"{MAX_EDITION_RECORDS} context records including its baseline")
+        reconstructions = merge_registries(baseline, {"reconstructions": reconstructions})["reconstructions"]
+    if max(len(attestations), len(contexts), len(reconstructions)) > MAX_EDITION_RECORDS:
+        raise ValueError(f"An edition is limited to {MAX_EDITION_RECORDS} attestations, {MAX_EDITION_RECORDS} context "
+                         f"records and {MAX_EDITION_RECORDS} reconstructions including its baseline")
     attestations.sort(key=lambda row: row["id"])
     contexts.sort(key=lambda row: row["id"])
-    all_rows = attestations + contexts
+    reconstructions.sort(key=lambda row: row["id"])
+    sets, places, coverage = registries["sets"], registries["places"], registries["coverage"]
+    all_rows = attestations + contexts + reconstructions
     if len({row["id"] for row in all_rows}) != len(all_rows):
         raise ValueError("Duplicate source locator and row slot in the edition")
     family_by_source = {}
@@ -251,15 +313,19 @@ def create_edition(store, run_id, body):
         family_by_source[key] = row["source_family"]
     core = {"contract_version": CONTRACT_VERSION, "run_id": run_id, "baseline": baseline_ref, "graph_sha256": graph_hash,
             "reviewed_by": body.reviewed_by, "synthetic": synthetic, "embedding_allowed": body.embedding_allowed,
-            "hypothesis": hypothesis, "attestations": attestations, "contexts": contexts}
+            "hypothesis": hypothesis, "attestations": attestations, "contexts": contexts,
+            "sets": sets, "references": references, "places": places, "coverage": coverage,
+            "reconstructions": reconstructions}
     identifier = digest(core)[:32]
     target = _edition_path(root, identifier)
     with store.lock(root.parent):
         if (target / "edition.json").is_file():
             return get_edition(store, run_id, identifier)
-        analysis = analyze(attestations, contexts, hypothesis)
+        analysis = analyze(attestations, contexts, hypothesis,
+                           places=places, coverage=coverage, sets=sets, reconstructions=reconstructions)
         manifest, layers = build_layers(
-            attestations, contexts, edition_id=identifier, graph_sha256=graph_hash, baseline=baseline_ref, synthetic=synthetic,
+            attestations, contexts, places=places,
+            edition_id=identifier, graph_sha256=graph_hash, baseline=baseline_ref, synthetic=synthetic,
             root_url=f"/api/v1/research-runs/{run_id}/turmeric/v1/editions/{identifier}/gis/",
         )
         edition = {**core, "edition_id": identifier, "created_at": now(), "analysis": analysis, "gis": manifest,
