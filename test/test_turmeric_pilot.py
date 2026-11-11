@@ -163,6 +163,8 @@ class TurmericPilotTests(unittest.TestCase):
                                          "note": "Synthetic tension rule"}]}
         request = {"reviewed_by": "fixture", "synthetic": True, "embedding_allowed": True, "attestations": rows,
                    "contexts": contexts, "hypothesis": prediction}
+        prediction = {**prediction, "extent_claims": [], "set_claims": [],
+                      "tension_rules": [{**prediction["tension_rules"][0], "etymological_set": None}]}
         self.post(api + "/editions", {**request, "attestations": [{**rows[0], "original_form": "Example"}]}, 422)
         mapped = next(row for row in rows if row.get("location"))
         for geometry in ({"type": "Point", "coordinates": [8.2, 139.5]},
