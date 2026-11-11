@@ -17,6 +17,7 @@ Last updated: 2026-11-11 JST.
 | TUR-03 | Panel matches contract v2: distribution, by-set report, semantic fallback reason, trade roles, verification status. | Codex · Terra | Waiting | TUR-05, TUR-06, TUR-03a | frontend pilot files |
 | TUR-05 | Contract v2: sets, cited references, verification, places, coverage, reconstructions. | Opus 5.5 via Fable | Committed; needs the full test run on the Mac and Terra's review | — | `__init__.py`, `contracts.py`, `editions.py`, `gis.py`, `test_turmeric_contracts.py` |
 | TUR-06 | Analysis by set, verification, island type, absence basis (method `/3`). | Opus 5.5 via Fable | Committed; needs the full test run on the Mac and Terra's review | — | `inference.py`, `test_turmeric_analysis.py` |
+| TUR-R1 | Run the full pilot suite in the backend `.venv` and review commit `c2bcd54` against the contract (card in `cards/`). | Codex · Terra | Ready | TUR-05, TUR-06 | none (review) |
 | TUR-07 | Catalog export for Phan's app: CLDF Wordlist tables and parquet from an approved edition; local load test in the legacy catalog. | Sonnet builds; Terra verifies on the Mac | Waiting | TUR-05 | new `export.py`, script, tests |
 | TUR-08 | Reviewed-table column mapping (with a SET column) to proposed claims, and a pre-filled edition draft. | Sonnet 5.5 | Waiting | TUR-05 | `ingest.py`, new draft module, tests |
 | TUR-09 | Register B01–B47 in Sources; fetch the 20 linked texts; record access status. | Codex · Terra | Ready | TUR-00 | none (data) |
