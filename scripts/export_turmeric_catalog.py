@@ -31,7 +31,7 @@ def export_edition(edition_dir: Path, output_dir: Path, *, dataset=None, allow_s
                 if path.endswith(".csv"):
                     frame = pandas.read_csv(staging / path, dtype=str, keep_default_na=False)
                     frame = frame.astype({c: float for c in ("Latitude", "Longitude") if c in frame})
-                    out = staging / "parquet" / (path + ".parquet")
+                    out = staging / "parquet" / Path(path).with_suffix(".parquet")
                     out.parent.mkdir(parents=True, exist_ok=True)
                     frame.to_parquet(out, engine="pyarrow", index=False)
         staging.rename(target)

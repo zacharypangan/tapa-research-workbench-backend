@@ -154,16 +154,34 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(any("attestations-4" in w and "2 places" in w for w in manifest["warnings"]))
         self.assertNotIn("attestations-4", [r["ID"] for r in table(self.files, BASE + "forms.csv")])
 
-    def test_disagreeing_points_use_smallest_id_and_warn(self):
-        layers = json.loads(json.dumps(self.layers))
-        extra = json.loads(json.dumps(layers["attestations"]["features"][0]))
-        extra["id"] = "attestations-9"
-        extra["geometry"] = {"type": "Point", "coordinates": [151.0, 8.0]}
-        layers["attestations"]["features"].append(extra)
+    def test_forms_join_to_their_own_reviewed_points_and_geometry_basis(self):
+        precise_point = {"type": "Point", "coordinates": [150.1000001, 7.2]}
+        layers = make_layers(records=attestations() + [
+            record("attestations-5", "sani", "example-island", location=POINT),
+            record("attestations-6", "sanu", "example-island", location={**POINT, "precision": "language_point"}),
+            record("attestations-7", "sanu", "example-island", location={**POINT, "geometry": precise_point}),
+            record("attestations-8", "sano", "example-island", location=POINT),
+        ])
         files = build_catalog_dataset(EDITION, layers)
-        row = next(r for r in table(files, BASE + "languages.csv") if r["ID"] == "example-island")
-        self.assertEqual((row["Latitude"], row["Longitude"]), ("7.2", "150.1"))
-        self.assertTrue(any("disagree" in w for w in json.loads(files["export-manifest.json"])["warnings"]))
+        languages = {row["ID"]: row for row in table(files, BASE + "languages.csv")}
+        forms = {row["ID"]: row["Language_ID"] for row in table(files, BASE + "forms.csv")}
+        expected = {
+            "attestations-1": ("150.1", "place", "island"),
+            "attestations-5": ("150.1", "record", "island"),
+            "attestations-6": ("150.1", "record", "language_point"),
+            "attestations-7": ("150.1000001", "record", "island"),
+        }
+        self.assertEqual(len({forms[form_id] for form_id in expected}), 4)
+        for form_id, geometry in expected.items():
+            row = languages[forms[form_id]]
+            self.assertEqual((row["Longitude"], row["Geometry_Basis"], row["Geometry_Precision"]), geometry)
+            self.assertEqual((row["Latitude"], row["Place_ID"]), ("7.2", "example-island"))
+        self.assertEqual(forms["attestations-8"], forms["attestations-5"])
+        self.assertEqual(forms["attestations-2"], "example-island--north-dialect")
+        self.assertIn("Language example-island: preserved 4 distinct reviewed locations",
+                      json.loads(files["export-manifest.json"])["warnings"])
+        layers["attestations"]["features"].reverse()
+        self.assertEqual(build_catalog_dataset(EDITION, layers), files)
 
     def test_parameters_default_and_override(self):
         rows = {r["ID"]: r for r in table(self.files, BASE + "parameters.csv")}
@@ -343,6 +361,23 @@ class ScriptTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("pyarrow", err)
         self.assertFalse((self.root / "pq").exists())
+
+    def test_parquet_uses_catalog_names_and_coordinates_are_numeric(self):
+        try:
+            import pyarrow.parquet as parquet
+        except ImportError:
+            self.skipTest("Optional PyArrow dependency is unavailable")
+        target = self.root / "catalog"
+        code, _, err = self.run_script(self.source, target, "--parquet")
+        self.assertEqual(code, 0, err)
+        catalog = target / "parquet"
+        expected = {Path(path).with_suffix(".parquet").as_posix()
+                    for path in [BASE + name for name in HEADERS] + [CONTEXT + "archaeology.csv"]}
+        self.assertEqual({file.relative_to(catalog).as_posix() for file in catalog.rglob("*.parquet")}, expected)
+        languages = parquet.read_table(catalog / BASE / "languages.parquet")
+        forms = parquet.read_table(catalog / BASE / "forms.parquet")
+        self.assertEqual(str(languages.schema.field("Longitude").type), "double")
+        self.assertEqual(set(forms.column("Language_ID").to_pylist()), set(languages.column("ID").to_pylist()))
 
 
 if __name__ == "__main__":

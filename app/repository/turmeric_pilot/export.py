@@ -43,7 +43,7 @@ def _slug(text):
 
 
 def _number(value):
-    return repr(round(value, 6))
+    return repr(float(value) or 0.0)
 
 
 def representative_point(geometry):
@@ -129,7 +129,7 @@ def build_catalog_dataset(edition, layers, *, dataset=None, parameter_labels=Non
     warnings, skipped = set(), {"attestations_without_single_place": 0, "attestations_without_point": 0,
                                 "trade_lines": 0, "context_without_point": 0}
 
-    languages, forms, point_of = {}, [], {}
+    location_groups = {}
     for feature in _features(layers, "attestations"):
         props = feature["properties"]
         place_ids = props.get("place_ids") or []
@@ -144,21 +144,18 @@ def build_catalog_dataset(edition, layers, *, dataset=None, parameter_labels=Non
             continue
         variety = props.get("language_variety") or None
         key = (place_ids[0], variety)
-        language_id = place_ids[0] + (f"--{_slug(variety) or 'variety'}" if variety else "")
-        if language_id in languages and languages[language_id]["key"] != key:
-            raise ValueError(f"Language ID collision for {language_id}")
+        longitude, latitude = map(_number, point)
+        precision, basis = props.get("geometry_precision") or "", props.get("geometry_basis") or ""
+        location_key = (longitude, latitude, precision, basis)
+        locations = location_groups.setdefault(key, {})
         place = places.get(place_ids[0])
-        if language_id not in languages:  # features are sorted by id, so the first one is the smallest
-            languages[language_id] = {"key": key, "point": point, "row": {
-                "ID": language_id, "Name": place["name"] if place else props.get("place") or place_ids[0],
-                "Glottocode": (place or {}).get("glottocode") or "", "Latitude": _number(point[1]),
-                "Longitude": _number(point[0]), "Place_ID": place_ids[0], "Place_Kind": props.get("place_kind") or "",
-                "Island_Type": props.get("island_type") or "", "Geometry_Precision": props.get("geometry_precision") or "",
-                "Geometry_Basis": props.get("geometry_basis") or "", "Language_Variety": variety or ""}}
-        elif _number(point[1]) != languages[language_id]["row"]["Latitude"] or \
-                _number(point[0]) != languages[language_id]["row"]["Longitude"]:
-            warnings.add(f"Language {language_id}: features disagree on the representative point; "
-                         "used the one from the smallest feature id")
+        if location_key not in locations:
+            locations[location_key] = ({
+                "Name": place["name"] if place else props.get("place") or place_ids[0],
+                "Glottocode": (place or {}).get("glottocode") or "", "Latitude": latitude,
+                "Longitude": longitude, "Place_ID": place_ids[0], "Place_Kind": props.get("place_kind") or "",
+                "Island_Type": props.get("island_type") or "", "Geometry_Precision": precision,
+                "Geometry_Basis": basis, "Language_Variety": variety or ""}, [])
         cited = props.get("cited_references") or []
         for ref in cited:
             if ref not in references:
@@ -167,14 +164,33 @@ def build_catalog_dataset(edition, layers, *, dataset=None, parameter_labels=Non
         etymological_set = props.get("etymological_set") or ""
         if etymological_set and etymological_set not in set_keys:
             warnings.add(f"Form {feature['id']} uses undeclared set {etymological_set}")
-        forms.append({"ID": feature["id"], "Language_ID": language_id, "Parameter_ID": props["sense_class"],
-                      "Value": props["original_form"], "Form": props["original_form"],
-                      "Comment": props.get("english_gloss") or "", "Source": ";".join(cited),
-                      "Cognacy": etymological_set, "Etymological_Set": etymological_set,
-                      "Verification_Status": props.get("verification_status") or "", "Start_Year": start,
-                      "End_Year": end, "Citation_Evidence_ID": citation.get("id") or "",
-                      "Citation_Title": citation.get("title") or ""})
-    language_rows = [entry["row"] for entry in languages.values()]
+        locations[location_key][1].append({
+            "ID": feature["id"], "Parameter_ID": props["sense_class"],
+            "Value": props["original_form"], "Form": props["original_form"],
+            "Comment": props.get("english_gloss") or "", "Source": ";".join(cited),
+            "Cognacy": etymological_set, "Etymological_Set": etymological_set,
+            "Verification_Status": props.get("verification_status") or "", "Start_Year": start,
+            "End_Year": end, "Citation_Evidence_ID": citation.get("id") or "",
+            "Citation_Title": citation.get("title") or ""})
+
+    languages, forms, base_ids = {}, [], set()
+    for (place_id, variety), locations in location_groups.items():
+        base_id = place_id + (f"--{_slug(variety) or 'variety'}" if variety else "")
+        if base_id in base_ids:
+            raise ValueError(f"Language ID collision for {base_id}")
+        base_ids.add(base_id)
+        split = len(locations) > 1
+        if split:
+            warnings.add(f"Language {base_id}: preserved {len(locations)} distinct reviewed locations")
+        for location_key, (language, local_forms) in locations.items():
+            # Keep existing IDs for single-location groups. A split identifies
+            # locations by reviewed values, independent of feature order or IDs.
+            language_id = base_id + "~" + sha256(_json_bytes(location_key)).hexdigest()[:16] if split else base_id
+            if language_id in languages:
+                raise ValueError(f"Language ID collision for {language_id}")
+            languages[language_id] = {**language, "ID": language_id}
+            forms.extend({**form, "Language_ID": language_id} for form in local_forms)
+    language_rows = list(languages.values())
 
     parameters = [{"ID": sense, "Name": labels.get(sense, sense), "Concepticon_Gloss": labels.get(sense, sense).upper(),
                    "Comment": "Local label; not a Concepticon concept set."}
