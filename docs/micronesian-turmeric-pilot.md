@@ -263,9 +263,11 @@ show their counts and exclusions. From the backend:
 ```
 
 For each eligible row, record independently reviewed geometry as
-`location: {geometry, precision, source, reviewed_by}`. Use a point or area
-with supported precision (`site`, `locality`, `island`, `region`); use
-`documented_route` only for a documented trade line. Supply WGS 84 longitude,
+`location: {geometry, precision, source, reviewed_by}` on the record or on its
+single reviewed place. Use a point or area with supported precision
+(`site`, `locality`, `island`, `region`); use `language_point` for a language's
+representative point and `documented_route` only for a documented trade line.
+Supply WGS 84 longitude,
 latitude pairs and split geometries crossing the antimeridian before review.
 Set `gis_cleared: true` only when the row may be forwarded. Unmatched places,
 missing geometry and uncleared records stay in the Workbench. Geometry and
@@ -273,19 +275,60 @@ attestation citations answer different questions and both remain visible.
 The feed carries locators and source attribution, not full excerpts,
 embeddings, tentative matches, or hypothesis conclusions.
 
-The reference client exercises the HTTP contract. Phan still needs to confirm
-the target GIS and its access requirements and verify layer counts, location
-precision, and citation lookup in that system. No vendor adapter or change to
-the Workbench's access configuration is assumed.
+The reference client exercises the HTTP contract. Phan's app also reads the
+legacy dataset catalog. For a separate catalog import, give the export CLI an
+approved edition artifact directory and a fresh output path:
+
+```sh
+.venv/bin/python -m scripts.export_turmeric_catalog "$EDITION_DIR" /tmp/turmeric-catalog --parquet
+```
+
+For a local synthetic check only, add `--allow-synthetic` and point a scratch
+catalog at the resulting `parquet/` tree. Verify `/catalog`, `/schema`,
+`/data?format=json`, and `/full_data`. The individual spoken-language route
+returns form and sense fields with an explicit parameter filter; the
+unfiltered route returns location rows. The parameter display labels are
+local labels, so confirm their treatment with Phan before enabling shared
+gloss search. Acceptance in Phan's map still requires checking locations,
+layer counts, and citations in that app.
+
+## Prepare the review sheet
+
+Generate proposed annotations from an existing run's `primary_batches.json`
+without submitting them. The output directory must be new; keep it in local
+research storage.
+
+```sh
+.venv/bin/python scripts/turmeric_intake/propose_table.py "$PRIMARY_BATCHES" "$PROPOSAL_DIR" \
+  --form-column FORM --gloss-column MEANING --place-column LANGUAGE --source-column SOURCE
+```
+
+`responses.json` is a proposal for table-only batches. Inspect
+`coverage.json` for unmapped rows and batches that need separate review.
+The study lead checks the original wording, verifies citations, and decides
+what to submit to the manual annotation and graph review workflow.
+
+Once the graph has an accepted release, use `GET /draft` or
+`GET /draft.csv` under `/api/v1/research-runs/{run_id}/turmeric/v1`.
+The CSV carries copied set labels and printed source cells; it leaves
+reference IDs, sense classifications and place matches to the reviewer.
+Submit the edited UTF-8 CSV to `POST /draft/apply` as `csv_text`, with
+`reviewed_by`, an explicit `synthetic` boolean, and any needed edition
+settings or registries. If the draft has context records, review those
+separately; use `context_policy: "omit"` to apply only the attestation sheet.
+This prepares the request body; a separate `POST /editions` registers the
+approved edition.
 
 ## Replay and Codex/Claude handoff
 
 From the backend, run the focused synthetic checks before testing a real
 edition. The tests use controlled source and provider fixtures; they do not
 measure scientific extraction accuracy or require the original study.
+In the dedicated worktree, substitute the main backend virtual environment's
+Python path for `.venv/bin/python` if the worktree has no virtual environment.
 
 ```sh
-.venv/bin/python -m unittest test.test_turmeric_ingest test.test_turmeric_analysis test.test_turmeric_contracts test.test_turmeric_pilot test.test_fetch_turmeric_gis -v
+.venv/bin/python -m unittest test.test_turmeric_ingest test.test_turmeric_analysis test.test_turmeric_contracts test.test_turmeric_draft test.test_turmeric_export test.test_turmeric_pilot test.test_fetch_turmeric_gis test.test_research_runs -v
 ```
 
 Implementation verification: the 12 pilot tests passed, including the synthetic
@@ -308,14 +351,10 @@ compared with `/2` editions; register them again. New and updated tests:
 FastAPI) and the hypothesis assertions in `test_turmeric_pilot`, which must be
 run in the backend `.venv`.
 
-Remaining review items (not yet implemented): a draft-edition endpoint and a
-table column mapping to avoid re-entering transcribed rows; augmentation with
-newly registered documents (not only web pages) and without re-reviewing
-baseline claims; carrying match reviews into augmented editions; an
-edition-level place gazetteer with one reviewed geometry per place and
-external IDs; Glottocodes and a `language_area` precision; a CLDF Wordlist
-export; blind pooled adjudication for the ranking evaluation; a per-island
-summary GIS layer; and showing `distribution` in the Workbench panel.
+Remaining review items: augmentation with newly registered documents
+(TUR-02); carrying match reviews into augmented editions; blind pooled
+adjudication for the ranking evaluation; a per-island GIS summary layer;
+and acceptance in Phan's catalog and map.
 
 Coordinate changes in reviewable slices: A–C source-to-attestation, D–E
 augmentation and analysis, and F plus the frontend pilot panel. The backend
