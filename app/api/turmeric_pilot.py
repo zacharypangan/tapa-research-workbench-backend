@@ -3,16 +3,46 @@
 from collections import OrderedDict
 from contextlib import contextmanager
 from hashlib import sha256
+from typing import Literal
 
 from fastapi import APIRouter, Request, Response
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
-from app.repository.turmeric_pilot import augmentation, editions
+from app.repository.knowledge_pipeline.store import read_json
+from app.repository.turmeric_pilot import augmentation, draft, editions
 from app.repository.turmeric_pilot.connection import evaluate_rankings, related_records
-from app.repository.turmeric_pilot.contracts import Assessment, EditionInput, MatchReview
+from app.repository.turmeric_pilot.contracts import (
+    Assessment, CoverageInput, EditionInput, EditionRef, Hypothesis, Identifier, MatchReview,
+    PlaceInput, ReconstructionInput, ReferenceInput, SetInput,
+)
 
 router = APIRouter(prefix="/{run_id}/turmeric/v1")
 _vectors = OrderedDict()
+
+
+class DraftApplyRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    csv_text: str = Field(min_length=1, max_length=2_000_000)
+    reviewed_by: Identifier
+    synthetic: bool = Field(strict=True)
+    context_policy: Literal["omit"] | None = None
+    baseline: EditionRef | None = None
+    hypothesis: Hypothesis | None = None
+    embedding_allowed: bool = Field(default=False, strict=True)
+    sets: list[SetInput] | None = Field(default=None, max_length=50)
+    references: list[ReferenceInput] | None = Field(default=None, max_length=200)
+    places: list[PlaceInput] | None = Field(default=None, max_length=500)
+    coverage: list[CoverageInput] | None = Field(default=None, max_length=2000)
+    reconstructions: list[ReconstructionInput] | None = Field(default=None, max_length=200)
+
+    @field_validator("csv_text")
+    @classmethod
+    def bound_csv_bytes(cls, value):
+        if len(value.encode("utf-8")) > 2_000_000:
+            raise ValueError("Review CSV exceeds the 2 MB limit")
+        return value
 
 
 def _store():
@@ -27,6 +57,50 @@ def _errors():
         yield
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
+
+
+def _released_draft(run_id):
+    store = _store()
+    root = editions.pilot_root(store, run_id)
+    graph, _ = editions._release(store, run_id)
+    baseline = read_json(root / "baseline.json")
+    return draft.draft_edition(graph, source_role="web" if baseline else "primary"), baseline
+
+
+@router.get("/draft")
+def read_draft(run_id: str):
+    with _errors():
+        result, _ = _released_draft(run_id)
+        return result
+
+
+@router.get("/draft.csv")
+def read_draft_csv(run_id: str):
+    with _errors():
+        result, _ = _released_draft(run_id)
+        content = draft.draft_to_csv(result)
+    return Response(content, media_type="text/csv", headers={
+        "Content-Disposition": 'attachment; filename="turmeric-draft.csv"',
+    })
+
+
+@router.post("/draft/apply")
+def apply_draft(run_id: str, body: DraftApplyRequest):
+    with _errors():
+        result, baseline = _released_draft(run_id)
+        if result["contexts"] and body.context_policy != "omit":
+            raise ValueError("The CSV reviews attestations only. Review contexts separately or set context_policy to omit.")
+        settings = body.model_dump(exclude={"csv_text", "reviewed_by", "context_policy"}, exclude_none=True)
+        if body.baseline and settings["baseline"] != baseline:
+            raise ValueError("Edition baseline does not match the run's frozen parent")
+        if baseline:
+            settings["baseline"] = baseline
+            frozen = editions.get_edition(_store(), **baseline, include_reviews=False)
+            if body.synthetic != frozen["synthetic"]:
+                raise ValueError("Synthetic status must match the frozen baseline")
+        payload = draft.apply_review_csv(result, body.csv_text, reviewed_by=body.reviewed_by)
+        payload.update(settings, contexts=[])
+        return EditionInput.model_validate(payload)
 
 
 @router.get("/editions")

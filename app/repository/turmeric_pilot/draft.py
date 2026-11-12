@@ -7,16 +7,20 @@ the reviewer; the server still validates everything through EditionInput and _bi
 import csv
 import io
 import re
+from collections import Counter
+
+from .editions import _record_binding, digest
 
 _LEXICAL_PREDICATES = {"has_sense", "attested_in_variety", "records_word_form"}
 _CONTEXT_TYPES = {"CultivationObservation": "cultivation", "TradeObservation": "trade",
                   "ArchaeologicalObservation": "archaeology"}
 _ACCEPTED = "accepted_for_inclusion"
-_HELPERS = ("_quote", "_locator", "_trade_from", "_trade_to")
+_HELPERS = ("_quote", "_locator", "_trade_from", "_trade_to", "_cited_source_printed")
 CSV_COLUMNS = ["row", "original_form", "quote", "sense_description", "sense_class", "use", "english_gloss", "referent",
-               "language_variety", "reported_place", "place_id", "etymological_set", "cited_references",
+               "language_variety", "reported_place", "place_id", "etymological_set", "cited_source_printed", "cited_references",
                "source_family", "start_year", "end_year", "gis_cleared", "verification_status",
                "verification_reference", "checked_by", "verification_locator", "verification_note"]
+_OPTIONAL_CSV_COLUMNS = {"cited_source_printed"}
 _BOOLEANS = {"yes": True, "true": True, "1": True, "no": False, "false": False, "0": False}
 
 
@@ -33,22 +37,49 @@ def _joined(labels):
     return "; ".join(unique) or None
 
 
-def draft_edition(graph: dict) -> dict:
+def _table_helpers(anchor, claims):
+    """Copy a printed set and source cell only from exact transcribed-row evidence."""
+    from .ingest import TABLE5_COLUMNS, extract_table_cells, transcribed_locator
+
+    original = transcribed_locator(anchor.get("locator"))
+    if not original:
+        return None, None
+    match = re.search(r"(?:^|; )(Set ([A-Za-z0-9]+)); data row [0-9]+$", original["row"])
+    set_key = f"set-{match.group(2).lower()}" if match and len(match.group(2)) <= 28 else None
+    # Conflicting or malformed mappings do not support a source prefill. Values
+    # are always parsed again from the accepted evidence, never from scope.
+    mappings = [claim.get("scope", {}).get("table_columns") for claim in claims
+                if isinstance(claim.get("scope"), dict) and "table_columns" in claim["scope"]]
+    sources = []
+    for mapping in mappings or [TABLE5_COLUMNS]:
+        try:
+            sources.append(extract_table_cells(anchor["text"], mapping)["source"])
+        except (TypeError, ValueError, KeyError):
+            return set_key, None
+    return set_key, sources[0] if sources and all(value == sources[0] for value in sources) else None
+
+
+def draft_edition(graph: dict, *, source_role: str | None = None) -> dict:
     evidence = sorted(graph["evidence"], key=lambda row: row["evidence_id"])
     entities = {row["entity_id"]: row for row in graph["entities"]}
+    sources = {row["source_id"]: row for row in graph["sources"]}
     assertions = sorted(graph["assertions"], key=lambda row: row["assertion_id"])
-    usable = [row for row in evidence if row.get("unit_id") and row.get("verification") == "exact_substring_checked"]
+    usable = [row for row in evidence if row.get("unit_id") and row.get("verification") == "exact_substring_checked"
+              and (source_role is None or sources[row["source_id"]].get("origin") == source_role)]
     attestations, contexts, placed = [], [], set()
+    slots = Counter()
 
     for anchor in usable:
         text = anchor["text"]
-        # Positive claims of the same source version that cite this evidence; _bind_records accepts these.
+        _, identity = _record_binding(sources[anchor["source_id"]], anchor)
+        binding = digest(identity)
+        # Only source reports can supply original facts in the edition draft.
         cited = [claim for claim in assertions
                  if claim["inclusion_review_status"] == _ACCEPTED and claim["polarity"] == "positive"
+                 and claim["epistemic_kind"] == "source_report"
                  and claim["source_version_id"] == anchor["source_version_id"]
                  and anchor["evidence_id"] in claim["evidence_ids"]]
-        anchored = [claim for claim in cited if claim["epistemic_kind"] == "source_report"
-                    and claim["subject_id"] in entities]
+        anchored = [claim for claim in cited if claim["subject_id"] in entities]
         by_subject = {}
         for claim in cited:
             by_subject.setdefault(claim["subject_id"], []).append(claim)
@@ -61,7 +92,8 @@ def draft_edition(graph: dict) -> dict:
                     and (claim["predicate"] != "records_word_form"
                          or ("object_id" not in claim and claim.get("value") == entity["label_original"]))):
                 forms[entity["entity_id"]] = entity
-        slot = 0
+        set_key, printed_source = _table_helpers(anchor, cited)
+        slot_key = (binding, "attestations")
         for entity in sorted(forms.values(), key=lambda e: (text.find(e["label_original"]), e["entity_id"])):
             own = by_subject.get(entity["entity_id"], [])
             senses = sorted({claim["object_id"] for claim in own
@@ -74,28 +106,29 @@ def draft_edition(graph: dict) -> dict:
                     "assertion_ids": sorted({c["assertion_id"] for c in [*own, *sense_claims]
                                          if not (c["predicate"] == "has_sense" and c.get("object_id") not in (sense_id, None)
                                                  and c["subject_id"] == entity["entity_id"])}),
-                    "row_slot": slot, "original_form": entity["label_original"],
+                    "row_slot": slots[slot_key], "original_form": entity["label_original"],
                     "sense_description": entities[sense_id]["label_original"] if sense_id else "",
                     "language_variety": variety,
                     "reported_place": _joined(_label(entities, c) for c in sense_claims if c["predicate"] == "sense_reported_at"),
                     "referent": _joined(_label(entities, c) for c in sense_claims if c["predicate"] == "sense_refers_to"),
-                    "sense_class": "unclear", "source_family": None, "place_id": None, "etymological_set": None,
+                    "sense_class": "unclear", "source_family": None, "place_id": None, "etymological_set": set_key,
                     "use": None, "english_gloss": None, "cited_references": [], "gis_cleared": False,
                     "date": None, "verification": None,
-                    "_quote": text, "_locator": anchor["locator"],
+                    "_quote": text, "_locator": anchor["locator"], "_cited_source_printed": printed_source,
                 })
                 placed.update(attestations[-1]["assertion_ids"])
-                slot += 1
+                slots[slot_key] += 1
 
         observations = {claim["subject_id"] for claim in anchored
                         if entities[claim["subject_id"]]["entity_type"] in _CONTEXT_TYPES}
-        for slot, subject_id in enumerate(sorted(observations)):
+        for subject_id in sorted(observations):
             entity, own = entities[subject_id], by_subject[subject_id]
             def places(*predicates):
                 return sorted({_label(entities, c) for c in own if c["predicate"] in predicates} - {None})
             kind = _CONTEXT_TYPES[entity["entity_type"]]
+            slot_key = (binding, "contexts")
             row = {"evidence_id": anchor["evidence_id"], "assertion_ids": sorted(c["assertion_id"] for c in own),
-                   "row_slot": slot, "kind": kind, "label": entity["label_original"],
+                   "row_slot": slots[slot_key], "kind": kind, "label": entity["label_original"],
                    "place_label": _joined(places("reported_at", "trade_from", "trade_to")),
                    "place_ids": [], "origin_place_ids": [], "destination_place_ids": [], "route_documented": False,
                    "source_family": None, "cited_references": [], "gis_cleared": False, "date": None,
@@ -104,6 +137,7 @@ def draft_edition(graph: dict) -> dict:
                 row["_trade_from"], row["_trade_to"] = places("trade_from"), places("trade_to")
             contexts.append(row)
             placed.update(row["assertion_ids"])
+            slots[slot_key] += 1
 
     skipped = [{"assertion_id": claim["assertion_id"], "reason": _skip_reason(claim, graph, entities)}
                for claim in assertions if claim["assertion_id"] not in placed]
@@ -117,6 +151,8 @@ def _skip_reason(claim, graph, entities):
         return f"not accepted for inclusion (status: {claim['inclusion_review_status']})"
     if claim["polarity"] != "positive":
         return f"{claim['polarity']} polarity cannot support a row"
+    if claim["epistemic_kind"] != "source_report":
+        return "not a source report"
     cited = [evidence[key] for key in claim["evidence_ids"] if key in evidence]
     if not cited:
         return "cites no evidence in the graph"
@@ -142,7 +178,8 @@ def draft_to_csv(draft: dict) -> str:
             f"{row['evidence_id']}#{row['row_slot']}", row["original_form"], row.get("_quote", ""),
             blank(row["sense_description"]), row["sense_class"], blank(row.get("use")), blank(row.get("english_gloss")),
             blank(row.get("referent")), blank(row.get("language_variety")), blank(row.get("reported_place")),
-            blank(row.get("place_id")), blank(row.get("etymological_set")), ";".join(row.get("cited_references") or []),
+            blank(row.get("place_id")), blank(row.get("etymological_set")), blank(row.get("_cited_source_printed")),
+            ";".join(row.get("cited_references") or []),
             blank(row.get("source_family")), blank(date.get("start_year")), blank(date.get("end_year")),
             "yes" if row.get("gis_cleared") else "no", blank(check.get("status")), blank(check.get("reference")),
             blank(check.get("checked_by")), blank(check.get("locator")), blank(check.get("note")),
@@ -154,14 +191,23 @@ def _public(row):
     return {key: value for key, value in row.items() if not key.startswith("_")}
 
 
-def apply_review_csv(draft: dict, csv_text: str, *, reviewed_by: str) -> dict:
+def apply_review_csv(draft: dict, csv_text: str, *, reviewed_by: str, sets=None, references=None, places=None) -> dict:
     drafted = {f"{row['evidence_id']}#{row['row_slot']}": row for row in draft["attestations"]}
-    reader = csv.DictReader(io.StringIO(csv_text, newline=""))
-    if missing := [name for name in CSV_COLUMNS if name not in (reader.fieldnames or [])]:
-        raise ValueError(f"Review CSV is missing columns: {', '.join(missing)}")
+    try:
+        reader = csv.DictReader(io.StringIO(csv_text, newline=""), strict=True)
+        headers = reader.fieldnames or []
+        if len(set(headers)) != len(headers):
+            raise ValueError("Review CSV contains duplicate columns")
+        if missing := [name for name in CSV_COLUMNS if name not in _OPTIONAL_CSV_COLUMNS and name not in headers]:
+            raise ValueError(f"Review CSV is missing columns: {', '.join(missing)}")
+        records = list(reader)
+    except csv.Error as exc:
+        raise ValueError("Review CSV is malformed or contains an oversized field") from exc
+    if any(None in record or any(value is None for value in record.values()) for record in records):
+        raise ValueError("Review CSV has a row with the wrong number of columns")
     cells = lambda record, name: (record.get(name) or "").strip() or None
     reviewed = {}
-    for record in reader:
+    for record in records:
         key = (record["row"] or "").strip()
         if key not in drafted:
             raise ValueError(f"Row {key!r} is not in the draft")
@@ -202,4 +248,5 @@ def apply_review_csv(draft: dict, csv_text: str, *, reviewed_by: str) -> dict:
         reviewed[key] = row
     return {"reviewed_by": reviewed_by,
             "attestations": [reviewed[key] for key in drafted if key in reviewed],
-            "contexts": [_public(row) for row in draft["contexts"]]}
+            "contexts": [_public(row) for row in draft["contexts"]],
+            "sets": sets or [], "references": references or [], "places": places or []}

@@ -156,9 +156,19 @@ def _date_basis(row, references):
     return None
 
 
-def _bind_records(rows, graph, run_id, *, role, kind=None, references=()):
+def _record_binding(source, anchor):
+    """Return the original row locator and the immutable portion of a record's identity."""
     from .ingest import transcribed_locator
 
+    original = transcribed_locator(anchor["locator"])
+    if original:
+        locator = {key: value for key, value in original.items() if key != "csv_sha256"}
+        return original, (original["source_sha256"], original["source_locator"], locator)
+    version = source.get("raw_sha256") or source.get("snapshot_sha256") or anchor["source_version_id"]
+    return None, (version, source.get("source_locator"), anchor["locator"])
+
+
+def _bind_records(rows, graph, run_id, *, role, kind=None, references=()):
     references = {row["key"]: row for row in references}
 
     evidence = {row["evidence_id"]: row for row in graph["evidence"]}
@@ -223,12 +233,11 @@ def _bind_records(rows, graph, run_id, *, role, kind=None, references=()):
         if layer != "reconstructions":
             row["verification"] = row["verification"] or dict(_UNCHECKED)
             row["date_basis"] = _date_basis(row, references)
-        original = transcribed_locator(anchor["locator"])
-        source_locator = source.get("source_locator")
-        source_url = source_locator if role == "web" else None
+        original, identity = _record_binding(source, anchor)
+        source_locator = identity[1]
+        source_url = source.get("source_locator") if role == "web" else None
         if original:
             _check_transcription_source(original, sources.values(), checked)
-            source_locator = original["source_locator"]
         row["evidence"] = {
             "id": anchor["evidence_id"], "source_version_id": anchor["source_version_id"],
             "source_id": source["source_id"], "run_id": run_id, "title": source["title"],
@@ -238,13 +247,7 @@ def _bind_records(rows, graph, run_id, *, role, kind=None, references=()):
             "captured_at": source.get("captured_at"), "snapshot_sha256": source.get("snapshot_sha256"),
             "original_source_sha256": original["source_sha256"] if original else source.get("raw_sha256"),
         }
-        version = source.get("raw_sha256") or source.get("snapshot_sha256") or anchor["source_version_id"]
-        if original:
-            version = original["source_sha256"]
-            stable_locator = {key: value for key, value in original.items() if key != "csv_sha256"}
-        else:
-            stable_locator = anchor["locator"]
-        row["id"] = layer + "-" + digest([version, source_locator, stable_locator, row["row_slot"]])[:32]
+        row["id"] = layer + "-" + digest([*identity, row["row_slot"]])[:32]
         output.append(row)
     return output
 

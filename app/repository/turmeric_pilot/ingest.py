@@ -15,6 +15,7 @@ from ..knowledge_pipeline.store import file_hash
 
 COLLECTION = "TAPA / Micronesian Turmeric"
 TABLE_FORMAT = "reviewed_table_v1"
+TABLE5_COLUMNS = {"form": "FORM", "gloss": "MEANING", "place": "LANGUAGE", "source": "SOURCE"}
 MAX_CSV_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 500
 # The atomic comparison requests 1,000-character batches. A row must fit whole.
@@ -54,6 +55,129 @@ def transcribed_locator(locator: str | dict) -> dict[str, str] | None:
             return dict(zip(("source_sha256", "csv_sha256", "source_locator", "table_locator", "row", "cells"), parts[1:]))
         locator = locator.get("parent_locator", locator.get("source_locator"))
     return None
+
+
+def extract_table_cells(text: str, column_mapping: dict[str, str]) -> dict[str, str]:
+    """Extract mapped cells only when the prepared row has an unambiguous shape.
+
+    The preparation format does not escape its separators. Require the four
+    mapped headers exactly once and reject any additional header-like segment.
+    A semicolon without a header is part of the current cell's printed text.
+    """
+    fields = {"form", "gloss", "place", "source"}
+    if (not isinstance(column_mapping, dict) or set(column_mapping) != fields
+            or any(not isinstance(name, str) or not name.strip() or name != name.strip()
+                   or ":" in name or ";" in name or any(ord(c) < 32 for c in name)
+                   for name in column_mapping.values())
+            or len(set(column_mapping.values())) != len(fields)):
+        raise ValueError("Column mapping must specify four distinct, unambiguous header names")
+    if not isinstance(text, str):
+        raise ValueError("Prepared row text is missing")
+    names = {name: field for field, name in column_mapping.items()}
+    result = {}
+    field = None
+    for segment in text.split("; "):
+        header, sep, value = segment.partition(": ")
+        if sep and header in names and names[header] not in result:
+            field = names[header]
+            result[field] = value
+        elif not sep and field is not None:
+            result[field] += "; " + segment
+        else:
+            raise ValueError("Row has a missing or ambiguous mapped column or separator")
+    if set(result) != fields:
+        raise ValueError("Row is missing a mapped column")
+    return result
+
+
+def _form_variants(cell: str) -> list[str]:
+    """Split printed commas outside balanced square brackets, preserving brackets."""
+    parts, start, depth = [], 0, 0
+    for index, char in enumerate(cell):
+        if char == "[":
+            if depth:
+                raise ValueError("Nested square brackets in form cell are ambiguous")
+            depth = 1
+        elif char == "]":
+            if not depth:
+                raise ValueError("Unbalanced square brackets in form cell")
+            depth = 0
+        elif char == "," and not depth:
+            parts.append(cell[start:index].strip())
+            start = index + 1
+    if depth:
+        raise ValueError("Unbalanced square brackets in form cell")
+    parts.append(cell[start:].strip())
+    if any(not part for part in parts):
+        raise ValueError("Empty or ambiguous form variant")
+    return parts
+
+
+def build_table_proposals(batches: list[dict], column_mapping: dict[str, str]) -> tuple[dict, dict]:
+    """Build manual annotations and separate coverage without touching a run.
+
+    Mixed batches are omitted entirely: their responses need a manual merge
+    with annotations for the other units before immutable submission.
+    """
+    # Validate mapping independently of the presence of table rows.
+    if not isinstance(column_mapping, dict):
+        raise ValueError("Column mapping must be an object")
+    dummy = "; ".join(f"{name}: x" for name in column_mapping.values())
+    extract_table_cells(dummy, column_mapping)
+    if not isinstance(batches, list):
+        raise ValueError("Batches must be a list")
+    submission = {"responses": {}}
+    coverage = {"table_batches": [], "non_table_batches": [], "mixed_batches": [], "unusable_rows": []}
+    seen = set()
+    for batch in batches:
+        if (not isinstance(batch, dict) or not isinstance(batch.get("batch_id"), str)
+                or not batch["batch_id"] or not isinstance(batch.get("units"), list)
+                or batch["batch_id"] in seen):
+            raise ValueError("Each batch requires a unique batch_id and units list")
+        batch_id, units = batch["batch_id"], batch["units"]
+        seen.add(batch_id)
+        if any(not isinstance(unit, dict) or not isinstance(unit.get("unit_id"), str)
+               or not unit["unit_id"] for unit in units):
+            raise ValueError("Each unit requires a unit_id")
+        table = [unit for unit in units if transcribed_locator(unit.get("locator")) is not None]
+        if not table:
+            coverage["non_table_batches"].append(batch_id)
+            continue
+        if len(table) != len(units):
+            coverage["mixed_batches"].append(batch_id)
+            continue
+        coverage["table_batches"].append(batch_id)
+        entities, assertions = [], []
+        for index, unit in enumerate(table):
+            try:
+                cells = extract_table_cells(unit.get("text"), column_mapping)
+                missing = [name for name, value in cells.items() if not value.strip()]
+                if missing:
+                    raise ValueError("Blank mapped cell: " + ", ".join(sorted(missing)))
+                variants = _form_variants(cells["form"])
+            except ValueError as exc:
+                coverage["unusable_rows"].append({"batch_id": batch_id, "unit_id": unit["unit_id"], "reason": str(exc)})
+                continue
+            evidence = [{"unit_id": unit["unit_id"], "quote": unit["text"]}]
+            sense, place = f"r{index}_sense", f"r{index}_place"
+            entities.extend([
+                {"local_id": sense, "entity_type": "Sense", "label_original": cells["gloss"].strip(), "evidence": evidence},
+                {"local_id": place, "entity_type": "Place", "label_original": cells["place"].strip(), "evidence": evidence},
+            ])
+            scope = {"table_columns": dict(column_mapping)}
+            def claim(local_id: str, subject: str, predicate: str, obj: str) -> dict:
+                return {"local_id": local_id, "subject": subject, "predicate": predicate, "object": obj,
+                        "scope": scope, "polarity": "positive", "epistemic_kind": "source_report",
+                        "rationale": "Proposed from the reviewed table row; specialist review required.",
+                        "evidence": evidence}
+            assertions.append(claim(f"r{index}_place_claim", sense, "sense_reported_at", place))
+            for number, variant in enumerate(variants):
+                form = f"r{index}_form{number}"
+                entities.append({"local_id": form, "entity_type": "WordForm", "label_original": variant, "evidence": evidence})
+                assertions.append(claim(f"r{index}_sense_claim{number}", form, "has_sense", sense))
+        if entities:
+            submission["responses"][batch_id] = {"entities": entities, "assertions": assertions}
+    return submission, coverage
 
 
 def _json(data: dict) -> bytes:

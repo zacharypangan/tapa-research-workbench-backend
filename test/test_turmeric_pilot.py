@@ -1,6 +1,8 @@
 """Synthetic Workbench → reviewed turmeric edition → HTTP GIS contract."""
 
 import asyncio
+import csv
+import io
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
@@ -16,7 +18,8 @@ from app.repository.knowledge_pipeline.adapters import _unit
 from app.repository.knowledge_pipeline.jobs import GraphScheduler, SHARED_WORKSPACE
 from app.repository.knowledge_pipeline.service import ResearchPipeline
 from app.repository.knowledge_pipeline.store import RunStore
-from app.repository.turmeric_pilot.ingest import COLLECTION, prepare_table, transcribed_locator
+from app.repository.turmeric_pilot.ingest import (COLLECTION, build_table_proposals, prepare_table,
+                                                   transcribed_locator)
 
 FIXTURE = Path(__file__).with_name("fixtures") / "turmeric" / "synthetic_table.csv"
 
@@ -115,6 +118,101 @@ class TurmericPilotTests(unittest.TestCase):
         self.post(run + "/release", {}, 201)
         return graph
 
+    def test_table_proposals_to_reviewed_edition(self):
+        # This fixture is intentionally separate from the shared six-module table.
+        table = self.root / "proposal.csv"
+        with table.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["source_row", "source_cells", "FORM", "MEANING", "LANGUAGE", "CITATION TEXT"])
+            writer.writerows([
+                ["p. 1; Set A; data row 1", "A1:D1", "[māko, mākō], navi", "plant dye; fine powder", "Example Island", "Synthetic Author 1900"],
+                ["p. 1; Set A; data row 2", "A2:D2", "kalo", "", "Example Island", "Synthetic Author 1901"],
+                ["p. 1; Set A; data row 3", "A3:D3", "welo", "dye", "", "Synthetic Author 1902"],
+            ])
+        material = self.post("/api/v1/repository/materials", {"title": "Synthetic table", "collection": COLLECTION})["id"]
+        original = self.upload(material, "synthetic.csv", table.read_bytes())
+        out = self.root / "prepared"
+        prepare_table(table, table, out, source_locator=f"workbench:material/{material}/file/{original}",
+                      table_locator="Synthetic page 1", reviewed_by="fixture")
+        file_id = self.upload(material, "table.json", (out / "table.json").read_bytes())
+        base = "/api/v1/research-runs"
+        ontology = self.client.get(base + "/ontologies/turmeric").json()
+        run_id = self.post(base, {"documents": [{"material_id": material, "file_id": file_id}],
+                                  "config": {"ontology": ontology}}, 201)["run_id"]
+        run, api = base + "/" + run_id, base + "/" + run_id + "/turmeric/v1"
+        self.process(run_id, "awaiting_annotations")
+        batches = self.client.get(run + "/artifacts/primary_batches.json").json()
+        submission, coverage = build_table_proposals(
+            batches, {"form": "FORM", "gloss": "MEANING", "place": "LANGUAGE", "source": "CITATION TEXT"})
+        self.assertEqual(len(coverage["unusable_rows"]), 2)
+        reasons = " ".join(row["reason"].lower() for row in coverage["unusable_rows"])
+        self.assertIn("gloss", reasons)
+        self.assertIn("place", reasons)
+        entities = [entity for response in submission["responses"].values() for entity in response["entities"]]
+        self.assertEqual({row["label_original"] for row in entities if row["entity_type"] == "WordForm"},
+                         {"[māko, mākō]", "navi"})
+        self.post(run + "/annotations", submission)
+        self.post(run + "/resume", status=202)
+        self.process(run_id, "awaiting_review")
+        self.post(run + "/release", {"allow_pending": True}, 201)
+        self.assertNotEqual(self.client.get(api + "/draft").status_code, 200)
+        self.assertNotEqual(self.client.get(api + "/draft.csv").status_code, 200)
+        preview = self.post(api + "/draft/apply", {"csv_text": "row,original_form\n", "reviewed_by": "fixture",
+                                                  "synthetic": True}, 422)
+        self.assertIn("Publish the reviewed Workbench graph", preview["detail"])
+        self.release(run)
+
+        draft_response = self.client.get(api + "/draft")
+        self.assertEqual(draft_response.status_code, 200, draft_response.text)
+        draft = draft_response.json()
+        self.assertEqual({row["original_form"] for row in draft["attestations"]}, {"[māko, mākō]", "navi"})
+        csv_response = self.client.get(api + "/draft.csv")
+        self.assertEqual(csv_response.status_code, 200, csv_response.text)
+        self.assertTrue(csv_response.headers["content-type"].startswith("text/csv"))
+        self.assertIn("attachment", csv_response.headers["content-disposition"])
+        reader = csv.DictReader(io.StringIO(csv_response.text, newline=""))
+        rows, columns = list(reader), reader.fieldnames
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(row["etymological_set"] == "set-a" for row in rows))
+        self.assertTrue(all(row["cited_source_printed"] == "Synthetic Author 1900" for row in rows))
+        for row in rows:
+            row.update({"etymological_set": "set-reviewed", "cited_references": "ref-1",
+                        "source_family": "synthetic-study", "sense_class": "plant",
+                        "place_id": "example-island"})
+
+        def review_csv(include_helper=True):
+            output = io.StringIO(newline="")
+            names = [name for name in columns if include_helper or name != "cited_source_printed"]
+            writer = csv.DictWriter(output, fieldnames=names, extrasaction="ignore", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+            return output.getvalue()
+
+        registries = {"sets": [{"key": "set-reviewed", "label": "Reviewed set", "assigned_by": "fixture"}],
+                      "references": [{"key": "ref-1", "citation": "Synthetic Author 1900"}],
+                      "places": [{"key": "example-island", "name": "Example Island", "kind": "island"}]}
+        request = {"csv_text": review_csv(), "reviewed_by": "fixture", **registries}
+        self.post(api + "/draft/apply", request, 422)
+        request["synthetic"] = True
+        self.post(api + "/draft/apply", {**request, "reviewed_by": " "}, 422)
+        self.post(api + "/draft/apply", {**request, "csv_text": "é" * 1_000_001}, 422)
+        applied = self.post(api + "/draft/apply", request)
+        self.assertEqual(self.post(api + "/draft/apply", {**request, "csv_text": review_csv(False)}), applied)
+        self.assertEqual(applied["sets"][0]["key"], "set-reviewed")
+        self.assertEqual(applied["sets"][0]["label"], "Reviewed set")
+        self.assertEqual(applied["references"][0]["key"], "ref-1")
+        self.assertEqual(applied["references"][0]["citation"], "Synthetic Author 1900")
+        self.assertTrue(all("cited_source_printed" not in row for row in applied["attestations"]))
+        edition = self.post(api + "/editions", applied, 201)
+        self.assertTrue(edition["synthetic"])
+        expected_quote = ("FORM: [māko, mākō], navi; MEANING: plant dye; fine powder; "
+                          "LANGUAGE: Example Island; CITATION TEXT: Synthetic Author 1900")
+        for row in edition["attestations"]:
+            self.assertEqual(row["evidence"]["quote"], expected_quote)
+            self.assertEqual(row["sense_description"], "plant dye; fine powder")
+            self.assertEqual(row["etymological_set"], "set-reviewed")
+            self.assertEqual(row["cited_references"], ["ref-1"])
+
     def test_synthetic_all_six_modules(self):
         material = self.post("/api/v1/repository/materials", {"title": "Synthetic turmeric test", "collection": COLLECTION}, 200)["id"]
         original = self.upload(material, "original.txt", FIXTURE.read_bytes())
@@ -135,6 +233,18 @@ class TurmericPilotTests(unittest.TestCase):
         self.post(run + "/release", {"allow_pending": True}, 201)
         self.post(api + "/editions", {"reviewed_by": "fixture", "attestations": [], "contexts": []}, 422)
         graph = self.release(run)
+
+        csv_text = self.client.get(api + "/draft.csv").text
+        review = csv.DictReader(io.StringIO(csv_text, newline=""))
+        review_output = io.StringIO(newline="")
+        writer = csv.DictWriter(review_output, fieldnames=review.fieldnames)
+        writer.writeheader()
+        for row in review:
+            writer.writerow({**row, "source_family": "synthetic-study"})
+        request = {"csv_text": review_output.getvalue(), "reviewed_by": "fixture", "synthetic": True}
+        rejected = self.post(api + "/draft/apply", request, 422)
+        self.assertIn("Review contexts separately", rejected["detail"])
+        self.assertEqual(self.post(api + "/draft/apply", {**request, "context_policy": "omit"})["contexts"], [])
 
         evidence = {row["evidence_id"]: row for row in graph["evidence"]}
         entities = {row["entity_id"]: row for row in graph["entities"]}

@@ -140,6 +140,35 @@ class DraftTests(unittest.TestCase):
         self.assertEqual([r["original_form"] for r in draft["attestations"]], ["wela", "sano", "sano"])
         self.assertEqual([row["assertion_id"] for row in draft["skipped"]], ["a-ghost"])
 
+    def test_interpretations_do_not_prefill_source_facts(self):
+        graph = make_graph()
+        graph["assertions"] += [
+            claim("guess-sense", "w-wela", "has_sense", object_id="s-food", epistemic_kind="project_hypothesis"),
+            claim("guess-place", "s-dye", "sense_reported_at", object_id="p-oa", epistemic_kind="author_interpretation"),
+        ]
+        result = draft_edition(graph)
+        self.assertEqual(result["attestations"], self.draft["attestations"])
+        self.assertEqual(result["skipped"], [
+            {"assertion_id": "guess-place", "reason": "not a source report"},
+            {"assertion_id": "guess-sense", "reason": "not a source report"},
+        ])
+
+    def test_distinct_quotes_on_same_locator_allocate_unique_slots(self):
+        graph = make_graph()
+        graph["evidence"].append({**graph["evidence"][0], "evidence_id": "ev-2", "text": "wela and a root garden"})
+        graph["assertions"] += [
+            claim("a-wela-second", "w-wela", "has_sense", object_id="s-root", evidence=("ev-2",)),
+            claim("a-crop-second", "crop", "reported_at", object_id="p-ex", evidence=("ev-2",)),
+        ]
+        result = draft_edition(graph)
+        rows = [{**public(row), "source_family": "survey"} for row in result["attestations"] if row["sense_description"]]
+        contexts = [{**public(row), "source_family": "survey"} for row in result["contexts"]]
+        body = EditionInput(reviewed_by="fixture", attestations=rows, contexts=contexts)
+        bound = _bind_records(body.attestations, graph, "run-1", role="primary", kind="attestations")
+        bound += _bind_records(body.contexts, graph, "run-1", role="primary")
+        self.assertEqual(len(bound), len({row["id"] for row in bound}))
+        self.assertEqual([row["row_slot"] for row in bound if row.get("kind") == "cultivation"], [0, 2])
+
     def test_order_independence(self):
         for seed in range(5):
             graph, rng = copy.deepcopy(self.graph), random.Random(seed)
@@ -157,7 +186,7 @@ class CsvTests(unittest.TestCase):
     def test_header_and_identifiers(self):
         self.assertEqual(self.text.splitlines()[0], "row,original_form,quote,sense_description,sense_class,use,"
                          "english_gloss,referent,language_variety,reported_place,place_id,etymological_set,"
-                         "cited_references,source_family,start_year,end_year,gis_cleared,verification_status,"
+                         "cited_source_printed,cited_references,source_family,start_year,end_year,gis_cleared,verification_status,"
                          "verification_reference,checked_by,verification_locator,verification_note")
         self.assertNotIn("\r", self.text)
         self.assertEqual([r["row"] for r in rows_of(self.text)], ["ev-1#0", "ev-1#1", "ev-1#2"])
@@ -205,6 +234,23 @@ class CsvTests(unittest.TestCase):
         failing(lambda r: r[1].update(gis_cleared="maybe"), "ev-1#1")
         with self.assertRaises(ValueError):
             apply_review_csv(self.draft, "row,original_form\n", reviewed_by="tester")
+
+    def test_old_review_csv_without_optional_helper(self):
+        rows = rows_of(self.text)
+        columns = [name for name in CSV_COLUMNS if name != "cited_source_printed"]
+        out = io.StringIO()
+        writer = csv.DictWriter(out, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+        result = apply_review_csv(self.draft, out.getvalue(), reviewed_by="tester")
+        self.assertEqual(result["attestations"], [public(row) for row in self.draft["attestations"]])
+        self.assertTrue(all("cited_source_printed" not in row for row in result["attestations"]))
+
+    def test_malformed_csv_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "malformed"):
+            apply_review_csv(self.draft, self.text + '"unterminated', reviewed_by="tester")
+        with self.assertRaisesRegex(ValueError, "duplicate columns"):
+            apply_review_csv(self.draft, self.text.replace("row,original_form", "row,row", 1), reviewed_by="tester")
 
     def test_boolean_spellings(self):
         for text, expected in [("yes", True), ("True", True), ("1", True), ("NO", False), ("false", False), ("0", False), ("", False)]:
