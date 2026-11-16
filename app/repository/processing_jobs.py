@@ -11,6 +11,7 @@ import json
 import errno
 import shutil
 import logging
+import os
 from pathlib import Path
 import uuid
 
@@ -227,9 +228,14 @@ class ProcessingScheduler:
         with repository.get_connection() as connection:
             ids = [row[0] for row in connection.execute(
                 "SELECT id FROM materials WHERE EXISTS (SELECT 1 FROM files WHERE files.material_id=materials.id) OR trim(COALESCE(source_url, '')) != ''")]
+        # A restart must not start whole-document graph runs for every source (16 Nov:
+        # each provider change created a fresh set). Graphs start on request unless
+        # REPOSITORY_BOOTSTRAP_GRAPH=1.
+        stages = STAGES if os.getenv("REPOSITORY_BOOTSTRAP_GRAPH", "").strip() == "1" else tuple(
+            stage for stage in STAGES if stage != "graph")
         for material_id in ids:
             try:
-                self.enqueue(material_id)
+                self.enqueue(material_id, stages)
             except Exception:
                 LOG.warning("Document preparation could not queue material=%s", material_id)
 

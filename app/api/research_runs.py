@@ -1,8 +1,10 @@
 """Document graphs using the hosted Workbench repository and persistent jobs."""
 
 from importlib.util import find_spec
+import os
 from pathlib import Path
 import re
+import secrets
 from typing import Literal
 
 from fastapi import APIRouter, Header, HTTPException, Query
@@ -12,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.repository.document_graph_runtime import get_scheduler
 from app.repository.knowledge_pipeline.service import ResearchPipeline
-from app.repository.knowledge_pipeline.store import read_json
+from app.repository.knowledge_pipeline.store import now, read_json, write_json
 from app.repository.graph_generation_profiles import prepare_generation_config, prepare_derived_generation_config, generation_ontology, GENERATION_PROFILE_VERSION
 from app.repository.turmeric_pilot.editions import is_turmeric, source_only
 
@@ -281,6 +283,37 @@ async def resume_run(run_id: str):
     except (ValueError, FileNotFoundError) as exc:
         raise mapped_error(exc) from exc
     return {**run, **await queue_run(run_id)}
+
+
+def cancel_queued_run(store, run_id: str) -> dict:
+    """Stop a queued run from processing; its inputs and checkpoints stay on disk."""
+    path = store.path(run_id)
+    with store.lock(path):
+        previous = store.describe(run_id)
+        if previous["status"] == "released":
+            raise ValueError("Released runs are immutable")
+        job = read_json(path / ".job.json", {})
+        if job.get("status") == "running":
+            raise ValueError("This run is processing now; cancel it after it pauses")
+        if job.get("status") == "queued":
+            job.update(status="cancelled", finished_at=now())
+            write_json(path / ".job.json", job)
+        store.state(path, "failed", previous["stage"], cancelled=True,
+                    detail="Cancelled by the owner: duplicate run created automatically on restart")
+    return store.describe(run_id)
+
+
+@router.post("/{run_id}/cancel")
+async def cancel_run(run_id: str, x_workbench_admin_token: str | None = Header(default=None, max_length=512)):
+    """Owner-only. The open-access site has no accounts, so this reuses the gateway secret."""
+    expected = os.getenv("MODEL_GATEWAY_TOKEN", "").strip()
+    if len(expected) < 32 or not x_workbench_admin_token or not secrets.compare_digest(
+            x_workbench_admin_token.encode(), expected.encode()):
+        raise HTTPException(403, "Cancelling a run requires the owner's admin token")
+    try:
+        return await run_in_threadpool(cancel_queued_run, pipeline_for().store, run_id)
+    except (ValueError, FileNotFoundError) as exc:
+        raise mapped_error(exc) from exc
 
 
 @router.post("/{run_id}/retry", status_code=201)
