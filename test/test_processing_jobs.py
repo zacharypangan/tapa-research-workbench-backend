@@ -1,5 +1,6 @@
 """Preparation checkpoints, input identity and restart behavior without providers."""
 
+import json
 import asyncio
 from pathlib import Path
 import tempfile
@@ -19,6 +20,17 @@ class PreparationJobTests(unittest.TestCase):
         self.patcher = patch("app.repository.processing_jobs.material_inputs", return_value=self.inputs)
         self.patcher.start()
         self.addCleanup(self.patcher.stop)
+
+    def test_requests_without_extraction_run_before_older_extractions(self):
+        scheduler = ProcessingScheduler(self.root)
+        jobs = [("old-extract", "2026-11-15T00:00:00", ["extract", "graph"]),
+                ("new-describe", "2026-11-16T00:00:00", ["image_describe"]),
+                ("done", "2026-11-14T00:00:00", ["image_describe"])]
+        for job_id, created, stages in jobs:
+            (self.root / f"{job_id}.json").write_text(json.dumps({
+                "job_id": job_id, "created_at": created, "stages": stages,
+                "status": "done" if job_id == "done" else "queued"}))
+        self.assertEqual([job["job_id"] for job in scheduler.pending()], ["new-describe", "old-extract"])
 
     def test_enqueue_is_idempotent_and_reopens_from_disk(self):
         scheduler = ProcessingScheduler(self.root)

@@ -248,7 +248,10 @@ class ProcessingScheduler:
                     result.append(job)
             except (ValueError, KeyError, OSError):
                 continue
-        return sorted(result, key=lambda job: job["created_at"])
+        # Requests that skip text extraction (image descriptions, indexes) are short;
+        # run them before full-document (OCR) extractions so they are not starved
+        # by books that take longer than the time between restarts.
+        return sorted(result, key=lambda job: ("extract" in job.get("stages", []), job["created_at"]))
 
     async def process(self, job_id):
         job = self.get(job_id)
