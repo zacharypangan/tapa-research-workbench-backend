@@ -41,6 +41,15 @@ class WorkerTests(unittest.TestCase):
                 path.write_text(json.dumps({**self.config(), "backend_base_url": url}))
                 with self.subTest(url=url), self.assertRaises(ValueError):
                     MODULE.load_config(path, root)
+            turmeric = "https://" + MODULE.TURMERIC_HOST + "/api/v1/"
+            path.write_text(json.dumps({**self.config(), "backend_base_url": turmeric}))
+            self.assertEqual(MODULE.load_config(path, root)["backend_base_url"],
+                             "https://" + MODULE.TURMERIC_HOST + "/api/v1")
+            for url in ("https://tapa-research-workbench-backend-production.up.railway.app/api/v1",
+                        "http://" + MODULE.TURMERIC_HOST + "/api/v1"):
+                path.write_text(json.dumps({**self.config(), "backend_base_url": url}))
+                with self.subTest(url=url), self.assertRaises(ValueError):
+                    MODULE.load_config(path, root)
             path.write_text(json.dumps(self.config()))
             path.chmod(0o644)
             with self.assertRaises(ValueError):

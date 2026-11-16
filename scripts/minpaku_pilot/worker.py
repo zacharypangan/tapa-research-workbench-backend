@@ -22,6 +22,9 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 
 STAGING_HOST = "tapa-research-workbench-backend-graph-staging.up.railway.app"
+# TUR-S1: the dedicated turmeric instance (owner's go, 16 Nov 2026). Production stays excluded.
+TURMERIC_HOST = "tapa-turmeric-backend-turmeric.up.railway.app"
+APPROVED_HOSTS = (STAGING_HOST, TURMERIC_HOST)
 MAX_BYTES = 8_000_000
 OPERATIONS = {"chat", "generate", "embed", "embeddings"}
 APPROVED_MODELS = ("qwen3:8b", "qwen3-vl:8b-instruct", "qwen3-embedding:0.6b")
@@ -58,15 +61,15 @@ def load_config(path, project):
     if not isinstance(config, dict) or set(config) != {"backend_base_url", "worker_id", "token"}:
         raise ValueError("Worker configuration requires backend_base_url, worker_id and token only")
     origin = urlsplit(config["backend_base_url"])
-    if (origin.scheme != "https" or origin.hostname != STAGING_HOST
+    if (origin.scheme != "https" or origin.hostname not in APPROVED_HOSTS
             or origin.port not in (None, 443) or origin.username or origin.password
             or origin.query or origin.fragment or origin.path.rstrip("/") not in ("", "/api/v1")):
-        raise ValueError("Only the approved Railway staging HTTPS origin is allowed")
+        raise ValueError("Only an approved Railway HTTPS origin is allowed")
     if not isinstance(config["worker_id"], str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", config["worker_id"]):
         raise ValueError("Worker ID must be a short slug")
     if not isinstance(config["token"], str) or len(config["token"]) < 32 or any(character.isspace() for character in config["token"]):
         raise ValueError("Worker token must be at least 32 characters without whitespace")
-    config["backend_base_url"] = "https://" + STAGING_HOST + "/api/v1"
+    config["backend_base_url"] = "https://" + origin.hostname + "/api/v1"
     return config
 
 
