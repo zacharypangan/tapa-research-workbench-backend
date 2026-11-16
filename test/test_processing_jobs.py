@@ -352,6 +352,50 @@ class PreparationJobTests(unittest.TestCase):
 
         asyncio.run(scenario())
 
+    def test_stuck_extractions_do_not_block_short_requests(self):
+        async def scenario():
+            release = asyncio.Event()
+            described = asyncio.Event()
+
+            started = []
+
+            async def runner(stage, job):
+                if stage == "extract":
+                    started.append(job["material_id"])
+                    await release.wait()
+                else:
+                    described.set()
+                return {"synthetic": True}
+
+            scheduler = ProcessingScheduler(self.root, stage_runner=runner)
+            self.patcher.stop()
+            per_source = patch("app.repository.processing_jobs.material_inputs",
+                               side_effect=lambda material_id: {**self.inputs, "material_id": material_id})
+            per_source.start()
+            self.addCleanup(per_source.stop)
+            for material in ("book-1", "book-2", "book-3"):
+                scheduler.enqueue(material, ("extract",))
+            with patch.object(scheduler, "bootstrap"):
+                scheduler.start()
+                try:
+                    async def books_running():
+                        while len(started) < 2:
+                            await asyncio.sleep(0.01)
+                    await asyncio.wait_for(books_running(), timeout=3)
+                    # Requested while every extraction slot is held by a long book.
+                    short = scheduler.enqueue("newsletter", ("image_describe",))
+                    scheduler.wake()
+                    await asyncio.wait_for(described.wait(), timeout=4)
+                    async def wait_done():
+                        while scheduler.get(short["job_id"])["status"] != "done":
+                            await asyncio.sleep(0.01)
+                    await asyncio.wait_for(wait_done(), timeout=3)
+                finally:
+                    release.set()
+                    await scheduler.stop()
+
+        asyncio.run(scenario())
+
     def test_invalid_job_id_cannot_escape_storage(self):
         with self.assertRaises(ValueError):
             ProcessingScheduler(self.root).get("../../repository.sqlite")

@@ -337,37 +337,72 @@ class ProcessingScheduler:
         return True
 
     async def work(self):
-        semaphore = asyncio.Semaphore(self.workers)
         bootstrapped = False
         next_bootstrap = 0.0
         loop = asyncio.get_running_loop()
+        # Separate slots: full-document extractions (OCR of whole books can run for
+        # hours) never occupy the slots that short requests such as image
+        # descriptions use. A freed slot takes the next job at once instead of
+        # waiting for a whole batch to finish.
+        running: dict[str, asyncio.Task] = {}
+        # A job whose source is locked by another job returns at once; wait a few
+        # seconds before offering it again instead of spinning.
+        retry_after: dict[str, float] = {}
 
-        async def bounded(job):
-            async with semaphore:
-                try:
-                    await self.process(job["job_id"])
-                except asyncio.CancelledError:
-                    raise
-                except Exception as exc:
-                    LOG.warning("Preparation job could not be read: job=%s error=%s", job["job_id"], type(exc).__name__)
-
-        while True:
-            self._wake.clear()
-            if not bootstrapped and loop.time() >= next_bootstrap:
-                try:
-                    await asyncio.to_thread(self.bootstrap)
-                except Exception as exc:
-                    # A startup database lock must not stop the durable queue or
-                    # require an application restart to discover existing sources.
-                    LOG.warning("Preparation discovery will retry: error=%s", type(exc).__name__)
-                    next_bootstrap = loop.time() + 30
-                else:
-                    bootstrapped = True
-            await asyncio.gather(*(bounded(job) for job in await asyncio.to_thread(self.pending)))
+        async def guarded(job):
             try:
-                await asyncio.wait_for(self._wake.wait(), timeout=2)
-            except asyncio.TimeoutError:
-                pass
+                if await self.process(job["job_id"]) is False:
+                    retry_after[job["job_id"]] = loop.time() + 5
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                LOG.warning("Preparation job could not be read: job=%s error=%s", job["job_id"], type(exc).__name__)
+
+        def is_long(job):
+            return "extract" in job.get("stages", [])
+
+        try:
+            while True:
+                self._wake.clear()
+                if not bootstrapped and loop.time() >= next_bootstrap:
+                    try:
+                        await asyncio.to_thread(self.bootstrap)
+                    except Exception as exc:
+                        # A startup database lock must not stop the durable queue or
+                        # require an application restart to discover existing sources.
+                        LOG.warning("Preparation discovery will retry: error=%s", type(exc).__name__)
+                        next_bootstrap = loop.time() + 30
+                    else:
+                        bootstrapped = True
+                for job_id in [job_id for job_id, task in running.items() if task.done()]:
+                    running.pop(job_id)
+                busy = {True: 0, False: 0}
+                pending = await asyncio.to_thread(self.pending)
+                long_ids = {job["job_id"] for job in pending if is_long(job)}
+                for job_id in running:
+                    busy[job_id in long_ids] += 1
+                for job in pending:
+                    kind = is_long(job)
+                    if (job["job_id"] in running or busy[kind] >= self.workers
+                            or retry_after.get(job["job_id"], 0) > loop.time()):
+                        continue
+                    running[job["job_id"]] = asyncio.create_task(guarded(job), name="preparation-" + job["job_id"])
+                    busy[kind] += 1
+                if not running:
+                    try:
+                        await asyncio.wait_for(self._wake.wait(), timeout=2)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
+                wake = asyncio.ensure_future(self._wake.wait())
+                try:
+                    await asyncio.wait([wake, *running.values()], timeout=2, return_when=asyncio.FIRST_COMPLETED)
+                finally:
+                    wake.cancel()
+        finally:
+            for task in running.values():
+                task.cancel()
+            await asyncio.gather(*running.values(), return_exceptions=True)
 
     async def run_stage(self, stage, job):
         from app.api import repository as repo
