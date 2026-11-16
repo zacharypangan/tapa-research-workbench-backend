@@ -77,5 +77,20 @@ class CancelRunTests(unittest.TestCase):
             asyncio.run(research_runs.cancel_run("r1", ""))
 
 
+class CancelledRunListingTests(unittest.TestCase):
+    def test_cancelled_runs_leave_the_listing(self):
+        from app.repository.knowledge_pipeline.store import RunStore
+        with tempfile.TemporaryDirectory() as root:
+            store = RunStore(Path(root), "test-org")
+            for run_id in ("a", "b"):
+                (store.root / run_id).mkdir()
+            summaries = {"a": {"run_id": "a", "created_at": "1", "status": "failed", "cancelled": True},
+                         "b": {"run_id": "b", "created_at": "2", "status": "queued"}}
+            with patch.object(RunStore, "summary", lambda self, run_id: summaries[run_id]):
+                listed = store.list_runs()
+            self.assertEqual([item["run_id"] for item in listed["items"]], ["b"])
+            self.assertEqual(listed["total"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

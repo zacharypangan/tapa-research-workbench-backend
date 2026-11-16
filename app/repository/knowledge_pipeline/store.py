@@ -220,6 +220,9 @@ class RunStore:
                     for document in summary["documents"]
                 ):
                     continue
+                if summary.get("cancelled") is True:
+                    # Owner-cancelled duplicates stay readable by id but leave the list.
+                    continue
                 entries.append(summary)
             except (ValueError, FileNotFoundError):
                 # A concurrent create has no visible inputs until its atomic
