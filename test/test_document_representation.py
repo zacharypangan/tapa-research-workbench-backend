@@ -161,7 +161,7 @@ class RepositoryRefreshTests(unittest.TestCase):
             self.assertEqual(con.execute("SELECT COUNT(*) FROM extracted_segments").fetchone()[0], 2)
             self.assertEqual(con.execute("SELECT source_segment_id FROM observations").fetchone()[0], segment_id)
             self.assertEqual(con.execute("SELECT source_kind FROM extracted_segments WHERE id = ?", (segment_id,)).fetchone()[0], "historical_file_pdf")
-        extracted = asyncio.run(repo.get_material_extracted(self.material, limit=200))
+        extracted = repo.get_material_extracted(self.material, limit=200)
         self.assertEqual(len(extracted["segments"]), 1)
         self.assertEqual(len(extracted["historical_segments"]), 1)
         self.assertTrue(extracted["historical_segments"][0]["is_historical"])

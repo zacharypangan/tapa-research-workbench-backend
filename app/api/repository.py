@@ -3662,7 +3662,7 @@ async def extract_ready_materials(
     }
 
 @router.get("/materials/{material_id}/extracted")
-async def get_material_extracted(material_id: str, limit: int = Query(200, ge=1, le=2000)):
+def get_material_extracted(material_id: str, limit: int = Query(200, ge=1, le=2000)):
     with get_connection() as con:
         ensure_material(con, material_id)
         segments = con.execute(
