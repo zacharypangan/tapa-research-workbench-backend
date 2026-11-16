@@ -312,6 +312,45 @@ class TurmericPilotTests(unittest.TestCase):
         self.assertEqual(self.client.get(layer["url"], headers={"If-None-Match": geo.headers["etag"]}).status_code, 304)
         self.assertEqual(self.client.get(endpoint + "/gis/edition.json").status_code, 404)
 
+        bridge = endpoint + "/interop"
+        manifest_response = self.client.get(bridge + "/manifest.json")
+        self.assertEqual(manifest_response.status_code, 200)
+        self.assertEqual(manifest_response.headers["cache-control"], "private, no-cache")
+        interop = manifest_response.json()
+        self.assertEqual(interop["edition_id"], baseline["edition_id"])
+        self.assertEqual(interop["dataset_id"], f"urn:workbench:turmeric:{run_id}")
+        self.assertTrue(interop["synthetic"])
+        self.assertIsNone(interop["baseline"])
+        geography = self.client.get(interop["geographic"]["url"])
+        self.assertEqual(geography.json(), manifest)
+        self.assertEqual(sha256(geography.content).hexdigest(), interop["geographic"]["sha256"])
+        geographic_ids = set()
+        for item in manifest["layers"]:
+            geographic_ids.update(feature["id"] for feature in self.client.get(item["url"]).json()["features"])
+        self.assertEqual(len(geographic_ids), 4)
+        for name in ("semantic", "temporal"):
+            asset = interop[name]
+            response = self.client.get(asset["url"])
+            self.assertEqual(response.headers["content-type"], "application/json")
+            self.assertEqual(sha256(response.content).hexdigest(), asset["sha256"])
+            self.assertEqual(set(response.json()["records"]), geographic_ids)
+            self.assertEqual(asset["count"], len(geographic_ids))
+            self.assertEqual(response.json()["graph_sha256"], interop["graph_sha256"])
+            cached = self.client.get(asset["url"], headers={"If-None-Match": response.headers["etag"]})
+            self.assertEqual((cached.status_code, cached.content), (304, b""))
+        semantic = self.client.get(interop["semantic"]["url"]).json()["records"]
+        self.assertEqual(semantic[anchor["id"]]["sense_class"], "plant")
+        self.assertEqual(semantic[product["id"]]["sense_class"], "processed_product")
+        self.assertNotIn("quote", semantic[anchor["id"]]["citation"])
+        self.assertNotIn("sense_description", semantic[anchor["id"]])
+        temporal = self.client.get(interop["temporal"]["url"]).json()["records"]
+        self.assertEqual(temporal[anchor["id"]], {"record_id": anchor["id"], "start_year": 1900,
+                                                "end_year": 1910, "date_status": "bounded", "date_basis": "record"})
+        self.assertEqual(self.client.get(bridge + "/edition.json").status_code, 404)
+        self.assertEqual(self.client.get(api + "/editions/" + "0" * 32 + "/interop/manifest.json").status_code, 404)
+        self.assertEqual(self.client.get(bridge + "/manifest.json").content, manifest_response.content)
+
+
         child_id = self.post(endpoint + "/augmentation", status=201)["run_id"]
         self.assertEqual(child_id, self.post(endpoint + "/augmentation", status=201)["run_id"])
         child = base + "/" + child_id
@@ -346,6 +385,11 @@ class TurmericPilotTests(unittest.TestCase):
         self.assertEqual(augmented["hypothesis"], prediction)
         self.assertEqual(augmented["comparison"]["added_counterexample_count"], 1)
         self.assertTrue(augmented["synthetic"])
+        child_interop = self.client.get(child_api + "/editions/" + augmented["edition_id"] + "/interop/manifest.json").json()
+        self.assertEqual(child_interop["dataset_id"], interop["dataset_id"])
+        self.assertEqual(child_interop["run_id"], child_id)
+        self.assertEqual(child_interop["baseline"], {"run_id": run_id, "edition_id": baseline["edition_id"]})
+
         self.assertEqual(augmented["attestations"], baseline["attestations"])
         self.assertEqual(len(augmented["comparison"]["added_overlap_ids"]), 1)
         attempts = {row["url"]: row for row in augmented["collection"]["sources"]}

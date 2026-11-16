@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from app.repository.knowledge_pipeline.store import read_json
-from app.repository.turmeric_pilot import augmentation, draft, editions
+from app.repository.turmeric_pilot import augmentation, draft, editions, interop
 from app.repository.turmeric_pilot.connection import evaluate_rankings, related_records
 from app.repository.turmeric_pilot.contracts import (
     Assessment, CoverageInput, EditionInput, EditionRef, Hypothesis, Identifier, MatchReview,
@@ -195,3 +195,40 @@ def read_gis(run_id: str, edition_id: str, filename: str, request: Request):
         return Response(status_code=304, headers=headers)
     return Response(data, media_type="application/json" if filename == "manifest.json" else "application/geo+json",
                     headers=headers)
+
+
+def _interop_response(run_id: str, edition_id: str, filename: str, request: Request):
+    with _errors():
+        data = interop.files(_store(), run_id, edition_id)[filename]
+    etag = '"' + sha256(data).hexdigest() + '"'
+    headers = {"ETag": etag, "Cache-Control": "private, no-cache"}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(data, media_type="application/json", headers=headers)
+
+
+_INTEROP_STATUS = {
+    304: {"description": "Unchanged bytes; use the cached representation"},
+    404: {"description": "No approved edition at this address"},
+}
+
+
+@router.get("/editions/{edition_id}/interop/manifest.json", response_model=interop.Manifest,
+            responses=_INTEROP_STATUS)
+def read_interop_manifest(run_id: str, edition_id: str, request: Request):
+    """Discover FanSan's geographic, semantic and temporal views for one edition."""
+    return _interop_response(run_id, edition_id, "manifest.json", request)
+
+
+@router.get("/editions/{edition_id}/interop/semantic.json", response_model=interop.SemanticView,
+            responses=_INTEROP_STATUS)
+def read_interop_semantic(run_id: str, edition_id: str, request: Request):
+    """Read map-safe meanings and source locators, keyed by GeoJSON Feature.id."""
+    return _interop_response(run_id, edition_id, "semantic.json", request)
+
+
+@router.get("/editions/{edition_id}/interop/temporal.json", response_model=interop.TemporalView,
+            responses=_INTEROP_STATUS)
+def read_interop_temporal(run_id: str, edition_id: str, request: Request):
+    """Read observed year bounds and dating basis, keyed by GeoJSON Feature.id."""
+    return _interop_response(run_id, edition_id, "temporal.json", request)
