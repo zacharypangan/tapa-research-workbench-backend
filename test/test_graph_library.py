@@ -1,4 +1,5 @@
 """Corpus preparation and passage readiness without any inference or network."""
+import os
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +12,8 @@ from app.repository.knowledge_pipeline.registered_extraction import registered_d
 from app.repository.knowledge_pipeline.store import RunStore, write_json
 from app.repository.processing_jobs import ProcessingScheduler
 from test import test_document_graph_inventory as fixtures
+
+OWNER_TOKEN = "owner-token-for-tests-0123456789abcdef"
 
 
 class GraphLibraryTests(unittest.TestCase):
@@ -31,7 +34,10 @@ class GraphLibraryTests(unittest.TestCase):
         self.addCleanup(configured.stop)
         app = FastAPI()
         app.include_router(graph_networks.router, prefix="/api/v1")
-        self.client = TestClient(app)
+        owner = patch.dict(os.environ, {"MODEL_GATEWAY_TOKEN": OWNER_TOKEN})
+        owner.start()
+        self.addCleanup(owner.stop)
+        self.client = TestClient(app, headers={"X-Workbench-Admin-Token": OWNER_TOKEN})
         self.addCleanup(self.client.close)
 
     def create_run(self, status="queued", expected=(), validated=()):
@@ -92,6 +98,15 @@ class GraphLibraryTests(unittest.TestCase):
         result = self.client.get("/api/v1/graph-networks/library/preparation").json()
         self.assertEqual(result["counts"]["candidate_ready"], 0)
         self.assertEqual(result["counts"]["needs_attention"], 1)
+
+    def test_library_preparation_requires_the_owner_token(self):
+        for headers in ({"X-Workbench-Admin-Token": ""}, {"X-Workbench-Admin-Token": "wrong-token"}):
+            response = self.client.post("/api/v1/graph-networks/library/preparation", headers=headers)
+            self.assertEqual(response.status_code, 403, response.text)
+        with TestClient(self.client.app) as anonymous:
+            self.assertEqual(anonymous.post("/api/v1/graph-networks/library/preparation").status_code, 403)
+            self.assertEqual(anonymous.get("/api/v1/graph-networks/library/preparation").status_code, 200)
+        self.assertEqual(self.scheduler.pending(), [])
 
     def test_unconfigured_provider_does_not_submit_jobs(self):
         with patch.object(repository, "ai_chat_configured", return_value=False):

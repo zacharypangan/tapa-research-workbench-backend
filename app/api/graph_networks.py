@@ -1,7 +1,7 @@
 """Source-preserving graph combination and library database snapshots."""
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -53,7 +53,11 @@ def library_preparation():
 
 
 @router.post("/library/preparation", status_code=202)
-async def prepare_library():
+async def prepare_library(token: str | None = Header(default=None, alias="X-Workbench-Admin-Token", max_length=512)):
+    # Queues graph jobs for every document, so only the owner may start it.
+    from app.api.inquiries import is_owner
+    if not is_owner(token):
+        raise HTTPException(403, "Preparing the whole library requires the owner's admin token")
     from app.repository.graph_library import prepare_library_graphs
     try:
         return await run_in_threadpool(prepare_library_graphs)
