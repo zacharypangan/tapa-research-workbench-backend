@@ -1,0 +1,23 @@
+row_id,table5_language,table5_form,quackenbush_item,quackenbush_dialect,form_in_source_text,pdf_page,verdict,note
+T5-01,Ulithi,"ochol, gocol",472 turmeric plant,Ulithi (3); Mogmog (4) ditto,goco1 (= gocol),202,supports_partly,gocol present; 'ochol' not visible in this line (Lessa gives Mogmog hochol)
+T5-06,Sonsoror,galowa,472 turmeric plant,Sonsorol (1),ga1owA (= galowA),202,supports,
+T5-07,Satawal,jafan,472 turmeric plant,Satawal (7),jafan,202,supports,Also cited to Hidikata 1984 (not checked here)
+T5-08,Puluwat,jafan,472 turmeric plant,Pulawat (9),jafan,202,supports,
+T5-09,Namonuito,jafan,472 turmeric plant,Namonuito (12),ditto mark after Pullap jafan,202,supports_partly,Row shows a ditto mark; read the page image
+T5-10,Pulap,jafan,472 turmeric plant,Pullap (11),jafan,202,supports,
+T5-11,Chuuk,"jafan, äfän",472 turmeric plant,Moen (17),jafan,202,supports_partly,jafan present; äfän is from Lessa (Lessa prints 'iifan')
+T5-12,Nama,jafen,472 turmeric plant,Nama (14),jafén,202,supports,
+T5-14,Sonsoror,teik,473 turmeric powder,Sonsorol (1),not visible,203,not_visible,The western rows of item 473 are lost or merged in the OCR line
+T5-15,Woleai,taig,473 turmeric powder,Woleai (5),not visible,203,not_visible_here,Sohn and Tawerilmang 1976 p. 336 independently gives taig 'turmeric'
+T5-17,Puluwat,tajiko,473 turmeric powder,Pulawat (9),tajikO,65;203,supports,p. 65 also names Pulawat tajikO 'turmeric'
+T5-18,Namonuito,tejik,473 turmeric powder,Namonuito (12),tejik,203,form_present_row_unclear,
+T5-19,Pulap,tejik,473 turmeric powder,Pullap (11),tajik / tejik (11-12),203,form_present_row_unclear,The line reads '11 tajikO tajik 11-12 tejik'
+T5-20,Pulusuk,tajik,473 turmeric powder,Pulusuk (10),tajik,203,form_present_row_unclear,
+T5-21,Muriro,tejik,473 turmeric powder,Murilo (13),tejik,203,form_present_row_unclear,
+T5-22,Chuuk,teik,473 turmeric powder,Moen (17),tejuk?,203,differs_check,The line ends 'tajak tejik tejuk'; Bender et al. 2003 gives CHK teyuk/teyik; read the page image
+T5-23,Nama,tejik,473 turmeric powder,Nama (14),tejik,203,form_present_row_unclear,
+T5-25,Woleai,jango[shing],472 turmeric plant,Woleai (5); Ifaluk (6),jangoshig,202,supports_check_spelling,Quackenbush and Sohn (yangoshig) both end in -shig; Table 5 prints -shing
+T5-50,Tobi,gaaŋ,473 turmeric powder,Tobi (2),gaang,203,supports,
+T5-51,Ulithi Area,raaŋ,473 turmeric powder,western rows,raang,203,form_present_row_unclear,
+T5-52,Woleai Area,raaŋ,473 turmeric powder,western rows,raang,203,form_present_row_unclear,
+T5-53,Satawal,raaŋ,473 turmeric powder,Satawal (7),raang,203,form_present_row_unclear,
