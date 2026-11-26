@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Single-task outbound staging worker; standard library, no public listener.
+"""Outbound leased-task worker; standard library, no public listener.
 
 Accepts only bounded Ollama operations and already-installed approved models.
 Never downloads models, executes a received command or follows a received URL.
+Runs one to four task slots. SIGUSR1 drains (finish in-flight tasks, claim no
+more); SIGTERM/SIGINT stop at once. An idle limit releases the shared GPU when
+the backend has no work.
 """
 
 import argparse
@@ -28,6 +31,11 @@ APPROVED_HOSTS = (STAGING_HOST, TURMERIC_HOST)
 MAX_BYTES = 8_000_000
 OPERATIONS = {"chat", "generate", "embed", "embeddings"}
 APPROVED_MODELS = ("qwen3:8b", "qwen3-vl:8b-instruct", "qwen3-embedding:0.6b")
+MAX_SLOTS = 4
+# A loaded model may stay resident between tasks within one allocation; Slurm
+# still ends everything at the allocation limit.
+MAX_KEEP_ALIVE_SECONDS = 900
+EXIT_IDLE = 10
 
 
 def canonical(value):
@@ -73,7 +81,13 @@ def load_config(path, project):
     return config
 
 
-def validate_task(task, now=None):
+def keep_alive_allowed(value, maximum):
+    if value in (0, "0", "0s"):
+        return True
+    return type(value) is int and 0 < value <= maximum
+
+
+def validate_task(task, now=None, max_keep_alive=0):
     if not isinstance(task, dict):
         raise ValueError("Task must be an object")
     for field in ("id", "lease_token", "worker_id", "request_hash"):
@@ -94,8 +108,8 @@ def validate_task(task, now=None):
     }
     if set(body) - allowed[operation] or len(canonical(body)) > MAX_BYTES:
         raise ValueError("Request has unsupported fields or is too large")
-    if body.get("keep_alive", 0) not in (0, "0", "0s"):
-        raise ValueError("Persistent model retention is not allowed")
+    if not keep_alive_allowed(body.get("keep_alive", 0), max_keep_alive):
+        raise ValueError("Model retention exceeds the worker's admission limit")
     options = body.get("options", {})
     if not isinstance(options, dict):
         raise ValueError("Model options must be an object")
@@ -125,7 +139,7 @@ def validate_task(task, now=None):
 
 
 class Worker:
-    def __init__(self, config, ollama_base, stop=None):
+    def __init__(self, config, ollama_base, stop=None, slots=1, max_keep_alive=0, idle_exit_seconds=0):
         origin = urlsplit(ollama_base)
         if (origin.scheme != "http" or origin.hostname not in ("127.0.0.1", "::1")
                 or origin.username or origin.password or origin.query or origin.fragment
@@ -135,10 +149,23 @@ class Worker:
         self.local_base = ollama_base.rstrip("/")
         if not self.local_base.endswith("/api"):
             self.local_base += "/api"
+        if type(slots) is not int or not 1 <= slots <= MAX_SLOTS:
+            raise ValueError("Worker slots must be 1 to 4")
+        if type(max_keep_alive) is not int or not 0 <= max_keep_alive <= MAX_KEEP_ALIVE_SECONDS:
+            raise ValueError("Model retention limit must be 0 to 900 seconds")
+        if not isinstance(idle_exit_seconds, (int, float)) or idle_exit_seconds < 0:
+            raise ValueError("Idle limit must be zero (off) or positive")
         self.stop = stop or threading.Event()
+        self.drain = threading.Event()
+        self.slots, self.max_keep_alive, self.idle_exit_seconds = slots, max_keep_alive, idle_exit_seconds
         self.opener = build_opener(ProxyHandler({}), NoRedirect())
         self.heartbeat_seconds = 5
         self.capabilities = None
+        self.last_task_at = time.monotonic()
+        self.idle_exit = False
+        self.auth_rejected = False
+        self.in_flight = 0
+        self._activity = threading.Lock()
 
     def http(self, url, payload=None, token=None, timeout=10, cancelled=None):
         headers = {"Content-Type": "application/json"}
@@ -183,7 +210,7 @@ class Worker:
         credentials = {"task_id": task.get("id"), "worker_id": self.config["worker_id"],
                        "lease_token": task.get("lease_token")}
         try:
-            operation, body = validate_task(task)
+            operation, body = validate_task(task, max_keep_alive=self.max_keep_alive)
             if task["worker_id"] != self.config["worker_id"]:
                 raise ValueError("Task belongs to another worker")
         except (TypeError, ValueError):
@@ -246,23 +273,55 @@ class Worker:
             self.broker("failure", {**credentials, "category": category, "retryable": retryable})
         return category
 
+    def _idle_check(self):
+        if not self.idle_exit_seconds:
+            return
+        with self._activity:
+            if (not self.in_flight and not self.drain.is_set()
+                    and time.monotonic() - self.last_task_at >= self.idle_exit_seconds):
+                self.idle_exit = True
+                self.drain.set()
+
     def run(self):
+        """Run every slot until drained or stopped; returns why it ended."""
         self.inventory()
+        threads = [threading.Thread(target=self._slot, name=f"model-slot-{index}", daemon=True)
+                   for index in range(self.slots)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            while thread.is_alive():
+                thread.join(timeout=1)
+        return "idle" if self.idle_exit else "drained" if self.drain.is_set() and not self.stop.is_set() else "stopped"
+
+    def _slot(self):
         failures = 0
-        while not self.stop.is_set():
+        while not self.stop.is_set() and not self.drain.is_set():
             try:
                 reply = self.broker("claim", {"worker_id": self.config["worker_id"],
                                                "capabilities": self.capabilities})
                 task = reply.get("task")
                 if task is not None:
-                    state = self.process_task(task)
+                    with self._activity:
+                        self.in_flight += 1
+                    try:
+                        state = self.process_task(task)
+                    finally:
+                        with self._activity:
+                            self.in_flight -= 1
+                            self.last_task_at = time.monotonic()
                     # Only identity/state; no document body, result or credentials.
                     print(json.dumps({"event": "task_finished", "task_id": task.get("id"), "state": state}), flush=True)
                 failures = 0
-                self.stop.wait(min(5, max(1, float(reply.get("poll_after_seconds", 2)))))
+                if task is None:
+                    self._idle_check()
+                    self.stop.wait(min(5, max(1, float(reply.get("poll_after_seconds", 2)))))
             except HTTPError as exc:
                 if exc.code in {401, 403}:
-                    raise RuntimeError("Worker authentication was rejected") from None
+                    print(json.dumps({"event": "worker_stopped", "reason": "authentication_rejected"}), flush=True)
+                    self.auth_rejected = True
+                    self.stop.set()
+                    return
                 failures += 1
                 self.stop.wait(min(30, 2 ** min(failures, 5)))
             except (OSError, ValueError, TypeError):
@@ -275,15 +334,23 @@ def main():
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--ollama-base", required=True)
+    parser.add_argument("--slots", type=int, default=1)
+    parser.add_argument("--max-keep-alive-seconds", type=int, default=0)
+    parser.add_argument("--idle-exit-minutes", type=float, default=0)
     args = parser.parse_args()
     os.umask(0o077)
     try:
         config = load_config(args.config, args.project)
-        worker = Worker(config, args.ollama_base)
+        worker = Worker(config, args.ollama_base, slots=args.slots, max_keep_alive=args.max_keep_alive_seconds,
+                        idle_exit_seconds=args.idle_exit_minutes * 60)
         signal.signal(signal.SIGTERM, lambda signum, frame: worker.stop.set())
         signal.signal(signal.SIGINT, lambda signum, frame: worker.stop.set())
-        worker.run()
-        return 0
+        signal.signal(signal.SIGUSR1, lambda signum, frame: worker.drain.set())
+        reason = worker.run()
+        print(json.dumps({"event": "worker_finished", "reason": reason}), flush=True)
+        if worker.auth_rejected:
+            return 1
+        return EXIT_IDLE if reason == "idle" else 0
     except Exception as exc:
         print(json.dumps({"event": "worker_stopped", "reason": type(exc).__name__}), flush=True)
         return 1

@@ -144,5 +144,115 @@ class WorkerTests(unittest.TestCase):
         self.assertTrue(result["audit"]["response_model_inferred"])
 
 
+class WorkerSlotTests(unittest.TestCase):
+    """Parallel slots, bounded retention, drain and idle exit (TUR-G2)."""
+
+    def worker(self, **options):
+        config = {"backend_base_url": "https://" + MODULE.TURMERIC_HOST + "/api/v1",
+                  "worker_id": "fixture-worker", "token": "fixture-" + "x" * 32}
+        worker = MODULE.Worker(config, "http://127.0.0.1:11437", **options)
+        worker.inventory = lambda: None
+        worker.capabilities = {"models": list(MODULE.APPROVED_MODELS),
+                               "digests": {name: "a" * 64 for name in MODULE.APPROVED_MODELS}}
+        worker.heartbeat_seconds = 0.005
+        return worker
+
+    def test_retention_is_admitted_only_up_to_the_worker_limit(self):
+        current = task()
+        current["body"]["keep_alive"] = 600
+        current["request_hash"] = MODULE.request_hash("chat", current["body"])
+        with self.assertRaises(ValueError):
+            MODULE.validate_task(current)
+        self.assertEqual(MODULE.validate_task(current, max_keep_alive=600)[0], "chat")
+        with self.assertRaises(ValueError):
+            MODULE.validate_task(current, max_keep_alive=300)
+        current["body"]["keep_alive"] = "10m"
+        current["request_hash"] = MODULE.request_hash("chat", current["body"])
+        with self.assertRaises(ValueError):
+            MODULE.validate_task(current, max_keep_alive=900)
+
+    def test_rejects_out_of_range_slots_and_retention(self):
+        for options in ({"slots": 0}, {"slots": 5}, {"max_keep_alive": 901}, {"idle_exit_seconds": -1}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.worker(**options)
+
+    def test_slots_run_tasks_in_parallel_and_drain_finishes_in_flight_work(self):
+        import threading
+        worker = self.worker(slots=2)
+        lock, issued, active, peak, results = threading.Lock(), [0], [0], [0], []
+
+        def broker(operation, payload):
+            if operation == "claim":
+                with lock:
+                    if issued[0] >= 2:
+                        return {"task": None, "poll_after_seconds": 1}
+                    issued[0] += 1
+                    current = task()
+                    current["id"] = "task-" + str(issued[0])
+                    return {"task": current}
+            if operation == "result":
+                results.append(payload["task_id"])
+            return {"lease_until": time.time() + 20}
+
+        def local(url, payload=None, **kwargs):
+            with lock:
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+            time.sleep(0.15)
+            with lock:
+                active[0] -= 1
+            if not worker.drain.is_set():
+                worker.drain.set()  # Slurm's warning arrives while both tasks run.
+            return {"model": payload["model"], "done": True, "message": {"content": "OK"}}
+
+        worker.broker, worker.http = broker, local
+        self.assertEqual(worker.run(), "drained")
+        self.assertEqual(peak[0], 2)
+        self.assertEqual(sorted(results), ["task-1", "task-2"])
+
+    def test_idle_worker_releases_the_allocation(self):
+        worker = self.worker(idle_exit_seconds=0.05)
+        worker.broker = lambda operation, payload: {"task": None, "poll_after_seconds": 1}
+        worker.stop.wait = lambda seconds: time.sleep(0.06)
+        self.assertEqual(worker.run(), "idle")
+
+    def test_rejected_credentials_stop_every_slot(self):
+        worker = self.worker(slots=3)
+
+        def broker(operation, payload):
+            raise MODULE.HTTPError("fixture", 401, "Unauthorized", {}, None)
+
+        worker.broker = broker
+        self.assertEqual(worker.run(), "stopped")
+        self.assertTrue(worker.auth_rejected)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class LauncherOptionTests(unittest.TestCase):
+    def setUp(self):
+        import sys
+        spec = importlib.util.spec_from_file_location("minpaku_run_pilot", Path(__file__).parents[1] / "scripts/minpaku_pilot/run_pilot.py")
+        self.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.module)
+        self.sys = sys
+
+    def rejects(self, *arguments):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+        with patch.object(self.sys, "argv", ["run_pilot.py", "--project", "/nonexistent", *arguments]), \
+                patch.dict(os.environ, {"SLURM_JOB_ID": "1", "CUDA_VISIBLE_DEVICES": "0"}), \
+                redirect_stderr(StringIO()) as errors, self.assertRaises(SystemExit):
+            self.module.main()
+        return errors.getvalue()
+
+    def test_chaining_needs_an_idle_limit_and_tuning_is_worker_only(self):
+        worker = ("--mode", "worker", "--worker-config", "/nonexistent/config.json")
+        self.assertIn("idle-exit", self.rejects(*worker, "--chain", "3"))
+        self.assertIn("worker mode only", self.rejects("--mode", "serve", "--slots", "2"))
+        self.assertIn("1 to 4 slots", self.rejects(*worker, "--slots", "8"))
+        self.assertIn("900 seconds", self.rejects(*worker, "--max-keep-alive-seconds", "3600"))
+        self.assertIn("12 successor", self.rejects(*worker, "--chain", "50", "--idle-exit-minutes", "10"))

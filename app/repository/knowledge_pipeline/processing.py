@@ -648,6 +648,16 @@ class ExtractionProviderError(RuntimeError):
         super().__init__(message)
         self.attempts = attempts
         self.output_format_only = output_format_only
+        # No attempt reached a model: the private GPU worker is offline (gateway
+        # 503), busy past its deadline (504/429) or unreachable. Saved passages
+        # stay valid, so durable jobs wait for the worker instead of failing.
+        self.provider_unavailable = bool(attempts) and all(
+            "raw_content" not in attempt and attempt.get("http_status") in UNAVAILABLE_STATUSES
+            for attempt in attempts)
+
+
+# None means the request never got an HTTP response (connection or timeout).
+UNAVAILABLE_STATUSES = frozenset({None, 408, 429, 503, 504})
 
 
 def _remap_evidence_units(response: Any, mapping: dict[str, str]) -> Any:

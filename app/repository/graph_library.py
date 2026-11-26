@@ -33,7 +33,8 @@ def library_preparation():
             run = {"run_id": path.name, "status": state["status"],
                    "created_at": inputs["created_at"], "batch_count": len(expected),
                    "validated_batch_count": len(expected & validated),
-                   "pending_batch_count": len(expected - validated)}
+                   "pending_batch_count": len(expected - validated),
+                   "waiting_for_worker": state.get("waiting_for") == "model_worker" and state["status"] in RUNNING}
             for document in inputs["documents"]:
                 match = LOCATOR.fullmatch(document.get("original_locator", ""))
                 if match:
@@ -57,7 +58,7 @@ def library_preparation():
             continue
 
     materials = _registered_documents()
-    counts = {key: 0 for key in ("files", "needs_text", "not_prepared", "processing", "needs_attention", "candidate_ready", "reviewed")}
+    counts = {key: 0 for key in ("files", "needs_text", "not_prepared", "processing", "needs_attention", "candidate_ready", "reviewed", "waiting_for_worker")}
     for material in materials:
         job = preparations.get(material["material_id"])
         material["preparation_job_id"] = job["job_id"] if job else None
@@ -77,11 +78,25 @@ def library_preparation():
             file.update(graph_status=status, run=run)
             counts["files"] += 1
             counts[status] += 1
+            counts["waiting_for_worker"] += bool(status == "processing" and run and run["waiting_for_worker"])
         material["graph_status"] = ("source_snapshot_needed" if material.get("source_url") else "document_needed") if not material["files"] else None
     return {"materials": materials, "material_count": len(materials), "counts": counts,
             "unavailable_run_count": unavailable_runs,
             "automatic_extraction_available": repository.ai_chat_configured(),
+            "model_worker": model_worker_state(),
             "interpretation": "Saved job and passage states, not an assertion of scientific accuracy. Preparing a source is separate from completing and reviewing its graph. Source changes are checked when preparing new snapshots."}
+
+
+def model_worker_state():
+    """Whether the private GPU worker is connected; None when another provider is used."""
+    from .knowledge_pipeline import jobs
+
+    connected = jobs.model_worker_ready()
+    # Read the running scheduler only; a GET never creates one (or its storage).
+    scheduler = jobs._scheduler
+    return {"connected": connected, "queue_waiting": bool(scheduler and scheduler.waiting_for_worker()),
+            "interpretation": None if connected is None else
+            "Graph work runs on the GPU server only while its worker is connected; queued passages wait and resume when it reconnects."}
 
 
 def prepare_library_graphs():

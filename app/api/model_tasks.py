@@ -34,6 +34,19 @@ MAX_TEXT_CHARACTERS = 256 * 1024
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 POLICY_VERSION = "minpaku-bounded-v1"
 POLL_SECONDS = 0.25
+
+
+def gateway_keep_alive() -> int:
+    """Seconds a worker may keep a model loaded between tasks (0 = unload).
+
+    Set MODEL_GATEWAY_KEEP_ALIVE_SECONDS only after the GPU worker accepts
+    retention (--max-keep-alive-seconds); older workers reject it.
+    """
+    try:
+        value = int(os.environ.get("MODEL_GATEWAY_KEEP_ALIVE_SECONDS", "0"))
+    except ValueError:
+        return 0
+    return value if 0 < value <= 900 else 0
 FAILURE_CATEGORIES = {
     "provider_unreachable", "provider_http_error", "provider_timeout", "invalid_response",
     "request_rejected", "result_rejected", "worker_error", "deadline_exceeded",
@@ -264,7 +277,8 @@ def prepare_gateway_request(operation, original):
             _error(422, "Model output schema exceeds its budget.")
         _schema(output_format)
     body = copy.deepcopy(original)
-    body["keep_alive"] = 0
+    keep_alive = gateway_keep_alive()
+    body["keep_alive"] = keep_alive
     if operation in {"chat", "generate"}:
         body["stream"] = False
     else:
@@ -281,7 +295,7 @@ def prepare_gateway_request(operation, original):
     timeout = 55 if model == EMBEDDING_MODEL else 50 if model == VISION_MODEL else 80
     audit = {"policy_version": POLICY_VERSION, "requested_request_sha256": _digest(operation, original),
              "effective_request_sha256": _digest(operation, body), "effective_policy": {
-                 "num_ctx": 16384, "keep_alive": 0, "stream": False,
+                 "num_ctx": 16384, "keep_alive": keep_alive, "stream": False,
                  **({"think": False, "num_predict": options["num_predict"]} if operation in {"chat", "generate"} else {"truncate": False}),
                  **({"max_entities": 6, "max_assertions": 6, "max_evidence_spans": 2} if graph else {}),
              }}

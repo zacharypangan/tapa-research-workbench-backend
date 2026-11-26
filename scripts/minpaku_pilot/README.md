@@ -179,6 +179,44 @@ available; the broker expires leases and preserves retryable tasks. Verify the
 browser → staging API → worker → GPU → validated result path on actual documents
 before enabling any automatic backfill or production routing.
 
+## Library graph backfill across allocations (TUR-G2)
+
+The backend's graph queue now waits for the worker. When no worker is connected
+the gateway answers 503; the graph run stays `queued` (`waiting_for:
+model_worker`) with its saved passages, and the whole queue pauses (30 s,
+doubling, at most 5 min). It resumes as soon as `/model-workers/status` shows
+a fresh worker. Earlier runs that failed this way resume when the owner
+presses **Prepare library graphs** again; owner-cancelled runs stay off.
+
+Worker options (worker mode only; everything after the config path is passed
+to `run_pilot.py`, which validates it):
+
+| Option | Default | Effect |
+|---|---|---|
+| `--slots N` | 1 | Parallel task slots (1–4); also sets `OLLAMA_NUM_PARALLEL`. Benchmark 1, 2, then 4. The backend runs `DOCUMENT_GRAPH_CONCURRENCY` graph runs at once (default 2, max 4), so more slots than that stay idle. |
+| `--max-keep-alive-seconds S` | 0 | Highest model retention the worker admits (≤ 900). The gateway only asks for retention when Railway has `MODEL_GATEWAY_KEEP_ALIVE_SECONDS` set. **Update the worker first**: an older worker rejects any retention. |
+| `--idle-exit-minutes M` | 0 (off) | Release the shared GPU when no task arrives for M minutes. |
+| `--chain N` | 0 | At Slurm's five-minute warning, queue one successor allocation (`afterany`), up to N links. Requires `--idle-exit-minutes`, so an empty queue ends the chain. |
+
+`pilot.sbatch` asks Slurm for `SIGUSR1` five minutes before the two-hour
+limit. The launcher forwards it; the worker claims nothing new and finishes
+in-flight tasks (each ≤ 120 s). Nothing is lost if the allocation ends
+anyway: leases expire and the backend's runs wait.
+
+A backfill wave (after `squeue` shows the GPU is free):
+
+```sh
+sbatch --output=/home/zachary/workbench-inference/logs/slurm-%j.out \
+  /home/zachary/workbench-inference/scripts/minpaku_pilot/pilot.sbatch \
+  /home/zachary/workbench-inference/scripts/minpaku_pilot \
+  /home/zachary/workbench-inference worker \
+  /home/zachary/workbench-inference/worker-turmeric.json \
+  --slots 2 --max-keep-alive-seconds 600 --idle-exit-minutes 20 --chain 3
+```
+
+`scancel` on the current job ends the chain only if the successor has not been
+queued yet; check `squeue -u zachary` and cancel both.
+
 ## One real-document evaluation from the local Workbench checkout
 
 `evaluate_document.py` accepts a private JSON bundle with `units` containing one

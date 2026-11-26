@@ -13,7 +13,9 @@ import asyncio
 from contextlib import contextmanager
 import fcntl
 import logging
+import os
 from pathlib import Path
+import time
 import uuid
 
 from .service import ResearchPipeline
@@ -59,12 +61,43 @@ def execution_lock(path: Path):
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
+def model_worker_ready() -> bool | None:
+    """True/False when the provider is this app's private GPU gateway, else None."""
+    from app.api import repository
+    if "/model-gateway" not in repository.effective_ollama_base_url():
+        return None
+    from app.api.model_tasks import get_model_task_store
+    try:
+        return get_model_task_store().available_worker(repository.OLLAMA_RETRIEVAL_MODEL, max_age_seconds=35)
+    except (OSError, ValueError):
+        return None
+
+
+def consumer_count() -> int:
+    # Match the GPU worker's parallel slots; the hosted API stays bounded.
+    try:
+        return min(4, max(1, int(os.environ.get("DOCUMENT_GRAPH_CONCURRENCY", "2"))))
+    except ValueError:
+        return 2
+
+
 class GraphScheduler:
-    def __init__(self, store: RunStore, pipeline_factory=configured_pipeline, poll_seconds: float = 1.0):
+    # Back off while no model worker answers: 30 s, doubling, at most 5 min.
+    WAIT_BASE_SECONDS, WAIT_MAX_SECONDS = 30.0, 300.0
+
+    def __init__(self, store: RunStore, pipeline_factory=configured_pipeline, poll_seconds: float = 1.0,
+                 consumers: int | None = None, provider_ready=model_worker_ready):
         self.store, self.pipeline_factory = store, pipeline_factory
         self.poll_seconds = poll_seconds
+        self.consumers = consumers or consumer_count()
+        self.provider_ready = provider_ready
         self._task: asyncio.Task | None = None
         self._wakeup = asyncio.Event()
+        self._paused_until = 0.0
+        self._unavailable_streak = 0
+
+    def waiting_for_worker(self) -> bool:
+        return time.monotonic() < self._paused_until
 
     def enqueue(self, run_id: str) -> dict:
         path = self.store.path(run_id)
@@ -138,6 +171,19 @@ class GraphScheduler:
                                  detail="Processing paused during a restart; saved checkpoints will resume automatically")
                 raise
             except Exception as exc:
+                if getattr(exc, "provider_unavailable", False):
+                    # The run stays queued with its checkpoints; every other run
+                    # would hit the same missing worker, so the queue pauses.
+                    wait = min(self.WAIT_MAX_SECONDS, self.WAIT_BASE_SECONDS * 2 ** self._unavailable_streak)
+                    self._unavailable_streak += 1
+                    self._paused_until = time.monotonic() + wait
+                    job.update(status="queued", waiting_for="model_worker", waiting_since=job.get("waiting_since") or now(),
+                               attempts=max(0, job["attempts"] - 1))
+                    write_json(path / ".job.json", job)
+                    LOGGER.info("Document graph queue waiting for the model worker: run=%s wait=%ss", run_id, int(wait))
+                    return True
+                job.pop("waiting_for", None)
+                job.pop("waiting_since", None)
                 try:
                     with self.store.lock(path):
                         previous = self.store.describe(run_id)
@@ -152,13 +198,25 @@ class GraphScheduler:
                     return False
                 LOGGER.warning("Document graph job failed: run=%s error_type=%s", run_id, type(exc).__name__)
             else:
+                self._unavailable_streak = 0
+                job.pop("waiting_for", None)
+                job.pop("waiting_since", None)
                 job.update(status="completed", finished_at=now())
                 write_json(path / ".job.json", job)
             return True
 
+    async def _wait_for_provider(self):
+        """Sleep through a pause, ending it early once a worker reconnects."""
+        while self.waiting_for_worker():
+            ready = await asyncio.to_thread(self.provider_ready) if self.provider_ready else None
+            if ready:
+                self._paused_until = 0.0
+                return
+            await asyncio.sleep(min(5 * self.poll_seconds, max(0.0, self._paused_until - time.monotonic())))
+
     async def _work(self):
         workers = [asyncio.create_task(self._consume(), name=f"document-graph-consumer-{index}")
-                   for index in range(2)]
+                   for index in range(self.consumers)]
         try:
             await asyncio.gather(*workers)
         finally:
@@ -169,7 +227,10 @@ class GraphScheduler:
     async def _consume(self):
         while True:
             self._wakeup.clear()
+            await self._wait_for_provider()
             for run_id in await asyncio.to_thread(self.pending):
+                if self.waiting_for_worker():
+                    break
                 try:
                     await self.process(run_id)
                 except ValueError:

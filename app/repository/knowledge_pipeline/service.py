@@ -411,6 +411,11 @@ class ResearchPipeline:
                 raise
             except Exception as exc:
                 prior = read_json(path / "state.json")
+                if getattr(exc, "provider_unavailable", False):
+                    # Not a failure of this source: no model worker answered.
+                    self.store.state(path, "queued", prior.get("stage", "unknown"), waiting_for="model_worker",
+                                     detail="Waiting for the GPU model worker; saved passages resume when it reconnects")
+                    raise
                 self.store.state(path, "failed", prior.get("stage", "unknown"),
                                  error_type=type(exc).__name__, detail="Stage failed; preserved checkpoints can be resumed")
                 raise

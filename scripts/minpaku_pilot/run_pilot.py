@@ -6,9 +6,11 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import socket
 import subprocess
+import sys
 import time
 from urllib.request import Request, urlopen
 
@@ -54,9 +56,25 @@ def main():
     parser.add_argument("--mode", choices=("provision", "check", "serve", "worker"), default="check")
     parser.add_argument("--worker-config", type=Path)
     parser.add_argument("--port", type=int, default=11437)
+    # Worker tuning (worker mode only). Benchmark slots 1, 2, then 4.
+    parser.add_argument("--slots", type=int, default=1)
+    parser.add_argument("--max-keep-alive-seconds", type=int, default=0)
+    parser.add_argument("--idle-exit-minutes", type=float, default=0)
+    parser.add_argument("--chain", type=int, default=0,
+                        help="Queue up to N successor allocations while the backend still has work")
     args = parser.parse_args()
     if (args.mode == "worker") != (args.worker_config is not None):
         parser.error("Worker mode requires --worker-config; other modes do not accept credentials")
+    tuned = (args.slots, args.max_keep_alive_seconds, args.idle_exit_minutes, args.chain) != (1, 0, 0, 0)
+    if tuned and args.mode != "worker":
+        parser.error("Slots, retention, idle exit and chaining apply to worker mode only")
+    if not 1 <= args.slots <= 4 or not 0 <= args.max_keep_alive_seconds <= 900:
+        parser.error("Use 1 to 4 slots and at most 900 seconds of model retention")
+    if not 0 <= args.chain <= 12 or args.idle_exit_minutes < 0:
+        parser.error("Chain at most 12 successor allocations; idle exit cannot be negative")
+    if args.chain and not args.idle_exit_minutes:
+        # Without an idle limit an empty queue would hold the shared GPU for every link.
+        parser.error("Chaining requires --idle-exit-minutes so an empty queue ends the chain")
     if not os.environ.get("SLURM_JOB_ID") or not os.environ.get("CUDA_VISIBLE_DEVICES"):
         parser.error("Start through the approved gpu:1 Slurm job; GPU allocation is required")
     if not 1024 <= args.port <= 65535:
@@ -95,8 +113,8 @@ def main():
         "CUDA_VISIBLE_DEVICES": os.environ["CUDA_VISIBLE_DEVICES"],
         "LD_LIBRARY_PATH": str(runtime / "lib" / "ollama") + ":/usr/lib/wsl/lib",
         "OLLAMA_HOST": base, "OLLAMA_MODELS": str(models),
-        "OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
-        "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_MAX_QUEUE": "2",
+        "OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": str(args.slots),
+        "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_MAX_QUEUE": str(max(2, 2 * args.slots)),
         "OLLAMA_CONTEXT_LENGTH": "4096", "OLLAMA_KEEP_ALIVE": "0",
     }
     budget = pin["budget_bytes"]
@@ -126,8 +144,30 @@ def main():
     def interrupted(signum, frame):
         raise InterruptedError("Slurm job interrupted")
 
+    # pilot.sbatch asks Slurm for SIGUSR1 five minutes before the time limit.
+    draining = []
+
+    def drain(signum, frame):
+        draining.append(time.monotonic())
+
+    def submit_successor():
+        sbatch = shutil.which("sbatch")
+        if not sbatch:
+            print("Chain stopped: sbatch is not on PATH inside the allocation", flush=True)
+            return
+        here = Path(__file__).resolve().parent
+        command = [sbatch, "--dependency=afterany:" + job_id, "--output=" + str(logs / "slurm-%j.out"),
+                   str(here / "pilot.sbatch"), str(here), str(project), "worker", str(args.worker_config),
+                   "--slots", str(args.slots), "--max-keep-alive-seconds", str(args.max_keep_alive_seconds),
+                   "--idle-exit-minutes", str(args.idle_exit_minutes), "--chain", str(args.chain - 1)]
+        submitted = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        print(json.dumps({"event": "successor_submitted" if submitted.returncode == 0 else "successor_failed",
+                          "after_job": job_id, "chain_remaining": args.chain - 1,
+                          "sbatch": submitted.stdout.strip()[:120]}), flush=True)
+
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGINT, interrupted)
+    signal.signal(signal.SIGUSR1, drain)
     log_path = logs / ("ollama-" + job_id + ".log")
     try:
         guard()
@@ -182,18 +222,29 @@ def main():
                               "stream": False, "keep_alive": 0})
             (logs / ("inventory-" + job_id + ".json")).write_text(json.dumps(manifest, indent=2) + "\n")
             if args.mode == "worker":
-                import sys
                 child = subprocess.Popen([sys.executable, str(Path(__file__).with_name("worker.py")),
                     "--project", str(project), "--config", str(args.worker_config),
-                    "--ollama-base", base], env=environment, start_new_session=True)
-                print("Allocated outbound staging worker started in Slurm job " + job_id, flush=True)
+                    "--ollama-base", base, "--slots", str(args.slots),
+                    "--max-keep-alive-seconds", str(args.max_keep_alive_seconds),
+                    "--idle-exit-minutes", str(args.idle_exit_minutes)],
+                    env=environment, start_new_session=True)
+                print("Allocated outbound worker started in Slurm job " + job_id
+                      + " with " + str(args.slots) + " slot(s)", flush=True)
+                forwarded = False
                 while child.poll() is None:
                     guard()
+                    if draining and not forwarded:
+                        forwarded = True
+                        # Finish in-flight tasks (each at most 120 s), claim no more.
+                        os.kill(child.pid, signal.SIGUSR1)
+                        if args.chain:
+                            submit_successor()
                     time.sleep(0.5)
-                if child.returncode:
+                if child.returncode == 10:
+                    print("Worker found no work within its idle limit; allocation released, chain ended", flush=True)
+                elif child.returncode:
                     raise RuntimeError("Outbound worker exited; inspect its safe status output")
             elif args.mode != "serve":
-                import sys
                 child = subprocess.Popen([sys.executable, str(checker), "--base-url", base,
                     "--chat-model", pin["models"][0], "--vision-model", pin["models"][1],
                     "--embedding-model", pin["models"][2], "--output",

@@ -229,6 +229,13 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(effective["options"]["num_predict"], 4096)
         self.assertFalse(effective["think"])
         self.assertEqual(effective["keep_alive"], 0)
+        with patch.dict(os.environ, {"MODEL_GATEWAY_KEEP_ALIVE_SECONDS": "600"}):
+            retained, _, retained_audit = api.prepare_gateway_request("chat", original)
+        self.assertEqual(retained["keep_alive"], 600)
+        self.assertEqual(retained_audit["effective_policy"]["keep_alive"], 600)
+        for unsafe in ("901", "-5", "ten"):
+            with patch.dict(os.environ, {"MODEL_GATEWAY_KEEP_ALIVE_SECONDS": unsafe}):
+                self.assertEqual(api.prepare_gateway_request("chat", original)[0]["keep_alive"], 0)
         for key in ("entities", "assertions"):
             definition = effective["format"]["properties"][key]
             self.assertEqual(definition["maxItems"], 6)

@@ -46,6 +46,19 @@ class DocumentGraphPreparationTests(unittest.TestCase):
         self.assertEqual((path / ".job.json").read_bytes(), job_before)
         self.assertEqual(self.graphs.store.list_runs()["total"], 1)
 
+    def test_failed_run_resumes_but_owner_cancelled_run_does_not(self):
+        run_id = self.prepare()["run_id"]
+        store, path = self.graphs.store, self.graphs.store.path(run_id)
+        (path / ".job.json").write_text('{"status": "failed"}')
+        store.state(path, "failed", "primary", error_type="ExtractionProviderError")
+        resumed = self.prepare()
+        self.assertEqual(resumed["run_id"], run_id)
+        self.assertEqual(read_json(path / ".job.json")["status"], "queued")
+        (path / ".job.json").write_text('{"status": "cancelled"}')
+        store.state(path, "failed", "primary", cancelled=True)
+        self.prepare()
+        self.assertEqual(read_json(path / ".job.json")["status"], "cancelled")
+
     def test_new_extraction_metadata_creates_a_new_run_for_unchanged_original_bytes(self):
         original = self.root / "files" / self.fixture.file
         original_bytes = original.read_bytes()

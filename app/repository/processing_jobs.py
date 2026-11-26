@@ -453,7 +453,9 @@ class ProcessingScheduler:
                                                            snapshot_identity, config, title, pipeline_identity()])
                 run = await asyncio.to_thread(scheduler.store.create, documents, config, "workbench-researcher",
                                               graph_key, title)
-                if run["status"] == "created":
+                # A failed run (for example, the GPU worker's allocation ended)
+                # resumes from its saved passages; owner-cancelled runs stay off.
+                if run["status"] == "created" or (run["status"] == "failed" and not run.get("cancelled")):
                     await asyncio.to_thread(scheduler.enqueue, run["run_id"])
                     scheduler.wake()
                     run = scheduler.store.describe(run["run_id"])
