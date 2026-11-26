@@ -1,5 +1,32 @@
 # Saved networks and the document database
 
+## Library preparation and bounded views (26 November 2026)
+
+- `GET /graph-networks/library/preparation` accounts for every material and
+  attachment. Preparation, graph passage processing, attention stops and review
+  have separate states. Reference-only and URL-only records remain visible with
+  a document/snapshot requirement.
+- `POST /graph-networks/library/preparation` queues or reuses durable server jobs.
+  Readable text is reused; missing extraction/OCR runs first. Each eligible file
+  gets an independent immutable graph run, including materials with more than
+  twenty attachments. Graph-only job identities include registered text hashes.
+  This uses the configured provider without changing model routing, worker
+  credentials or Slurm allocations. It does not publish or approve candidates.
+- New `graph-network/3` library snapshots select current saved accounts per file,
+  preserving independently processed attachments. Old snapshots remain readable.
+- `GET /graph-networks?scope=library&limit=1` finds the latest library snapshot.
+- `GET /graph-networks/{id}/view?limit=500&hops=2` returns a bounded overview;
+  add `entity_id` for a selected neighborhood. Limits are 1–1,000 entities, one
+  or two hops and 2,000 statements. Original evidence, polarity and source
+  accounts are preserved; rejected accounts are omitted. The `view` response
+  records scope/truncation. Search and full export retain access to other records.
+  The backend still reads the complete stored snapshot; persistent indexed
+  composition is a later scaling step.
+
+Focused checks: `python -m unittest test.test_graph_library test.test_graph_views
+test.test_graph_networks test.test_document_graph_preparation test.test_processing_jobs`.
+No dependencies, database schema, authentication or deployment settings changed.
+
 The service combines existing saved candidates without making extraction/provider requests. It stores a derived JSON snapshot under the existing persistent storage root (`graph_networks/`). Existing runs, their input hashes, approvals and published releases stay intact. A combined network is a draft requiring review.
 
 ## Replicable calls
