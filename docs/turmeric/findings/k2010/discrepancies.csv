@@ -1,0 +1,12 @@
+disc_id,finding_id,item,in_k2010,in_slides,where,note,status
+DX-01,AL6,Citation for Merina saonjo kira,Beaujard 1998:62,Beaujard 2004:62,K2010 Table 4 vs slide 15,The year differs; the reference list has Beaujard 1998 (dictionary) and 2003,draft_awaiting_review
+DX-02,AL6,Citation for Merina saonjo 'Colocasia',Richardson 1885,Richardson 1887,K2010 Table 4 note 1 vs slide 15,The reference list has Richardson 1885,draft_awaiting_review
+DX-03,AL6,Betsimisaraka word for Colocasia (BB&AB 1997),sauna,saoña,K2010 Table 4 note 1 vs slide 15,Spelling differs; check against Boiteau et al. 1997,draft_awaiting_review
+DX-04,AL2,Source for PPn *kape,Biggs & Clark 1996,Biggs 1990,K2010 Table 3 vs slide 12,The citation differs,draft_awaiting_review
+DX-05,AL1,Glottal stop glyph in Table 1,ʔ,Ɂ,K2010 manuscript (tracked changes),"The manuscript's tracked changes replace Ɂ (U+0241) with ʔ (U+0294); the transcription uses ʔ",draft_awaiting_review
+DX-06,CY2; CY3,Proto-Admiralty form,*pulak (text p. 10; Figs. 8-9; slide 21),*pulaka (slides 20 and 22),K2010 vs slides 20 and 22,The direction argument (CY3) rests on the missing final vowel; with *pulaka it would not apply,draft_awaiting_review
+DX-07,CY2,Footnote 10,"fn. 10 attaches 'More specifically, the Proto-Lovongai-Nalik network' to Proto-Polynesian",(not on the slides),K2010 p. 10,"Lovongai-Nalik is in New Ireland, not Polynesia; the note may belong to another subgroup. Ask the author",draft_awaiting_review
+DX-08,CY2,Label of the Micronesian reconstruction,Proto-Micronesian (fn. 9: Proto-Chuukic-Ponapeic),PWM (slide 21),K2010 p. 10 vs slide 21,PWM is not expanded on the slides,draft_awaiting_review
+DX-09,CY4,Where Cyrtosperma cultivation developed,Micronesian high islands (K2010 p. 12),atolls in Micronesia (KR2007 p. 339; citing Kikusawa 2003: 261),K2010 vs KR2007,The two summaries of Kikusawa 2003 place the development differently,draft_awaiting_review
+DX-10,CY2,Proto-Polynesian form in the text,Proto-Polynesian named without a form (p. 10),*pulaka (Fig. 8; slides 20-22),K2010 text vs figures,The form appears only in the figures,draft_awaiting_review
+DX-11,CY1,Species name spelling,Cyrtosperma chamisonis (K2010 p. 8; Fig. 5),Cyrtosperma chamissonis (slide 17; Barrau legend in Fig. 6),K2010 vs slide 17,The accepted spelling is chamissonis,draft_awaiting_review

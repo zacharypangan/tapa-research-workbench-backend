@@ -1,0 +1,201 @@
+link_id,finding_id,target_type,target_id,role,target_dataset,note,status
+L-AL1-001,AL1,form,K10-T1-01,data,k2010,,draft_awaiting_review
+L-AL1-002,AL1,form,K10-T1-02,data,k2010,,draft_awaiting_review
+L-AL1-003,AL1,form,K10-T1-03,data,k2010,,draft_awaiting_review
+L-AL1-004,AL1,form,K10-T1-04,data,k2010,,draft_awaiting_review
+L-AL1-005,AL1,form,K10-T1-05,data,k2010,,draft_awaiting_review
+L-AL1-006,AL1,form,K10-T1-06,data,k2010,,draft_awaiting_review
+L-AL1-007,AL1,form,K10-T1-07,data,k2010,,draft_awaiting_review
+L-AL1-008,AL1,form,K10-T1-08,data,k2010,,draft_awaiting_review
+L-AL1-009,AL1,form,K10-T1-09,data,k2010,,draft_awaiting_review
+L-AL1-010,AL1,form,K10-T1-10,data,k2010,,draft_awaiting_review
+L-AL1-011,AL1,form,K10-T1-11,data,k2010,,draft_awaiting_review
+L-AL1-012,AL1,form,K10-T1-12,data,k2010,,draft_awaiting_review
+L-AL1-013,AL1,form,K10-T1-13,data,k2010,,draft_awaiting_review
+L-AL1-014,AL1,form,K10-T1-14,data,k2010,,draft_awaiting_review
+L-AL1-015,AL1,form,K10-T1-15,data,k2010,,draft_awaiting_review
+L-AL1-016,AL1,form,K10-T1-16,data,k2010,,draft_awaiting_review
+L-AL1-017,AL1,form,K10-T1-17,data,k2010,,draft_awaiting_review
+L-AL1-018,AL1,form,K10-T1-18,data,k2010,,draft_awaiting_review
+L-AL1-019,AL1,form,K10-T1-19,data,k2010,,draft_awaiting_review
+L-AL1-020,AL1,form,K10-T1-20,data,k2010,,draft_awaiting_review
+L-AL1-021,AL1,protoform,K10-P-01,data,k2010,,draft_awaiting_review
+L-AL1-022,AL1,protoform,K10-P-02,data,k2010,,draft_awaiting_review
+L-AL1-023,AL1,protoform,K10-P-03,data,k2010,,draft_awaiting_review
+L-AL1-024,AL1,protoform,K10-P-04,data,k2010,,draft_awaiting_review
+L-AL1-025,AL1,protoform,K10-P-05,data,k2010,,draft_awaiting_review
+L-AL1-026,AL1,protoform,K10-P-06,data,k2010,,draft_awaiting_review
+L-AL1-027,AL1,protoform,K10-P-07,data,k2010,,draft_awaiting_review
+L-AL1-028,AL1,protoform,K10-P-08,data,k2010,,draft_awaiting_review
+L-AL1-029,AL1,protoform,K10-P-09,data,k2010,,draft_awaiting_review
+L-AL1-030,AL1,slide_label,fi,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-031,AL1,slide_label,hira,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-032,AL1,slide_label,fia,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-033,AL1,slide_label,via,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-034,AL1,slide_label,vila,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-035,AL1,slide_label,fine,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-036,AL1,slide_label,file,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-037,AL1,slide_label,filee,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-038,AL1,slide_label,bi'seɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-039,AL1,slide_label,pigaɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-040,AL1,slide_label,wia,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-041,AL1,slide_label,wiraɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-042,AL1,slide_label,bire,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-043,AL1,slide_label,vira,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-044,AL1,slide_label,hila,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-045,AL1,slide_label,fiha,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-046,AL1,slide_label,vilava,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-047,AL1,slide_label,vilaga,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-048,AL1,slide_label,birah,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-049,AL1,slide_label,bira,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-050,AL1,slide_label,bila,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-051,AL1,slide_label,biraɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-052,AL1,slide_label,biha,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-053,AL1,slide_label,bigaɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-054,AL1,slide_label,biɁa,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-055,AL1,slide_label,viɁa,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-056,AL1,slide_label,filaɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-057,AL1,slide_label,viaq,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-058,AL1,slide_label,bi'xa,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-059,AL1,slide_label,bi'ha,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-060,AL1,slide_label,bila-bi'la,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-061,AL1,slide_label,bi'la,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-062,AL1,slide_label,bi'ga,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-063,AL1,slide_label,bi'gaɁ,data,k2010,"Reflex map labels (slide 3), not yet placed",draft_awaiting_review
+L-AL1-064,AL1,context_fact,CF-30,premise,findings,,draft_awaiting_review
+L-AL1-065,AL1,discrepancy,DX-05,caveat,k2010,,draft_awaiting_review
+L-AL1-066,AL1,figure,K2009s-S03,figure,findings,,draft_awaiting_review
+L-AL1-067,AL1,figure,NEW-AL1,figure,findings,,draft_awaiting_review
+L-AL1-068,AL1,figure,NEW-AL-T2,figure,findings,,draft_awaiting_review
+L-AL1-069,AL1,figure,K2010-F3,figure,findings,,draft_awaiting_review
+L-AL1-070,AL1,check,CHK-AL1a,check,findings,,draft_awaiting_review
+L-AL1-071,AL1,check,CHK-AL1b,check,findings,,draft_awaiting_review
+L-AL1-072,AL1,check,CHK-AL1c,check,findings,,draft_awaiting_review
+L-AL1-073,AL1,place,N021,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-074,AL1,place,N030,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-075,AL1,place,N031,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-076,AL1,place,N032,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-077,AL1,place,N035,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL1-078,AL1,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-079,AL1,place,N063,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-080,AL1,place,N067,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-081,AL1,place,N086,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-082,AL1,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL1-083,AL1,place,N107,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-084,AL1,place,N115,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-085,AL1,place,N126,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL1-086,AL1,place,N130,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL1-087,AL1,place,N131,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL1-088,AL1,place,N135,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-089,AL1,place,N138,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-090,AL1,place,N151,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-091,AL1,place,N156,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL1-092,AL1,place,N171,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-001,AL2,form,K10-T3-01,data,k2010,,draft_awaiting_review
+L-AL2-002,AL2,form,K10-T3-02,data,k2010,,draft_awaiting_review
+L-AL2-003,AL2,form,K10-T3-03,data,k2010,,draft_awaiting_review
+L-AL2-004,AL2,form,K10-T3-04,data,k2010,,draft_awaiting_review
+L-AL2-005,AL2,form,K10-T3-05,data,k2010,,draft_awaiting_review
+L-AL2-006,AL2,form,K10-T3-06-v1,data,k2010,,draft_awaiting_review
+L-AL2-007,AL2,form,K10-T3-06-v2,data,k2010,,draft_awaiting_review
+L-AL2-008,AL2,form,K10-T3-07,data,k2010,,draft_awaiting_review
+L-AL2-009,AL2,form,K10-T3-08-v1,data,k2010,,draft_awaiting_review
+L-AL2-010,AL2,form,K10-T3-08-v2,data,k2010,,draft_awaiting_review
+L-AL2-011,AL2,protoform,K10-P-09,data,k2010,,draft_awaiting_review
+L-AL2-012,AL2,protoform,K10-P-10,data,k2010,,draft_awaiting_review
+L-AL2-013,AL2,protoform,K10-P-08,data,k2010,,draft_awaiting_review
+L-AL2-014,AL2,form,K10-T1-05,key_example,k2010,"T1 meanings that are not plainly 'Alocasia' (wild taro, native tuber)",draft_awaiting_review
+L-AL2-015,AL2,form,K10-T1-14,key_example,k2010,"T1 meanings that are not plainly 'Alocasia' (wild taro, native tuber)",draft_awaiting_review
+L-AL2-016,AL2,form,K10-T1-19,key_example,k2010,"T1 meanings that are not plainly 'Alocasia' (wild taro, native tuber)",draft_awaiting_review
+L-AL2-017,AL2,form,K10-T1-20,key_example,k2010,"T1 meanings that are not plainly 'Alocasia' (wild taro, native tuber)",draft_awaiting_review
+L-AL2-018,AL2,context_fact,CF-30,premise,findings,,draft_awaiting_review
+L-AL2-019,AL2,context_fact,CF-31,premise,findings,,draft_awaiting_review
+L-AL2-020,AL2,context_fact,CF-37,premise,findings,,draft_awaiting_review
+L-AL2-021,AL2,semantic_shift,SH-AL-04,data,findings,,draft_awaiting_review
+L-AL2-022,AL2,discrepancy,DX-04,caveat,k2010,,draft_awaiting_review
+L-AL2-023,AL2,figure,K2009s-S12,figure,findings,,draft_awaiting_review
+L-AL2-024,AL2,figure,NEW-AL1,figure,findings,,draft_awaiting_review
+L-AL2-025,AL2,figure,NEW-AL-T2,figure,findings,,draft_awaiting_review
+L-AL2-026,AL2,check,CHK-AL2a,check,findings,,draft_awaiting_review
+L-AL2-027,AL2,check,CHK-AL2b,check,findings,,draft_awaiting_review
+L-AL2-028,AL2,place,N030,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-029,AL2,place,N038,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-030,AL2,place,N053,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-031,AL2,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-032,AL2,place,N080,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-033,AL2,place,N094,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-034,AL2,place,N115,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-035,AL2,place,N123,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL2-036,AL2,place,N143,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-037,AL2,place,N159,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL2-038,AL2,place,N171,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-001,AL3,form,K10-T3-08-v1,key_example,k2010,Kiribati kapi/kabe; Tongan via,draft_awaiting_review
+L-AL3-002,AL3,form,K10-T3-08-v2,key_example,k2010,Kiribati kapi/kabe; Tongan via,draft_awaiting_review
+L-AL3-003,AL3,form,K10-T3-02,key_example,k2010,Kiribati kapi/kabe; Tongan via,draft_awaiting_review
+L-AL3-004,AL3,form,K10-T3-01,data,k2010,,draft_awaiting_review
+L-AL3-005,AL3,form,K10-T3-03,data,k2010,,draft_awaiting_review
+L-AL3-006,AL3,form,K10-T3-04,data,k2010,,draft_awaiting_review
+L-AL3-007,AL3,form,K10-T3-05,data,k2010,,draft_awaiting_review
+L-AL3-008,AL3,form,K10-T3-06-v1,data,k2010,,draft_awaiting_review
+L-AL3-009,AL3,form,K10-T3-06-v2,data,k2010,,draft_awaiting_review
+L-AL3-010,AL3,form,K10-T3-07,data,k2010,,draft_awaiting_review
+L-AL3-011,AL3,context_fact,CF-36,premise,findings,,draft_awaiting_review
+L-AL3-012,AL3,route,R-AL3a,route,findings,,draft_awaiting_review
+L-AL3-013,AL3,route,R-AL3b,route,findings,,draft_awaiting_review
+L-AL3-014,AL3,figure,K2009s-S12,figure,findings,,draft_awaiting_review
+L-AL3-015,AL3,check,CHK-AL3,check,findings,,draft_awaiting_review
+L-AL3-016,AL3,place,N038,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-017,AL3,place,N053,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-018,AL3,place,N080,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-019,AL3,place,N094,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-020,AL3,place,N123,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL3-021,AL3,place,N143,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL3-022,AL3,place,N159,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL4-001,AL4,form,K10-TX-01,key_example,k2010,"Amis filaʔ, Paiwan viaq: leaf meanings",draft_awaiting_review
+L-AL4-002,AL4,form,K10-TX-02,key_example,k2010,"Amis filaʔ, Paiwan viaq: leaf meanings",draft_awaiting_review
+L-AL4-003,AL4,form,K10-T1-01,data,k2010,,draft_awaiting_review
+L-AL4-004,AL4,form,K10-T1-02,data,k2010,,draft_awaiting_review
+L-AL4-005,AL4,context_fact,CF-32,premise,findings,,draft_awaiting_review
+L-AL4-006,AL4,context_fact,CF-35,premise,findings,,draft_awaiting_review
+L-AL4-007,AL4,semantic_shift,SH-AL-01,data,findings,,draft_awaiting_review
+L-AL4-008,AL4,semantic_shift,SH-AL-02,data,findings,,draft_awaiting_review
+L-AL4-009,AL4,check,CHK-AL4,check,findings,,draft_awaiting_review
+L-AL4-010,AL4,place,N006,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL4-011,AL4,place,N113,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-AL4-012,AL4,place,N130,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL4-013,AL4,place,N131,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL5-001,AL5,form,K10-TX-03,key_example,k2010,via / viha / vihana name Typhonodorum,draft_awaiting_review
+L-AL5-002,AL5,form,K10-TX-04,key_example,k2010,via / viha / vihana name Typhonodorum,draft_awaiting_review
+L-AL5-003,AL5,form,K10-TX-05,key_example,k2010,via / viha / vihana name Typhonodorum,draft_awaiting_review
+L-AL5-004,AL5,protoform,K10-P-01,data,k2010,,draft_awaiting_review
+L-AL5-005,AL5,context_fact,CF-33,premise,findings,,draft_awaiting_review
+L-AL5-006,AL5,context_fact,CF-34,premise,findings,,draft_awaiting_review
+L-AL5-007,AL5,context_fact,CF-35,premise,findings,,draft_awaiting_review
+L-AL5-008,AL5,context_fact,CF-38,premise,findings,,draft_awaiting_review
+L-AL5-009,AL5,semantic_shift,SH-AL-03,data,findings,,draft_awaiting_review
+L-AL5-010,AL5,route,R-AL5,route,findings,,draft_awaiting_review
+L-AL5-011,AL5,figure,K2009s-S13,figure,findings,,draft_awaiting_review
+L-AL5-012,AL5,figure,K2010-F4,figure,findings,,draft_awaiting_review
+L-AL5-013,AL5,check,CHK-AL5,check,findings,,draft_awaiting_review
+L-AL5-014,AL5,place,N088,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL6-001,AL6,form,K10-T4-01,data,k2010,,draft_awaiting_review
+L-AL6-002,AL6,form,K10-T4-04,data,k2010,,draft_awaiting_review
+L-AL6-003,AL6,form,K10-T4-05,data,k2010,,draft_awaiting_review
+L-AL6-004,AL6,form,K10-T4-06,data,k2010,,draft_awaiting_review
+L-AL6-005,AL6,form,K10-T4-02,key_example,k2010,"saonjobia, saombia: 'via-like taro'",draft_awaiting_review
+L-AL6-006,AL6,form,K10-T4-03,key_example,k2010,"saonjobia, saombia: 'via-like taro'",draft_awaiting_review
+L-AL6-007,AL6,form,K10-T4-N1,data,k2010,Colocasia words the compounds are built on,draft_awaiting_review
+L-AL6-008,AL6,form,K10-T4-N2,data,k2010,Colocasia words the compounds are built on,draft_awaiting_review
+L-AL6-009,AL6,form,K10-T4-N3,data,k2010,Colocasia words the compounds are built on,draft_awaiting_review
+L-AL6-010,AL6,form,K10-T4-N4,data,k2010,Colocasia words the compounds are built on,draft_awaiting_review
+L-AL6-011,AL6,context_fact,CF-34,premise,findings,,draft_awaiting_review
+L-AL6-012,AL6,context_fact,CF-38,premise,findings,,draft_awaiting_review
+L-AL6-013,AL6,semantic_shift,SH-AL-05,data,findings,,draft_awaiting_review
+L-AL6-014,AL6,route,R-AL6,route,findings,,draft_awaiting_review
+L-AL6-015,AL6,discrepancy,DX-01,caveat,k2010,,draft_awaiting_review
+L-AL6-016,AL6,discrepancy,DX-02,caveat,k2010,,draft_awaiting_review
+L-AL6-017,AL6,discrepancy,DX-03,caveat,k2010,,draft_awaiting_review
+L-AL6-018,AL6,figure,K2009s-S15,figure,findings,,draft_awaiting_review
+L-AL6-019,AL6,check,CHK-AL6,check,findings,,draft_awaiting_review
+L-AL6-020,AL6,place,N019,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-AL6-021,AL6,place,N095,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review

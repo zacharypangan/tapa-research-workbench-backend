@@ -1,0 +1,477 @@
+link_id,finding_id,target_type,target_id,role,target_dataset,note,status
+L-KU1-001,KU1,protoform,KR-P1-01,data,kr2007,,draft_awaiting_review
+L-KU1-002,KU1,protoform,KR-P1-02,data,kr2007,,draft_awaiting_review
+L-KU1-003,KU1,protoform,KR-P1-03,data,kr2007,,draft_awaiting_review
+L-KU1-004,KU1,protoform,KR-PK-01,data,kr2007,,draft_awaiting_review
+L-KU1-005,KU1,form,KR-T2-01,data,kr2007,,draft_awaiting_review
+L-KU1-006,KU1,form,KR-T2-02,data,kr2007,,draft_awaiting_review
+L-KU1-007,KU1,form,KR-T2-03,data,kr2007,,draft_awaiting_review
+L-KU1-008,KU1,form,KR-T2-04,data,kr2007,,draft_awaiting_review
+L-KU1-009,KU1,form,KR-T2-05,data,kr2007,,draft_awaiting_review
+L-KU1-010,KU1,form,KR-T2-06,data,kr2007,,draft_awaiting_review
+L-KU1-011,KU1,form,KR-T2-07,data,kr2007,,draft_awaiting_review
+L-KU1-012,KU1,form,KR-T2-08,data,kr2007,,draft_awaiting_review
+L-KU1-013,KU1,form,KR-T2-09,data,kr2007,,draft_awaiting_review
+L-KU1-014,KU1,form,KR-T2-10,data,kr2007,,draft_awaiting_review
+L-KU1-015,KU1,form,KR-T2-11-v1,data,kr2007,,draft_awaiting_review
+L-KU1-016,KU1,form,KR-T2-11-v2,data,kr2007,,draft_awaiting_review
+L-KU1-017,KU1,form,KR-T2-12,data,kr2007,,draft_awaiting_review
+L-KU1-018,KU1,form,KR-T2-13,data,kr2007,,draft_awaiting_review
+L-KU1-019,KU1,context_fact,CF-12,premise,findings,,draft_awaiting_review
+L-KU1-020,KU1,context_fact,CF-13,premise,findings,,draft_awaiting_review
+L-KU1-021,KU1,context_fact,CF-15,premise,findings,,draft_awaiting_review
+L-KU1-022,KU1,check,CHK-KU1,check,findings,,draft_awaiting_review
+L-KU1-023,KU1,place,N025,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-024,KU1,place,N056,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-025,KU1,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-026,KU1,place,N063,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-027,KU1,place,N066,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-028,KU1,place,N067,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-029,KU1,place,N068,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-030,KU1,place,N069,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-031,KU1,place,N072,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-032,KU1,place,N075,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU1-033,KU1,place,N147,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-001,KU2,form,KR-T2-01,data,kr2007,,draft_awaiting_review
+L-KU2-002,KU2,form,KR-T2-02,data,kr2007,,draft_awaiting_review
+L-KU2-003,KU2,form,KR-T2-03,data,kr2007,,draft_awaiting_review
+L-KU2-004,KU2,form,KR-T2-04,data,kr2007,,draft_awaiting_review
+L-KU2-005,KU2,form,KR-T2-05,data,kr2007,,draft_awaiting_review
+L-KU2-006,KU2,form,KR-T2-06,data,kr2007,,draft_awaiting_review
+L-KU2-007,KU2,form,KR-T2-07,data,kr2007,,draft_awaiting_review
+L-KU2-008,KU2,form,KR-T2-08,data,kr2007,,draft_awaiting_review
+L-KU2-009,KU2,form,KR-T2-09,data,kr2007,,draft_awaiting_review
+L-KU2-010,KU2,form,KR-T2-10,data,kr2007,,draft_awaiting_review
+L-KU2-011,KU2,form,KR-T2-11-v1,data,kr2007,,draft_awaiting_review
+L-KU2-012,KU2,form,KR-T2-11-v2,data,kr2007,,draft_awaiting_review
+L-KU2-013,KU2,form,KR-T2-12,data,kr2007,,draft_awaiting_review
+L-KU2-014,KU2,form,KR-T2-13,data,kr2007,,draft_awaiting_review
+L-KU2-015,KU2,form,KR-T3-01,data,kr2007,,draft_awaiting_review
+L-KU2-016,KU2,form,KR-T3-02,data,kr2007,,draft_awaiting_review
+L-KU2-017,KU2,form,KR-T3-03,data,kr2007,,draft_awaiting_review
+L-KU2-018,KU2,form,KR-T3-04,data,kr2007,,draft_awaiting_review
+L-KU2-019,KU2,form,KR-T3-05,data,kr2007,,draft_awaiting_review
+L-KU2-020,KU2,form,KR-T3-06,data,kr2007,,draft_awaiting_review
+L-KU2-021,KU2,form,KR-T3-07-a,data,kr2007,,draft_awaiting_review
+L-KU2-022,KU2,form,KR-T3-07-b,data,kr2007,,draft_awaiting_review
+L-KU2-023,KU2,form,KR-T3-08,data,kr2007,,draft_awaiting_review
+L-KU2-024,KU2,form,KR-T3-09-a,data,kr2007,,draft_awaiting_review
+L-KU2-025,KU2,form,KR-T3-09-b,data,kr2007,,draft_awaiting_review
+L-KU2-026,KU2,form,KR-T3-10,data,kr2007,,draft_awaiting_review
+L-KU2-027,KU2,form,KR-T3-11,data,kr2007,,draft_awaiting_review
+L-KU2-028,KU2,form,KR-T3-12,data,kr2007,,draft_awaiting_review
+L-KU2-029,KU2,form,KR-T3-13,data,kr2007,,draft_awaiting_review
+L-KU2-030,KU2,form,KR-T3-14,data,kr2007,,draft_awaiting_review
+L-KU2-031,KU2,form,KR-T3-15-a,data,kr2007,,draft_awaiting_review
+L-KU2-032,KU2,form,KR-T3-15-b,data,kr2007,,draft_awaiting_review
+L-KU2-033,KU2,form,KR-T3-15-c,data,kr2007,,draft_awaiting_review
+L-KU2-034,KU2,form,KR-T3-15-d,data,kr2007,,draft_awaiting_review
+L-KU2-035,KU2,form,KR-T3-15-e,data,kr2007,,draft_awaiting_review
+L-KU2-036,KU2,form,KR-T3-15-f,data,kr2007,,draft_awaiting_review
+L-KU2-037,KU2,form,KR-T3-16-a,data,kr2007,,draft_awaiting_review
+L-KU2-038,KU2,form,KR-T3-16-b,data,kr2007,,draft_awaiting_review
+L-KU2-039,KU2,form,KR-T3-17,data,kr2007,,draft_awaiting_review
+L-KU2-040,KU2,form,KR-T3-18,data,kr2007,,draft_awaiting_review
+L-KU2-041,KU2,form,KR-T3-19-a,data,kr2007,,draft_awaiting_review
+L-KU2-042,KU2,form,KR-T3-19-b,data,kr2007,,draft_awaiting_review
+L-KU2-043,KU2,form,KR-T3-19-c,data,kr2007,,draft_awaiting_review
+L-KU2-044,KU2,form,KR-T3-20-a,data,kr2007,,draft_awaiting_review
+L-KU2-045,KU2,form,KR-T3-20-b,data,kr2007,,draft_awaiting_review
+L-KU2-046,KU2,form,KR-T3-21-a,data,kr2007,,draft_awaiting_review
+L-KU2-047,KU2,form,KR-T3-21-b,data,kr2007,,draft_awaiting_review
+L-KU2-048,KU2,form,KR-T3-21-c,data,kr2007,,draft_awaiting_review
+L-KU2-049,KU2,form,KR-T3-22-a,data,kr2007,,draft_awaiting_review
+L-KU2-050,KU2,form,KR-T3-22-b,data,kr2007,,draft_awaiting_review
+L-KU2-051,KU2,form,KR-T3-22-c,data,kr2007,,draft_awaiting_review
+L-KU2-052,KU2,form,KR-T3-22-d,data,kr2007,,draft_awaiting_review
+L-KU2-053,KU2,form,KR-T3-22-e,data,kr2007,,draft_awaiting_review
+L-KU2-054,KU2,form,KR-T3-22-f,data,kr2007,,draft_awaiting_review
+L-KU2-055,KU2,form,KR-T3-22-g,data,kr2007,,draft_awaiting_review
+L-KU2-056,KU2,form,KR-T3-23-a,data,kr2007,,draft_awaiting_review
+L-KU2-057,KU2,form,KR-T3-23-b,data,kr2007,,draft_awaiting_review
+L-KU2-058,KU2,form,KR-T3-24,data,kr2007,,draft_awaiting_review
+L-KU2-059,KU2,form,KR-T3-25,data,kr2007,,draft_awaiting_review
+L-KU2-060,KU2,form,KR-T3-26,data,kr2007,,draft_awaiting_review
+L-KU2-061,KU2,form,KR-T3-27-a,data,kr2007,,draft_awaiting_review
+L-KU2-062,KU2,form,KR-T3-27-b,data,kr2007,,draft_awaiting_review
+L-KU2-063,KU2,form,KR-T3-27-c,data,kr2007,,draft_awaiting_review
+L-KU2-064,KU2,form,KR-T3-28,data,kr2007,,draft_awaiting_review
+L-KU2-065,KU2,form,KR-T3-29,data,kr2007,,draft_awaiting_review
+L-KU2-066,KU2,form,KR-T3-30-a,data,kr2007,,draft_awaiting_review
+L-KU2-067,KU2,form,KR-T3-30-b,data,kr2007,,draft_awaiting_review
+L-KU2-068,KU2,form,KR-T3-30-c,data,kr2007,,draft_awaiting_review
+L-KU2-069,KU2,form,KR-T3-30-d,data,kr2007,,draft_awaiting_review
+L-KU2-070,KU2,form,KR-T3-31-a,data,kr2007,,draft_awaiting_review
+L-KU2-071,KU2,form,KR-T3-31-b,data,kr2007,,draft_awaiting_review
+L-KU2-072,KU2,form,KR-T3-31-c,data,kr2007,,draft_awaiting_review
+L-KU2-073,KU2,form,KR-T3-31-d,data,kr2007,,draft_awaiting_review
+L-KU2-074,KU2,form,KR-T3-31-e,data,kr2007,,draft_awaiting_review
+L-KU2-075,KU2,form,KR-T3-31-f,data,kr2007,,draft_awaiting_review
+L-KU2-076,KU2,form,KR-T3-31-g,data,kr2007,,draft_awaiting_review
+L-KU2-077,KU2,form,KR-T3-32,data,kr2007,,draft_awaiting_review
+L-KU2-078,KU2,form,KR-T3-33,data,kr2007,,draft_awaiting_review
+L-KU2-079,KU2,form,KR-T3-34-a,data,kr2007,,draft_awaiting_review
+L-KU2-080,KU2,form,KR-T3-34-b,data,kr2007,,draft_awaiting_review
+L-KU2-081,KU2,form,KR-T3-34-c,data,kr2007,,draft_awaiting_review
+L-KU2-082,KU2,form,KR-T3-34-d,data,kr2007,,draft_awaiting_review
+L-KU2-083,KU2,form,KR-T3-34-e,data,kr2007,,draft_awaiting_review
+L-KU2-084,KU2,form,KR-T3-35-a,data,kr2007,,draft_awaiting_review
+L-KU2-085,KU2,form,KR-T3-35-b,data,kr2007,,draft_awaiting_review
+L-KU2-086,KU2,form,KR-T3-36-a,data,kr2007,,draft_awaiting_review
+L-KU2-087,KU2,form,KR-T3-36-b,data,kr2007,,draft_awaiting_review
+L-KU2-088,KU2,form,KR-T3-37,data,kr2007,,draft_awaiting_review
+L-KU2-089,KU2,form,KR-T3-38,data,kr2007,,draft_awaiting_review
+L-KU2-090,KU2,form,KR-T3-39-a,data,kr2007,,draft_awaiting_review
+L-KU2-091,KU2,form,KR-T3-39-b,data,kr2007,,draft_awaiting_review
+L-KU2-092,KU2,form,KR-T3-40,data,kr2007,,draft_awaiting_review
+L-KU2-093,KU2,form,KR-T3-41,data,kr2007,,draft_awaiting_review
+L-KU2-094,KU2,form,KR-TX-10,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-095,KU2,form,KR-TX-11,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-096,KU2,form,KR-TX-12,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-097,KU2,form,KR-TX-13,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-098,KU2,form,KR-TX-14,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-099,KU2,form,KR-TX-15,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-100,KU2,form,KR-TX-16,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-101,KU2,form,KR-TX-17,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-102,KU2,form,KR-TX-18,counterpoint,kr2007,What Central/Southern Philippine languages have instead (temu-like forms),draft_awaiting_review
+L-KU2-103,KU2,context_fact,CF-16,premise,findings,,draft_awaiting_review
+L-KU2-104,KU2,context_fact,CF-17,premise,findings,,draft_awaiting_review
+L-KU2-105,KU2,route,R-KU2,route,findings,,draft_awaiting_review
+L-KU2-106,KU2,figure,NEW-KU2,figure,findings,,draft_awaiting_review
+L-KU2-107,KU2,check,CHK-KU2,check,findings,,draft_awaiting_review
+L-KU2-108,KU2,place,N002,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-109,KU2,place,N003,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-110,KU2,place,N004,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-111,KU2,place,N005,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-112,KU2,place,N010,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-113,KU2,place,N011,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-114,KU2,place,N013,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-115,KU2,place,N014,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-116,KU2,place,N015,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-117,KU2,place,N018,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-118,KU2,place,N020,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-119,KU2,place,N022,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-120,KU2,place,N023,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-121,KU2,place,N024,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-122,KU2,place,N025,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-123,KU2,place,N027,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-124,KU2,place,N028,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-125,KU2,place,N029,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-126,KU2,place,N030,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-127,KU2,place,N036,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-128,KU2,place,N037,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-129,KU2,place,N039,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-130,KU2,place,N040,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-131,KU2,place,N041,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-132,KU2,place,N043,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-133,KU2,place,N048,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-134,KU2,place,N049,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-135,KU2,place,N052,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-136,KU2,place,N054,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-137,KU2,place,N056,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-138,KU2,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-139,KU2,place,N063,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-140,KU2,place,N066,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-141,KU2,place,N067,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-142,KU2,place,N068,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-143,KU2,place,N069,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-144,KU2,place,N070,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-145,KU2,place,N072,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-146,KU2,place,N074,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-147,KU2,place,N075,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-148,KU2,place,N077,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-149,KU2,place,N079,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-150,KU2,place,N081,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-151,KU2,place,N082,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-152,KU2,place,N083,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-153,KU2,place,N084,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-154,KU2,place,N085,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-155,KU2,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-156,KU2,place,N091,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-157,KU2,place,N092,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-158,KU2,place,N097,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-159,KU2,place,N098,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-160,KU2,place,N099,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-161,KU2,place,N100,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-162,KU2,place,N102,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-163,KU2,place,N106,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-164,KU2,place,N112,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-165,KU2,place,N118,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-166,KU2,place,N125,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-167,KU2,place,N127,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-168,KU2,place,N128,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-169,KU2,place,N129,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-170,KU2,place,N132,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-171,KU2,place,N133,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-172,KU2,place,N136,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-173,KU2,place,N137,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-174,KU2,place,N138,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-175,KU2,place,N140,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-176,KU2,place,N141,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-177,KU2,place,N145,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-178,KU2,place,N146,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-179,KU2,place,N147,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-180,KU2,place,N152,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-181,KU2,place,N154,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-182,KU2,place,N155,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-183,KU2,place,N160,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-184,KU2,place,N161,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-185,KU2,place,N162,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU2-186,KU2,place,N163,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-187,KU2,place,N166,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-188,KU2,place,N167,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-189,KU2,place,N174,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU2-190,KU2,place,N175,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-001,KU3,form,KR-T2-01,data,kr2007,,draft_awaiting_review
+L-KU3-002,KU3,form,KR-T2-02,data,kr2007,,draft_awaiting_review
+L-KU3-003,KU3,form,KR-T2-03,data,kr2007,,draft_awaiting_review
+L-KU3-004,KU3,form,KR-T2-04,data,kr2007,,draft_awaiting_review
+L-KU3-005,KU3,form,KR-T2-05,data,kr2007,,draft_awaiting_review
+L-KU3-006,KU3,form,KR-T2-06,data,kr2007,,draft_awaiting_review
+L-KU3-007,KU3,form,KR-T2-07,data,kr2007,,draft_awaiting_review
+L-KU3-008,KU3,form,KR-T2-08,data,kr2007,,draft_awaiting_review
+L-KU3-009,KU3,form,KR-T2-10,data,kr2007,,draft_awaiting_review
+L-KU3-010,KU3,form,KR-T2-11-v1,data,kr2007,,draft_awaiting_review
+L-KU3-011,KU3,form,KR-T2-11-v2,data,kr2007,,draft_awaiting_review
+L-KU3-012,KU3,form,KR-T2-12,data,kr2007,,draft_awaiting_review
+L-KU3-013,KU3,form,KR-T2-13,data,kr2007,,draft_awaiting_review
+L-KU3-014,KU3,form,KR-T2-09,key_example,kr2007,Bontok kúnәg: the one irregular vowel,draft_awaiting_review
+L-KU3-015,KU3,correspondence,KC-01,data,kr2007,,draft_awaiting_review
+L-KU3-016,KU3,correspondence,KC-02,data,kr2007,,draft_awaiting_review
+L-KU3-017,KU3,correspondence,KC-03,data,kr2007,,draft_awaiting_review
+L-KU3-018,KU3,correspondence,KC-04,data,kr2007,,draft_awaiting_review
+L-KU3-019,KU3,correspondence,KC-05,data,kr2007,,draft_awaiting_review
+L-KU3-020,KU3,correspondence,KC-06,data,kr2007,,draft_awaiting_review
+L-KU3-021,KU3,correspondence,KC-07,data,kr2007,,draft_awaiting_review
+L-KU3-022,KU3,correspondence,KC-08,data,kr2007,,draft_awaiting_review
+L-KU3-023,KU3,correspondence,KC-09,data,kr2007,,draft_awaiting_review
+L-KU3-024,KU3,context_fact,CF-14,premise,findings,,draft_awaiting_review
+L-KU3-025,KU3,context_fact,CF-15,premise,findings,,draft_awaiting_review
+L-KU3-026,KU3,context_fact,CF-16,premise,findings,,draft_awaiting_review
+L-KU3-027,KU3,check,CHK-KU3,check,findings,,draft_awaiting_review
+L-KU3-028,KU3,place,N025,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-029,KU3,place,N056,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-030,KU3,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-031,KU3,place,N063,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-032,KU3,place,N066,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-033,KU3,place,N067,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-034,KU3,place,N068,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-035,KU3,place,N069,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-036,KU3,place,N072,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-037,KU3,place,N075,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU3-038,KU3,place,N147,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU4-001,KU4,form,KR-T2-01,data,kr2007,,draft_awaiting_review
+L-KU4-002,KU4,form,KR-T2-02,data,kr2007,,draft_awaiting_review
+L-KU4-003,KU4,form,KR-T2-03,data,kr2007,,draft_awaiting_review
+L-KU4-004,KU4,form,KR-T2-04,data,kr2007,,draft_awaiting_review
+L-KU4-005,KU4,form,KR-T2-05,data,kr2007,,draft_awaiting_review
+L-KU4-006,KU4,form,KR-T2-06,data,kr2007,,draft_awaiting_review
+L-KU4-007,KU4,form,KR-T2-07,data,kr2007,,draft_awaiting_review
+L-KU4-008,KU4,form,KR-T2-08,data,kr2007,,draft_awaiting_review
+L-KU4-009,KU4,form,KR-T2-09,data,kr2007,,draft_awaiting_review
+L-KU4-010,KU4,form,KR-T2-10,data,kr2007,,draft_awaiting_review
+L-KU4-011,KU4,form,KR-T2-11-v1,data,kr2007,,draft_awaiting_review
+L-KU4-012,KU4,form,KR-T2-11-v2,data,kr2007,,draft_awaiting_review
+L-KU4-013,KU4,form,KR-T2-12,data,kr2007,,draft_awaiting_review
+L-KU4-014,KU4,form,KR-TX-03,key_example,kr2007,Ifugao (Beyer–Merrill): ʔúnig 'C. zeodaris' vs kúnig 'yellow dye',draft_awaiting_review
+L-KU4-015,KU4,form,KR-TX-04,key_example,kr2007,Ifugao (Beyer–Merrill): ʔúnig 'C. zeodaris' vs kúnig 'yellow dye',draft_awaiting_review
+L-KU4-016,KU4,form,KR-TX-05,key_example,kr2007,Ifugao (Beyer–Merrill): ʔúnig 'C. zeodaris' vs kúnig 'yellow dye',draft_awaiting_review
+L-KU4-017,KU4,form,KR-T2-13,key_example,kr2007,Tagbanwa reduplication kunit-kunit 'Curcuma sp.',draft_awaiting_review
+L-KU4-018,KU4,form,KR-TX-08,data,kr2007,Hanunóo keeps the two species apart (CF-19),draft_awaiting_review
+L-KU4-019,KU4,form,KR-TX-09,data,kr2007,Hanunóo keeps the two species apart (CF-19),draft_awaiting_review
+L-KU4-020,KU4,context_fact,CF-14,premise,findings,,draft_awaiting_review
+L-KU4-021,KU4,context_fact,CF-18,premise,findings,,draft_awaiting_review
+L-KU4-022,KU4,context_fact,CF-19,premise,findings,,draft_awaiting_review
+L-KU4-023,KU4,route,R-KU4,route,findings,,draft_awaiting_review
+L-KU4-024,KU4,semantic_shift,SH-KU-02,data,findings,,draft_awaiting_review
+L-KU4-025,KU4,figure,KR2007-T1,figure,findings,,draft_awaiting_review
+L-KU4-026,KU4,check,CHK-KU4,check,findings,,draft_awaiting_review
+L-KU4-027,KU4,place,N025,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-028,KU4,place,N051,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-029,KU4,place,N056,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-030,KU4,place,N059,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-031,KU4,place,N062,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-032,KU4,place,N063,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-033,KU4,place,N066,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-034,KU4,place,N067,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-035,KU4,place,N068,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-036,KU4,place,N069,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-037,KU4,place,N072,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-038,KU4,place,N075,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU4-039,KU4,place,N147,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU5-001,KU5,form,KR-T4-02,data,kr2007,,draft_awaiting_review
+L-KU5-002,KU5,form,KR-T4-03,data,kr2007,,draft_awaiting_review
+L-KU5-003,KU5,form,KR-T4-05,data,kr2007,,draft_awaiting_review
+L-KU5-004,KU5,form,KR-T4-06,data,kr2007,,draft_awaiting_review
+L-KU5-005,KU5,form,KR-T4-07,data,kr2007,,draft_awaiting_review
+L-KU5-006,KU5,form,KR-T4-01,key_example,kr2007,"kunyit (turmeric, dye) vs temu kuning (white turmeric, 'yellow' modifier)",draft_awaiting_review
+L-KU5-007,KU5,form,KR-T4-04,key_example,kr2007,"kunyit (turmeric, dye) vs temu kuning (white turmeric, 'yellow' modifier)",draft_awaiting_review
+L-KU5-008,KU5,context_fact,CF-20,premise,findings,,draft_awaiting_review
+L-KU5-009,KU5,figure,KR2007-T1,figure,findings,,draft_awaiting_review
+L-KU5-010,KU5,check,CHK-KU5,check,findings,,draft_awaiting_review
+L-KU5-011,KU5,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU6-001,KU6,form,KR-T4-02,data,kr2007,,draft_awaiting_review
+L-KU6-002,KU6,form,KR-T4-03,data,kr2007,,draft_awaiting_review
+L-KU6-003,KU6,form,KR-T4-04,data,kr2007,,draft_awaiting_review
+L-KU6-004,KU6,form,KR-T4-05,data,kr2007,,draft_awaiting_review
+L-KU6-005,KU6,form,KR-T4-06,data,kr2007,,draft_awaiting_review
+L-KU6-006,KU6,form,KR-T4-07,data,kr2007,,draft_awaiting_review
+L-KU6-007,KU6,form,KR-TX-10,data,kr2007,,draft_awaiting_review
+L-KU6-008,KU6,form,KR-TX-11,data,kr2007,,draft_awaiting_review
+L-KU6-009,KU6,form,KR-TX-12,data,kr2007,,draft_awaiting_review
+L-KU6-010,KU6,form,KR-TX-13,data,kr2007,,draft_awaiting_review
+L-KU6-011,KU6,form,KR-TX-14,data,kr2007,,draft_awaiting_review
+L-KU6-012,KU6,form,KR-TX-15,data,kr2007,,draft_awaiting_review
+L-KU6-013,KU6,form,KR-TX-16,data,kr2007,,draft_awaiting_review
+L-KU6-014,KU6,form,KR-TX-17,data,kr2007,,draft_awaiting_review
+L-KU6-015,KU6,form,KR-TX-18,data,kr2007,,draft_awaiting_review
+L-KU6-016,KU6,protoform,KR-PT-01,data,kr2007,,draft_awaiting_review
+L-KU6-017,KU6,route,R-KU6,route,findings,,draft_awaiting_review
+L-KU6-018,KU6,semantic_shift,SH-KU-05,data,findings,,draft_awaiting_review
+L-KU6-019,KU6,semantic_shift,SH-KU-06,data,findings,,draft_awaiting_review
+L-KU6-020,KU6,figure,NEW-KU2,figure,findings,,draft_awaiting_review
+L-KU6-021,KU6,check,CHK-KU6,check,findings,,draft_awaiting_review
+L-KU6-022,KU6,place,N020,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU6-023,KU6,place,N023,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU6-024,KU6,place,N024,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU6-025,KU6,place,N029,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU6-026,KU6,place,N077,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU6-027,KU6,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU6-028,KU6,place,N146,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU7-001,KU7,form,KR-T5-03,data,kr2007,,draft_awaiting_review
+L-KU7-002,KU7,form,KR-T5-04,data,kr2007,,draft_awaiting_review
+L-KU7-003,KU7,form,KR-T5-05,data,kr2007,,draft_awaiting_review
+L-KU7-004,KU7,form,KR-T5-06,data,kr2007,,draft_awaiting_review
+L-KU7-005,KU7,form,KR-T5-07,data,kr2007,,draft_awaiting_review
+L-KU7-006,KU7,form,KR-T5-N1,data,kr2007,,draft_awaiting_review
+L-KU7-007,KU7,form,KR-T5-01,key_example,kr2007,"húnitra: regular reflex, now a red-dye plant",draft_awaiting_review
+L-KU7-008,KU7,form,KR-T5-02,key_example,kr2007,"húnitra: regular reflex, now a red-dye plant",draft_awaiting_review
+L-KU7-009,KU7,context_fact,CF-21,premise,findings,,draft_awaiting_review
+L-KU7-010,KU7,context_fact,CF-22,premise,findings,,draft_awaiting_review
+L-KU7-011,KU7,context_fact,CF-23,premise,findings,,draft_awaiting_review
+L-KU7-012,KU7,context_fact,CF-24,premise,findings,,draft_awaiting_review
+L-KU7-013,KU7,route,R-KU7,route,findings,,draft_awaiting_review
+L-KU7-014,KU7,semantic_shift,SH-KU-03,data,findings,,draft_awaiting_review
+L-KU7-015,KU7,semantic_shift,SH-KU-07,data,findings,,draft_awaiting_review
+L-KU7-016,KU7,semantic_shift,SH-KU-08,data,findings,,draft_awaiting_review
+L-KU7-017,KU7,check,CHK-KU7,check,findings,,draft_awaiting_review
+L-KU7-018,KU7,place,N007,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU7-019,KU7,place,N008,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU7-020,KU7,place,N019,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU7-021,KU7,place,N034,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU7-022,KU7,place,N055,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU7-023,KU7,place,N150,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU8-001,KU8,form,KR-EX3-01,data,kr2007,,draft_awaiting_review
+L-KU8-002,KU8,form,KR-EX3-02,data,kr2007,,draft_awaiting_review
+L-KU8-003,KU8,form,KR-EX3-03,data,kr2007,,draft_awaiting_review
+L-KU8-004,KU8,form,KR-EX3-04,data,kr2007,,draft_awaiting_review
+L-KU8-005,KU8,form,KR-EX3-05,data,kr2007,,draft_awaiting_review
+L-KU8-006,KU8,form,KR-EX3-06,data,kr2007,,draft_awaiting_review
+L-KU8-007,KU8,form,KR-TX-05,data,kr2007,,draft_awaiting_review
+L-KU8-008,KU8,form,KR-TX-06,data,kr2007,,draft_awaiting_review
+L-KU8-009,KU8,form,KR-TX-07,data,kr2007,,draft_awaiting_review
+L-KU8-010,KU8,form,KR-TX-02,key_example,kr2007,Malay doublet: kuñit/kunyit 'turmeric' vs kuning 'yellow',draft_awaiting_review
+L-KU8-011,KU8,form,KR-T4-01,key_example,kr2007,Malay doublet: kuñit/kunyit 'turmeric' vs kuning 'yellow',draft_awaiting_review
+L-KU8-012,KU8,form,KR-T3-03,data,kr2007,Table 3 forms with a final velar nasal,draft_awaiting_review
+L-KU8-013,KU8,form,KR-T3-08,data,kr2007,Table 3 forms with a final velar nasal,draft_awaiting_review
+L-KU8-014,KU8,form,KR-T3-19-a,data,kr2007,Table 3 forms with a final velar nasal,draft_awaiting_review
+L-KU8-015,KU8,form,KR-T3-19-b,data,kr2007,Table 3 forms with a final velar nasal,draft_awaiting_review
+L-KU8-016,KU8,form,KR-T3-19-c,data,kr2007,Table 3 forms with a final velar nasal,draft_awaiting_review
+L-KU8-017,KU8,protoform,KR-P2-01,data,kr2007,,draft_awaiting_review
+L-KU8-018,KU8,protoform,KR-P2-02,data,kr2007,,draft_awaiting_review
+L-KU8-019,KU8,protoform,KR-P2-03,data,kr2007,,draft_awaiting_review
+L-KU8-020,KU8,context_fact,CF-25,premise,findings,,draft_awaiting_review
+L-KU8-021,KU8,route,R-KU8a,route,findings,,draft_awaiting_review
+L-KU8-022,KU8,route,R-KU8b,route,findings,,draft_awaiting_review
+L-KU8-023,KU8,semantic_shift,SH-KU-04,data,findings,,draft_awaiting_review
+L-KU8-024,KU8,figure,NEW-KU8,figure,findings,,draft_awaiting_review
+L-KU8-025,KU8,check,CHK-KU8,check,findings,,draft_awaiting_review
+L-KU8-026,KU8,place,N003,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU8-027,KU8,place,N012,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-028,KU8,place,N014,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-029,KU8,place,N026,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU8-030,KU8,place,N047,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-031,KU8,place,N048,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-032,KU8,place,N060,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-033,KU8,place,N061,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU8-034,KU8,place,N062,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-035,KU8,place,N076,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-036,KU8,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU8-037,KU8,place,N145,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-038,KU8,place,N148,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU8-039,KU8,place,N170,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU9-001,KU9,semantic_shift,SH-KU-01,data,findings,,draft_awaiting_review
+L-KU9-002,KU9,semantic_shift,SH-KU-02,data,findings,,draft_awaiting_review
+L-KU9-003,KU9,semantic_shift,SH-KU-03,data,findings,,draft_awaiting_review
+L-KU9-004,KU9,semantic_shift,SH-KU-04,data,findings,,draft_awaiting_review
+L-KU9-005,KU9,semantic_shift,SH-KU-05,data,findings,,draft_awaiting_review
+L-KU9-006,KU9,semantic_shift,SH-KU-06,data,findings,,draft_awaiting_review
+L-KU9-007,KU9,semantic_shift,SH-KU-07,data,findings,,draft_awaiting_review
+L-KU9-008,KU9,semantic_shift,SH-KU-08,data,findings,,draft_awaiting_review
+L-KU9-009,KU9,figure,KR2007-F1,figure,findings,,draft_awaiting_review
+L-KU9-010,KU9,check,CHK-KU9,check,findings,,draft_awaiting_review
+L-KU10-001,KU10,form,KR-T4-01,key_example,kr2007,Malay kunyit keeps the dye use,draft_awaiting_review
+L-KU10-002,KU10,semantic_shift,SH-KU-04,data,findings,,draft_awaiting_review
+L-KU10-003,KU10,context_fact,CF-26,premise,findings,,draft_awaiting_review
+L-KU10-004,KU10,place,N090,location,reference_data/languages_and_regions,no coordinates in the reference workbook,draft_awaiting_review
+L-KU11-001,KU11,protoform,KR-P4-01,data,kr2007,,draft_awaiting_review
+L-KU11-002,KU11,protoform,KR-P4-02,data,kr2007,,draft_awaiting_review
+L-KU11-003,KU11,protoform,KR-P4-03,data,kr2007,,draft_awaiting_review
+L-KU11-004,KU11,protoform,KR-P5-01,data,kr2007,,draft_awaiting_review
+L-KU11-005,KU11,protoform,KR-P5-02,data,kr2007,,draft_awaiting_review
+L-KU11-006,KU11,protoform,KR-P5-03,data,kr2007,,draft_awaiting_review
+L-KU11-007,KU11,protoform,KR-P5-04,data,kr2007,,draft_awaiting_review
+L-KU11-008,KU11,protoform,KR-P5-05,data,kr2007,,draft_awaiting_review
+L-KU11-009,KU11,tm_form,T5-24-v1,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-010,KU11,tm_form,T5-24-v2,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-011,KU11,tm_form,T5-25,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-012,KU11,tm_form,T5-26-v1,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-013,KU11,tm_form,T5-26-v2,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-014,KU11,tm_form,T5-27-plant,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-015,KU11,tm_form,T5-27-product,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-016,KU11,tm_form,T5-28,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-017,KU11,tm_form,T5-29,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-018,KU11,tm_form,T5-30,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-019,KU11,tm_form,T5-31,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-020,KU11,tm_form,T5-32,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-021,KU11,tm_form,T5-33,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-022,KU11,tm_form,T5-34,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-023,KU11,tm_form,T5-35,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-024,KU11,tm_form,T5-36,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-025,KU11,tm_form,T5-37,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-026,KU11,tm_form,T5-38-v1,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-027,KU11,tm_form,T5-38-v2,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-028,KU11,tm_form,T5-38-v3,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-029,KU11,tm_form,T5-39,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-030,KU11,tm_form,T5-40,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-031,KU11,tm_form,T5-41,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-032,KU11,tm_form,T5-42,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-033,KU11,tm_form,T5-43,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-034,KU11,tm_form,T5-44,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-035,KU11,tm_form,T5-45,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-036,KU11,tm_form,T5-46,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-037,KU11,tm_form,T5-47,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-038,KU11,tm_form,T5-48,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-039,KU11,tm_form,T5-49,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-040,KU11,tm_form,T5-50,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-041,KU11,tm_form,T5-51,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-042,KU11,tm_form,T5-52,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-043,KU11,tm_form,T5-53,data,kikusawa2010turmeric,K2010 Table 5 Sets D and E,draft_awaiting_review
+L-KU11-044,KU11,context_fact,CF-11,premise,findings,,draft_awaiting_review
+L-KU11-045,KU11,context_fact,CF-27,premise,findings,,draft_awaiting_review
+L-KU11-046,KU11,context_fact,CF-28,premise,findings,,draft_awaiting_review
+L-KU11-047,KU11,check,CHK-KU11,check,findings,,draft_awaiting_review
+L-KU12-001,KU12,form,KR-TX-19,key_example,kr2007,"Fijian damudamu, Tongan tamutamu 'red'",draft_awaiting_review
+L-KU12-002,KU12,form,KR-TX-20,key_example,kr2007,"Fijian damudamu, Tongan tamutamu 'red'",draft_awaiting_review
+L-KU12-003,KU12,protoform,KR-PT-01,data,kr2007,,draft_awaiting_review
+L-KU12-004,KU12,protoform,KR-PT-02,data,kr2007,,draft_awaiting_review
+L-KU12-005,KU12,check,CHK-KU12,check,findings,,draft_awaiting_review
+L-KU12-006,KU12,place,N046,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU12-007,KU12,place,N159,location,reference_data/languages_and_regions,,draft_awaiting_review
+L-KU13-001,KU13,tm_form,T5-05-v1,data,kikusawa2010turmeric,Ifaluk forms in K2010 Table 5,draft_awaiting_review
+L-KU13-002,KU13,tm_form,T5-05-v2,data,kikusawa2010turmeric,Ifaluk forms in K2010 Table 5,draft_awaiting_review
+L-KU13-003,KU13,tm_form,T5-26-v1,data,kikusawa2010turmeric,Ifaluk forms in K2010 Table 5,draft_awaiting_review
+L-KU13-004,KU13,tm_form,T5-26-v2,data,kikusawa2010turmeric,Ifaluk forms in K2010 Table 5,draft_awaiting_review
+L-KU13-005,KU13,context_fact,CF-29,premise,findings,,draft_awaiting_review
+L-KU13-006,KU13,context_fact,CF-05,premise,findings,,draft_awaiting_review
+L-KU13-007,KU13,check,CHK-KU13,check,findings,,draft_awaiting_review

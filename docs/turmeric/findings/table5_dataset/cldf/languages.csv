@@ -1,0 +1,35 @@
+ID,Name,Glottocode,ISO639P3code,Latitude,Longitude,Macroarea,Precision,Island_Type,Region,Coord_Source,Flag,Place_Name,Labels_Printed
+ulithi,Ulithian,ulit1238,uli,9.9667,139.6667,Papunesia,island_group,atoll,Western Micronesia,https://en.wikipedia.org/wiki/Ulithi,,Ulithi,Ulithi
+fais,Ulithian (Fais dialect),ulit1238,uli,9.7603,140.5208,Papunesia,island,raised_coral,Western Micronesia,https://en.wikipedia.org/wiki/Fais_Island,,Fais,Fais
+yap,Yapese,yape1248,yap,9.5000,138.1167,Papunesia,island,high,Western Micronesia,https://en.wikipedia.org/wiki/Yap,,Yap,Yap
+palau,Palauan,pala1344,pau,7.3333,134.4833,Papunesia,island_group,mixed_region,Western Micronesia,https://en.wikipedia.org/wiki/Palau,"point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid",Palau,Palau
+ifaluk,Woleaian (Ifaluk dialect),wole1240,woe,7.2500,144.4500,Papunesia,island,atoll,Central Carolines,https://en.wikipedia.org/wiki/Ifalik,,Ifaluk (Ifalik),Ifaluk
+sonsorol,Sonsorolese,sons1243,sov,5.3244,132.2211,Papunesia,island,unknown,Western Micronesia,https://en.wikipedia.org/wiki/Sonsorol,,Sonsorol,Sonsoror
+satawal,Satawalese,sata1237,stw,7.3579,147.0373,Papunesia,island,atoll,Central Carolines,https://en.wikipedia.org/wiki/Satawal,,Satawal,Satawal
+puluwat,Puluwatese,pulu1242,puw,7.3572,149.2003,Papunesia,island,atoll,Central Carolines,https://en.wikipedia.org/wiki/Puluwat,,Puluwat,Puluwat
+namonuito,Namonuito,namo1247,nmt,8.6667,150.0000,Papunesia,island_group,atoll,Central Carolines,https://en.wikipedia.org/wiki/Namonuito_Atoll,,Namonuito,Namonuito
+pulap,Pulapese,pula1265,,7.6383,149.4294,Papunesia,island_group,atoll,Central Carolines,https://en.wikipedia.org/wiki/Pulap,,Pulap,Pulap
+chuuk,Chuukese,chuu1238,chk,7.4150,151.7350,Papunesia,island_group,high,Central Carolines,https://en.wikipedia.org/wiki/Chuuk_Lagoon,"lagoon centroid, not a single island",Chuuk Lagoon,Chuuk
+nama,Nama,,,6.9800,152.5300,Papunesia,island,unknown,Central Carolines,approximate (not verified),coordinate unverified; language assignment unverified,Nama,Nama
+woleai,Woleaian,wole1240,woe,7.3670,143.9000,Papunesia,island_group,atoll,Central Carolines,https://en.wikipedia.org/wiki/Woleai,,Woleai,Woleai
+pulusuk,Pulusuk,,,6.6898,149.3021,Papunesia,island,atoll,Central Carolines,https://en.wikipedia.org/wiki/Pulusuk,language assignment unverified,Pulusuk,Pulusuk
+murilo,Murilo,,,8.6500,152.0000,Papunesia,island,atoll,Central Carolines,approximate (not verified),coordinate unverified; language assignment unverified,Murilo,Muriro
+mariana_is,Chamorro,cham1312,cha,16.7000,145.7800,Papunesia,region_centroid,mixed_region,Western Micronesia,https://en.wikipedia.org/wiki/Mariana_Islands,"region-level label: point is a centroid, not a language location; Chamorro assumed for Mariana Is.",Mariana Islands,Mariana Is.
+pohnpei,Pohnpeian,pohn1238,pon,6.9000,158.2250,Papunesia,island,high,Eastern Micronesia,https://en.wikipedia.org/wiki/Pohnpei,,Pohnpei,Pohnpei
+mokil,Mokilese,moki1238,mkj,6.6833,159.7500,Papunesia,island,atoll,Eastern Micronesia,approximate (not verified),coordinate unverified,Mokil (Mwoakilloa),Mokil
+samoa,Samoan,samo1305,smo,-13.8333,-171.7622,Papunesia,region_centroid,unknown,Polynesia,https://en.wikipedia.org/wiki/Samoa,"region-level label: point is the capital Apia, not a language location",Samoa,Samoa
+tonga,Tongan,tong1325,ton,-21.1333,-175.2000,Papunesia,region_centroid,unknown,Polynesia,https://en.wikipedia.org/wiki/Tonga,"region-level label: point is the capital Nuku'alofa, not a language location",Tonga,Tonga
+ontong_java,Luangiua,onto1237,ojv,-5.2667,159.3500,Papunesia,island_group,atoll,Polynesian Outlier,https://en.wikipedia.org/wiki/Ontong_Java_Atoll,,Ontong Java,Ontong Java
+tikopia,Tikopia,tiko1237,tkp,-12.2965,168.8319,Papunesia,island,high,Polynesian Outlier,https://en.wikipedia.org/wiki/Tikopia,,Tikopia,Tikopia
+anuta,Anuta,anut1237,aud,-11.6108,169.8503,Papunesia,island,high,Polynesian Outlier,https://en.wikipedia.org/wiki/Anuta,,Anuta,Anuta
+bellona,Rennell-Bellona,renn1242,mnv,-11.3000,159.8000,Papunesia,island,raised_coral,Polynesian Outlier,https://en.wikipedia.org/wiki/Bellona_Island,,Bellona,Belona; Bellona
+rennell,Rennell-Bellona,renn1242,mnv,-11.6670,160.1670,Papunesia,island,raised_coral,Polynesian Outlier,https://en.wikipedia.org/wiki/Rennell_Island,,Rennell,Rennell
+png,Papua New Guinea,,,-9.4789,147.1494,Papunesia,region_centroid,mixed_region,Melanesia,https://en.wikipedia.org/wiki/Papua_New_Guinea,"region-level label: point is a centroid, not a language location (Port Moresby)",Papua New Guinea,PNG
+fiji,Fijian,fiji1243,fij,-18.1670,178.4500,Papunesia,region_centroid,mixed_region,Melanesia,https://en.wikipedia.org/wiki/Fiji,"region-level label: point is a centroid, not a language location (Suva)",Fiji,Fiji
+philippines,Philippines,,,13.0000,122.0000,Papunesia,region_centroid,mixed_region,Island SE Asia,https://en.wikipedia.org/wiki/Philippines,"region-level label: point is a centroid, not a language location",Philippines,Philippines
+faraulep,Woleaian (Faraulep dialect),wole1240,woe,8.6000,144.5500,Papunesia,island,atoll,Central Carolines,https://en.wikipedia.org/wiki/Faraulep,,Faraulep,Faraulep
+sikaiana,Sikaiana,sika1261,sky,-8.4000,162.9000,Papunesia,island,atoll,Polynesian Outlier,https://en.wikipedia.org/wiki/Sikaiana,,Sikaiana,Sikaiana
+pileni,Vaeakau-Taumako,pile1238,piv,-10.2100,166.1700,Papunesia,island_group,unknown,Polynesian Outlier,https://en.wikipedia.org/wiki/Reef_Islands,"point is Reef Islands group centre, not Pileni itself",Pileni,Pileni
+tobi,Tobian,tobi1238,tox,3.0061,131.1239,Papunesia,island,raised_coral,Western Micronesia,https://en.wikipedia.org/wiki/Hatohobei,,Tobi (Hatohobei),Tobi
+ulithi_area,Ulithian,ulit1238,uli,9.9667,139.6667,Papunesia,island_group,atoll,Western Micronesia,https://en.wikipedia.org/wiki/Ulithi,area label: same point as Ulithi,Ulithi (area),Ulithi Area
+woleai_area,Woleaian,wole1240,woe,7.3670,143.9000,Papunesia,island_group,atoll,Central Carolines,https://en.wikipedia.org/wiki/Woleai,area label: same point as Woleai,Woleai (area),Woleai Area

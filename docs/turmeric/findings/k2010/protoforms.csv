@@ -1,0 +1,11 @@
+ID,Source_Table,Protolanguage,Form,Meaning,Etymon,Etymon_Status,Corr_Initial,Corr_Medial,Corr_Final,Source_Printed,Page,Comment
+K10-P-01,T2,Proto-Austronesian,*biRaq,Alocasia taro,biRaq,reconstruction,*b,*R,*-q,Blust n.d.,6,Also heads Table 1
+K10-P-02,T2,Proto-Oceanic,*piRaq,Alocasia taro,biRaq,reflex_regular,*p,*R,*-q,Blust n.d.,6,Also closes Table 1
+K10-P-03,T2,Proto-Eastern Oceanic,*viRa,Alocasia taro,biRaq,reflex_regular,*v,*R,Ø,Geraghty 1990,6,
+K10-P-04,T2,Proto-Micronesian,-,Alocasia taro,biRaq,no_form,*f/Ø,*r/Ø,Ø,Bender et al. 2003,6,No form given; the source cell appears to span the PMc and PChk rows
+K10-P-05,T2,Proto-Chuukic,(*finee),Alocasia taro,biRaq,borrowed,*f/Ø,*r/Ø,Ø,Bender et al. 2003,6,Table 2 note 1: probably a borrowed form
+K10-P-06,T2,Proto-Southeast Solomons,*vila,Alocasia taro,biRaq,reflex_regular,*v,*l,Ø,Geraghty 1990,6,
+K10-P-07,T2,Proto-South and Central Vanuatu,*vila,Alocasia taro,biRaq,reflex_regular,,,,Clark 1986,6,Correspondence cells blank in the table
+K10-P-08,T2,Proto-Central Pacific,*via,Alocasia taro,biRaq,reflex_regular,*v,Ø,Ø,Geraghty 1990,6,
+K10-P-09,T2,Proto-Polynesian,(*kape),Alocasia taro,kape,innovation,*f,Ø,Ø,Biggs & Clark 1996,6,Table 2 note 2: a newly innovated form (not a reflex of *piRaq); the columns give the regular PPn reflexes
+K10-P-10,T3,Proto-Polynesian,*kape,Alocasia taro,kape,reconstruction,*k,*p,,Biggs & Clark 1996,6,Table 3 head row; the two columns are *k and *p of *kape

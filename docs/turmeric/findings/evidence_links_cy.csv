@@ -1,0 +1,82 @@
+link_id,finding_id,target_type,target_id,role,target_dataset,note,status
+L-CY1-001,CY1,protoform,CY-P-01,data,k2010,Earlier POc proposals,draft_awaiting_review
+L-CY1-002,CY1,protoform,CY-P-02,data,k2010,Earlier POc proposals,draft_awaiting_review
+L-CY1-003,CY1,protoform,CY-P-03,data,k2010,Earlier POc proposals,draft_awaiting_review
+L-CY1-004,CY1,map_label,galiang,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-005,CY1,map_label,palau,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-006,CY1,map_label,palauan,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-007,CY1,map_label,baba,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-008,CY1,map_label,lok,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-009,CY1,map_label,pwolok,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-010,CY1,map_label,brak,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-011,CY1,map_label,mwang,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-012,CY1,map_label,puna,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-013,CY1,map_label,pura,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-014,CY1,map_label,puraka,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-015,CY1,map_label,iaraj,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-016,CY1,map_label,babai,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-017,CY1,map_label,ula,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-018,CY1,map_label,kakake,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-019,CY1,map_label,brokka,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-020,CY1,map_label,pulaka,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-021,CY1,map_label,pulaā,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-022,CY1,map_label,puraka (2),data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-023,CY1,map_label,via kanā,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-024,CY1,map_label,tao-kape,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-025,CY1,map_label,maota,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-026,CY1,map_label,ape-veo,data,k2010,Barrau 1956 word labels (areas read by eye),draft_awaiting_review
+L-CY1-027,CY1,context_fact,CF-40,premise,findings,,draft_awaiting_review
+L-CY1-028,CY1,context_fact,CF-43,premise,findings,,draft_awaiting_review
+L-CY1-029,CY1,context_fact,CF-44,premise,findings,,draft_awaiting_review
+L-CY1-030,CY1,context_fact,CF-45,premise,findings,,draft_awaiting_review
+L-CY1-031,CY1,route,R-CY1,route,findings,,draft_awaiting_review
+L-CY1-032,CY1,discrepancy,DX-11,caveat,k2010,,draft_awaiting_review
+L-CY1-033,CY1,figure,K2010-F6,figure,findings,,draft_awaiting_review
+L-CY1-034,CY1,figure,K2010-F7,figure,findings,,draft_awaiting_review
+L-CY1-035,CY1,check,CHK-CY1,check,findings,,draft_awaiting_review
+L-CY2-001,CY2,protoform,CY-P-04,key_example,k2010,"PAdm *pulak, PMc *pʷulaka, PPn *pulaka",draft_awaiting_review
+L-CY2-002,CY2,protoform,CY-P-05,key_example,k2010,"PAdm *pulak, PMc *pʷulaka, PPn *pulaka",draft_awaiting_review
+L-CY2-003,CY2,protoform,CY-P-06,key_example,k2010,"PAdm *pulak, PMc *pʷulaka, PPn *pulaka",draft_awaiting_review
+L-CY2-004,CY2,correspondence,CC-01,data,k2010,,draft_awaiting_review
+L-CY2-005,CY2,correspondence,CC-02,data,k2010,,draft_awaiting_review
+L-CY2-006,CY2,correspondence,CC-03,data,k2010,,draft_awaiting_review
+L-CY2-007,CY2,correspondence,CC-04,data,k2010,,draft_awaiting_review
+L-CY2-008,CY2,correspondence,CC-05,data,k2010,,draft_awaiting_review
+L-CY2-009,CY2,correspondence,CC-06,data,k2010,,draft_awaiting_review
+L-CY2-010,CY2,context_fact,CF-44,premise,findings,,draft_awaiting_review
+L-CY2-011,CY2,discrepancy,DX-06,caveat,k2010,,draft_awaiting_review
+L-CY2-012,CY2,discrepancy,DX-07,caveat,k2010,,draft_awaiting_review
+L-CY2-013,CY2,discrepancy,DX-08,caveat,k2010,,draft_awaiting_review
+L-CY2-014,CY2,discrepancy,DX-10,caveat,k2010,,draft_awaiting_review
+L-CY2-015,CY2,figure,K2010-F8,figure,findings,,draft_awaiting_review
+L-CY2-016,CY2,figure,K2009s-S21,figure,findings,,draft_awaiting_review
+L-CY2-017,CY2,check,CHK-CY2,check,findings,,draft_awaiting_review
+L-CY3-001,CY3,protoform,CY-P-04,key_example,k2010,*pulak (no final vowel) vs *pʷulaka,draft_awaiting_review
+L-CY3-002,CY3,protoform,CY-P-05,key_example,k2010,*pulak (no final vowel) vs *pʷulaka,draft_awaiting_review
+L-CY3-003,CY3,protoform,CY-P-06,data,k2010,,draft_awaiting_review
+L-CY3-004,CY3,context_fact,CF-41,premise,findings,,draft_awaiting_review
+L-CY3-005,CY3,context_fact,CF-42,premise,findings,,draft_awaiting_review
+L-CY3-006,CY3,route,R-CY3a,route,findings,,draft_awaiting_review
+L-CY3-007,CY3,route,R-CY3b,route,findings,,draft_awaiting_review
+L-CY3-008,CY3,discrepancy,DX-06,caveat,k2010,,draft_awaiting_review
+L-CY3-009,CY3,figure,K2010-F9,figure,findings,,draft_awaiting_review
+L-CY3-010,CY3,figure,K2010-F10,figure,findings,,draft_awaiting_review
+L-CY3-011,CY3,check,CHK-CY3,check,findings,,draft_awaiting_review
+L-CY4-001,CY4,map_label,pwolok,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-002,CY4,map_label,brak,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-003,CY4,map_label,puna,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-004,CY4,map_label,pura,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-005,CY4,map_label,puraka,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-006,CY4,map_label,ula,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-007,CY4,map_label,brokka,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-008,CY4,map_label,pulaka,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-009,CY4,map_label,pulaā,data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-010,CY4,map_label,puraka (2),data,k2010,pulaka-like and uncertain labels,draft_awaiting_review
+L-CY4-011,CY4,context_fact,CF-39,premise,findings,,draft_awaiting_review
+L-CY4-012,CY4,context_fact,CF-43,premise,findings,,draft_awaiting_review
+L-CY4-013,CY4,context_fact,CF-44,premise,findings,,draft_awaiting_review
+L-CY4-014,CY4,route,R-CY4,route,findings,,draft_awaiting_review
+L-CY4-015,CY4,discrepancy,DX-09,caveat,k2010,,draft_awaiting_review
+L-CY4-016,CY4,figure,K2010-F6,figure,findings,,draft_awaiting_review
+L-CY4-017,CY4,figure,K2010-F10,figure,findings,,draft_awaiting_review
+L-CY4-018,CY4,check,CHK-CY4,check,findings,,draft_awaiting_review

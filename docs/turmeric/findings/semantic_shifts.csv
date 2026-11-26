@@ -1,0 +1,16 @@
+shift_id,finding_id,from_item,from_sense,to_item,to_sense,places,kind,document,pages,status
+SH-TM5a,TM5,PMP *leŋa (T6-08),name of a plant,POc *deŋ(w)a (T6-09),turmeric,,restriction,K2010,p. 16 (Table 6b),draft_awaiting_review
+SH-TM7a,TM7,POc *deŋ(w)a (T6-09),turmeric,reng (T5-39; T5-40),turmeric powder used by women (skin treatment),palau; yap,restriction,K2010,p. 17,draft_awaiting_review
+SH-KU-01,KU9,PEF *kúnij (KR-PK-01),turmeric (plant for dye),reflexes meaning C. domestica,turmeric,Northern Luzon; Tagbanwa; Indonesia; Malay,direct_inheritance,KR2007,Fig. 1 (p. 349),draft_awaiting_review
+SH-KU-02,KU4; KU9,PEF *kúnij (KR-PK-01),turmeric,reflexes meaning C. zedoaria,white turmeric,Ilokano; Isneg; Bontok; Kankanay; Ifugao,shift_to_other_species,KR2007,Fig. 1; p. 349,draft_awaiting_review
+SH-KU-03,KU7; KU9,PEF *kúnij (KR-PK-01),turmeric,húnitra (KR-T5-01; KR-T5-02),a creeping plant for red dye,Hova; Betsimisaraka,shift_to_other_species,KR2007,Fig. 1; p. 347,draft_awaiting_review
+SH-KU-04,KU8; KU9,PEF *kúnij (KR-PK-01),turmeric,derived 'yellow' forms,yellow,Northern Luzon; Tagbanwa (Aborlan); Sulawesi; Malay kuning,extension_to_colour,KR2007,Fig. 1; pp. 348-349,draft_awaiting_review
+SH-KU-05,KU6; KU9,*temu (KR-PT-01),Curcuma sp.,temu forms,Curcuma spp.,Malay,direct_inheritance,KR2007,Fig. 1 (p. 349),draft_awaiting_review
+SH-KU-06,KU6; KU9,*temu (KR-PT-01),Curcuma sp.,temu-like forms,Curcuma and Zingiber spp.,Central/Southern Philippines,extension_to_other_genus,KR2007,Fig. 1; p. 349; fn. 15,draft_awaiting_review
+SH-KU-07,KU7; KU9,*temu (KR-PT-01),Curcuma sp.,tamutamu (KR-T5-03),C. domestica,Hova,shift_to_other_species,KR2007,Fig. 1; p. 347,draft_awaiting_review
+SH-KU-08,KU7; KU9,tamutamu 'C. domestica',C. domestica,tamutamu / manamutamu (KR-T5-04 to KR-T5-07),"yellow, red",Comoros; Taimoro; Antambahoaka; Antankarana,extension_to_colour,KR2007,Fig. 1; p. 347,draft_awaiting_review
+SH-AL-01,AL4,PAn *biRaq (K10-P-01),Alocasia taro,Amis filaʔ (K10-TX-01),leaf used to wrap betel nut for chewing,Amis,restriction_to_part_and_use,K2010,pp. 6-7,draft_awaiting_review
+SH-AL-02,AL4,PAn *biRaq (K10-P-01),Alocasia taro,Paiwan viaq (K10-TX-02),leaf (may be of various plants) used in rites,Paiwan,restriction_to_part_and_use,K2010,pp. 6-7,draft_awaiting_review
+SH-AL-03,AL5,PAn *biRaq (K10-P-01),Alocasia taro,Malagasy via / viha / vihana (K10-TX-03 to 05),Typhonodorum lindleyanum,Madagascar,transfer_to_similar_plant,K2010,p. 7,draft_awaiting_review
+SH-AL-04,AL2,(an earlier word for 'string'),string,PPn *kape (K10-P-10),Alocasia taro,Polynesia,new_form_for_referent,K2010,pp. 4-5 (Geraghty p.c.; speculative),draft_awaiting_review
+SH-AL-05,AL6,Malagasy word for Colocasia (saonjo / sôña),Colocasia taro,saonjo kira; saonjobia; saombia; sôña bè; sômbè; sôña fleur (K10-T4-01 to 06),Alocasia taro (as 'X-like taro'),Madagascar,compound_for_introduced_plant,K2010,p. 8,draft_awaiting_review

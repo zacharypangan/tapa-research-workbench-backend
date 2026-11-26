@@ -1,0 +1,317 @@
+{
+ "status": "draft_awaiting_review",
+ "datasets": [
+  "k2010",
+  "reference_data/languages_and_regions"
+ ],
+ "checks": [
+  {
+   "check_id": "CHK-AL1a",
+   "finding_id": "AL1",
+   "question": "In which areas are inherited reflexes of *biRaq attested?",
+   "result": {
+    "by_area": {
+     "Taiwan": 4,
+     "Philippines": 5,
+     "Indonesia": 11,
+     "Micronesia": 2,
+     "Madagascar": 3
+    },
+    "with_coordinates": 17
+   },
+   "reading": "25 inherited reflexes: Indonesia 11, Philippines 5, Taiwan 4, Madagascar 3, Micronesia 2. Polynesia has none (see CHK-AL2a). Table 1 is a selection ('examples'), not a full list.",
+   "caveats": [
+    "Areas are geographic (k2010/language_regions.csv), not subgroups.",
+    "Dumagat and Roti are unresolved in the coordinate workbook; Malay has no registered point."
+   ]
+  },
+  {
+   "check_id": "CHK-AL1b",
+   "finding_id": "AL1",
+   "question": "Does each reconstruction in Table 2 fit its own correspondence columns?",
+   "result": [
+    {
+     "id": "K10-P-01",
+     "protolanguage": "Proto-Austronesian",
+     "form": "*biRaq",
+     "status_in_table": "reconstruction",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-02",
+     "protolanguage": "Proto-Oceanic",
+     "form": "*piRaq",
+     "status_in_table": "reflex_regular",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-03",
+     "protolanguage": "Proto-Eastern Oceanic",
+     "form": "*viRa",
+     "status_in_table": "reflex_regular",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-04",
+     "protolanguage": "Proto-Micronesian",
+     "form": "-",
+     "status_in_table": "no_form",
+     "result": "not testable"
+    },
+    {
+     "id": "K10-P-05",
+     "protolanguage": "Proto-Chuukic",
+     "form": "(*finee)",
+     "status_in_table": "borrowed",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-06",
+     "protolanguage": "Proto-Southeast Solomons",
+     "form": "*vila",
+     "status_in_table": "reflex_regular",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-07",
+     "protolanguage": "Proto-South and Central Vanuatu",
+     "form": "*vila",
+     "status_in_table": "reflex_regular",
+     "result": "not testable"
+    },
+    {
+     "id": "K10-P-08",
+     "protolanguage": "Proto-Central Pacific",
+     "form": "*via",
+     "status_in_table": "reflex_regular",
+     "result": "fits"
+    },
+    {
+     "id": "K10-P-09",
+     "protolanguage": "Proto-Polynesian",
+     "form": "(*kape)",
+     "status_in_table": "innovation",
+     "result": "initial k (columns: *f)"
+    }
+   ],
+   "reading": "Proto-Austronesian *biRaq: fits; Proto-Oceanic *piRaq: fits; Proto-Eastern Oceanic *viRa: fits; Proto-Micronesian -: not testable; Proto-Chuukic (*finee): fits; Proto-Southeast Solomons *vila: fits; Proto-South and Central Vanuatu *vila: not testable; Proto-Central Pacific *via: fits; Proto-Polynesian (*kape): initial k (columns: *f). Only Proto-Polynesian (*kape) breaks its columns. The table itself marks it as a new form, not a reflex of *piRaq (AL2).",
+   "caveats": [
+    "The columns give the regular reflexes as printed; the check only compares letters.",
+    "PChk (*finee) fits the columns, but the table marks it as probably borrowed for other reasons."
+   ]
+  },
+  {
+   "check_id": "CHK-AL1c",
+   "finding_id": "AL1",
+   "question": "How many reflex labels on the slide 3 map are in the transcribed tables?",
+   "result": {
+    "labels": 34,
+    "matched": [
+     "fia",
+     "via",
+     "vila",
+     "bi'seɁ",
+     "pigaɁ",
+     "wia",
+     "wiraɁ",
+     "bire",
+     "fiha",
+     "birah",
+     "bira",
+     "biraɁ",
+     "biha",
+     "biɁa",
+     "viɁa",
+     "filaɁ",
+     "viaq",
+     "bi'xa",
+     "bi'ha",
+     "bi'la",
+     "bi'ga",
+     "bi'gaɁ"
+    ],
+    "match_without_stress_mark": [
+     "bila",
+     "bigaɁ"
+    ],
+    "not_in_tables": [
+     "fi",
+     "hira",
+     "fine",
+     "file",
+     "filee",
+     "vira",
+     "hila",
+     "vilava",
+     "vilaga",
+     "bila-bi'la"
+    ]
+   },
+   "reading": "22 of 34 distinct labels match a transcribed form exactly, and 2 more match if the stress mark is ignored (bila, bigaɁ). Not in the tables (10): fi, hira, fine, file, filee, vira, hila, vilava, vilaga, bila-bi'la. These reflexes appear only on the map; their languages and places must be read from it.",
+   "caveats": [
+    "Matching is on spelling only; a match does not confirm the same language.",
+    "The slide uses Ɂ (U+0241) for the glottal stop; it is compared as ʔ."
+   ]
+  },
+  {
+   "check_id": "CHK-AL2a",
+   "finding_id": "AL2",
+   "question": "In Polynesia, which etymon names Alocasia?",
+   "result": {
+    "by_etymon_status": {
+     "kape:reflex_regular": 7,
+     "biRaq:borrowed": 1
+    }
+   },
+   "reading": "Polynesian forms: 8. kape (reflex_regular) 7, biRaq (borrowed) 1. The only *biRaq-type form is Tongan via, marked as borrowed from Fijian.",
+   "caveats": []
+  },
+  {
+   "check_id": "CHK-AL2b",
+   "finding_id": "AL2",
+   "question": "Do Table 1 meanings support the idea that *biRaq was a general term for large (possibly wild) aroids?",
+   "result": {
+    "K10-T1-05": "Kind of wild taro which serves as food for the pigs.",
+    "K10-T1-10": "Tuberous plant with large leaves resembling the suhat; its roots are eaten.",
+    "K10-T1-12": "Kind of taro plant.",
+    "K10-T1-14": "Wild taro (makes mouth itchy)",
+    "K10-T1-19": "Large native tuber.",
+    "K10-T1-20": "Wild taro."
+   },
+   "reading": "6 of 20 Table 1 forms carry a meaning other than plain 'Alocasia taro': Ifugao 'Kind of wild taro which serves as food for the pigs'; Toba Batak 'Tuberous plant with large leaves resembling the suhat; its roots are eaten'; Sangil 'Kind of taro plant'; Palauan 'Wild taro (makes mouth itchy)'; Yamdena 'Large native tuber'; Buru 'Wild taro'. This is consistent with Kikusawa's speculation (CF-37) but does not test it.",
+   "caveats": [
+    "Blank meanings in Table 1 mean 'Alocasia taro' (Table 1 note 1)."
+   ]
+  },
+  {
+   "check_id": "CHK-AL3",
+   "finding_id": "AL3",
+   "question": "Which kape-type forms fit PPn *kape with the Table 3 correspondences (k or ʔ; p)?",
+   "result": [
+    {
+     "id": "K10-T3-01",
+     "language": "Tongan",
+     "form": "kape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-03",
+     "language": "East Futunan",
+     "form": "kape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-04",
+     "language": "Rarotongan",
+     "form": "kape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-05",
+     "language": "Society Islands",
+     "form": "ʔape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-06-v1",
+     "language": "Marquesas",
+     "form": "kape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-06-v2",
+     "language": "Marquesas",
+     "form": "ʔape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-07",
+     "language": "Hawaiian",
+     "form": "ʔape",
+     "fits_kape": true,
+     "status": "reflex_regular"
+    },
+    {
+     "id": "K10-T3-08-v1",
+     "language": "cf. Kiribati",
+     "form": "kapi",
+     "fits_kape": false,
+     "status": "borrowed"
+    },
+    {
+     "id": "K10-T3-08-v2",
+     "language": "cf. Kiribati",
+     "form": "kabe",
+     "fits_kape": false,
+     "status": "borrowed"
+    }
+   ],
+   "reading": "7 of 9 fit. Not fitting: cf. Kiribati kapi, cf. Kiribati kabe. These are exactly the forms the paper calls borrowed: True.",
+   "caveats": [
+    "Tongan via is a different etymon (from Fiji) and is not part of this test."
+   ]
+  },
+  {
+   "check_id": "CHK-AL4",
+   "finding_id": "AL4",
+   "question": "What do the *biRaq reflexes in Taiwan mean?",
+   "result": {
+    "K10-T1-01": "Rukai (Tona) biʔa: Alocasia taro",
+    "K10-T1-02": "Rukai (Mantauran) viʔa: Alocasia taro",
+    "K10-TX-01": "Amis filaʔ: leaf used to wrap betel nut for chewing",
+    "K10-TX-02": "Paiwan viaq: leaf (may be of various plants) used in rites"
+   },
+   "reading": "Rukai (Tona) biʔa 'Alocasia taro'; Rukai (Mantauran) viʔa 'Alocasia taro'; Amis filaʔ 'leaf used to wrap betel nut for chewing'; Paiwan viaq 'leaf (may be of various plants) used in rites'. Rukai keeps the plant meaning; Amis and Paiwan name a leaf for a specific use.",
+   "caveats": []
+  },
+  {
+   "check_id": "CHK-AL5",
+   "finding_id": "AL5",
+   "question": "What do the Malagasy reflexes of *biRaq name?",
+   "result": {
+    "meanings": {
+     "typhonodorum": 3
+    }
+   },
+   "reading": "3 Malagasy reflexes, meanings: typhonodorum 3. None names Alocasia.",
+   "caveats": [
+    "The text does not say which dialect has which form; slide 13 places them on a map (not yet read)."
+   ]
+  },
+  {
+   "check_id": "CHK-AL6",
+   "finding_id": "AL6",
+   "question": "Are all Malagasy names for Alocasia compounds built on the word for (Colocasia) taro?",
+   "result": {
+    "compounds": 6,
+    "built_on_taro": [
+     "K10-T4-01",
+     "K10-T4-02",
+     "K10-T4-03",
+     "K10-T4-04",
+     "K10-T4-05",
+     "K10-T4-06"
+    ],
+    "contain_via": [
+     "K10-T4-02",
+     "K10-T4-03"
+    ],
+    "citation_discrepancies": [
+     "DX-01",
+     "DX-02",
+     "DX-03"
+    ]
+   },
+   "reading": "6 of 6 are 'X-like taro' or 'X taro' compounds. 2 of them use via (the Typhonodorum word): saonjobia, saombia. Slide 15 differs from Table 4 in three details (DX-01 to DX-03).",
+   "caveats": [
+    "Table 4 lists Merina and Betsimisaraka only."
+   ]
+  }
+ ]
+}

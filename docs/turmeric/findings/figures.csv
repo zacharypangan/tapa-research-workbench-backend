@@ -1,0 +1,34 @@
+figure_id,document,page_or_slide,caption,shows,rebuild_from,used_by,rebuild_status
+K2010-F11,K2010,p. 12,The Routes of Human Settlements into Micronesia,Settlement arrows into Micronesia from the west and from the south-east (exact routes to be read from the figure),route geometry (not yet digitised),TM1,needs_data: routes must be digitised from the figure
+K2010-F12,K2010,p. 15,The Geographical Distribution of Words in Set A in Table 5,"Set A places, marked as volcanic island or atoll",cognateset A forms + places,TM3,data_ready
+K2010-F13,K2010,p. 15,The Geographical Distribution of Words in Set B in Table 5,"Set B places, with a dotted line for the sawei network extent",cognateset B forms + places + sawei extent,TM4,partial: sawei extent not yet digitised (CF-08)
+K2010-F14,K2010,p. 16,The Geographical Distribution of Words in Set C in Table 5,"Set C places, with the sawei extent",cognateset C forms + places + sawei extent,TM4,partial: sawei extent not yet digitised (CF-08)
+K2010-F15,K2010,p. 17,The Geographical Distribution of Words in Set D in Table 6,Set D places within Micronesia,cognateset D forms (Micronesian places) + places,TM5; TM6,data_ready
+K2010-F16,K2010,p. 17,The Geographical Distribution of Words in Set E in Table 6,Set E places within Micronesia,cognateset E forms (Micronesian places) + places,TM5; TM7,data_ready
+K2009s-S26,K2009s,slide 26,Significance of Turmeric in Micronesia,"Uses of turmeric (photos of Yap and Chuuk objects)",context facts CF-04,TM1,photo: not data
+K2009s-S27,K2009s,slide 27,Significance of Turmeric in Micronesia,"High islands vs atolls exchange (turmeric vs sail, canoe, etc.)",context facts CF-05 to CF-08 + island types,TM4,photo/diagram: partly data (island types)
+K2009s-S40,K2009s,slide 40,(scenario map 1),kesol in the west and *yango arriving,routes R-TM3a; R-TM6a,TM6,data_ready (as route list)
+K2009s-S41,K2009s,slide 41,(scenario map 2),afan spreading from Chuuk to atolls; kesol in the west,routes R-TM6b,TM6,data_ready (as route list)
+K2009s-S42,K2009s,slide 42,(scenario map 3),*lenga distribution,cognateset E forms + places,TM7,data_ready
+K2009s-S43,K2009s,slide 43,(scenario map 4),taik spreading from Chuuk alongside *lenga,routes R-TM4a; cognateset E forms,TM7,data_ready (as route list)
+KR2007-F1,KR2007,p. 349,Semantic Changes Associated with *kunij and *temu,Network of semantic changes with four line types (inheritance; extension to another genus; shift to another species; extension to 'yellow'),semantic_shifts SH-KU-01 to SH-KU-08,KU9,data_ready
+KR2007-T1,KR2007,p. 341,Scientific names of commonly known Turmeric and Ginger plants,Taxonomy table (not a map or graph),table only,KU4; KU5,table: not a figure
+NEW-KU2,derived (not in the paper),,Map of *kúnij reflexes: Philippines and Indonesia,Table 2 and Table 3 points with the Central/Southern Philippine gap and temu-like forms,kr2007 forms (T2; T3; text fn. 15),KU2; KU6,data_ready (unresolved labels shown in a list)
+NEW-KU8,derived (not in the paper),,Map of 'yellow' forms by formation,ex. (3) and text forms by formation (-in-; ma-; compound; bare),kr2007 forms (EX3; text),KU8,data_ready
+K2010-F1,K2010,p. 2,A Family Tree of Austronesian Languages,Subgroup tree from Proto-Austronesian to Oceanic,reference_data proto tables + subgroup list (tree not yet encoded),M1,needs_data: tree must be encoded
+K2010-F2,K2010,p. 3,Initial Migration Routes of the Austronesian Speaking Populations,Routes and dates (based on National Museum of Ethnology 2007),reference_data/proto_dates_and_homelands (dates); routes not digitised,M1,needs_data: routes must be digitised
+K2010-F3,K2010,p. 4,Alocasia taro (Alocasia macrorrhizos),photo,,AL1,photo: not data
+K2010-F4,K2010,p. 7,Typhonodorum lindleyanum,photo,,AL5,photo: not data
+K2009s-S03,K2009s,slides 3; 5; 11,Reflexes of PAn *biRaq,Reflex labels placed on a map,k2010/slide_map_labels.csv (labels without language names),AL1,needs_data: labels must be matched to places by reading the map
+K2009s-S12,K2009s,slide 12,Terms Referring to Alocasia Taro in Polynesian Languages,Table (same as K2010 Table 3),k2010 forms T3,AL2; AL3,table: data_ready
+K2009s-S13,K2009s,slide 13,The Routes of Human Migration and Settlement (Madagascar),via / viha / vihana on a Madagascar map,k2010 forms TX-03 to TX-05 (dialect places not in the text),AL5,partial: dialect locations must be read from the slide
+K2009s-S15,K2009s,slide 15,Alocasia taro in Madagascar,Table (same content as K2010 Table 4 with citation differences),k2010 forms T4; k2010/discrepancies.csv,AL6,table: data_ready
+NEW-AL1,derived (not in the paper),,Map of *biRaq and *kape forms by area,Table 1; Table 3 and text forms coloured by etymon and status,k2010 forms,AL1; AL2; AL3,data_ready (unresolved labels shown in a list)
+NEW-AL-T2,derived (not in the paper),,Tree of the interstage reconstructions in Table 2,Proto-forms placed at their levels with the correspondence columns,k2010 protoforms,AL1; AL2,data_ready
+K2010-F5,K2010,p. 9,Cyrtosperma Taro (Cyrtosperma chamisonis),photo,,CY4,photo: not data
+K2010-F6,K2010,p. 9,Geographical Distribution of Words Referring to Cyrtosperma Taro Presented in Barrau 1956,Word labels on a map with Barrau's three distribution zones and the Near Oceania shading,k2010/cy_map_labels.csv (areas read by eye),CY1; CY4,partial: label positions not digitised
+K2010-F7,K2010,p. 10,Introduction Routes of Cyrtosperma Taro Based on Previously Proposed Linguistic Reconstructions,Arrows from Near Oceania into Micronesia and Polynesia,route R-CY1 + cy_map_labels,CY1,data_ready (as route list)
+K2010-F8,K2010,p. 11,The Three Reconstructed Forms for Cyrtosperma taro shown in an Oceanic Family Tree,Tree with PAdm *pulak; PMc *pʷulaka; PPn *pulaka,k2010/cy_protoforms.csv,CY2,data_ready
+K2010-F9,K2010,p. 11,The Direction of Borrowing among the Three Reconstructed Forms,Borrowing arrows on the tree (Micronesian to Admiralty and to Polynesian),cy_protoforms + routes R-CY3a; R-CY3b,CY3,data_ready
+K2010-F10,K2010,p. 11,Introduction Routes of Cyrtosperma Taro based on the Currently Proposed Reconstruction,Arrows from Micronesia to the Admiralties and to Polynesia,routes R-CY3a; R-CY3b + cy_map_labels,CY3; CY4,data_ready (as route list)
+K2009s-S21,K2009s,slide 21,Reconstructable forms for Cyrtosperma taro,Lines linking each subgroup's initial consonant to possible POc sources,k2010/cy_correspondences.csv (read from the image),CY2,data_ready (needs the author's confirmation)

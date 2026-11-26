@@ -1,0 +1,94 @@
+{
+ "status": "draft_awaiting_review",
+ "datasets": [
+  "k2010"
+ ],
+ "checks": [
+  {
+   "check_id": "CHK-CY1",
+   "finding_id": "CY1",
+   "question": "Do the earlier POc proposals agree, and where are Barrau's words for Cyrtosperma?",
+   "result": {
+    "proposals": {
+     "French-Wright 1983": "*(m)pulaka",
+     "Ross 1996a": "*bulaka",
+     "Geraghty 1990": "*buRaka"
+    },
+    "labels_by_area": {
+     "Micronesia": 13,
+     "Near Oceania": 2,
+     "Remote Oceania south of Micronesia": 8
+    }
+   },
+   "reading": "The three proposals differ: *(m)pulaka (French-Wright 1983); *bulaka (Ross 1996a); *buRaka (Geraghty 1990). Barrau's 23 word labels: Micronesia 13, Remote Oceania south of Micronesia 8, Near Oceania 2. Most labels are in Remote Oceania; only two are in Near Oceania.",
+   "caveats": [
+    "Areas were read by eye from the scanned map; label positions are not digitised.",
+    "Barrau's labels are not all cognates; see pulaka_like in cy_map_labels.csv."
+   ]
+  },
+  {
+   "check_id": "CHK-CY2",
+   "finding_id": "CY2",
+   "question": "Can one POc initial consonant give the initials of all three subgroup forms (slide 21)?",
+   "result": {
+    "possible_poc_sources": {
+     "Proto-Micronesian (PWM on the slide)": [
+      "*b",
+      "*bʷ"
+     ],
+     "Proto-Admiralty": [
+      "*p"
+     ],
+     "Proto-Polynesian": [
+      "*b",
+      "*bʷ",
+      "*p"
+     ]
+    },
+    "common_to_all": [],
+    "common_to_PAdm_and_PMc": []
+   },
+   "reading": "Possible POc sources: Proto-Micronesian (PWM on the slide) → *b, *bʷ; Proto-Admiralty → *p; Proto-Polynesian → *b, *bʷ, *p. Common to all three: none. Proto-Admiralty and Proto-Micronesian alone already share no source, so the result does not depend on the Polynesian lines.",
+   "caveats": [
+    "The lines are read from the slide image (cy_correspondences.csv) and need the author's confirmation.",
+    "K2010 says the same holds for *r and *l, but gives no table for them."
+   ]
+  },
+  {
+   "check_id": "CHK-CY3",
+   "finding_id": "CY3",
+   "question": "Which direction of borrowing between Admiralty and Micronesian fits the stated sound tendencies?",
+   "result": {
+    "PAdm": "*pulak",
+    "PMc": "*pʷulaka",
+    "PAdm_ends_in_vowel": false,
+    "PMc_ends_in_vowel": true
+   },
+   "reading": "*pulak lacks the final vowel of *pʷulaka. Micronesian → Admiralty needs a final-vowel loss, which Proto-Admiralty is known to show (CF-41). Admiralty → Micronesian would need a final vowel to be added, which Micronesian is not known to do (CF-42). So the Micronesian → Admiralty direction fits. K2010 gives no comparable argument for the Micronesian → Polynesian direction.",
+   "caveats": [
+    "Slides 20 and 22 print Proto-Admiralty *pulaka (DX-06); with that form this argument would not apply."
+   ]
+  },
+  {
+   "check_id": "CHK-CY4",
+   "finding_id": "CY4",
+   "question": "Where are the pulaka-like words on Barrau's map?",
+   "result": {
+    "pulaka_like_by_area": {
+     "Micronesia": 3,
+     "Remote Oceania south of Micronesia": 3
+    },
+    "unsure_by_area": {
+     "Micronesia": 2,
+     "Near Oceania": 1,
+     "Remote Oceania south of Micronesia": 1
+    }
+   },
+   "reading": "6 pulaka-like labels: Micronesia 3, Remote Oceania south of Micronesia 3; none of the certain ones is in Near Oceania. 4 more are uncertain (brak, puna, ula, brokka). The distribution is consistent with CY4 but cannot show direction, or high islands vs atolls, by itself.",
+   "caveats": [
+    "K2010 says cultivation developed on Micronesian high islands; KR2007 says on atolls (DX-09).",
+    "The pulaka_like judgement is by spelling and needs review."
+   ]
+  }
+ ]
+}

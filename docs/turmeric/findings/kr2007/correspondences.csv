@@ -1,0 +1,10 @@
+rule_id,proto_segment,reflex,languages,status,basis,page
+KC-01,*k- (initial),k,Ilokano; Ibanag; Isnag; Isneg; Itawis; Itneg; Bontok; Kankanay; Tagbanwa,regular,All agree on the initial consonant; Tagbanwa (probably Aborlan) retains *k (fn. 5),344
+KC-02,*k- (initial),ʔ (usually not written),Kalinga; Ifugao,regular,Regular development of *k to glottal stop in Kalinga and Ifugao,344
+KC-03,*u (first vowel),u,all Table 2 languages,regular,All agree on the first vowel,344
+KC-04,*n,n,all Table 2 languages,regular,All agree on the following consonant,344
+KC-05,*i (second vowel),i,all Table 2 languages except Bontok,regular,,344
+KC-06,*i (second vowel),ə,Bontok,irregular,Only Bontok shows an irregular development of the second vowel,344
+KC-07,*-j (final),g,Ilokano; Isnag; Isneg; Itawis; Itneg; Kalinga; Bontok; Kankanay; Ifugao,regular,Northern Luzon languages typically reflect *j as g,344
+KC-08,*-j (final),k,Ibanag,regular,Devoicing of the final voiced consonant is regular in Ibanag,344
+KC-09,*-j (final),d > t,Tagbanwa,regular,Tagbanwa reflects *j as d; devoicing appears to have taken place in at least some forms,344

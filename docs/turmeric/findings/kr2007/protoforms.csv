@@ -1,0 +1,18 @@
+ID,Example,Protolanguage_Printed,Protolanguage,Form,Meaning,Etymon,Source_Printed,Page,Comment
+KR-P1-01,(1),PMP,Proto-Malayo-Polynesian,*kunig’,Gelbwurz [turmeric],kunij,Dempwolff 1938: 84,341,Dempwolff's *g’ is now written *j (fn. 3)
+KR-P1-02,(1),PMP?,Proto-Malayo-Polynesian (questioned),*kúnij,"turmeric, Curcuma zeodoaria",kunij,Zorc 1994: 549,341,Zorc uses 'turmeric' for C. zedoaria (fn. 4)
+KR-P1-03,(1),PMP,Proto-Malayo-Polynesian,*kunij,"turmeric, yellow",kunij,Blust 1993,341,
+KR-PK-01,text,PEF,Proto-Extra-Formosan,*kúnij,"turmeric (Curcuma domestica), plant for dye",kunij,Kikusawa and Reid 2007,341-346,The authors' conclusion (KU1; KU4; KU5); PEF used in place of PMP (fn. 2)
+KR-P2-01,(2),Proto Malayo-Polynesian,Proto-Malayo-Polynesian,*kuniŋ,yellow,kunij,Dempwolff 1938,348,
+KR-P2-02,(2),Proto Malayo-Polynesian,Proto-Malayo-Polynesian,*ma-kunij,yellow,kunij,"Blust 1993, 1999",348,KR2007 finds the evidence insufficient for PEF (p. 348)
+KR-P2-03,(2),Proto Central Malayo-Polynesian,Proto-Central-Malayo-Polynesian,*kunij,yellow,kunij,Blust 1993,348,
+KR-PT-01,text,,(Dempwolff's proto-language),*temu,Gewürzpflanze (a spice plant),temu,Dempwolff 1938: 135,345,KR2007: a later innovation in Indonesia (p. 340; p. 345)
+KR-PT-02,text,,,*tamu,,temu,Dempwolff 1938; Zorc 1994,351,Mentioned as a possible source for Fijian damudamu and Tongan tamutamu
+KR-P4-01,(4),POc,Proto-Oceanic,*deŋ(w)a,turmeric,deŋwa,French-Wright 1983,350,
+KR-P4-02,(4),PPn,Proto-Polynesian,*reŋa,turmeric,deŋwa,Biggs n.d.,350,
+KR-P4-03,(4),PMc,Proto-Micronesian,*reŋa,turmeric colour,deŋwa,Bender et al. 2003,350,
+KR-P5-01,(5),POc,Proto-Oceanic,*(y)aŋo,turmeric,yaŋo,Clark 1986,350,
+KR-P5-02,(5),PEO,Proto-Eastern-Oceanic,*yaŋo,turmeric,yaŋo,Geraghty 1990,350,
+KR-P5-03,(5),PNCV,Proto-North-Central-Vanuatu,*aŋo,"turmeric, yellow",yaŋo,Clark 1986,350,
+KR-P5-04,(5),PPn,Proto-Polynesian,*aŋo,turmeric,yaŋo,Biggs n.d.,350,
+KR-P5-05,(5),PMc,Proto-Micronesian,*aŋo,"curcuma, turmeric, ginger, yellow",yaŋo,Bender et al. 2003,350,

@@ -1,0 +1,62 @@
+ID,Language_ID,Parameter_ID,Value,Form,Row_ID,Source,Comment,Page,Set,Concept_Basis,Source_Printed,Language_Printed,Variant_ID,Variant_Index
+T5-01-v1,ulithi,turmeric_plant,"ochol, gocol",ochol,T5-01,Quackenbush1968,turmeric (plant),page:13.1,A,printed,Quackenbush 1968,Ulithi,T5-01-v1,1
+T5-01-v2,ulithi,turmeric_plant,"ochol, gocol",gocol,T5-01,Quackenbush1968,turmeric (plant),page:13.1,A,printed,Quackenbush 1968,Ulithi,T5-01-v2,2
+T5-02,fais,turmeric_plant,guchol,guchol,T5-02,Lessa1977,turmeric (plant),page:13.1,A,printed,Lessa 1977,Fais,T5-02,1
+T5-03,yap,turmeric_plant,guchol,guchol,T5-03,Barrau1961;Workman1994,turmeric (plant),page:13.1,A,printed,Barrau 1961; Workman et al. 1994,Yap,T5-03,1
+T5-04,palau,turmeric_plant,kesól,kesól,T5-04,McManus1977,turmeric (plant),page:13.1,A,printed,McManus 1977,Palau,T5-04,1
+T5-05-v1,ifaluk,turmeric_plant,"gerel, geval",gerel,T5-05,Lessa1977,turmeric (plant),page:13.1,A,printed,Lessa 1977,Ifaluk,T5-05-v1,1
+T5-05-v2,ifaluk,turmeric_plant,"gerel, geval",geval,T5-05,Lessa1977,turmeric (plant),page:13.1,A,printed,Lessa 1977,Ifaluk,T5-05-v2,2
+T5-06,sonsorol,turmeric_plant,galowa,galowa,T5-06,Quackenbush1968,turmeric (plant),page:13.1,A,printed,Quackenbush 1968,Sonsoror,T5-06,1
+T5-07,satawal,turmeric_plant,jafan,jafan,T5-07,Hijikata1984;Quackenbush1968,turmeric (plant),page:13.1,B,printed,Hidikata 1984; Quackenbush 1968,Satawal,T5-07,1
+T5-08,puluwat,turmeric_plant,jafan,jafan,T5-08,Quackenbush1968,turmeric (plant),page:13.1,B,printed,Quackenbush 1968,Puluwat,T5-08,1
+T5-09,namonuito,turmeric_plant,jafan,jafan,T5-09,Quackenbush1968,turmeric (plant),page:13.1,B,printed,Quackenbush 1968,Namonuito,T5-09,1
+T5-10,pulap,turmeric_plant,jafan,jafan,T5-10,Quackenbush1968,turmeric (plant),page:13.1,B,printed,Quackenbush 1968,Pulap,T5-10,1
+T5-11-v1,chuuk,turmeric_plant,"jafan, äfän",jafan,T5-11,Quackenbush1968;Lessa1977,turmeric (plant),page:13.1,B,printed,Quackenbush 1968; Lessa 1977,Chuuk,T5-11-v1,1
+T5-11-v2,chuuk,turmeric_plant,"jafan, äfän",äfän,T5-11,Quackenbush1968;Lessa1977,turmeric (plant),page:13.1,B,printed,Quackenbush 1968; Lessa 1977,Chuuk,T5-11-v2,2
+T5-12,nama,turmeric_plant,jafen,jafen,T5-12,Quackenbush1968,turmeric (plant),page:13.1,B,printed,Quackenbush 1968,Nama,T5-12,1
+T5-13,yap,turmeric_product,[yunu]tsig,[yunu]tsig,T5-13,Mueller1917,powdered dye,page:13.1,C,printed,Müller 1917,Yap,T5-13,1
+T5-14,sonsorol,turmeric_product,teik,teik,T5-14,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Sonsoror,T5-14,1
+T5-15,woleai,turmeric_product,taig,taig,T5-15,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Woleai,T5-15,1
+T5-16,satawal,turmeric_product,tajak,tajak,T5-16,Hijikata1984,powdered dye,page:13.1,C,printed,Hidikata 1984,Satawal,T5-16,1
+T5-17,puluwat,turmeric_product,tajiko,tajiko,T5-17,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Puluwat,T5-17,1
+T5-18,namonuito,turmeric_product,tejik,tejik,T5-18,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Namonuito,T5-18,1
+T5-19,pulap,turmeric_product,tejik,tejik,T5-19,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Pulap,T5-19,1
+T5-20,pulusuk,turmeric_product,tajik,tajik,T5-20,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Pulusuk,T5-20,1
+T5-21,murilo,turmeric_product,tejik,tejik,T5-21,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Muriro,T5-21,1
+T5-22,chuuk,turmeric_product,teik,teik,T5-22,Quackenbush1968;Lessa1977,powdered dye,page:13.1,C,printed,Quackenbush 1968; Lessa 1977,Chuuk,T5-22,1
+T5-23,nama,turmeric_product,tejik,tejik,T5-23,Quackenbush1968,powdered dye,page:13.1,C,printed,Quackenbush 1968,Nama,T5-23,1
+T5-24-v1,mariana_is,turmeric_plant,"[m]ango, [m]ango'",[m]ango,T5-24,Barrau1961;Workman1994,turmeric (plant),page:13.1,D,printed,Barrau 1961; Workman et al. 1994,Mariana Is.,T5-24-v1,1
+T5-24-v2,mariana_is,turmeric_plant,"[m]ango, [m]ango'",[m]ango',T5-24,Barrau1961;Workman1994,turmeric (plant),page:13.1,D,printed,Barrau 1961; Workman et al. 1994,Mariana Is.,T5-24-v2,2
+T5-25,woleai,turmeric_plant,jango[shing],jango[shing],T5-25,Quackenbush1968,turmeric (plant),page:13.1,D,printed,Quackenbush 1968,Woleai,T5-25,1
+T5-26-v1,ifaluk,turmeric_plant,"ango[rlk], yango[shik]",ango[rlk],T5-26,Lessa1977,turmeric (plant),page:13.1,D,printed,Lessa 1977,Ifaluk,T5-26-v1,1
+T5-26-v2,ifaluk,turmeric_plant,"ango[rlk], yango[shik]",yango[shik],T5-26,Lessa1977,turmeric (plant),page:13.1,D,printed,Lessa 1977,Ifaluk,T5-26-v2,2
+T5-27-plant,pohnpei,turmeric_plant,ong,ong,T5-27,Barrau1961;Glassman1952;Lessa1977,"turmeric (plant), powdered dye",page:14.1,D,printed,Barrau 1961; Glassman 1952; Lessa 1977,Pohnpei,T5-27,1
+T5-27-product,pohnpei,turmeric_product,ong,ong,T5-27,Barrau1961;Glassman1952;Lessa1977,"turmeric (plant), powdered dye",page:14.1,D,printed,Barrau 1961; Glassman 1952; Lessa 1977,Pohnpei,T5-27,1
+T5-28,mokil,turmeric_plant,oang,oang,T5-28,HarrisonAlbert1977,turmeric (plant),page:14.1,D,printed,Harrison and Adbert 1977,Mokil,T5-28,1
+T5-29,samoa,turmeric_plant,ago,ago,T5-29,Barrau1961,turmeric (plant),page:14.1,D,printed,Barrau 1961,Samoa,T5-29,1
+T5-30,tonga,turmeric_plant,ango,ango,T5-30,Gifford1929,turmeric (plant),page:14.1,D,printed,Gifford 1929,Tonga,T5-30,1
+T5-31,ontong_java,turmeric_plant,ango,ango,T5-31,TryonHackman1983,turmeric (plant),page:14.1,D,printed,Tryon and Hackman 1983,Ontong Java,T5-31,1
+T5-32,tikopia,turmeric_plant,aŋo,aŋo,T5-32,TryonHackman1983,turmeric (plant),page:14.1,D,printed,Tryon and Hackman 1983,Tikopia,T5-32,1
+T5-33,anuta,turmeric_plant,ago,ago,T5-33,TryonHackman1983,turmeric (plant),page:14.1,D,printed,Tryon and Hackman 1983,Anuta,T5-33,1
+T5-34,bellona,turmeric_plant,ago,ago,T5-34,Christiansen1975,turmeric (plant),page:14.1,D,printed,Sofus 1975,Belona,T5-34,1
+T5-35,rennell,turmeric_plant,ango,ango,T5-35,TryonHackman1983,turmeric (plant),page:14.1,D,printed,Tryon and Hackman 1983,Rennell,T5-35,1
+T5-36,png,turmeric_plant,aŋo,aŋo,T5-36,TryonHackman1983,turmeric (plant),page:14.1,D,printed,Tryon and Hackman 1983,PNG,T5-36,1
+T5-37,fiji,turmeric_plant,aŋo,aŋo,T5-37,Barrau1961,turmeric (plant),page:14.1,D,printed,Barrau 1961,Fiji,T5-37,1
+T5-38-v1,philippines,turmeric_plant,"thango, angai, pangao",thango,T5-38,Barrau1961,turmeric (plant),page:14.1,D,printed,Barrau 1961,Philippines,T5-38-v1,1
+T5-38-v2,philippines,turmeric_plant,"thango, angai, pangao",angai,T5-38,Barrau1961,turmeric (plant),page:14.1,D,printed,Barrau 1961,Philippines,T5-38-v2,2
+T5-38-v3,philippines,turmeric_plant,"thango, angai, pangao",pangao,T5-38,Barrau1961,turmeric (plant),page:14.1,D,printed,Barrau 1961,Philippines,T5-38-v3,3
+T5-39,palau,turmeric_product,reng,reng,T5-39,McManus1977,turmeric (grated and boiled with oil and used as women's skin treatment),page:14.1,E,assumed: preparation of turmeric (skin treatment) read as product,McManus 1977,Palau,T5-39,1
+T5-40,yap,turmeric_product,reng,reng,T5-40,Mueller1917,"turmeric powder, mainly used by women",page:14.1,E,printed,Müller 1917,Yap,T5-40,1
+T5-41,woleai,turmeric_product,rang,rang,T5-41,SohnTawerilmang1976,"turmeric, yellow or orange-colored baby [sic.] powder",page:14.1,E,printed,Sohn and Tawerilmang 1976,Woleai,T5-41,1
+T5-42,faraulep,turmeric_product,rang,rang,T5-42,SohnTawerilmang1976,1. turmeric; 2. to apply turmeric on one's body,page:14.1,E,assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1),Sohn and Tawerilmang 1976,Faraulep,T5-42,1
+T5-43,bellona,turmeric_product,ŋeŋa,ŋeŋa,T5-43,TryonHackman1983,turmeric dye,page:14.1,E,printed,Tryon and Hackman 1983,Bellona,T5-43,1
+T5-44,rennell,turmeric_product,ŋgeŋa,ŋgeŋa,T5-44,TryonHackman1983,turmeric dye,page:14.1,E,printed,Tryon and Hackman 1983,Rennell,T5-44,1
+T5-45,ontong_java,turmeric_product,āleŋa,āleŋa,T5-45,TryonHackman1983,turmeric dye,page:14.1,E,printed,Tryon and Hackman 1983,Ontong Java,T5-45,1
+T5-46,sikaiana,turmeric_product,kālena,kālena,T5-46,TryonHackman1983,turmeric,page:14.1,E,assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1),Tryon and Hackman 1983,Sikaiana,T5-46,1
+T5-47,pileni,turmeric_product,leiŋa,leiŋa,T5-47,TryonHackman1983,turmeric,page:14.1,E,assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1),Tryon and Hackman 1983,Pileni,T5-47,1
+T5-48,tikopia,turmeric_product,reŋa,reŋa,T5-48,TryonHackman1983,turmeric dye,page:14.1,E,printed,Tryon and Hackman 1983,Tikopia,T5-48,1
+T5-49,anuta,turmeric_product,reŋa,reŋa,T5-49,TryonHackman1983,turmeric dye,page:14.1,E,printed,Tryon and Hackman 1983,Anuta,T5-49,1
+T5-50,tobi,turmeric_product,gaaŋ,gaaŋ,T5-50,Quackenbush1968,turmeric powder,page:14.1,E,printed,Quackenbush 1968,Tobi,T5-50,1
+T5-51,ulithi_area,turmeric_product,raaŋ,raaŋ,T5-51,Quackenbush1968,turmeric powder,page:14.1,E,printed,Quackenbush 1968,Ulithi Area,T5-51,1
+T5-52,woleai_area,turmeric_product,raaŋ,raaŋ,T5-52,Quackenbush1968,turmeric powder,page:14.1,E,printed,Quackenbush 1968,Woleai Area,T5-52,1
+T5-53,satawal,turmeric_product,raaŋ,raaŋ,T5-53,Quackenbush1968,turmeric powder,page:14.1,E,printed,Quackenbush 1968,Satawal,T5-53,1

@@ -1,0 +1,429 @@
+{
+ "status": "draft_awaiting_review",
+ "datasets": [
+  "kr2007",
+  "reference_data/languages_and_regions",
+  "kikusawa2010turmeric"
+ ],
+ "checks": [
+  {
+   "check_id": "CHK-KU1",
+   "finding_id": "KU1",
+   "question": "Which earlier reconstructions of *kúnij exist, and do they agree on the meaning?",
+   "result": {
+    "KR-P1-01": {
+     "form": "*kunig’",
+     "meaning": "Gelbwurz [turmeric]",
+     "source": "Dempwolff 1938: 84"
+    },
+    "KR-P1-02": {
+     "form": "*kúnij",
+     "meaning": "turmeric, Curcuma zeodoaria",
+     "source": "Zorc 1994: 549"
+    },
+    "KR-P1-03": {
+     "form": "*kunij",
+     "meaning": "turmeric, yellow",
+     "source": "Blust 1993"
+    }
+   },
+   "reading": "Three earlier reconstructions agree on the form but not on the meaning: *kunig’ 'Gelbwurz [turmeric]' (Dempwolff 1938: 84); *kúnij 'turmeric, Curcuma zeodoaria' (Zorc 1994: 549); *kunij 'turmeric, yellow' (Blust 1993). KU4 settles the species and KU8 the 'yellow' sense. The package holds no Formosan forms; the 'no Formosan cognates' premise (CF-12) is the authors' statement, not tested here.",
+   "caveats": [
+    "Zorc marks the level with a question mark (PMP?)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU2",
+   "finding_id": "KU2",
+   "question": "Where do reflexes of *kúnij occur: only Northern Luzon and Tagbanwa in the Philippines, many in Indonesia?",
+   "result": {
+    "table2_rows_by_group": {
+     "Northern Luzon": 12,
+     "Central Philippine": 2
+    },
+    "table3_labels": 66,
+    "table3_labels_with_coordinates": 46,
+    "table3_rows": 79,
+    "philippine_languages_with_kunij": [
+     "Bontok",
+     "Bontok (Guinaang)",
+     "Gaddang",
+     "Ibanag",
+     "Ifugao",
+     "Ifugao (Amganad)",
+     "Ifugao (Bayninan)",
+     "Ifugao (Beyer–Merrill data)",
+     "Ilokano",
+     "Isnag",
+     "Isneg",
+     "Itawis",
+     "Itneg",
+     "Kalinga",
+     "Kankanay",
+     "Kankanay (Northern)",
+     "Tagbanwa",
+     "Tagbanwa (Aborlan)"
+    ],
+    "philippine_languages_with_temu": [
+     "Bikol",
+     "Bisayan",
+     "Bisayan, Samar-Leyte",
+     "Bukidnon",
+     "Kapampangan",
+     "Tagalog"
+    ],
+    "overlap": []
+   },
+   "reading": "Table 2 rows by group: Northern Luzon 12, Central Philippine 2. Table 3: 79 language entries under 66 labels, 46 of which have coordinates. Philippine language labels with a *kúnij reflex (any meaning): 18, all Northern Luzon or Tagbanwa; with a temu-like form: 6 (Bikol; Bisayan; Bisayan, Samar-Leyte; Bukidnon; Kapampangan; Tagalog). Labels with both: none.",
+   "caveats": [
+    "Table 3 forms are Verheijen's; he warns some must be inaccurate (CF-17).",
+    "Tagbanwa is grouped as Central Philippine following fn. 5 (probably Aborlan Tagbanwa)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU3",
+   "finding_id": "KU3",
+   "question": "Applying the correspondences stated on p. 344 (KC-01 to KC-09), which Table 2 forms deviate?",
+   "result": {
+    "forms": [
+     {
+      "form_id": "KR-T2-01",
+      "language": "Ilokano",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-02",
+      "language": "Ilokano",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-03",
+      "language": "Ibanag",
+      "normalised": "kunik",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-04",
+      "language": "Isnag",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-05",
+      "language": "Isneg",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-06",
+      "language": "Itawis",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-07",
+      "language": "Itneg",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-08",
+      "language": "Kalinga",
+      "normalised": "unig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-09",
+      "language": "Bontok",
+      "normalised": "kunəg",
+      "deviations": [
+       "second vowel ə"
+      ],
+      "printed_status": "reflex_irregular"
+     },
+     {
+      "form_id": "KR-T2-10",
+      "language": "Kankanay",
+      "normalised": "kunig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-11-v1",
+      "language": "Ifugao",
+      "normalised": "unig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-11-v2",
+      "language": "Ifugao",
+      "normalised": "unig",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-12",
+      "language": "Tagbanwa",
+      "normalised": "kunit",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     },
+     {
+      "form_id": "KR-T2-13",
+      "language": "Tagbanwa",
+      "normalised": "kunit",
+      "deviations": [],
+      "printed_status": "reflex_regular"
+     }
+    ],
+    "flagged": [
+     "KR-T2-09"
+    ]
+   },
+   "reading": "13 of 14 forms fit the stated regular correspondences. Flagged: Bontok kúnәg (second vowel ə). This matches the paper's own regular/irregular labels: True.",
+   "caveats": [
+    "Accents and length marks are ignored (Madulid removed diacritics, CF-14); only the first word of a phrase or reduplication is tested.",
+    "The rules encode what the paper states; the system does not derive correspondences itself."
+   ]
+  },
+  {
+   "check_id": "CHK-KU4",
+   "finding_id": "KU4",
+   "question": "How do the C. domestica and C. zedoaria glosses in Table 2 spread across languages and sources?",
+   "result": {
+    "by_source": {
+     "Madulid 2001": {
+      "c_domestica": 7,
+      "curcuma_sp": 1
+     },
+     "Vanoverbergh 1956": {
+      "c_zedoaria": 1
+     },
+     "Vanoverbergh 1972": {
+      "c_zedoaria": 1
+     },
+     "Reid and Madulid 1972": {
+      "c_zedoaria": 1
+     },
+     "Vanoverbergh 1933": {
+      "c_zedoaria": 1
+     },
+     "Conklin 1967": {
+      "c_zedoaria": 2
+     }
+    },
+    "domestica_languages": [
+     "Ibanag",
+     "Ilokano",
+     "Isnag",
+     "Itawis",
+     "Itneg",
+     "Kalinga",
+     "Tagbanwa"
+    ],
+    "zedoaria_languages": [
+     "Bontok",
+     "Ifugao",
+     "Ilokano",
+     "Isneg",
+     "Kankanay"
+    ]
+   },
+   "reading": "C. domestica: 7 rows, all from Madulid 2001; C. zedoaria: 5 rows, from Conklin 1967, Reid and Madulid 1972, Vanoverbergh 1933, Vanoverbergh 1956, Vanoverbergh 1972. The gloss split follows the source, which fits the authors' warning that glosses are copied between dictionaries (CF-18). The language-internal evidence is Ifugao (Beyer–Merrill): kúnig 'yellow dye' keeps *k, ʔúnig 'C. zeodaris' does not.",
+   "caveats": [
+    "Counts are printed rows; the 'by_source' result counts form variants (Ifugao has two).",
+    "Tagbanwa kunit-kunit 'Curcuma sp.' is neither gloss and is not counted."
+   ]
+  },
+  {
+   "check_id": "CHK-KU5",
+   "finding_id": "KU5",
+   "question": "In Malay (Table 4), which Curcuma words list dye among their uses?",
+   "result": {
+    "rows_with_dye": [
+     "KR-T4-01"
+    ],
+    "rows": 7,
+    "temu_rows": 6
+   },
+   "reading": "1 of 7 rows list dye: kunyit (the *kúnij reflex). The other 6 are temu words.",
+   "caveats": [
+    "Corner & Watanabe also report dye use for C. mangga (temu pauh); the authors prefer Hotta et al. (table note #)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU6",
+   "finding_id": "KU6",
+   "question": "Where in the Philippines are temu-like forms found, and what do they name?",
+   "result": {
+    "groups": {
+     "Kapampangan": 1,
+     "Central/Southern Philippine": 8
+    },
+    "glosses": {
+     "c_zedoaria": 6,
+     "turmeric": 2,
+     "ginger": 1
+    },
+    "northern_luzon": 0
+   },
+   "reading": "9 temu-like forms (fn. 15): groups: Kapampangan 1, Central/Southern Philippine 8; glosses: c zedoaria 6, turmeric 2, ginger 1. None is from Northern Luzon, and one names ginger (the extension to Zingiber).",
+   "caveats": [
+    "All fn. 15 forms come from one source (Madulid 2001)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU7",
+   "finding_id": "KU7",
+   "question": "In Malagasy (Table 5), what do the *kúnij and *temu reflexes mean now?",
+   "result": {
+    "kunij": [
+     "Hova húnitra 'red_dye_plant'",
+     "Betsimisaraka húnitra 'red_dye_plant'"
+    ],
+    "temu": [
+     "Hova tamutamu 'turmeric'",
+     "Comoros tamutamu 'yellow'",
+     "Taimoro tamutamu 'yellow'",
+     "Antambahoaka manamutamu 'yellow'",
+     "Antankarana manamutamu 'yellow'"
+    ],
+    "other": [
+     "Betsimisaraka asaka 'yellow'"
+    ]
+   },
+   "reading": "*kúnij reflexes: Hova húnitra 'red_dye_plant'; Betsimisaraka húnitra 'red_dye_plant'. *temu reflexes: Hova tamutamu 'turmeric'; Comoros tamutamu 'yellow'; Taimoro tamutamu 'yellow'; Antambahoaka manamutamu 'yellow'; Antankarana manamutamu 'yellow'. No *kúnij reflex still means turmeric; *temu took over 'turmeric' (Hova) and 'yellow' (elsewhere).",
+   "caveats": [
+    "Comoros, Taimoro, Antambahoaka and Antankarana come from Swadesh 'yellow' lists, which do not say what turmeric is called (fn. 12).",
+    "Several Malagasy labels have no coordinates in the reference workbook (parent-language points or unresolved)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU8",
+   "finding_id": "KU8",
+   "question": "How are the 'yellow' words built from *kúnij, and is a *ma- form widely attested?",
+   "result": {
+    "by_formation": {
+     "bare": 2,
+     "infix_in": 4,
+     "compound": 1,
+     "prefix_ma": 3
+    },
+    "ma_prefix": [
+     "Tagbanwa (Aborlan)",
+     "Bare’e",
+     "Wolio"
+    ],
+    "by_group": {
+     "Northern Luzon": 6,
+     "Central Philippine": 1,
+     "Indonesia and Malaysia": 3
+    },
+    "table3_final_velar_nasal": [
+     "Batak (W Sumatra) huning",
+     "Sunda konéng",
+     "Gayo kuning",
+     "Alas kuning",
+     "Malay kuning"
+    ]
+   },
+   "reading": "10 'yellow' forms: bare 2, infix in 4, compound 1, prefix ma 3. ma- forms: Tagbanwa (Aborlan), Bare’e, Wolio, too few for PEF *ma-kunij. Table 3 forms with final -ng: Batak (W Sumatra) huning, Sunda konéng, Gayo kuning, Alas kuning, Malay kuning.",
+   "caveats": [
+    "The paper does not list the Indonesian 'yellow' forms behind 'the great majority have a final velar nasal'; that claim cannot be tested from the transcribed data (evidence gap).",
+    "Malay kuning is counted under Indonesia and Malaysia."
+   ]
+  },
+  {
+   "check_id": "CHK-KU9",
+   "finding_id": "KU9",
+   "question": "Does every arrow in Figure 1 have attested forms behind it?",
+   "result": {
+    "SH-KU-01": 88,
+    "SH-KU-02": 7,
+    "SH-KU-03": 2,
+    "SH-KU-04": 11,
+    "SH-KU-05": 6,
+    "SH-KU-06": 9,
+    "SH-KU-07": 1,
+    "SH-KU-08": 4
+   },
+   "reading": "Forms per arrow: SH-KU-01 88, SH-KU-02 7, SH-KU-03 2, SH-KU-04 11, SH-KU-05 6, SH-KU-06 9, SH-KU-07 1, SH-KU-08 4. Every arrow has at least one form.",
+   "caveats": [
+    "SH-KU-08 is labelled 'yellow, red' in the figure; no Malagasy form in the paper means 'red' (only Fijian/Tongan, treated as chance resemblances)."
+   ]
+  },
+  {
+   "check_id": "CHK-KU11",
+   "finding_id": "KU11",
+   "question": "Is there any Oceanic reflex of *kúnij, and do the two POc etyma split into plant vs powder?",
+   "result": {
+    "oceanic_kunij_forms": [],
+    "tm_set_D_concepts": {
+     "turmeric_plant": 19,
+     "turmeric_product": 1
+    },
+    "tm_set_E_concepts": {
+     "turmeric_product": 15
+    }
+   },
+   "reading": "Oceanic forms from *kúnij in the package: 0. In K2010 Table 5, *yaŋo reflexes (Set D) name: turmeric plant 19, turmeric product 1; *deŋ(w)a reflexes (Set E) name: turmeric product 15. This fits French-Wright's plant vs powder split (CF-11).",
+   "caveats": [
+    "The one Set D product reading is Pohnpei ong, glossed both plant and powdered dye.",
+    "Four bare 'turmeric' glosses in Set E were assigned to the product concept in the 16 Nov dataset."
+   ]
+  },
+  {
+   "check_id": "CHK-KU12",
+   "finding_id": "KU12",
+   "question": "How many Oceanic forms resemble *temu / *tamu, and how are they classed?",
+   "result": {
+    "KR-TX-19": "chance_resemblance",
+    "KR-TX-20": "chance_resemblance"
+   },
+   "reading": "2 forms (Fijian damudamu, Tongan tamutamu), both 'red', both classed as chance resemblances; no other Oceanic relatives are recorded.",
+   "caveats": []
+  },
+  {
+   "check_id": "CHK-KU13",
+   "finding_id": "KU13",
+   "question": "On Ifaluk (an atoll where only the leaves are used), what turmeric words does K2010 Table 5 record?",
+   "result": {
+    "T5-05-v1": {
+     "form": "gerel",
+     "set": "A",
+     "concept": "turmeric_plant"
+    },
+    "T5-05-v2": {
+     "form": "geval",
+     "set": "A",
+     "concept": "turmeric_plant"
+    },
+    "T5-26-v1": {
+     "form": "ango[rlk]",
+     "set": "D",
+     "concept": "turmeric_plant"
+    },
+    "T5-26-v2": {
+     "form": "yango[shik]",
+     "set": "D",
+     "concept": "turmeric_plant"
+    }
+   },
+   "reading": "Ifaluk has 4 forms, all for the plant: gerel (Set A), geval (Set A), ango[rlk] (Set D), yango[shik] (Set D). It has no product or powder word. This fits, but does not prove, the statement that only the leaves are used there.",
+   "caveats": [
+    "Absence of a word in Table 5 is not proof of absence in the language."
+   ]
+  }
+ ]
+}

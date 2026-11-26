@@ -1,0 +1,5 @@
+ID,Source,URL,Description,SHA256
+G01,Glottolog CLDF languages.csv,https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv,"Retrieved 2026-11-09. Coordinates, Glottocodes, names and classification levels consulted. Metadata label: 5.2.1; underlying repository: v5.3. CC BY 4.0.",1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89
+G02,Glottolog CLDF README / metadata,https://github.com/glottolog/glottolog-cldf/blob/master/cldf/README.md,WGS84. Group coordinates are computed from descendant languages. Dialects may inherit parent-language coordinates. names.csv was also consulted for name matching.,
+GN01,GeoNames country dumps,https://download.geonames.org/export/dump/,"Retrieved 2026-11-09. geonameid, name, latitude, longitude and feature code extracted from country files. CC BY 4.0.",
+GN02,GeoNames data documentation,https://www.geonames.org/export/,"WGS84 decimal degrees. ISL=island, ISLS=island group, PPL=settlement, PCLI/PCLF=country or similar entity, ADM=administrative division, ATOL=atoll, etc. Original feature codes retained.",

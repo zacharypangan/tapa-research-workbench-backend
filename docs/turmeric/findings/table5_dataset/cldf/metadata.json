@@ -1,0 +1,347 @@
+{
+ "@context": [
+  "http://www.w3.org/ns/csvw",
+  {
+   "@language": "en"
+  }
+ ],
+ "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#Wordlist",
+ "dc:title": "Kikusawa 2010 (manuscript), Table 5: Micronesian turmeric terms, Sets A-E",
+ "dc:identifier": "kikusawa2010turmeric",
+ "dc:source": "sources.bib",
+ "dc:description": "Forms from Table 5 and protoforms from Table 6 of an unpublished manuscript; Workbench material cd9a8abe-141c-479f-bca9-eb532c555986. Internal use.",
+ "dialect": {
+  "header": true,
+  "encoding": "utf-8"
+ },
+ "tables": [
+  {
+   "url": "forms.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Language_ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#languageReference"
+     },
+     {
+      "name": "Parameter_ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#parameterReference"
+     },
+     {
+      "name": "Value",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#value"
+     },
+     {
+      "name": "Form",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#form"
+     },
+     {
+      "name": "Row_ID",
+      "datatype": "string"
+     },
+     {
+      "name": "Source",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#source",
+      "separator": ";"
+     },
+     {
+      "name": "Comment",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#comment"
+     },
+     {
+      "name": "Page",
+      "datatype": "string"
+     },
+     {
+      "name": "Set",
+      "datatype": "string"
+     },
+     {
+      "name": "Concept_Basis",
+      "datatype": "string"
+     },
+     {
+      "name": "Source_Printed",
+      "datatype": "string"
+     },
+     {
+      "name": "Language_Printed",
+      "datatype": "string"
+     },
+     {
+      "name": "Variant_ID",
+      "datatype": "string"
+     },
+     {
+      "name": "Variant_Index",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ],
+    "foreignKeys": [
+     {
+      "columnReference": [
+       "Language_ID"
+      ],
+      "reference": {
+       "resource": "languages.csv",
+       "columnReference": [
+        "ID"
+       ]
+      }
+     },
+     {
+      "columnReference": [
+       "Parameter_ID"
+      ],
+      "reference": {
+       "resource": "parameters.csv",
+       "columnReference": [
+        "ID"
+       ]
+      }
+     }
+    ]
+   },
+   "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#FormTable"
+  },
+  {
+   "url": "languages.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Name",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#name"
+     },
+     {
+      "name": "Glottocode",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#glottocode"
+     },
+     {
+      "name": "ISO639P3code",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#iso639P3code"
+     },
+     {
+      "name": "Latitude",
+      "datatype": "decimal",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#latitude"
+     },
+     {
+      "name": "Longitude",
+      "datatype": "decimal",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#longitude"
+     },
+     {
+      "name": "Macroarea",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#macroarea"
+     },
+     {
+      "name": "Precision",
+      "datatype": "string"
+     },
+     {
+      "name": "Island_Type",
+      "datatype": "string"
+     },
+     {
+      "name": "Region",
+      "datatype": "string"
+     },
+     {
+      "name": "Coord_Source",
+      "datatype": "string"
+     },
+     {
+      "name": "Flag",
+      "datatype": "string"
+     },
+     {
+      "name": "Place_Name",
+      "datatype": "string"
+     },
+     {
+      "name": "Labels_Printed",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ]
+   },
+   "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#LanguageTable"
+  },
+  {
+   "url": "parameters.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Name",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#name"
+     },
+     {
+      "name": "Concepticon_Gloss",
+      "datatype": "string"
+     },
+     {
+      "name": "Concepticon_ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#concepticonReference"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ]
+   },
+   "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#ParameterTable"
+  },
+  {
+   "url": "cognatesets.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Name",
+      "datatype": "string"
+     },
+     {
+      "name": "Description",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#description"
+     },
+     {
+      "name": "Source",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#source",
+      "separator": ";"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ]
+   },
+   "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#CognatesetTable"
+  },
+  {
+   "url": "cognates.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Form_ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#formReference"
+     },
+     {
+      "name": "Form",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#form"
+     },
+     {
+      "name": "Cognateset_ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#cognatesetReference"
+     },
+     {
+      "name": "Cognate_Detection_Method",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#cognacyDetectionMethod"
+     },
+     {
+      "name": "Source",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#source",
+      "separator": ";"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ]
+   },
+   "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#CognateTable"
+  },
+  {
+   "url": "protoforms.csv",
+   "tableSchema": {
+    "columns": [
+     {
+      "name": "ID",
+      "datatype": "string",
+      "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+     },
+     {
+      "name": "Part",
+      "datatype": "string"
+     },
+     {
+      "name": "Protolanguage",
+      "datatype": "string"
+     },
+     {
+      "name": "Form",
+      "datatype": "string"
+     },
+     {
+      "name": "Meaning",
+      "datatype": "string"
+     },
+     {
+      "name": "Source",
+      "datatype": "string",
+      "separator": ";"
+     },
+     {
+      "name": "Source_Printed",
+      "datatype": "string"
+     },
+     {
+      "name": "Page",
+      "datatype": "string"
+     },
+     {
+      "name": "Cognateset_ID",
+      "datatype": "string"
+     }
+    ],
+    "primaryKey": [
+     "ID"
+    ]
+   }
+  }
+ ]
+}

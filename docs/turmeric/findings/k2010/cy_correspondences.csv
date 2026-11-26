@@ -1,0 +1,7 @@
+rule_id,subgroup,subgroup_initial,poc_source,read_from,confidence,note
+CC-01,Proto-Micronesian (PWM on the slide),*pʷ,*bʷ,K2009s slide 21 (line drawn),read_from_image,White line from *pʷ to POc *bw
+CC-02,Proto-Micronesian (PWM on the slide),*pʷ,*b,K2009s slide 21 (line drawn),read_from_image,White line from *pʷ to POc *b
+CC-03,Proto-Admiralty,*p,*p,K2009s slide 21 (line drawn),read_from_image,White line from *p to POc *p
+CC-04,Proto-Polynesian,*p,*bʷ,K2009s slide 21 (line drawn),read_from_image,Yellow line
+CC-05,Proto-Polynesian,*p,*b,K2009s slide 21 (line drawn),read_from_image,Yellow line
+CC-06,Proto-Polynesian,*p,*p,K2009s slide 21 (line drawn),read_from_image,Yellow line; confirm with the author (POc *p usually gives PPn *f)

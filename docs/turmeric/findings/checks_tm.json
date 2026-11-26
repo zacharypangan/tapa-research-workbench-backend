@@ -1,0 +1,271 @@
+{
+ "status": "draft_awaiting_review",
+ "datasets": [
+  "kikusawa2010turmeric"
+ ],
+ "checks": [
+  {
+   "check_id": "CHK-TM3",
+   "finding_id": "TM3",
+   "question": "Is Set A limited to western Micronesia?",
+   "result": {
+    "places": [
+     "fais",
+     "ifaluk",
+     "palau",
+     "sonsorol",
+     "ulithi",
+     "yap"
+    ],
+    "regions": {
+     "Western Micronesia": 5,
+     "Central Carolines": 1
+    }
+   },
+   "reading": "5 of 6 Set A places are in Western Micronesia; the others: ifaluk (Ifaluk lies at the western end of the Central Carolines).",
+   "caveats": [
+    "palau: island type mixed_region",
+    "palau: point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid",
+    "sonsorol: island type unknown"
+   ]
+  },
+  {
+   "check_id": "CHK-TM4a",
+   "finding_id": "TM4",
+   "question": "Is Set B confined near Chuuk while Set C reaches much farther (to Yap and beyond)?",
+   "result": {
+    "B": {
+     "places": [
+      "chuuk",
+      "nama",
+      "namonuito",
+      "pulap",
+      "puluwat",
+      "satawal"
+     ],
+     "island_types": {
+      "high": 1,
+      "unknown": 1,
+      "atoll": 4
+     },
+     "km_from_chuuk": {
+      "chuuk": 0,
+      "nama": 100,
+      "namonuito": 236,
+      "pulap": 255,
+      "puluwat": 280,
+      "satawal": 518
+     },
+     "max_km": 518,
+     "median_km": 255
+    },
+    "C": {
+     "places": [
+      "chuuk",
+      "murilo",
+      "nama",
+      "namonuito",
+      "pulap",
+      "pulusuk",
+      "puluwat",
+      "satawal",
+      "sonsorol",
+      "woleai",
+      "yap"
+     ],
+     "island_types": {
+      "high": 2,
+      "atoll": 7,
+      "unknown": 2
+     },
+     "km_from_chuuk": {
+      "chuuk": 0,
+      "nama": 100,
+      "murilo": 140,
+      "namonuito": 236,
+      "pulap": 255,
+      "pulusuk": 280,
+      "puluwat": 280,
+      "satawal": 518,
+      "woleai": 864,
+      "yap": 1515,
+      "sonsorol": 2169
+     },
+     "max_km": 2169,
+     "median_km": 280
+    }
+   },
+   "reading": "Set B: 6 places, all within 518 km of Chuuk. Set C: 11 places, up to 2169 km from Chuuk (farthest: sonsorol). High islands: B 1, C 2.",
+   "caveats": [
+    "chuuk: lagoon centroid, not a single island",
+    "murilo: coordinate unverified; language assignment unverified",
+    "nama: coordinate unverified; language assignment unverified",
+    "nama: island type unknown",
+    "pulusuk: language assignment unverified",
+    "sonsorol: island type unknown"
+   ]
+  },
+  {
+   "check_id": "CHK-TM4b",
+   "finding_id": "TM4",
+   "question": "Does Set B name the plant and Set C the product?",
+   "result": {
+    "B": {
+     "turmeric_plant": 7
+    },
+    "C": {
+     "turmeric_product": 11
+    }
+   },
+   "reading": "Set B forms by concept: turmeric plant 7. Set C forms by concept: turmeric product 11.",
+   "caveats": [
+    "Concepts follow the printed glosses in Table 5 (Concept_Basis = printed for all B and C rows)."
+   ]
+  },
+  {
+   "check_id": "CHK-TM4c",
+   "finding_id": "TM4",
+   "question": "Where do the plant word (B) and the product word (C) co-occur, and where does C occur without B?",
+   "result": {
+    "both": [
+     "chuuk",
+     "nama",
+     "namonuito",
+     "pulap",
+     "puluwat",
+     "satawal"
+    ],
+    "C_only": [
+     "murilo",
+     "pulusuk",
+     "sonsorol",
+     "woleai",
+     "yap"
+    ],
+    "B_only": []
+   },
+   "reading": "Both B and C: chuuk, nama, namonuito, pulap, puluwat, satawal. C without B: murilo, pulusuk, sonsorol, woleai, yap. B without C: none.",
+   "caveats": []
+  },
+  {
+   "check_id": "CHK-TM5",
+   "finding_id": "TM5",
+   "question": "Within Micronesia, is Set D limited and Set E more widespread?",
+   "result": {
+    "D": {
+     "all_places": 15,
+     "micronesian_places": [
+      "ifaluk",
+      "mariana_is",
+      "mokil",
+      "pohnpei",
+      "woleai"
+     ],
+     "outside_micronesia": 10,
+     "micronesian_distinct_points": 5,
+     "micronesian_regions": {
+      "Central Carolines": 2,
+      "Western Micronesia": 1,
+      "Eastern Micronesia": 2
+     }
+    },
+    "E": {
+     "all_places": 15,
+     "micronesian_places": [
+      "faraulep",
+      "palau",
+      "satawal",
+      "tobi",
+      "ulithi_area",
+      "woleai",
+      "woleai_area",
+      "yap"
+     ],
+     "outside_micronesia": 7,
+     "micronesian_distinct_points": 7,
+     "micronesian_regions": {
+      "Central Carolines": 4,
+      "Western Micronesia": 4
+     }
+    }
+   },
+   "reading": "Micronesian places: D 5 (ifaluk, mariana_is, mokil, pohnpei, woleai); E 8 (faraulep, palau, satawal, tobi, ulithi_area, woleai, woleai_area, yap). Outside Micronesia: D 10, E 7. Distinct Micronesian points: D 5, E 7 ('ulithi_area' and 'woleai_area' share points with Ulithi and Woleai).",
+   "caveats": [
+    "mariana_is: island type mixed_region",
+    "mariana_is: point is a region centroid",
+    "mariana_is: region-level label: point is a centroid, not a language location; Chamorro assumed for Mariana Is.",
+    "mokil: coordinate unverified",
+    "palau: island type mixed_region",
+    "palau: point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid",
+    "ulithi_area: area label: same point as Ulithi",
+    "woleai_area: area label: same point as Woleai"
+   ]
+  },
+  {
+   "check_id": "CHK-TM6",
+   "finding_id": "TM6",
+   "question": "Is the scenario consistent with the distributions: D absent where B is used; D co-existing with A in the west; westernmost D in the Central Carolines?",
+   "result": {
+    "places_with_B_and_D": [],
+    "places_with_A_and_D": [
+     "ifaluk"
+    ],
+    "D_micronesian_places_west_to_east": [
+     "woleai",
+     "ifaluk",
+     "mariana_is",
+     "pohnpei",
+     "mokil"
+    ],
+    "B_island_types": {
+     "high": 1,
+     "unknown": 1,
+     "atoll": 4
+    }
+   },
+   "reading": "No place has both B and D: True. A and D co-occur at: ifaluk. Westernmost Caroline D place: woleai.",
+   "caveats": [
+    "Mariana Is. is a region centroid; its D form is outside the Carolines and not part of the 'western end' test."
+   ]
+  },
+  {
+   "check_id": "CHK-TM7",
+   "finding_id": "TM7",
+   "question": "Do lenga-like (E) forms survive where teik (C) is used, and is there a specialised sense?",
+   "result": {
+    "places_with_C_and_E": [
+     "satawal",
+     "woleai",
+     "yap"
+    ],
+    "E_forms_with_women_sense": [
+     "T5-39",
+     "T5-40"
+    ]
+   },
+   "reading": "C and E co-occur at: satawal, woleai, yap. E glosses naming women: T5-39, T5-40.",
+   "caveats": [
+    "The Comment column holds the printed gloss; only Palau and Yap glosses mention women."
+   ]
+  },
+  {
+   "check_id": "CHK-TM8",
+   "finding_id": "TM8",
+   "question": "Which sets are attested at Yap?",
+   "result": {
+    "yap_sets": [
+     "A",
+     "C",
+     "E"
+    ],
+    "yap_forms": [
+     "T5-03",
+     "T5-13",
+     "T5-40"
+    ]
+   },
+   "reading": "Yap has forms from Sets A, C, E: a western plant term (A), the Chuuk product term (C) and a POc product term (E).",
+   "caveats": []
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+ID,Source_Table,Row,Language_Printed,Coord_Label,Value,Form,Gloss_Printed,Parameter_ID,Etymon,Etymon_Status,Formation,Source_Printed,Page,Comment
+KR-T2-01,T2,1,Ilokano,Ilokano,kunig,kunig,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,Madulid removed diacritics; absence of accent not meaningful (T2 note)
+KR-T2-02,T2,2,Ilokano,Ilokano,kúnig,kúnig,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_regular,bare,Vanoverbergh 1956,342,Later Ilokano dictionaries copy this gloss (fn. 8)
+KR-T2-03,T2,3,Ibanag,Ibanag,kunik,kunik,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,Final devoicing regular in Ibanag (p. 344)
+KR-T2-04,T2,4,Isnag,Isnag,kunig,kunig,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,
+KR-T2-05,T2,5,Isneg,Isneg,kúnig,kúnig,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_regular,bare,Vanoverbergh 1972,342,
+KR-T2-06,T2,6,Itawis,Itawis,kunig,kunig,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,
+KR-T2-07,T2,7,Itneg,Itneg,kunig,kunig,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,
+KR-T2-08,T2,8,Kalinga,Kalinga,unig,unig,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,*k > glottal stop not written in the source (p. 344)
+KR-T2-09,T2,9,Bontok,Bontok,kúnәg,kúnәg,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_irregular,bare,Reid and Madulid 1972,342,Second vowel ə is irregular (p. 344); printed with Cyrillic schwa
+KR-T2-10,T2,10,Kankanay,Kankanay,kúnig,kúnig,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_regular,bare,Vanoverbergh 1933,342,
+KR-T2-11-v1,T2,11,Ifugao,Ifugao,"ūnig, ūnig an nahamad",ūnig,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_regular,bare,Conklin 1967,342,*k > glottal stop not written (p. 344)
+KR-T2-11-v2,T2,11,Ifugao,Ifugao,"ūnig, ūnig an nahamad",ūnig an nahamad,Curcuma zedoaria (Berg.) Rosc.,c_zedoaria,kunij,reflex_regular,phrase,Conklin 1967,342,Phrase containing the reflex
+KR-T2-12,T2,12,Tagbanwa,Tagbanwa,kunit,kunit,Curcuma domestica Valet.,c_domestica,kunij,reflex_regular,bare,Madulid 2001,342,"Probably Aborlan Tagbanwa, a Central Philippine language retaining *k (fn. 5); *j > d with devoicing"
+KR-T2-13,T2,13,Tagbanwa,Tagbanwa,kunit-kunit,kunit-kunit,Curcuma sp.,curcuma_sp,kunij,reflex_regular,reduplication,Madulid 2001,342,Reduplication typically marks a plant similar to C. domestica; may be C. zedoaria (p. 345)
+KR-T3-01,T3,1,Bima (E Sumbawa),Bima (E Sumbawa),huni,huni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Verheijen notes some forms must be inaccurate
+KR-T3-02,T3,2,Batak (W Sumatra)),Batak (W Sumatra)),hunik,hunik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Label printed with a double closing parenthesis
+KR-T3-03,T3,3,Batak (W Sumatra),Batak (W Sumatra),huning,huning,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Final velar nasal
+KR-T3-04,T3,4,"Roti dial (Roti I., W of Timor)","Roti dial (Roti I., W of Timor)",huniq,huniq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-05,T3,5,"Enggano (Enggano I., SE of Sumatra","Enggano (Enggano I., SE of Sumatra",kakunyé,kakunyé,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Label printed without closing parenthesis
+KR-T3-06,T3,6,Sawu (NTT),Sawu (NTT),kewunyi,kewunyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-07-a,T3,7,Buru,Buru,koné,koné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Buru; Saparete
+KR-T3-07-b,T3,7,Saparete,Saparete,koné,koné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Buru; Saparete
+KR-T3-08,T3,8,Sunda,Sunda,konéng,konéng,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Final velar nasal
+KR-T3-09-a,T3,9,Buru,Buru,konik,konik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Buru; Amblau
+KR-T3-09-b,T3,9,Amblau,Amblau,konik,konik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Buru; Amblau
+KR-T3-10,T3,10,Madura,Madura,konyék,konyék,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-11,T3,11,“Sumatra”,“Sumatra”,konyi,konyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-12,T3,12,Ambon,Ambon,kuminu,kuminu,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-13,T3,13,Minangkabau,Minangkabau,kunai,kunai,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-14,T3,14,Ende,Ende,kuné,kuné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-15-a,T3,15,Baréé,Baréé,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-15-b,T3,15,Padu,Padu,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-15-c,T3,15,Lalaki,Lalaki,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-15-d,T3,15,Mandar,Mandar,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-15-e,T3,15,Bugis,Bugis,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-15-f,T3,15,ʔSula,ʔSula,kuni,kuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: N Sulawesi: Baréé, Padu, Lalaki, Mandar, Bugis, ʔSula"
+KR-T3-16-a,T3,16,Minangkabau,Minangkabau,kunik,kunik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Minangkabau; Roti dial.
+KR-T3-16-b,T3,16,Roti dial.,Roti dial.,kunik,kunik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Minangkabau; Roti dial.
+KR-T3-17,T3,17,E Seran,E Seran,kunin,kunin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-18,T3,18,"Moluccas, Nusa Laut","Moluccas, Nusa Laut",kuniné,kuniné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-19-a,T3,19,Gayo,Gayo,kuning,kuning,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Gayo, Alas, Malay. Final velar nasal; in Malay kuning means 'yellow' (p. 348)"
+KR-T3-19-b,T3,19,Alas,Alas,kuning,kuning,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Gayo, Alas, Malay. Final velar nasal"
+KR-T3-19-c,T3,19,Malay,Malay,kuning,kuning,"turmeric, Curcuma domestica",turmeric,kunij,borrowed,bare,Verheijen 1984,343,"Printed: Gayo, Alas, Malay. KR2007 p. 348: Malay kuning means 'yellow' and was borrowed from a language reflecting *-j as ŋ (Adelaar 1992)"
+KR-T3-20-a,T3,20,Ambon,Ambon,kunino,kunino,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Ambon, Saparua"
+KR-T3-20-b,T3,20,Saparua,Saparua,kunino,kunino,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Ambon, Saparua"
+KR-T3-21-a,T3,21,Minahasa,Minahasa,kuniq,kuniq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Minahasa, Tontemboan (Minhasa), Tonsawang"
+KR-T3-21-b,T3,21,Tontemboan (Minhasa),Tontemboan (Minhasa),kuniq,kuniq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Minahasa, Tontemboan (Minhasa), Tonsawang"
+KR-T3-21-c,T3,21,Tonsawang,Tonsawang,kuniq,kuniq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Minahasa, Tontemboan (Minhasa), Tonsawang"
+KR-T3-22-a,T3,22,Tinggalan,Tinggalan,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-b,T3,22,Lampong,Lampong,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-c,T3,22,Minahasa,Minahasa,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-d,T3,22,Java,Java,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-e,T3,22,Bentenan (NE Sulawesi),Bentenan (NE Sulawesi),kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-f,T3,22,Toulour,Toulour,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-22-g,T3,22,Timor: Tetun,Timor: Tetun,kunir,kunir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Tinggalan, Lampong; Minahasa; Java; Bentenan (NE Sulawesi), Toulour, Timor: Tetun"
+KR-T3-23-a,T3,23,Far East Manggarai,Far East Manggarai,kunis,kunis,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Far East Manggarai, Rmb"
+KR-T3-23-b,T3,23,Rmb,Rmb,kunis,kunis,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Far East Manggarai, Rmb"
+KR-T3-24,T3,24,Banjarmasin,Banjarmasin,kunit,kunit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-25,T3,25,W Sumba,W Sumba,kunita,kunita,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-26,T3,26,Aceh,Aceh,kunyét,kunyét,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-27-a,T3,27,W Sumatra,W Sumatra,kunyi,kunyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: W Sumatra, Makasar, Salayar"
+KR-T3-27-b,T3,27,Makasar,Makasar,kunyi,kunyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: W Sumatra, Makasar, Salayar"
+KR-T3-27-c,T3,27,Salayar,Salayar,kunyi,kunyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: W Sumatra, Makasar, Salayar"
+KR-T3-28,T3,28,Minangkabau (W Sumatra),Minangkabau (W Sumatra),kunyik,kunyik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-29,T3,29,Sasak,Sasak,kunyiq,kunyiq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-30-a,T3,30,Lampong,Lampong,kunyir,kunyir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Lampong; Sunda; Minahasa: Tong, Tounsawang"
+KR-T3-30-b,T3,30,Sunda,Sunda,kunyir,kunyir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Lampong; Sunda; Minahasa: Tong, Tounsawang"
+KR-T3-30-c,T3,30,Minahasa: Tong,Minahasa: Tong,kunyir,kunyir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Lampong; Sunda; Minahasa: Tong, Tounsawang"
+KR-T3-30-d,T3,30,Tounsawang,Tounsawang,kunyir,kunyir,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Lampong; Sunda; Minahasa: Tong, Tounsawang"
+KR-T3-31-a,T3,31,Malay,Malay,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_regular,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan. Malay kuñit is a regular reflex (Adelaar 1992: 197; p. 345)"
+KR-T3-31-b,T3,31,Bali,Bali,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-31-c,T3,31,Ekalimantan,Ekalimantan,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-31-d,T3,31,Kambang,Kambang,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-31-e,T3,31,Tidung,Tidung,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-31-f,T3,31,Banjarmasin,Banjarmasin,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-31-g,T3,31,EBorneo: Olon-Manyaan,EBorneo: Olon-Manyaan,kunyit,kunyit,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Malay, Bali; Ekalimantan, Kambang, Tidung, Banjarmasin, EBorneo: Olon-Manyaan"
+KR-T3-32,T3,32,Buru,Buru,ʔuni,ʔuni,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-33,T3,33,Roti dial,Roti dial,unik,unik,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-34-a,T3,34,Goram,Goram,unin,unin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Goram; SSeran; Hila, Buru, Kayeli"
+KR-T3-34-b,T3,34,SSeran,SSeran,unin,unin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Goram; SSeran; Hila, Buru, Kayeli"
+KR-T3-34-c,T3,34,Hila,Hila,unin,unin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Goram; SSeran; Hila, Buru, Kayeli"
+KR-T3-34-d,T3,34,Buru,Buru,unin,unin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Goram; SSeran; Hila, Buru, Kayeli"
+KR-T3-34-e,T3,34,Kayeli,Kayeli,unin,unin,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Goram; SSeran; Hila, Buru, Kayeli"
+KR-T3-35-a,T3,35,Seran,Seran,uniné,uniné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Seran, Piru"
+KR-T3-35-b,T3,35,Piru,Piru,uniné,uniné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Seran, Piru"
+KR-T3-36-a,T3,36,Ambon,Ambon,unino,unino,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Ambon, Haruku"
+KR-T3-36-b,T3,36,Haruku,Haruku,unino,unino,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,"Printed: Ambon, Haruku"
+KR-T3-37,T3,37,Ambon,Ambon,uninun,uninun,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-38,T3,38,Bugis (S Sulawesi),Bugis (S Sulawesi),unyi,unyi,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-39-a,T3,39,Bugis,Bugis,unyiq,unyiq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Bugis; Lampalagiang
+KR-T3-39-b,T3,39,Lampalagiang,Lampalagiang,unyiq,unyiq,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,Printed: Bugis; Lampalagiang
+KR-T3-40,T3,40,Ngadha (W Flores),Ngadha (W Flores),wuné,wuné,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T3-41,T3,41,Manggarai proper,Manggarai proper,wunis,wunis,"turmeric, Curcuma domestica",turmeric,kunij,reflex_unspecified,bare,Verheijen 1984,343,
+KR-T4-01,T4,1,Malay,Malay,kunyit,kunyit,Curcuma domestica Valeton; usages: food dye spice; turmeric,c_domestica,kunij,reflex_regular,bare,Corner and Watanabe 1969; Hotta et al. 1989,346,Only row whose usages include dye
+KR-T4-02,T4,2,Malay,Malay,temu pauh,temu pauh,Curcuma mangga Val. et Zyp.; usages: food spice medicinal#,curcuma_mangga,temu,other_etymon,compound,Corner and Watanabe 1969; Hotta et al. 1989,346,# Corner and Watanabe note dye use; not found elsewhere (table note; fn. 10)
+KR-T4-03,T4,3,Malay,Malay,temu hitam,temu hitam,Curcuma aeruginosa Roxb.; usages: food spice,curcuma_aeruginosa,temu,other_etymon,compound,Corner and Watanabe 1969; Hotta et al. 1989,346,
+KR-T4-04,T4,4,Malay,Malay,temu kuning,temu kuning,Curcuma zeodaria Rosc.; usages: food (young shoot) medicinal (rhizome); white turmeric,c_zedoaria,temu,other_etymon,compound,Corner and Watanabe 1969; Hotta et al. 1989,346,Modifier kuning 'yellow' (p. 346)
+KR-T4-05,T4,5,Malay,Malay,temu kunchi,temu kunchi,Gastrochilus panduratum Ridl (syn. Kaempferia pandurata; Boesenbergia pandurata); usages: food medicinal spice,gastrochilus_panduratum,temu,other_etymon,compound,Corner and Watanabe 1969; Hotta et al. 1989,346,
+KR-T4-06,T4,6,Malay,Malay,temu lawak,temu lawak,(rhizome of) Curcuma xanthorrhiza Rxb.; usages: medicinal (rhizome),curcuma_xanthorrhiza,temu,other_etymon,compound,Corner and Watanabe 1969; Hotta et al. 1989,346,
+KR-T4-07,T4,7,Malay,Malay,temngiring (I),temngiring,(rhizome of) Curcuma heyneana Val. et v. Zijp.; usages: medicinal (rhizome),curcuma_heyneana,temu,other_etymon,bare,Corner and Watanabe 1969; Hotta et al. 1989,346,Listed with the temu words in Table 4
+KR-T5-01,T5,1,Hova,Hova,húnitra,húnitra,Name einer rot färbenden Pflanze (name for a plant for red dye),red_dye_plant,kunij,reflex_regular,bare,Dempwolff 1938: 84,347,Regular reflex of *kúnij in Hova (Merina) (p. 347)
+KR-T5-02,T5,2,Betsimisaraka,Betsimisaraka,húnitra,húnitra,A creeping plant used by the Betsimisaraka as a red dye for Rafia cloth.,red_dye_plant,kunij,reflex_regular,bare,Richardson 1885,347,Referent not yet identified (p. 347)
+KR-T5-03,T5,3,Hova,Hova,tamutamu,tamutamu,turmeric,turmeric,temu,other_etymon,reduplication,Richardson 1885,347,Richardson calls it a new introduction without evidence (p. 347; fn. 13)
+KR-T5-04,T5,4,Comoros,Comoros,tamutamu,tamutamu,yellow,yellow,temu,other_etymon,reduplication,Gueunier 1988,347,
+KR-T5-05,T5,5,Taimoro,Taimoro,tamutamu,tamutamu,yellow,yellow,temu,other_etymon,reduplication,Vérin et al. 1969,347,From a Swadesh 100 list (fn. 12)
+KR-T5-06,T5,6,Antambahoaka,Antambahoaka,manamutamu,manamutamu,yellow,yellow,temu,other_etymon,prefix_ma,Vérin et al. 1969,347,From a Swadesh 100 list (fn. 12)
+KR-T5-07,T5,7,Antankarana,Antankarana,manamutamu,manamutamu,yellow,yellow,temu,other_etymon,prefix_ma,Vérin et al. 1969,347,From a Swadesh 100 list (fn. 12)
+KR-T5-N1,T5,note,Betsimisaraka,Betsimisaraka,asaka,asaka,yellow,yellow,other,unrelated,bare,Vérin et al. 1969,347,Table 5 note: unrelated
+KR-EX3-01,EX3,1,Gaddang,Gaddang,kunig,kunig,yellow,yellow,kunij,derived,bare,Reid 1971: 168,348,
+KR-EX3-02,EX3,2,Ifugao (Amganad),Ifugao (Amganad),ʔiˈnunig,ʔiˈnunig,yellow,yellow,kunij,derived,infix_in,Reid 1971: 168,348,Infix -in- 'characterised by the quality of the base' (p. 348)
+KR-EX3-03,EX3,3,Ifugao (Bayninan),Ifugao (Bayninan),ʔinnu:nig,ʔinnu:nig,yellow,yellow,kunij,derived,infix_in,Reid 1971: 168,348,Infix -in-
+KR-EX3-04,EX3,4,Kankanay (Northern),Kankanay (Northern),kinaʔuˈnǝgan,kinaʔuˈnǝgan,yellow,yellow,kunij,derived,infix_in,Reid 1971: 168,348,Infix -in- (KR2007 groups it with the -in- forms)
+KR-EX3-05,EX3,5,Bontok (Guinaang),Bontok (Guinaang),kagˈkunǝg,kagˈkunǝg,yellow,yellow,kunij,derived,compound,Reid 1971: 168,348,Compound of a reduced kanәg 'like' + kúnәg (p. 348)
+KR-EX3-06,EX3,6,Tagbanwa (Aborlan),Tagbanwa (Aborlan),makunit,makunit,yellow,yellow,kunij,derived,prefix_ma,Reid 1971: 168,348,Only Philippine form with ma- (p. 348)
+KR-TX-01,text,p342,Malay,Malay,kuñit,kuñit,turmeric,turmeric,kunij,reflex_regular,bare,Wolff 1994: 513,342,Same word as KR-T4-01 kunyit; Wolff: 'not from PAn in all likelihood'
+KR-TX-02,text,p348,Malay,Malay,kuning,kuning,yellow,yellow,kunij,borrowed,bare,Adelaar 1992: 142,348,Developed as a reflex in a language reflecting *-j as ŋ (probably Batak) and borrowed into Malay
+KR-TX-03,text,p345,Ifugao (Beyer–Merrill data),Ifugao (Beyer–Merrill data),ʔúnig,ʔúnig,C. zeodaris,c_zedoaria,kunij,introduced_dialect,bare,Conklin 1967: 261,345,Later introduction from a dialect with the *k > ʔ shift
+KR-TX-04,text,p345,Ifugao (Beyer–Merrill data),Ifugao (Beyer–Merrill data),kúnig,kúnig,yellow dye,yellow_dye,kunij,reflex_regular,bare,Conklin 1967: 261,345,Direct reflex of PEF *kúnij in a dialect without the *k > ʔ shift
+KR-TX-05,text,p345,Ifugao (Beyer–Merrill data),Ifugao (Beyer–Merrill data),kinúnig,kinúnig,yellow,yellow,kunij,derived,infix_in,Conklin 1967: 261,345,Derived from kúnig
+KR-TX-06,text,p348,Bare’e,Bare’e,makuni,makuni,yellow,yellow,kunij,derived,prefix_ma,ABVD,348,
+KR-TX-07,text,p348,Wolio,Wolio,makuni,makuni,yellow,yellow,kunij,derived,prefix_ma,ABVD,348,
+KR-TX-08,text,fn7,Hanunóo,Hanunóo,dilaw,dilaw,C. domestica,c_domestica,other,other_etymon,bare,Conklin 1955; 1956,352,Useful plant for food and medicine
+KR-TX-09,text,fn7,Hanunóo,Hanunóo,ʔalumpaŋ,ʔalumpaŋ,C. zedoaris,c_zedoaria,other,other_etymon,bare,Conklin 1955; 1956,352,Treated as a weed in swiddens
+KR-TX-10,text,fn15,Kapampangan,Kapampangan,tamo,tamo,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,bare,Madulid 2001,352,Probably borrowed from Indonesian with modification (p. 349)
+KR-TX-11,text,fn15,Tagalog,Tagalog,tamo,tamo,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-12,text,fn15,Tagalog,Tagalog,tamokansi,tamokansi,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,compound,Madulid 2001,352,
+KR-TX-13,text,fn15,Bisayan,Bisayan,tamangyan,tamangyan,turmeric,turmeric,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-14,text,fn15,Bukidnon,Bukidnon,tamohilang,tamohilang,ginger,ginger,temu,borrowed,compound,Madulid 2001,352,
+KR-TX-15,text,fn15,"Bisayan, Samar-Leyte","Bisayan, Samar-Leyte",tanmanan,tanmanan,turmeric,turmeric,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-16,text,fn15,Tagalog,Tagalog,tamahiba,tamahiba,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-17,text,fn15,Bikol,Bikol,tamahilan,tamahilan,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-18,text,fn15,Bikol,Bikol,tamaylan,tamaylan,C. zeodoris (white turmeric),c_zedoaria,temu,borrowed,bare,Madulid 2001,352,
+KR-TX-19,text,p351,Fijian,Fijian,damudamu,damudamu,red,red,temu,chance_resemblance,reduplication,Dempwolff 1938; Zorc 1994,351,Treated as a chance resemblance
+KR-TX-20,text,p351,Tongan,Tongan,tamutamu,tamutamu,red,red,temu,chance_resemblance,reduplication,Dempwolff 1938; Zorc 1994,351,Treated as a chance resemblance
+KR-TX-21,text,p351,Yapese,Yapese,ɣucœ:l,ɣucœ:l,turmeric plant,turmeric_plant,other,borrowed,bare,Ross 1996b: 154,351,Implies introduction from an older stage of Palauan (= K2010 Set A guchol)
+KR-TX-22,text,p351,Yapese,Yapese,rɛ:ŋ,rɛ:ŋ,turmeric,turmeric,deŋwa,reflex_regular,bare,Ross 1996b: 160,351,Reflex of PMc *reŋa < POc *deŋ(w)a (= K2010 Set E reng)
