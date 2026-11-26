@@ -16,8 +16,11 @@ from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
-from app.inquiry.models import (ClaimIn, ClaimPatch, InquiryCreate, InquiryPatch, LinkIn, RecordIn, RecordPatch,
-                                RequirementIn, RequirementPatch, ReviewBatch)
+from app.inquiry import scan as consistency
+from app.inquiry.models import (ClaimIn, ClaimPatch, InquiryCreate, InquiryPatch, LinkIn, LookupIn, RecordIn,
+                                RecordPatch, RequirementIn, RequirementPatch, ReviewBatch, ScanIn, SourceCheckIn)
+from app.inquiry.sources import (ADAPTERS, SNIPPET_MAX, Fetcher, SourceUnavailable, check_label,
+                                 queue as source_queue)
 from app.inquiry.packs import PACKS, validate_record
 from app.inquiry.checks import catalog as check_catalog
 from app.inquiry.runs import rerun, run_and_store
@@ -34,8 +37,22 @@ def _store_for(root: str) -> InquiryStore:
     return InquiryStore(Path(root))
 
 
+def storage_root() -> str:
+    return os.getenv("INQUIRY_STORAGE_ROOT", os.path.join(STORAGE_ROOT, "inquiries"))
+
+
 def get_store() -> InquiryStore:
-    return _store_for(os.getenv("INQUIRY_STORAGE_ROOT", os.path.join(STORAGE_ROOT, "inquiries")))
+    return _store_for(storage_root())
+
+
+@lru_cache(maxsize=1)
+def _fetcher_for(root: str) -> Fetcher:
+    return Fetcher(Path(root) / "_source_cache")
+
+
+def get_fetcher() -> Fetcher:
+    """Shared so the per-host pause and the cache apply across requests."""
+    return _fetcher_for(storage_root())
 
 
 def is_owner(token: str | None) -> bool:
@@ -97,6 +114,11 @@ async def list_packs() -> dict:
 @router.get("/check-catalog")
 async def list_checks() -> dict:
     return check_catalog()
+
+
+@router.get("/source-adapters")
+async def list_source_adapters() -> list[dict]:
+    return [a.describe() for a in ADAPTERS.values()]
 
 
 @router.get("")
@@ -287,6 +309,7 @@ async def gaps(ref: str, token: str | None = Token, key: str | None = Query(defa
     def run():
         claims, links = store.items(ref, "claims"), store.items(ref, "links")
         records, runs = store.items(ref, "records"), store.items(ref, "check_runs")
+        checks = store.items(ref, "source_checks")
         linked = {lk["claim_id"] for lk in links.values()}
         verification: dict[str, int] = {}
         for r in records.values():
@@ -307,6 +330,10 @@ async def gaps(ref: str, token: str | None = Token, key: str | None = Query(defa
             "claims_by_review_status": review,
             "requirements_missing": sorted(q.get("description", "") for q in store.items(ref, "requirements").values()
                                            if q.get("status") == "missing"),
+            "source_checks_by_verdict": _count(c.get("verdict", "not_checked") for c in checks.values()),
+            "source_checks_to_review": sorted(c["label"] for c in checks.values()
+                                              if c.get("review", {}).get("status", "draft") == "draft"),
+            "records_awaiting_source_check": sum(1 for row in source_queue(records, checks) if row["last_check"] is None),
         }
     try:
         return await run_in_threadpool(run)
@@ -342,3 +369,133 @@ async def run_check_for_claim(ref: str, body: CheckRunIn, token: str | None = To
 @router.post("/{ref}/check-runs/{run_ref}/rerun")
 async def rerun_check(ref: str, run_ref: str, token: str | None = Token, if_match: str | None = Header(default=None)):
     return await _write(ref, token, if_match, lambda tx: rerun(tx, run_ref))
+
+
+def _count(values) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for v in values:
+        out[v] = out.get(v, 0) + 1
+    return out
+
+
+# ---- source checks: query -> candidates -> comparison -> saved check (draft) -> review ----------------------
+def _adapter(adapter_id: str):
+    adapter = ADAPTERS.get(adapter_id)
+    if adapter is None:
+        raise HTTPException(422, f"Unknown database {adapter_id}; choose one of {', '.join(ADAPTERS)}")
+    return adapter
+
+
+def _record_for(store: InquiryStore, ref: str, rref: str) -> dict:
+    with store.transaction(ref, ACTOR) as tx:  # read-only: an empty transaction does not bump the revision
+        return tx.items("records")[tx.resolve("records", rref)]
+
+
+def _lookup(store: InquiryStore, ref: str, rref: str, adapter_id: str, query: dict) -> tuple[dict, dict]:
+    adapter = _adapter(adapter_id)
+    record = _record_for(store, ref, rref)
+    if record["type"] not in adapter.record_types:
+        raise ValueError(f"{adapter.name} checks {', '.join(adapter.record_types)} records, not {record['type']}")
+    return record, adapter.lookup(record.get("fields", {}), get_fetcher(), query)
+
+
+@router.get("/{ref}/source-checks/queue")
+async def source_check_queue(ref: str, token: str | None = Token, key: str | None = Query(default=None),
+                             type: str | None = Query(default=None)) -> list[dict]:
+    store = get_store()
+    guard_read(store, ref, token, key)
+    try:
+        return await run_in_threadpool(lambda: source_queue(store.items(ref, "records"),
+                                                            store.items(ref, "source_checks"), type))
+    except NotFound as exc:
+        raise mapped(exc)
+
+
+@router.post("/{ref}/source-checks/lookup")
+async def source_check_lookup(ref: str, body: LookupIn, token: str | None = Token) -> dict:
+    """Ask the database; nothing is saved. Owner only, because it fetches from another site."""
+    require_owner(token)
+    try:
+        record, result = await run_in_threadpool(_lookup, get_store(), ref, body.record, body.adapter, body.query)
+    except SourceUnavailable as exc:
+        raise HTTPException(503, f"{exc}. You can still record the check by hand.")
+    except (NotFound, ValueError) as exc:
+        raise mapped(exc)
+    return {**result, "record": {"id": record["id"], "label": record["label"], "type": record["type"],
+                                 "fields": record.get("fields", {})}}
+
+
+@router.post("/{ref}/source-checks", status_code=201)
+async def add_source_check(ref: str, body: SourceCheckIn, token: str | None = Token,
+                           if_match: str | None = Header(default=None)) -> dict:
+    require_owner(token)
+    store = get_store()
+    entry: dict[str, Any]
+    if body.adapter:
+        try:
+            _, result = await run_in_threadpool(_lookup, store, ref, body.record, body.adapter, body.query)
+        except SourceUnavailable as exc:
+            raise HTTPException(503, f"{exc}. Save it as a manual check instead.")
+        except (NotFound, ValueError) as exc:
+            raise mapped(exc)
+        info = result["adapter"]
+        if body.candidate_id:
+            hit = next((c for c in result["candidates"] if c["source_id"] == body.candidate_id), None)
+            if hit is None:
+                raise HTTPException(422, f"{body.candidate_id} is not among the {info['name']} results for this query")
+            comparison = hit["comparison"]
+            entry = {"source": {"kind": info["kind"], "name": f"{info['title']} ({info['name']})", "url": hit["url"],
+                                "accessed_at": result["accessed_at"], "license": info["license"]},
+                     "found_value": f"{hit['protolanguage']} {hit['form']}".strip(),
+                     "found": {k: hit[k] for k in ("source_id", "protolanguage", "protolanguage_name", "form", "meaning")},
+                     "comparison": comparison, "proposed_verdict": comparison["verdict"],
+                     "verdict": body.verdict or comparison["verdict"],
+                     "snippet": (body.snippet or hit["meaning"])[:SNIPPET_MAX]}
+        else:
+            entry = {"source": {"kind": info["kind"], "name": f"{info['title']} ({info['name']})",
+                                "url": (result["requests"] or [{}])[0].get("url", info["url"]),
+                                "accessed_at": result["accessed_at"], "license": info["license"]},
+                     "found_value": "", "found": None, "comparison": None, "proposed_verdict": "not_found",
+                     "verdict": body.verdict or "not_found", "snippet": body.snippet[:SNIPPET_MAX]}
+        entry.update(method="database_lookup", adapter=info["id"], query=result["query"],
+                     requests=result["requests"])
+    else:
+        if body.source is None or body.verdict is None:
+            raise HTTPException(422, "A manual source check needs the source and a verdict")
+        entry = {"source": body.source.model_dump(), "found_value": body.found_value, "found": None,
+                 "comparison": None, "proposed_verdict": None, "verdict": body.verdict,
+                 "snippet": body.snippet[:SNIPPET_MAX], "method": "manual", "adapter": None, "query": body.query}
+
+    def fn(tx):
+        key = tx.resolve("records", body.record)
+        record = tx.items("records")[key]
+        entry.update(record_id=key, record_label=record["label"], record_type=record["type"],
+                     detail=body.detail or (entry.get("comparison") or {}).get("detail", ""), note=body.note,
+                     label=check_label(tx.items("source_checks"), record["label"]))
+        return tx.items("source_checks")[tx.add("source_checks", entry)]
+    return await _write(ref, token, if_match, fn)
+
+
+# ---- consistency scan: two versions of the same work ---------------------------------------------------------
+@router.get("/{ref}/consistency-scan/options")
+async def consistency_scan_options(ref: str, token: str | None = Token, key: str | None = Query(default=None)) -> dict:
+    store = get_store()
+    guard_read(store, ref, token, key)
+    try:
+        return await run_in_threadpool(lambda: consistency.options(store.items(ref, "records").values()))
+    except NotFound as exc:
+        raise mapped(exc)
+
+
+@router.post("/{ref}/consistency-scan")
+async def consistency_scan(ref: str, body: ScanIn, token: str | None = Token,
+                           key: str | None = Query(default=None)) -> dict:
+    """Read-only. Recording a difference is a normal `discrepancy` record (POST /records)."""
+    store = get_store()
+    guard_read(store, ref, token, key)
+    try:
+        return await run_in_threadpool(lambda: consistency.scan(
+            store.items(ref, "records").values(), body.record_type, body.doc_a, body.doc_b,
+            body.key_fields, body.compare_fields))
+    except (NotFound, ValueError) as exc:
+        raise mapped(exc)

@@ -190,3 +190,51 @@ class ReviewItem(Strict):
 
 class ReviewBatch(Strict):
     items: list[ReviewItem] = Field(min_length=1, max_length=500)
+
+
+SourceKind = Literal["cited_reference", "database", "web"]
+Verdict = Literal["supports", "differs", "not_found", "not_checked"]
+
+
+class SourceRef(Strict):
+    kind: SourceKind = "cited_reference"
+    name: str = Field(min_length=1, max_length=200)
+    url: str = Field(default="", max_length=1000)
+    accessed_at: str | None = None
+
+    @field_validator("url")
+    @classmethod
+    def _url(cls, v: str) -> str:
+        if v and not v.startswith(("https://", "http://")):
+            raise ValueError("url must start with http:// or https://")
+        return v
+
+
+class SourceCheckIn(Strict):
+    """Save a source check. With `adapter`, the server repeats the (cached) lookup and takes the URL, date and
+    found value from it; `candidate_id` empty means the database had nothing. Without `adapter` it is a
+    manual check and needs `source` and `verdict`."""
+    record: str
+    adapter: str | None = None
+    candidate_id: str | None = None
+    query: dict[str, str] = Field(default_factory=dict)
+    source: SourceRef | None = None
+    found_value: str = Field(default="", max_length=500)
+    verdict: Verdict | None = None
+    detail: str = Field(default="", max_length=1000)
+    snippet: str = Field(default="", max_length=300)
+    note: str = Field(default="", max_length=1000)
+
+
+class LookupIn(Strict):
+    record: str
+    adapter: str = "acd"
+    query: dict[str, str] = Field(default_factory=dict)
+
+
+class ScanIn(Strict):
+    record_type: str = "form"
+    doc_a: str
+    doc_b: str
+    key_fields: list[str] = Field(default_factory=lambda: ["language"], min_length=1, max_length=4)
+    compare_fields: list[str] = Field(default_factory=lambda: ["form"], min_length=1, max_length=6)

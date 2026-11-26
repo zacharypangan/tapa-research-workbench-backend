@@ -253,4 +253,37 @@ The layout follows the `knowledge_pipeline` `RunStore` pattern:
   - an **Inquiries** tab (first in the navigation) with Home, owner sign-in (token kept for the tab only), Start an inquiry (type, question, Library anchors, scope and sharing);
   - an inquiry workspace with seven steps: question and anchors; claims; evidence plan; gather; link and check; review; present (gaps, release, explorer);
   - the explorer (renamed from Findings) opens any inquiry with `?view=findings&inquiry=<label>`.
-- **Still to do:** database adapters (ACD, POLLEX, ABVD, Glottolog) with the source-check queue, the consistency scan, and assisted steps (phase 3).
+- **Still to do (at the time):** database adapters with the source-check queue and the consistency scan (done in §11), and assisted steps (phase 3).
+
+## 11. Phase 2, second part: one source-check path and the consistency scan (26 Nov 2026)
+
+Following the revised order in the platform plan, one database path is complete before more adapters are added.
+
+- **Path:** query → candidates → proposed comparison → saved source check (draft) → review.
+  - `app/inquiry/sources.py` holds the ACD adapter: the Austronesian Comparative Dictionary, read through the CLLD DataTables JSON at acd.clld.org, licence CC BY 4.0.
+  - It checks `reconstruction` records by form (a substring search on the bare shortest variant, e.g. `*(y)aŋo` → `aŋo`) and by a one-word meaning.
+  - A form hit is kept only when the form is the same or the meaning also matched.
+  - The comparison states the form (same, same apart from accent marks, or different), the level (proto-language names are mapped from ACD abbreviations) and the meaning (to flag homonyms such as *biRaq₂ 'semen'). It proposes a verdict; the researcher chooses the saved verdict.
+  - Fetching uses one pause per host, respects robots.txt, and caches answers for 7 days under `<inquiry root>/_source_cache/` with the URL and the fetch date. Only snippets of up to 300 characters are kept.
+  - A source check never edits its record, so it never resets the record's review.
+- **SourceCheck as stored:**
+  - identity: `label` (`SC-<record>-<n>`), `record_id`, `record_label`, `record_type`, `method` (database_lookup or manual), `adapter`;
+  - the source: `source {kind, name, url, accessed_at, license}`, `query`, `requests[] {url, fetched_at, from_cache, matches}`;
+  - the result: `found_value`, `found`, `comparison`, `proposed_verdict`, `verdict`, `detail`, `snippet`, `note`, `review`.
+  - For a database check the server repeats the cached lookup, so the URL, date and found value come from the database, not the browser.
+  - A manual check (a cited reference, or the database is down) needs `source` and `verdict`.
+- **Consistency scan** (`app/inquiry/scan.py`), read-only:
+  - It pairs records of one type from document A and document B, using `provenance.anchor.document_label`. A first word such as `K2010` selects the whole paper.
+  - It pairs them by one or two key fields and lists values that differ, plus keys found in only one document.
+  - The researcher records the real ones as `discrepancy` records (normal `POST /records`, draft).
+- **New routes:**
+  - `GET /source-adapters`;
+  - `GET /{ref}/source-checks/queue` (the records an adapter can check, unchecked first);
+  - `POST /{ref}/source-checks/lookup` (owner only; saves nothing; a 503 says to record by hand);
+  - `POST /{ref}/source-checks` (owner only);
+  - `GET /{ref}/consistency-scan/options`, `POST /{ref}/consistency-scan`.
+  - `/gaps` adds `source_checks_by_verdict`, `source_checks_to_review` and `records_awaiting_source_check`.
+  - Source checks are reviewed through `POST /{ref}/review`, using the collection `source_checks`.
+- **Frontend:** Gather has three tabs: Records, Check against databases, Compare versions. Review lists source checks with their verdict.
+- **Not yet:** source checks are not in releases or the explorer, because `release.py` has uncommitted Codex edits. POLLEX, ABVD and Glottolog adapters follow the same pattern.
+- **Tests:** `test_inquiry_sources.py` has 12 tests; no network is used, and the fake answers follow the live ACD format.
