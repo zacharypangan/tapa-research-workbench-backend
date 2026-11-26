@@ -352,6 +352,41 @@ class GraphNetworkTests(unittest.TestCase):
         self.assertEqual(library_forward["run_ids"], [max(first, second)])
         self.assertEqual(library_forward["network_id"], library_reverse["network_id"])
 
+    def test_library_keeps_independent_graphs_for_each_attachment_of_one_material(self):
+        first, material, _, _, graph = self.create_run()
+        attached = self.client.post(f"/api/v1/repository/materials/{material}/files",
+                                   params={"filename": "second.txt"}, content=b"A second source account.").json()
+        with repository.get_connection() as connection:
+            original = Path(connection.execute("SELECT stored_path FROM files WHERE id=?", (attached["id"],)).fetchone()[0])
+        locator = f"workbench:material/{material}/file/{attached['id']}"
+        second = self.runs.create([{"path": original, "title": "Second attachment", "locator": locator}],
+                                  {"ontology": {"version": "test"}}, "test")["run_id"]
+        graph = copy.deepcopy(graph)
+        graph["sources"][0]["source_locator"] = locator
+        graph["evidence"][0]["locator"]["file_id"] = attached["id"]
+        write_json(self.runs.path(second) / "graph_input.json", graph)
+        self.runs.state(self.runs.path(second), "awaiting_review", "release")
+        library = self.networks.create("All attachments", [], "library", False)
+        self.assertEqual(library["run_ids"], sorted([first, second]))
+        self.assertEqual(library["coverage"]["covered_file_count"], 2)
+        self.assertTrue(all(row["included_in_graph"] for row in library["coverage"]["materials"][0]["files"]))
+        self.assertEqual(library["counts"]["entities"], 4)
+
+    def test_bounded_network_route_and_library_filter(self):
+        run_id, _, _, _, _ = self.create_run()
+        self.networks.create("Selection", [run_id], infer_connections=False)
+        library = self.networks.create("Library", [], "library", False)
+        listing = self.client.get("/api/v1/graph-networks?scope=library&limit=1").json()
+        self.assertEqual(listing["total"], 1)
+        self.assertEqual(listing["items"][0]["network_id"], library["network_id"])
+        url = f"/api/v1/graph-networks/{library['network_id']}/view"
+        response = self.client.get(url, params={"entity_id": f"RUN:{run_id}:E1", "limit": 1})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(len(response.json()["entities"]), 1)
+        self.assertEqual(response.json()["assertions"][0]["value"], "E2")
+        self.assertEqual(self.client.get(url, params={"limit": 1001}).status_code, 422)
+        self.assertEqual(self.client.get(url, params={"entity_id": "unknown"}).status_code, 422)
+
     def test_refresh_preserves_snapshot_and_records_structural_connectivity(self):
         run_id, _, _, _, _ = self.create_run()
         original = self.networks.create('Saved network', [run_id], infer_connections=False)

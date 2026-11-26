@@ -14,7 +14,7 @@ import uuid
 from app.repository.knowledge_pipeline.store import digest, file_hash, now, read_json
 from app.repository.processing_jobs import lock, save
 
-VERSION = "graph-network/2"
+VERSION = "graph-network/3"
 FIELDS = {"sources": "source_id", "entities": "entity_id", "evidence": "evidence_id",
           "assertions": "assertion_id", "alignments": "alignment_id"}
 LOCATOR = re.compile(r"^workbench:material/([^/]+)/file/([^/]+)$")
@@ -286,13 +286,15 @@ class NetworkStore:
         except (OSError, UnicodeError, ValueError, TypeError) as exc:
             raise NetworkSnapshotUnavailable("Saved graph network is temporarily unavailable") from exc
 
-    def list(self, limit=20, offset=0) -> dict:
+    def list(self, limit=20, offset=0, scope=None) -> dict:
         rows, unavailable = [], 0
         for path in self.root.glob("*.json"):
             if path.is_symlink():
                 continue
             try:
-                rows.append(self._read_snapshot(path)["network"])
+                network = self._read_snapshot(path)["network"]
+                if scope is None or network.get("scope") == scope:
+                    rows.append(network)
             except NetworkSnapshotUnavailable:
                 unavailable += 1
         rows.sort(key=lambda row: (row["created_at"], row["network_id"]), reverse=True)
@@ -317,7 +319,7 @@ class NetworkStore:
                 except (ValueError, FileNotFoundError, KeyError, TypeError) as exc:
                     issues.append({"run_id": run["run_id"], "reason": str(exc)})
                     continue
-                for material_id, _ in sorted(_graph_files(graph)):
+                for file_key in sorted(_graph_files(graph)):
                     batches = origin["batch_coverage"]
                     coverage_fraction = (batches["accepted"] / batches["total"]
                                          if batches["total"] else int(not graph["partial_extraction"]))
@@ -325,11 +327,11 @@ class NetworkStore:
                             batches["partially_validated"] / batches["total"] if batches["total"] else 0,
                             sum(bool(row.get("object_id")) for row in graph["assertions"]),
                             len(graph["entities"]), origin["created_at"], run["run_id"])
-                    current = candidates.get(material_id)
+                    current = candidates.get(file_key)
                     if current is None or rank > current[0]:
-                        candidates[material_id] = (rank, run["run_id"], graph, origin)
-            for material_id in sorted(candidates):
-                _, run_id, graph, origin = candidates[material_id]
+                        candidates[file_key] = (rank, run["run_id"], graph, origin)
+            for file_key in sorted(candidates):
+                _, run_id, graph, origin = candidates[file_key]
                 loaded[run_id] = (graph, origin)
         else:
             for run_id in run_ids:
@@ -367,14 +369,14 @@ class NetworkStore:
                                   "Saved graph candidates are included and still require review." if document["run_ids"] else
                                   "No current saved graph; this document remains in the database register.")
             if document["saved_account_count"] > 1:
-                document["detail"] += f" {document['saved_account_count']} independent saved accounts remain separate because selected runs include multiple documents."
+                document["detail"] += f" {document['saved_account_count']} independent saved accounts retain their original evidence and identities."
         coverage = {"material_count": len(documents), "materials_with_graph": sum(row["status"] == "included" for row in documents),
                     "materials_without_graph": sum(row["status"] != "included" for row in documents),
                     "file_count": sum(row["file_count"] for row in documents),
                     "files_with_extraction": sum(file["extracted_segment_count"] > 0 for row in documents for file in row["files"]),
                     "covered_file_count": sum(row["covered_file_count"] for row in documents), "materials": documents,
                     "excluded_runs": sorted(issues, key=lambda row: (row["run_id"], row["reason"])),
-                    "selection_policy": "Prefer completed current graphs, then validated passage coverage, reported concept relationships and concept count. A selected multi-document run can bring additional independent accounts; those accounts retain separate IDs and provenance.",
+                    "selection_policy": "Select current graphs per attached file, preferring completed graphs, validated passage coverage, reported concept relationships and concept count. Multi-document runs can bring additional independent accounts; those accounts retain separate IDs and provenance.",
                     "interpretation": "A saved snapshot of current graph candidates and the document register. Missing files, pending extraction and unprocessed passages remain explicit; this is not a completed scientific database."}
         combined.update(partial_extraction=any(graph["partial_extraction"] for graph, _ in loaded.values()) or coverage["covered_file_count"] < coverage["file_count"] or bool(coverage["materials_without_graph"]),
                         pending_batch_count=sum(graph["pending_batch_count"] for graph, _ in loaded.values()), decisions=[], release_kind="derived_candidate_snapshot")

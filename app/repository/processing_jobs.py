@@ -134,8 +134,15 @@ class ProcessingScheduler:
                               DESCRIPTION_VERSION, repository.OLLAMA_VISION_MODEL,
                               index_key, list(stages)])
         if "graph" in stages:
-            from .document_graph_runtime import candidate_identity, execution_identity
+            from .document_graph_runtime import candidate_identity, execution_identity, pipeline_identity
+            # Preserve existing upload-job identities: deploying graph UI or
+            # orchestration changes must not restart OCR for the whole library.
             fingerprint = digest([fingerprint, candidate_identity(), execution_identity()])
+            if "extract" not in stages:
+                from .document_graph_inventory import extraction_inventory
+                inventory = extraction_inventory(material_id)
+                fingerprint = digest([fingerprint, "per-file-graphs/1", pipeline_identity(), [(row["file_id"], row["snapshot_sha256"])
+                                                    for row in inventory["files"]]])
         job_id = str(uuid.uuid4()) if force else str(uuid.uuid5(uuid.NAMESPACE_URL, fingerprint))
         path = self.path(job_id)
         with lock(path.with_suffix(".state.lock")):
@@ -415,7 +422,7 @@ class ProcessingScheduler:
         if stage == "image_describe":
             return await self.describe_images(job)
         if stage == "graph":
-            from .document_graph_runtime import get_scheduler
+            from .document_graph_runtime import get_scheduler, pipeline_identity
             from .graph_generation_profiles import prepare_generation_config, GENERATION_PROFILE_VERSION
             from .knowledge_pipeline.ontologies import ontology_template
             from .knowledge_pipeline.registered_extraction import registered_documents
@@ -426,9 +433,6 @@ class ProcessingScheduler:
             file_ids = [row["file_id"] for row in inventory["files"] if row["eligible"]]
             if not file_ids:
                 return {"status": "skipped", "reason": "No registered readable graph documents", "inventory": inventory}
-            if len(file_ids) > 20:
-                return {"status": "blocked", "reason": "Select up to 20 files for a graph"}
-            documents = await asyncio.to_thread(registered_documents, material_id, file_ids)
             config = prepare_generation_config({"ontology": ontology_template("general"),
                                       "research_topic": material.get("collection") or "documented research evidence",
                                       "processing": {"mode": "ollama" if repo.ai_chat_configured() else "manual",
@@ -436,16 +440,28 @@ class ProcessingScheduler:
                                       "augmentation": {"enabled": False}})
             scheduler = get_scheduler()
             from .knowledge_pipeline.store import file_hash
-            snapshot_identity = [{"locator": document["locator"], "title": document.get("title"),
-                                  "sha256": file_hash(document["path"])} for document in documents]
-            graph_key = "auto-prepare:" + digest([job["input_hash"], GENERATION_PROFILE_VERSION,
-                                                  snapshot_identity, config])
-            run = await asyncio.to_thread(scheduler.store.create, documents, config, "workbench-researcher",
-                                          graph_key, material["title"])
-            if run["status"] == "created":
-                await asyncio.to_thread(scheduler.enqueue, run["run_id"])
-                scheduler.wake()
-            return {"run_id": run["run_id"], "status": run["status"], "review_required": True}
+            runs = []
+            for file_id in file_ids:
+                # A source snapshot is its own resumable job. One unreadable
+                # attachment must not block the readable attachments or hit the
+                # interactive API's twenty-document limit.
+                documents = await asyncio.to_thread(registered_documents, material_id, [file_id])
+                snapshot_identity = [{"locator": document["locator"], "title": document.get("title"),
+                                      "sha256": file_hash(document["path"])} for document in documents]
+                title = f"{material['title']} — {next(row['original_filename'] for row in inventory['files'] if row['file_id'] == file_id)}"[:200]
+                graph_key = "auto-prepare-file:" + digest([material_id, file_id, GENERATION_PROFILE_VERSION,
+                                                           snapshot_identity, config, title, pipeline_identity()])
+                run = await asyncio.to_thread(scheduler.store.create, documents, config, "workbench-researcher",
+                                              graph_key, title)
+                if run["status"] == "created":
+                    await asyncio.to_thread(scheduler.enqueue, run["run_id"])
+                    scheduler.wake()
+                    run = scheduler.store.describe(run["run_id"])
+                runs.append({"file_id": file_id, "run_id": run["run_id"], "status": run["status"]})
+            return {"run_id": runs[0]["run_id"], "run_ids": [run["run_id"] for run in runs],
+                    "runs": runs, "status": runs[0]["status"] if len(runs) == 1 else "submitted",
+                    "review_required": True, "interpretation": "Graph jobs submitted; preparation completion does not mean graph extraction or review is complete.",
+                    "unavailable_files": [row for row in inventory["files"] if not row["eligible"]]}
         if not repo.ai_embedding_configured():
             raise ProcessingStageError("Embedding provider is not configured; extracted text and graph drafts remain available", retryable=False)
         operation = repo.index_missing_segment_embeddings if stage == "text_index" else repo.index_missing_image_embeddings

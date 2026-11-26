@@ -27,9 +27,10 @@ def mapped_error(exc):
 
 
 @router.get("")
-def list_networks(limit: int = Query(default=20, ge=1, le=100), offset: int = Query(default=0, ge=0, le=100000)):
+def list_networks(limit: int = Query(default=20, ge=1, le=100), offset: int = Query(default=0, ge=0, le=100000),
+                  scope: Literal["selected", "library"] | None = None):
     try:
-        return shared_network_store().list(limit, offset)
+        return shared_network_store().list(limit, offset, scope)
     except OSError as exc:
         raise mapped_error(exc) from exc
 
@@ -38,6 +39,24 @@ def list_networks(limit: int = Query(default=20, ge=1, le=100), offset: int = Qu
 async def create_network(body: NetworkCreate):
     try:
         return await run_in_threadpool(shared_network_store().create, body.title, body.run_ids, body.scope, body.infer_connections)
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/library/preparation")
+def library_preparation():
+    from app.repository.graph_library import library_preparation as inventory
+    try:
+        return inventory()
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.post("/library/preparation", status_code=202)
+async def prepare_library():
+    from app.repository.graph_library import prepare_library_graphs
+    try:
+        return await run_in_threadpool(prepare_library_graphs)
     except (ValueError, OSError) as exc:
         raise mapped_error(exc) from exc
 
@@ -63,6 +82,17 @@ async def refresh_network(network_id: str):
 def network_graph(network_id: str):
     try:
         return shared_network_store().get(network_id)["graph"]
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/{network_id}/view")
+def bounded_network_view(network_id: str, entity_id: str | None = Query(default=None, min_length=1, max_length=255),
+                         hops: int = Query(default=1, ge=1, le=2), limit: int = Query(default=500, ge=1, le=1000),
+                         include_suggestions: bool = True):
+    from app.repository.graph_views import network_view
+    try:
+        return network_view(shared_network_store().get(network_id)["graph"], entity_id, hops, limit, include_suggestions)
     except (ValueError, OSError) as exc:
         raise mapped_error(exc) from exc
 

@@ -91,3 +91,32 @@ class DocumentGraphPreparationTests(unittest.TestCase):
         self.assertEqual({path.name: path.read_bytes() for path in (self.root / "files").iterdir() if path.is_file()}, original_files)
         self.assertEqual(ingest["sources"][0]["source_locator"],
                          f"workbench:material/{self.fixture.material}/file/{self.fixture.file}")
+
+    def test_more_than_twenty_attachments_have_independent_resumable_runs(self):
+        for index in range(21):
+            file_id = self.fixture.add_file(f"extra-{index}", f"source-{index}.txt", b"Source bytes")
+            self.fixture.add_segment(file_id, f"Source passage {index}.")
+        result = self.prepare()
+        self.assertEqual(len(result["run_ids"]), 22)
+        self.assertEqual(len(set(result["run_ids"])), 22)
+        self.assertEqual(result["status"], "submitted")
+        self.assertTrue(all(run["status"] == "queued" for run in result["runs"]))
+        self.assertEqual(len(result["unavailable_files"]), 1)
+        for run_id in result["run_ids"]:
+            inputs = read_json(self.graphs.store.path(run_id) / "inputs.json")
+            self.assertEqual(len(inputs["documents"]), 1)
+        self.assertEqual(self.prepare()["run_ids"], result["run_ids"])
+
+    def test_adding_an_attachment_does_not_duplicate_the_existing_source_graph(self):
+        first = self.prepare()
+        self.fixture.add_segment("file-b", "The newly readable second attachment.")
+        second = self.prepare()
+        self.assertIn(first["run_id"], second["run_ids"])
+        self.assertEqual(len(second["run_ids"]), 2)
+        self.assertEqual(self.graphs.store.list_runs()["total"], 2)
+
+    def test_graph_only_preparation_tracks_changes_to_registered_text(self):
+        first = self.preparation.enqueue(self.fixture.material, ("graph",))
+        self.fixture.add_segment(self.fixture.file, "A corrected or newly registered passage.", page=99)
+        second = self.preparation.enqueue(self.fixture.material, ("graph",))
+        self.assertNotEqual(first["job_id"], second["job_id"])
