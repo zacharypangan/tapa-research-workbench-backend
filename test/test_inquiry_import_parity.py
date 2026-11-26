@@ -22,12 +22,12 @@ BUNDLE = PACKAGE / "findings_bundle.json"
 
 
 def strip_v2(view: dict) -> dict:
-    """Drop what v2 adds so the content can be compared with bundle v1."""
+    """Drop what v2 adds (review, provenance, metadata) so the content can be compared with bundle v1."""
     out = {k: v for k, v in view.items() if k not in ("bundle_version", "generated_at", "inquiry", "release", "counts")}
     findings = []
     for f in out["findings"]:
         f = {k: v for k, v in f.items() if k != "review"}
-        f["evidence"] = {b: [{k: v for k, v in item.items() if k != "review"} for item in items]
+        f["evidence"] = {b: [{k: v for k, v in item.items() if k not in ("review", "provenance")} for item in items]
                          for b, items in f["evidence"].items()}
         findings.append(f)
     out["findings"] = findings

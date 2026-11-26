@@ -49,15 +49,18 @@ def build_view(store: InquiryStore, ref: str, include_drafts: bool = True) -> di
                 run = runs.get(lk["target_id"])
                 if not run or not _visible(run, include_drafts):
                     continue
+                caveats = list(run.get("caveats", []))
+                if run.get("stale"):
+                    caveats.append("Out of date: an input record changed after this check ran. Re-run it.")
                 item = {"check_id": run["label"], "question": run["question"], "reading": run["reading"],
-                        "caveats": run.get("caveats", [])}
+                        "caveats": caveats}
                 bucket = "checks"
                 review = run.get("review")
             elif lk["target_kind"] == "record":
                 rec = records.get(lk["target_id"])
                 if not rec or not _visible(rec, include_drafts):
                     continue
-                item = dict(rec["fields"])
+                item = {**rec["fields"], "provenance": rec.get("provenance")}
                 bucket = BUCKETS.get(rec["type"], rec["type"])
                 review = rec.get("review")
             else:

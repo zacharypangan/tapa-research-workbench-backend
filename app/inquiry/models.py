@@ -174,6 +174,13 @@ class RequirementIn(Strict):
     notes: str = ""
 
 
+class RequirementPatch(Strict):
+    description: str | None = None
+    record_types: list[str] | None = None
+    status: Literal["missing", "proposed", "gathered", "verified", "reviewed"] | None = None
+    notes: str | None = None
+
+
 class ReviewItem(Strict):
     collection: Literal["claims", "records", "links", "check_runs", "requirements", "source_checks"]
     target: str

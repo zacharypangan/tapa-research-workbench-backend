@@ -17,8 +17,10 @@ from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 from app.inquiry.models import (ClaimIn, ClaimPatch, InquiryCreate, InquiryPatch, LinkIn, RecordIn, RecordPatch,
-                                RequirementIn, ReviewBatch)
+                                RequirementIn, RequirementPatch, ReviewBatch)
 from app.inquiry.packs import PACKS, validate_record
+from app.inquiry.checks import catalog as check_catalog
+from app.inquiry.runs import rerun, run_and_store
 from app.inquiry.release import build_view
 from app.inquiry.store import InquiryStore, NotFound, RevisionConflict
 from app.repository.settings import STORAGE_ROOT
@@ -90,6 +92,11 @@ Token = Header(default=None, alias="X-Workbench-Admin-Token", max_length=512)
 @router.get("/packs")
 async def list_packs() -> dict:
     return PACKS
+
+
+@router.get("/check-catalog")
+async def list_checks() -> dict:
+    return check_catalog()
 
 
 @router.get("")
@@ -226,6 +233,12 @@ async def add_requirement(ref: str, body: RequirementIn, token: str | None = Tok
     return await _write(ref, token, if_match, fn)
 
 
+@router.patch("/{ref}/requirements/{rref}")
+async def patch_requirement(ref: str, rref: str, body: RequirementPatch, token: str | None = Token,
+                            if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: tx.update("requirements", rref, body.model_dump(exclude_none=True)))
+
+
 @router.post("/{ref}/review")
 async def review(ref: str, body: ReviewBatch, token: str | None = Token, if_match: str | None = Header(default=None)):
     def fn(tx):
@@ -308,3 +321,24 @@ async def events(ref: str, token: str | None = Token, limit: int = Query(default
         return await run_in_threadpool(get_store().events, ref, limit)
     except NotFound as exc:
         raise mapped(exc)
+
+
+class CheckRunIn(BaseModel):
+    claim: str
+    check_id: str
+    params: dict = {}
+    record_types: list[str] | None = None
+    label: str | None = None
+    question: str | None = None
+
+
+@router.post("/{ref}/checks", status_code=201)
+async def run_check_for_claim(ref: str, body: CheckRunIn, token: str | None = Token,
+                              if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: run_and_store(
+        tx, body.claim, body.check_id, body.params, body.record_types, body.label, body.question))
+
+
+@router.post("/{ref}/check-runs/{run_ref}/rerun")
+async def rerun_check(ref: str, run_ref: str, token: str | None = Token, if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: rerun(tx, run_ref))

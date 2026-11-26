@@ -136,7 +136,19 @@ class Transaction:
         self.items(collection)[key] = after
         self._dirty.add(collection)
         self._event("update", collection, key, before, after, note)
+        if collection == "records" and (before.get("fields") != after.get("fields")
+                                        or before.get("provenance") != after.get("provenance")):
+            self._mark_stale(key)
         return after
+
+    def _mark_stale(self, record_id: str) -> None:
+        """A check run whose inputs changed is out of date until it is re-run."""
+        runs = self.items("check_runs")
+        for run_id, run in runs.items():
+            if record_id in run.get("input_ids", []) and not run.get("stale"):
+                runs[run_id] = {**run, "stale": True, "updated_at": now()}
+                self._dirty.add("check_runs")
+                self._event("stale", "check_runs", run_id, run, runs[run_id], f"input {record_id} changed")
 
     def delete(self, collection: str, ref: str, note: str = "") -> None:
         key = self.resolve(collection, ref)

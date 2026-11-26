@@ -234,3 +234,23 @@ The layout follows the `knowledge_pipeline` `RunStore` pattern:
   - `test_inquiry_api.py` (5 tests).
   - The full suite: 669 tests pass.
 - **Frontend:** the Findings view reads `/inquiries/turmeric-findings/releases/latest/view`, always revalidating. It falls back to the static bundle and says which one it shows. The review status chip comes from the release.
+
+## 10. Phase 2, first part (26 Nov 2026)
+
+- **Check library** (`app/inquiry/checks.py`, `runs.py`):
+  - the checks are `count_by`, `crosstab`, `cooccurrence`, `distance_from_place`, `pattern_fit` (one pattern, or one per group for stated correspondences), `missing_values` and `label_coverage`;
+  - they run over the records linked to a claim with the roles data, key_example or counterpoint;
+  - caveats about the inputs are added automatically (read from images, not checked against the text, still drafts);
+  - a run records its `input_ids` and `inputs_digest`. Changing an input record's fields or provenance marks the run `stale`, and the release adds an "Out of date" caveat;
+  - imported runs (no `input_ids`) cannot be re-run.
+- **New routes:** `GET /check-catalog`, `POST /{ref}/checks`, `POST /{ref}/check-runs/{run}/rerun` and `PATCH /{ref}/requirements/{id}`.
+- **Release v2:** evidence items now also carry `provenance`, so the explorer can show document, page and cited source for records made in the app.
+- **Tests** (`test_inquiry_checks.py`, 7 tests): the generic checks reproduce pilot results computed by hand:
+  - `cooccurrence` gives CHK-TM4c (6 places with both B and C, 5 with C only);
+  - `distance_from_place` gives CHK-TM4a (518 km and 2,169 km from Chuuk);
+  - `pattern_fit` with `(k|ʔ)ape` finds exactly the borrowed AL3 forms.
+- **Frontend:**
+  - an **Inquiries** tab (first in the navigation) with Home, owner sign-in (token kept for the tab only), Start an inquiry (type, question, Library anchors, scope and sharing);
+  - an inquiry workspace with seven steps: question and anchors; claims; evidence plan; gather; link and check; review; present (gaps, release, explorer);
+  - the explorer (renamed from Findings) opens any inquiry with `?view=findings&inquiry=<label>`.
+- **Still to do:** database adapters (ACD, POLLEX, ABVD, Glottolog) with the source-check queue, the consistency scan, and assisted steps (phase 3).
