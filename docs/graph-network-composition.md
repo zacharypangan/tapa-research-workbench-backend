@@ -6,7 +6,8 @@
   attachment. Preparation, graph passage processing, attention stops and review
   have separate states. Reference-only and URL-only records remain visible with
   a document/snapshot requirement.
-- `POST /graph-networks/library/preparation` queues or reuses durable server jobs.
+- `POST /graph-networks/library/preparation` requires the existing owner token
+  (`X-Workbench-Admin-Token`) and queues or reuses durable server jobs.
   Readable text is reused; missing extraction/OCR runs first. Each eligible file
   gets an independent immutable graph run, including materials with more than
   twenty attachments. Graph-only job identities include registered text hashes.
@@ -25,7 +26,9 @@
 
 Focused checks: `python -m unittest test.test_graph_library test.test_graph_views
 test.test_graph_networks test.test_document_graph_preparation test.test_processing_jobs`.
-No dependencies, database schema, authentication or deployment settings changed.
+No new dependencies or database schema are needed. The production integration
+reuses the existing owner sign-in and reports GPU-worker availability. Queued
+graph runs can wait for a disconnected worker without discarding checkpoints.
 
 The service combines existing saved candidates without making extraction/provider requests. It stores a derived JSON snapshot under the existing persistent storage root (`graph_networks/`). Existing runs, their input hashes, approvals and published releases stay intact. A combined network is a draft requiring review.
 
