@@ -65,6 +65,39 @@ async def prepare_library(token: str | None = Header(default=None, alias="X-Work
         raise mapped_error(exc) from exc
 
 
+@router.get("/documents")
+async def document_graphs():
+    """Every document with the status of its current (most recent working) graph."""
+    from app.repository.document_graphs import documents
+    try:
+        return await run_in_threadpool(documents)
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/documents/view")
+async def document_graphs_view(material_id: list[str] = Query(min_length=1, max_length=80),
+                               join: bool = True, limit: int = Query(default=1000, ge=50, le=1000),
+                               entity_id: str | None = Query(default=None, min_length=1, max_length=300)):
+    """One read-only graph for the chosen documents; similar concepts joined when asked."""
+    from app.repository.document_graphs import compose
+    try:
+        return await run_in_threadpool(compose, material_id, join, limit, entity_id)
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
+@router.get("/documents/search")
+async def document_graphs_search(material_id: list[str] = Query(min_length=1, max_length=80),
+                                 q: str = Query(min_length=1, max_length=200), join: bool = True,
+                                 limit: int = Query(default=20, ge=1, le=50)):
+    from app.repository.document_graphs import search
+    try:
+        return {"items": await run_in_threadpool(search, material_id, q, join, limit)}
+    except (ValueError, OSError) as exc:
+        raise mapped_error(exc) from exc
+
+
 @router.get("/{network_id}")
 def get_network(network_id: str):
     try:

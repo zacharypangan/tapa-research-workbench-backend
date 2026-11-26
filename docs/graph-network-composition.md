@@ -1,5 +1,95 @@
 # Saved networks and the document database
 
+## Document views on demand (27 November 2026)
+
+The normal Knowledge graph workspace reads a current graph for each selected
+document. These routes compose saved evidence in memory, without provider calls,
+new extraction runs or saved network snapshots. The snapshot API documented below
+remains available for explicit network management and export.
+
+Paths are relative to `/api/v1`:
+
+- `GET /graph-networks/documents` returns all registered materials, their files,
+  concept counts and current graph status (`ready`, `partial`, `processing`,
+  `no_graph`, `no_text` or `no_document`). Selection is independent per attached
+  file: choose the newest non-cancelled, integrity-checked run with validated
+  concepts that retains at least half the concept count of that file's largest
+  usable graph. This prevents a small test or stalled newer run from hiding a
+  fuller account. Counts exclude rejected concepts; ready candidates still
+  require review.
+- `GET /graph-networks/documents/view?material_id=ID&material_id=ID&join=true`
+  accepts 1–80 distinct material IDs. `join` defaults to true. `limit` defaults
+  to 1,000 and accepts 50–1,000 concepts. `entity_id` opens a two-hop neighborhood;
+  an oversized overview uses the bounded graph-view helper. Bounded responses
+  retain at most 2,000 statements and report totals and truncation in `view`.
+  A full composition within the concept limit is returned without that bounded
+  statement cap. Responses include `documents`, `runs_used`, `runs_skipped`,
+  `read_only`, `composed`, partial-extraction state and joined-group counts.
+- `GET /graph-networks/documents/search` uses the same repeated `material_id`
+  parameters and `join` choice. Required `q` accepts 1–200 characters; `limit`
+  defaults to 20 and accepts 1–50 hits. It searches original labels, English
+  labels and aliases throughout the composition before view truncation, with
+  exact normalized matches first. Results identify a concept for the view's
+  `entity_id` parameter.
+
+The loader retains only the files selected from each run, namespaces original
+identifiers and preserves source evidence and original review provenance.
+Rejected entities, rejected statements and records depending on excluded context
+entities are omitted. It validates saved inputs and registered originals through
+the existing saved-graph loader. An unreadable or integrity-invalid run is
+reported in `runs_skipped`; selection falls back to another usable saved account
+rather than concealing the whole document behind a broken newer run. An
+authoritative published release does not fall back to that run's draft.
+
+Inventory summaries and saved graphs use process-local caches keyed by loader
+input signatures. Signatures cover state, inputs, decisions, previews, processed
+and validated checkpoints, batch/source metadata, registered snapshots, released
+graphs and original-file registration/stat identity. Changes trigger another
+integrity check, including replacements preserving size and modification time
+through inode/ctime checks. The saved-graph cache holds at most 96 runs;
+composition caches at most 16 selections keyed by documents, join choice,
+skipped-run reasons and input signatures. Responses are copied before returning;
+caches create no persistent artifacts. A failed run is skipped only while its
+input signature remains unchanged.
+
+### Suggested concept joins
+
+Joining is deterministic and read-only. Nodes from different source accounts
+may share a displayed node when their type, recorded scope and labels are
+compatible. Ordinary name matching normalizes case, diacritics and punctuation;
+known language names/codes have explicit aliases. Near-identical spellings are
+considered only for place, language, person and organization names (minimum six
+characters, similarity at least 0.92). Taxonomic ranks, namespaces and typology
+schemes remain distinct when their recorded values conflict. Instance, record,
+physical-object and event types are excluded from name-based joins.
+
+Word forms use a more conservative key: exact NFC/case-folded spelling with
+phonemic marks, glottals, length and reconstruction markers retained, plus the
+same recorded language. Forms in different known languages stay separate. A
+missing-language form may join a spelling of at least four characters only when
+the known accounts agree on one language; unknown-only accounts are not joined
+by spelling. An unscoped account cannot bridge two incompatible known accounts.
+
+Conflicting shared scope fields (including language, place, time, case, rank and
+scheme) and explicit negative/non-identity relationships block a join. All
+members of a group must remain mutually compatible. Joined nodes retain
+`joined_from`, original IDs/types/labels/scopes, evidence and `join_reasons`.
+Statements retain their original endpoints when remapped for display; remapped
+scope references retain `origin_scope`. This suggestion layer does not merge
+stored entities, approve candidates or assert historical identity.
+
+### Verification
+
+Check the inventory, view and search routes with several documents and multiple
+attachments. Verify fallback from a broken or cancelled newer run, protection of
+the fuller account, rejected-context filtering, source-original replacement and
+cache invalidation after decisions/checkpoints change. Search should reach a
+concept outside the bounded overview, and selected neighborhoods should retain
+their evidence and context. Check joined and separate views, conservative word
+forms, scope conflicts and explicit non-identity. Browsing should leave run and
+saved-network inventories unchanged. Record actual test and paired-browser
+results in the task receipt; these are expected checks, not a result claim.
+
 ## Library preparation and bounded views (26 November 2026)
 
 - `GET /graph-networks/library/preparation` accounts for every material and
@@ -30,7 +120,7 @@ No new dependencies or database schema are needed. The production integration
 reuses the existing owner sign-in and reports GPU-worker availability. Queued
 graph runs can wait for a disconnected worker without discarding checkpoints.
 
-The service combines existing saved candidates without making extraction/provider requests. It stores a derived JSON snapshot under the existing persistent storage root (`graph_networks/`). Existing runs, their input hashes, approvals and published releases stay intact. A combined network is a draft requiring review.
+The explicit snapshot service combines existing saved candidates without making extraction/provider requests. It stores a derived JSON snapshot under the existing persistent storage root (`graph_networks/`). Existing runs, their input hashes, approvals and published releases stay intact. A combined network is a draft requiring review. Normal document browsing uses the on-demand routes above instead.
 
 ## Replicable calls
 
