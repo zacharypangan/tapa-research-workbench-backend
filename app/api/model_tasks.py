@@ -188,6 +188,38 @@ def _schema(value, depth=0):
             _schema(item, depth + 1)
 
 
+def _require_in_branches(schema):
+    """Copy an object's `required` into its oneOf/anyOf branches; returns branches changed.
+
+    Ollama 0.40.6 builds its output grammar from the branches alone, so a
+    `required` beside oneOf is not enforced (the model then omitted end_token
+    from every staged mention). Per JSON Schema the parent's `required` already
+    applies, so this only makes the grammar match the schema's meaning. Branches
+    that set their own `required` (exclusive object/value) are left as they are.
+    """
+    changed = 0
+    if isinstance(schema, dict):
+        required = schema.get("required")
+        for keyword in ("oneOf", "anyOf"):
+            branches = schema.get(keyword)
+            if not isinstance(branches, list) or not isinstance(required, list):
+                continue
+            for branch in branches:
+                if isinstance(branch, dict) and isinstance(branch.get("properties"), dict) and "required" not in branch:
+                    branch["required"] = [name for name in required if name in branch["properties"]]
+                    if schema.get("type") == "object":
+                        branch.setdefault("type", "object")
+                    if "additionalProperties" in schema:
+                        branch.setdefault("additionalProperties", schema["additionalProperties"])
+                    changed += 1
+        for value in schema.values():
+            changed += _require_in_branches(value)
+    elif isinstance(schema, list):
+        for value in schema:
+            changed += _require_in_branches(value)
+    return changed
+
+
 def _bound_graph_schema(body):
     schema = body.get("format")
     properties = schema.get("properties", {}) if isinstance(schema, dict) else {}
@@ -290,6 +322,7 @@ def prepare_gateway_request(operation, original):
         body["think"] = False
         options["num_predict"] = min(options.get("num_predict", 4096), 4096)
         graph = _bound_graph_schema(body)
+    branch_fixes = _require_in_branches(body["format"]) if isinstance(body.get("format"), dict) else 0
     if operation == "embed":
         body["truncate"] = False
     timeout = 55 if model == EMBEDDING_MODEL else 50 if model == VISION_MODEL else 80
@@ -298,6 +331,7 @@ def prepare_gateway_request(operation, original):
                  "num_ctx": 16384, "keep_alive": keep_alive, "stream": False,
                  **({"think": False, "num_predict": options["num_predict"]} if operation in {"chat", "generate"} else {"truncate": False}),
                  **({"max_entities": 6, "max_assertions": 6, "max_evidence_spans": 2} if graph else {}),
+                 **({"schema_branch_required": branch_fixes} if branch_fixes else {}),
              }}
     return body, timeout, audit
 

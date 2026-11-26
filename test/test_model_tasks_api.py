@@ -217,6 +217,30 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status_code, 422)
         self.assertEqual((await self.post("/model-gateway/api/pull", {"model": "qwen3:8b"}, GATEWAY)).status_code, 404)
 
+    async def test_oneof_branches_inherit_required_so_the_grammar_enforces_it(self):
+        branch = lambda span: {"properties": {"span_id": {"const": span}, "start_token": {"type": "integer"},
+                                              "end_token": {"type": "integer"}}}
+        relation = [{"required": ["object"], "not": {"required": ["value"]}},
+                    {"required": ["value"], "not": {"required": ["object"]}}]
+        schema = {"type": "object", "required": ["mentions", "relations"], "properties": {
+            "mentions": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "required": ["span_id", "start_token", "end_token"],
+                "properties": {"span_id": {"type": "string"}, "start_token": {"type": "integer"}, "end_token": {"type": "integer"}},
+                "oneOf": [branch("S1"), branch("S2")]}},
+            "relations": {"type": "array", "items": {"type": "object", "required": ["subject"],
+                                                     "properties": {"subject": {"type": "string"}}, "oneOf": relation}}}}
+        original = {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Synthetic"}], "format": schema}
+        before = copy.deepcopy(original)
+        effective, _, audit = api.prepare_gateway_request("chat", original)
+        self.assertEqual(original, before)
+        for item in effective["format"]["properties"]["mentions"]["items"]["oneOf"]:
+            self.assertEqual(item["required"], ["span_id", "start_token", "end_token"])
+            self.assertEqual((item["type"], item["additionalProperties"]), ("object", False))
+        self.assertEqual(effective["format"]["properties"]["relations"]["items"]["oneOf"], relation)
+        self.assertEqual(audit["effective_policy"]["schema_branch_required"], 2)
+        plain, _, plain_audit = api.prepare_gateway_request("chat", {"model": "qwen3:8b", "messages": [{"role": "user", "content": "x"}]})
+        self.assertNotIn("schema_branch_required", plain_audit["effective_policy"])
+
     async def test_bounded_graph_policy_changes_only_effective_request_with_audit(self):
         original = {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Quoted source evidence"}],
                     "format": extraction_schema(ontology_template("general")),
