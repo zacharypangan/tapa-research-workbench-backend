@@ -194,26 +194,40 @@ def _require_in_branches(schema):
     Ollama 0.40.6 builds its output grammar from the branches alone, so a
     `required` beside oneOf is not enforced (the model then omitted end_token
     from every staged mention). Per JSON Schema the parent's `required` already
-    applies, so this only makes the grammar match the schema's meaning. Branches
-    that set their own `required` (exclusive object/value) are left as they are.
+    applies. Only branches declaring the same complete property set are repaired;
+    copying additionalProperties into a partial branch can reject valid objects.
+    Branches with their own `required` (exclusive object/value) stay unchanged.
     """
     changed = 0
     if isinstance(schema, dict):
         required = schema.get("required")
+        properties = schema.get("properties")
+        complete = (schema.get("type") == "object" and isinstance(properties, dict)
+                    and isinstance(required, list) and all(isinstance(name, str) for name in required)
+                    and set(required) <= properties.keys() and not schema.get("patternProperties"))
         for keyword in ("oneOf", "anyOf"):
             branches = schema.get(keyword)
-            if not isinstance(branches, list) or not isinstance(required, list):
+            if not complete or not isinstance(branches, list):
                 continue
             for branch in branches:
-                if isinstance(branch, dict) and isinstance(branch.get("properties"), dict) and "required" not in branch:
-                    branch["required"] = [name for name in required if name in branch["properties"]]
-                    if schema.get("type") == "object":
-                        branch.setdefault("type", "object")
+                if (isinstance(branch, dict) and isinstance(branch.get("properties"), dict)
+                        and branch["properties"].keys() == properties.keys() and "required" not in branch):
+                    branch["required"] = list(required)
+                    branch.setdefault("type", "object")
                     if "additionalProperties" in schema:
                         branch.setdefault("additionalProperties", schema["additionalProperties"])
                     changed += 1
-        for value in schema.values():
-            changed += _require_in_branches(value)
+        # Schema maps contain schemas as values, whereas const/enum/default and
+        # other annotations contain literal data that must never be rewritten.
+        for keyword in ("properties", "patternProperties", "$defs", "definitions", "dependentSchemas", "dependencies"):
+            values = schema.get(keyword)
+            if isinstance(values, dict):
+                for value in values.values():
+                    changed += _require_in_branches(value)
+        for keyword in ("oneOf", "anyOf", "allOf", "prefixItems", "items", "additionalItems", "contains",
+                        "unevaluatedItems", "additionalProperties", "unevaluatedProperties", "propertyNames",
+                        "not", "if", "then", "else", "contentSchema"):
+            changed += _require_in_branches(schema.get(keyword))
     elif isinstance(schema, list):
         for value in schema:
             changed += _require_in_branches(value)

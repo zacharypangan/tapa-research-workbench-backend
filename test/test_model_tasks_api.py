@@ -241,6 +241,39 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
         plain, _, plain_audit = api.prepare_gateway_request("chat", {"model": "qwen3:8b", "messages": [{"role": "user", "content": "x"}]})
         self.assertNotIn("schema_branch_required", plain_audit["effective_policy"])
 
+    async def test_partial_branches_preserve_valid_parent_properties(self):
+        # {"kind": "a", "detail": "kept"} satisfies the original schema. A
+        # closed partial branch would incorrectly reject the parent's detail.
+        schema = {"type": "object", "required": ["kind", "detail"], "additionalProperties": False,
+                  "properties": {"kind": {"type": "string"}, "detail": {"type": "string"}},
+                  "oneOf": [{"properties": {"kind": {"const": "a"}}},
+                            {"properties": {"kind": {"const": "b"}}}]}
+        for variant in (schema,
+                        {**schema, "properties": {"kind": {"type": "string"}}, "additionalProperties": True},
+                        {**schema, "patternProperties": {"^extra_": {"type": "string"}},
+                         "oneOf": [{"properties": schema["properties"]}]}):
+            with self.subTest(schema=variant):
+                before = copy.deepcopy(variant)
+                effective, _, audit = api.prepare_gateway_request("chat", {
+                    "model": "qwen3:8b", "messages": [{"role": "user", "content": "Synthetic"}], "format": variant})
+                self.assertEqual(effective["format"], before)
+                self.assertNotIn("schema_branch_required", audit["effective_policy"])
+
+    async def test_schema_keyword_traversal_preserves_literal_payloads(self):
+        literal = {"type": "object", "required": ["kind"], "additionalProperties": False,
+                   "properties": {"kind": {"type": "string"}},
+                   "oneOf": [{"properties": {"kind": {"const": "a"}}}]}
+        schema = {"type": "object", "$defs": {"choice": copy.deepcopy(literal)},
+                  "properties": {"payload": {"const": literal, "enum": [literal],
+                                               "default": literal, "examples": [literal]}}}
+        before = copy.deepcopy(schema)
+        effective, _, audit = api.prepare_gateway_request("chat", {
+            "model": "qwen3:8b", "messages": [{"role": "user", "content": "Synthetic"}], "format": schema})
+        self.assertEqual(schema, before)
+        self.assertEqual(effective["format"]["properties"], before["properties"])
+        self.assertEqual(effective["format"]["$defs"]["choice"]["oneOf"][0]["required"], ["kind"])
+        self.assertEqual(audit["effective_policy"]["schema_branch_required"], 1)
+
     async def test_bounded_graph_policy_changes_only_effective_request_with_audit(self):
         original = {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Quoted source evidence"}],
                     "format": extraction_schema(ontology_template("general")),
