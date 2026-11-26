@@ -26,6 +26,10 @@ def library_preparation():
             continue
         try:
             inputs, state = read_json(path / "inputs.json"), read_json(path / "state.json")
+            if state.get("cancelled") is True:
+                # Owner-cancelled duplicates are not this file's graph; an older
+                # run (or none, meaning not prepared) describes it.
+                continue
             expected = {batch["batch_id"] for artifact in path.glob("*batches.json")
                         for batch in read_json(artifact, [])}
             validated = {item.stem for item in (path / "processed").glob("*.json")

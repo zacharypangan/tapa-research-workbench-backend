@@ -83,6 +83,21 @@ class GraphWorkerWaitTests(unittest.TestCase):
         self.assertEqual(asyncio.run(scenario()), 1)
         self.assertGreater(self.calls, 1)
 
+    def test_staged_provider_wait_saves_no_rejected_batch(self):
+        from app.repository.document_graph_runtime import ModelWorkerUnavailable
+
+        async def staged(units, ontology):
+            raise ModelWorkerUnavailable("no worker")
+
+        self.scheduler.pipeline_factory = lambda store: ResearchPipeline(store, provider=staged)
+        run_id = self.runs[1]
+        self.assertTrue(asyncio.run(self.scheduler.process(run_id)))
+        path = self.store.path(run_id)
+        self.assertEqual(read_json(path / ".job.json")["status"], "queued")
+        self.assertEqual(read_json(path / "state.json")["waiting_for"], "model_worker")
+        self.assertEqual(list((path / "rejected_batches").glob("*.json")), [])
+        self.assertEqual(list((path / "processed").glob("*.json")), [])
+
     def test_backoff_grows_and_is_capped(self):
         for _ in range(8):
             asyncio.run(self.scheduler.process(self.runs[0]))

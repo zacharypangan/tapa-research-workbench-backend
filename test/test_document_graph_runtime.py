@@ -230,6 +230,28 @@ class DocumentGraphRuntimeTests(unittest.IsolatedAsyncioTestCase):
             await configured.provider(self.units, self.ontology())
         self.staged_provider.assert_awaited_once()
 
+    async def test_missing_worker_raises_before_the_batch_is_saved_and_does_not_pause(self):
+        configured = runtime.configured_pipeline(self.store)
+        for attempts in ([{"http_status": 503}], [{"http_status": 200}, {"failure_category": "ConnectError"}]):
+            with self.subTest(attempts=attempts):
+                self.staged_provider.return_value = {"provider_attempts": attempts, "provider_metadata": {}}
+                with self.assertRaises(runtime.ModelWorkerUnavailable) as raised:
+                    await configured.provider(self.units, self.ontology())
+                self.assertTrue(raised.exception.provider_unavailable)
+        # No checkpoint-then-pause: the next batch call still reaches the provider.
+        self.staged_provider.return_value = {"staged": True}
+        self.assertEqual(await configured.provider(self.units, self.ontology()), {"staged": True})
+        self.assertEqual(self.staged_provider.await_count, 3)
+
+    async def test_pre_wait_runtime_identity_remains_resumable_for_every_method(self):
+        for identity in (runtime.candidate_identity(), runtime.experimental_candidate_identity(),
+                         runtime.english_first_candidate_identity(), runtime.atomic_research_candidate_identity()):
+            with self.subTest(adapter=identity["adapter_version"]):
+                ontology = self.ontology()
+                ontology["extraction_guidance"]["candidate_provider"] = identity
+                ontology["extraction_guidance"]["execution_identity"]["runtime_code_sha256"] = runtime._PRE_WAIT_RUNTIME_CODE_SHA256
+                self.assertEqual(await runtime.configured_pipeline(self.store).provider(self.units, ontology), {"staged": True})
+
     async def test_storage_above_old_guard_but_below_batch_headroom_stops_inference(self):
         configured = runtime.configured_pipeline(self.store)
         with tempfile.TemporaryDirectory() as directory, patch.object(repository, "STORAGE_ROOT", directory), \

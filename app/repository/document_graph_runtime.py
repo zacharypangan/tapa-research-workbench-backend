@@ -16,6 +16,17 @@ _ENGLISH_RUNTIME_CODE_SHA256 = "2aa23f1d70a891b3056a58bfa0148c536c4e0d7593e1a778
 _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256 = "c51bce17b5925180e3001825ac93d8c3bd0f0d67963560869620b116c90c8587"
 _PRE_ACTIVITY_RUNTIME_CODE_SHA256 = "24738ee75634dbc0bd0d6b6235d265e7b9adbb871c2520bdcd35688012971b45"
 _PRE_ATOMIC_RUNTIME_CODE_SHA256 = "8d67b6e3e9a1c42062f65096ac1ae09384b05cd37ad8d1a58e9db30f0067d1d2"
+# Before batches waited for the GPU worker (TUR-G2); extraction is unchanged.
+_PRE_WAIT_RUNTIME_CODE_SHA256 = "10cc6ef185ec615cd0f0f788efd9491bacb119b07dd60bccec5acebcd5f20da6"
+# No model was reached: the private gateway has no worker (503) or the provider
+# could not be contacted. Other statuses (quota 429, 5xx) keep the checkpoint-then-pause path.
+_WAIT_STATUSES = frozenset({503})
+_WAIT_FAILURES = frozenset({"ConnectError", "ConnectTimeout"})
+
+
+class ModelWorkerUnavailable(RuntimeError):
+    """Raised before a batch is saved, so the durable queue waits and retries it."""
+    provider_unavailable = True
 
 
 def document_translation_cache_eligible(unit):
@@ -112,17 +123,17 @@ def configured_pipeline(store):
         if selected is None:
             return await old_provider(units, ontology)
         if selected == atomic_research_candidate_identity():
-            expected_executions = [execution_identity()]
+            expected_executions = [execution_identity(), {**execution_identity(), "runtime_code_sha256": _PRE_WAIT_RUNTIME_CODE_SHA256}]
             from .document_graph_atomic import provider as staged_provider
         elif selected == english_first_candidate_identity():
-            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_ENGLISH_RUNTIME_CODE_SHA256, _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
+            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_ENGLISH_RUNTIME_CODE_SHA256, _ENGLISH_LOCATOR_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256, _PRE_WAIT_RUNTIME_CODE_SHA256)]]
             from .document_graph_english import provider as staged_provider
         elif selected == experimental_candidate_identity():
-            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
+            expected_executions = [execution_identity(), *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256, _PRE_WAIT_RUNTIME_CODE_SHA256)]]
             from .document_graph_candidates_v2 import provider as staged_provider
         elif selected == candidate_identity():
             expected_executions = [execution_identity(), legacy_execution_identity(),
-                                   *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256)]]
+                                   *[{**execution_identity(), "runtime_code_sha256": sha} for sha in (_V2_RUNTIME_CODE_SHA256, _PRE_CACHE_RUNTIME_CODE_SHA256, _PRE_ACTIVITY_RUNTIME_CODE_SHA256, _PRE_ATOMIC_RUNTIME_CODE_SHA256, _PRE_WAIT_RUNTIME_CODE_SHA256)]]
             from .document_graph_candidates import provider as staged_provider
         else:
             raise ValueError("Candidate provider changed; create a new graph run to preserve its method identity")
@@ -141,9 +152,15 @@ def configured_pipeline(store):
         with inference_activity(base_url):
             result = await staged_provider(units, ontology, base_url,
                                            repository.OLLAMA_RETRIEVAL_MODEL, repository.ollama_headers(), **options)
+        attempts = result.get("provider_attempts", []) if isinstance(result, dict) else []
+        if any(attempt.get("http_status") in _WAIT_STATUSES or attempt.get("failure_category") in _WAIT_FAILURES
+               for attempt in attempts):
+            # Saving this batch would record it as rejected, and rejected
+            # batches are never retried. Leave it unprocessed and wait instead.
+            raise ModelWorkerUnavailable("No model worker answered; this batch runs when the GPU worker reconnects")
         # Persist this failed batch through the existing pipeline before stopping
         # the next call. A quota outage must not cause requests for every passage.
-        for attempt in result.get("provider_attempts", []):
+        for attempt in attempts:
             status = attempt.get("http_status")
             failure = attempt.get("failure_category")
             if status in {401, 403, 429, 500, 502, 503, 504} or failure in {

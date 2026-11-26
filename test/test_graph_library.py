@@ -92,6 +92,22 @@ class GraphLibraryTests(unittest.TestCase):
         file = next(row for row in result["materials"][0]["files"] if row["file_id"] == self.fixture.file)
         self.assertEqual(file["run"]["pending_batch_count"], 1)
 
+    def test_owner_cancelled_duplicate_does_not_hide_the_files_real_state(self):
+        self.create_run("awaiting_review", expected=("one",), validated=("one",))
+        duplicate = self.create_run("failed")
+        path = self.graphs.store.path(duplicate)
+        self.graphs.store.state(path, "failed", "ingest", cancelled=True)
+        result = self.client.get("/api/v1/graph-networks/library/preparation").json()
+        self.assertEqual(result["counts"]["candidate_ready"], 1)
+        self.assertEqual(result["counts"]["needs_attention"], 0)
+
+    def test_file_with_only_a_cancelled_run_is_not_prepared(self):
+        duplicate = self.create_run("failed")
+        self.graphs.store.state(self.graphs.store.path(duplicate), "failed", "ingest", cancelled=True)
+        result = self.client.get("/api/v1/graph-networks/library/preparation").json()
+        self.assertEqual(result["counts"]["needs_attention"], 0)
+        self.assertEqual(result["counts"]["not_prepared"], 1)
+
     def test_rejected_checkpoint_is_not_validated_coverage(self):
         run_id = self.create_run("awaiting_review", expected=("one",), validated=("one",))
         write_json(self.graphs.store.path(run_id) / "processed" / "one.json", {"rejections": [{"reason": "bad evidence"}]})
