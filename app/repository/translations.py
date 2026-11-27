@@ -305,7 +305,8 @@ class TranslationScheduler:
                     if previous.get("original_sha256") == original["original_sha256"] and (
                             previous.get("status") == "done"
                             # Rejected answers repeat at temperature 0: do not spend GPU time again.
-                            or previous.get("status") == "error" and previous.get("http_status") == UNIT_REJECTED_STATUS):
+                            # (Only units marked by this version; earlier 422s may have been timing.)
+                            or previous.get("status") == "error" and previous.get("rejected") is True):
                         continue
                     if await asyncio.to_thread(self.is_stale, job):
                         self.update(job_id, status="superseded", detail="The source changed; completed reading copies remain historical.")
@@ -326,7 +327,8 @@ class TranslationScheduler:
                             await asyncio.sleep(.5)
                     if failure:
                         save(checkpoint, {"status": "error", "error": str(failure), "retryable": failure.retryable,
-                                          "http_status": failure.http_status, "original_sha256": original["original_sha256"]})
+                                          "http_status": failure.http_status, "original_sha256": original["original_sha256"],
+                                          "rejected": failure.http_status == UNIT_REJECTED_STATUS})
                     artifact = self.artifact(job_id)
                     self.update(job_id, coverage=artifact["coverage"], warnings=plan["warnings"],
                                 detail=f"Translated {artifact['coverage']['done']} of {artifact['coverage']['total']} source units")

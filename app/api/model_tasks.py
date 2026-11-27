@@ -55,6 +55,10 @@ FAILURE_CATEGORIES = {
     "request_rejected", "result_rejected", "worker_error", "deadline_exceeded",
     "model_unavailable", "resource_busy", "unsupported_task",
 }
+# Failures that repeat for the same request. A worker's admission refusal
+# ("request_rejected") is not one: it also covers a task whose deadline ran out
+# in the queue after another slot lost its lease, which a later attempt fixes.
+PERMANENT_FAILURE_CATEGORIES = {"provider_http_error", "invalid_response", "result_rejected"}
 DIGEST = re.compile(r"(?:sha256:)?[a-f0-9]{64}\Z")
 WORKER_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
 
@@ -445,9 +449,10 @@ async def model_gateway(operation: str, request: Request):
         if current["status"] == "succeeded":
             return {**current["result"], "workbench_model_audit": {"task_id": task["id"], **current.get("result_audit", audit)}}
         if current["status"] == "failed":
-            if (current.get("error") or {}).get("transient") is False:
-                # Retrying the same request cannot help (e.g. the answer hit the
-                # output limit), so callers should move on rather than wait.
+            error = current.get("error") or {}
+            if error.get("transient") is False and error.get("category") in PERMANENT_FAILURE_CATEGORIES:
+                # The model's answer (or the model itself) refused this request,
+                # e.g. the answer hit the output limit: retrying cannot help.
                 _error(422, "Private model task output was rejected; the same request will fail again.")
             _error(502, "Private model task failed; provider output was not returned.")
         if current["status"] == "expired" or time.monotonic() >= deadline:

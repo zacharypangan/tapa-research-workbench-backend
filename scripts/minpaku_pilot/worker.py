@@ -81,6 +81,10 @@ def load_config(path, project):
     return config
 
 
+class TaskExpired(ValueError):
+    """The task's time ran out before this slot could start it (not a bad request)."""
+
+
 def keep_alive_allowed(value, maximum):
     if value in (0, "0", "0s"):
         return True
@@ -132,7 +136,7 @@ def validate_task(task, now=None, max_keep_alive=0):
     for field in ("deadline_at", "lease_until"):
         value = task.get(field)
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= now:
-            raise ValueError("Task deadline or lease has expired")
+            raise TaskExpired("Task deadline or lease has expired")
     if task["deadline_at"] - now > 120:
         raise ValueError("Task deadline exceeds worker admission limit")
     return operation, body
@@ -224,6 +228,14 @@ class Worker:
             operation, body = validate_task(task, max_keep_alive=self.max_keep_alive)
             if task["worker_id"] != worker_id:
                 raise ValueError("Task belongs to another worker")
+        except TaskExpired:
+            # Usually a task re-queued after another slot lost its lease, claimed with
+            # its deadline nearly gone; report timing so the gateway lets callers retry.
+            try:
+                self.broker("failure", {**credentials, "category": "deadline_exceeded", "retryable": True})
+            except (OSError, ValueError):
+                pass
+            return "deadline_exceeded"
         except (TypeError, ValueError):
             self.broker("failure", {**credentials, "category": "request_rejected", "retryable": False})
             return "request_rejected"

@@ -185,7 +185,7 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
                 pending.cancel()
                 await asyncio.gather(pending, return_exceptions=True)
 
-    async def gateway_failure(self, retryable):
+    async def gateway_failure(self, retryable, category="provider_http_error"):
         await self.claim()
         pending = asyncio.create_task(self.post("/model-gateway/api/chat", {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Private synthetic passage"}]}, GATEWAY))
         try:
@@ -206,7 +206,7 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
                             break
                         await asyncio.sleep(0.005)
                 failure = {"task_id": task["id"], "worker_id": task["worker_id"], "lease_token": task["lease_token"],
-                           "category": "provider_http_error", "retryable": retryable}
+                           "category": category, "retryable": retryable}
                 self.assertEqual((await self.post("/model-workers/failure", failure)).status_code, 200)
             return await asyncio.wait_for(pending, 2)
         finally:
@@ -218,6 +218,11 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
         response = await self.gateway_failure(retryable=False)
         self.assertEqual(response.status_code, 422)
         self.assertNotIn("Private synthetic passage", response.text)
+
+    async def test_admission_refusal_is_not_called_permanent(self):
+        # A task whose deadline ran out in the queue is refused by the worker's admission check;
+        # older workers report that as request_rejected, which a later attempt can fix.
+        self.assertEqual((await self.gateway_failure(retryable=False, category="request_rejected")).status_code, 502)
 
     async def test_transient_worker_failure_stays_502(self):
         self.assertEqual((await self.gateway_failure(retryable=True)).status_code, 502)

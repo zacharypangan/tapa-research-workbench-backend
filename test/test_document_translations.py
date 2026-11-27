@@ -141,6 +141,15 @@ class TranslationJobsTests(TranslationFixture, IsolatedAsyncioTestCase):
         self.assertEqual(self.provider.await_count, 4)  # only the timed-out unit was sent again
         self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 2, "failed": 1, "pending": 0})
 
+    async def test_a_422_from_before_the_rejected_flag_is_tried_again(self):
+        job = self.job_with_plan(1)
+        unit = json.loads((self.scheduler.directory(job["job_id"]) / "units.json").read_text())["units"][0]
+        save(self.scheduler.directory(job["job_id"]) / "unit0.json",
+             {"status": "error", "http_status": 422, "original_sha256": unit["original_sha256"]})
+        await self.scheduler.process(job["job_id"])
+        self.provider.assert_awaited_once()
+        self.assertEqual(self.scheduler.get(job["job_id"])["status"], "done")
+
     async def test_retry_by_a_person_resets_automatic_retries(self):
         job = self.job_with_plan(1)
         self.scheduler.update(job["job_id"], status="partial", gpu_auto_retry={"done": 0, "stalled": 3, "gave_up": "no_progress"})

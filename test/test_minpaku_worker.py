@@ -113,6 +113,18 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result["request_hash"], current["request_hash"])
         self.assertEqual(result["audit"], {"model_digest": "a" * 64})
 
+    def test_expired_task_is_reported_as_timing_not_a_bad_request(self):
+        current = task()
+        current["deadline_at"] = current["lease_until"] = time.time() - 1
+        with self.assertRaises(MODULE.TaskExpired):
+            MODULE.validate_task(current)
+        worker = MODULE.Worker(self.config(), "http://127.0.0.1:11437")
+        sent = []
+        worker.broker = lambda operation, payload: sent.append((operation, payload)) or {}
+        self.assertEqual(worker.process_task(current), "deadline_exceeded")
+        self.assertEqual(sent[0][1]["category"], "deadline_exceeded")
+        self.assertTrue(sent[0][1]["retryable"])
+
     def test_lost_lease_discards_result_without_submission(self):
         worker, calls = self.worker(), []
 
