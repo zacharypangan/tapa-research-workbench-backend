@@ -128,6 +128,19 @@ class TranslationJobsTests(TranslationFixture, IsolatedAsyncioTestCase):
         self.assertEqual(self.scheduler.get(job["job_id"])["status"], "partial")
         self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 2, "failed": 1, "pending": 0})
 
+    async def test_rejected_units_are_not_sent_again_but_timed_out_units_are(self):
+        job = self.job_with_plan(3)
+        rejected = module.TranslationError("HTTP 422", http_status=422, skip_unit=True)
+        timed_out = module.TranslationError("HTTP 504", http_status=504, retryable=True, skip_unit=True)
+        self.provider.side_effect = [rejected, timed_out, {"translation_text": "Third page"}]
+        await self.scheduler.process(job["job_id"])
+        self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 1, "failed": 2, "pending": 0})
+        self.provider.side_effect = [{"translation_text": "Second page"}]
+        self.scheduler.retry(job["job_id"])
+        await self.scheduler.process(job["job_id"])
+        self.assertEqual(self.provider.await_count, 4)  # only the timed-out unit was sent again
+        self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 2, "failed": 1, "pending": 0})
+
     async def test_retry_by_a_person_resets_automatic_retries(self):
         job = self.job_with_plan(1)
         self.scheduler.update(job["job_id"], status="partial", gpu_auto_retry={"done": 0, "stalled": 3, "gave_up": "no_progress"})
@@ -235,6 +248,9 @@ class TranslationProviderTests(IsolatedAsyncioTestCase):
         with self.assertRaises(module.TranslationError) as failed:
             await self.request(httpx.Response(502, text="failed"))
         self.assertEqual((failed.exception.skip_unit, failed.exception.stop_job, failed.exception.retryable), (False, True, True))
+        with self.assertRaises(module.TranslationError) as late:
+            await self.request(httpx.Response(504, text="deadline"))
+        self.assertEqual((late.exception.skip_unit, late.exception.stop_job, late.exception.retryable), (True, False, True))
 
     async def test_incomplete_invalid_and_oversized_outputs_are_rejected(self):
         responses = [httpx.Response(200, json={"done": True, "done_reason": "length", "message": {"content": "Partial English"}}),

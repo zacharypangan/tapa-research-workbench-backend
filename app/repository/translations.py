@@ -23,6 +23,9 @@ MAX_RESPONSE_BYTES = 128 * 1024
 MAX_UNITS = 5000
 LABEL = "Machine translation — requires review"
 UNIT_REJECTED_STATUS = 422
+# 504: the unit's answer did not finish before the gateway deadline (usually a
+# runaway answer while the GPU is busy). Leave it failed, go on, retry it later.
+UNIT_DEADLINE_STATUS = 504
 # Reading copies from this file match those of the version with this hash: later
 # edits changed only failure handling. Jobs keep that identity, so existing copies
 # stay current and a repeat request finds the existing job instead of a new one.
@@ -79,10 +82,10 @@ async def translate_text(text, model):
                     status = response.status_code
                     # 422: this unit's answer was rejected (e.g. it hit the output limit) and
                     # will be again; leave the unit failed for review and go on with the rest.
-                    rejected = status == UNIT_REJECTED_STATUS
+                    skip = status in {UNIT_REJECTED_STATUS, UNIT_DEADLINE_STATUS}
                     raise TranslationError(f"Translation provider returned HTTP {status}.",
                                            retryable=status in {408, 425, 429} or status >= 500, http_status=status,
-                                           stop_job=not rejected, skip_unit=rejected)
+                                           stop_job=not skip, skip_unit=skip)
                 raw = bytearray()
                 async for chunk in response.aiter_bytes():
                     raw.extend(chunk)
@@ -299,7 +302,10 @@ class TranslationScheduler:
                 for original in plan["units"]:
                     checkpoint = directory / (original["unit_id"] + ".json")
                     previous = json.loads(checkpoint.read_text(encoding="utf-8")) if checkpoint.exists() else {}
-                    if previous.get("status") == "done" and previous.get("original_sha256") == original["original_sha256"]:
+                    if previous.get("original_sha256") == original["original_sha256"] and (
+                            previous.get("status") == "done"
+                            # Rejected answers repeat at temperature 0: do not spend GPU time again.
+                            or previous.get("status") == "error" and previous.get("http_status") == UNIT_REJECTED_STATUS):
                         continue
                     if await asyncio.to_thread(self.is_stale, job):
                         self.update(job_id, status="superseded", detail="The source changed; completed reading copies remain historical.")
@@ -314,7 +320,8 @@ class TranslationScheduler:
                             break
                         except TranslationError as exc:
                             failure = exc
-                            if not exc.retryable or attempt == 1:
+                            # A skipped unit gets one attempt per pass; a later pass retries it.
+                            if not exc.retryable or exc.skip_unit or attempt == 1:
                                 break
                             await asyncio.sleep(.5)
                     if failure:
