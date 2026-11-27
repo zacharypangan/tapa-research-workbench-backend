@@ -25,6 +25,7 @@ from app.inquiry.packs import PACKS, validate_record
 from app.inquiry.checks import catalog as check_catalog
 from app.inquiry.runs import rerun, run_and_store
 from app.inquiry.release import build_view
+from app.inquiry.cldf import dataset_zip
 from app.inquiry.view_extras import add_exploration_fields
 from app.inquiry.store import InquiryStore, NotFound, RevisionConflict
 from app.repository.settings import STORAGE_ROOT
@@ -301,6 +302,24 @@ async def release_view(ref: str, release_id: str, request: Request, response: Re
     # Revalidate every time (a 304 via the ETag is cheap), so a new release shows at once after review.
     response.headers["Cache-Control"] = "public, no-cache" if snap.get("inquiry", {}).get("visibility") == "public" else "private, no-store"
     return snap
+
+
+@router.get("/{ref}/releases/{release_id}/cldf")
+async def release_cldf(ref: str, release_id: str, token: str | None = Token,
+                       key: str | None = Query(default=None)) -> Response:
+    """The release as a CLDF Wordlist (zip) with its provenance (app/inquiry/cldf.py). Same read rules as the view."""
+    store = get_store()
+    guard_read(store, ref, token, key)
+    try:
+        snap = await run_in_threadpool(store.release_view, ref, release_id)
+    except NotFound as exc:
+        raise mapped(exc)
+    data = await run_in_threadpool(dataset_zip, snap)
+    name = f'{snap["inquiry"]["label"]}-{snap["release"]["release_id"]}-cldf.zip'
+    public = snap.get("inquiry", {}).get("visibility") == "public"
+    return Response(content=data, media_type="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{name}"',
+        "Cache-Control": "public, no-cache" if public else "private, no-store"})
 
 
 @router.get("/{ref}/gaps")

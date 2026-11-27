@@ -7,6 +7,7 @@
     python -m app.inquiry --root /tmp/turmeric-exploration explore-turmeric \
         docs/turmeric/findings/findings_bundle.json --label turmeric-exploration
     python -m app.inquiry integrate turmeric-findings turmeric-exploration --label turmeric-integrated
+    python -m app.inquiry cldf turmeric-integrated --out turmeric-integrated-cldf.zip
 
 `release` makes the same release as the API route, exploration and provenance fields included.
 
@@ -55,6 +56,10 @@ def main() -> None:
     integ.add_argument("exploration")
     integ.add_argument("--label", default="turmeric-integrated")
     integ.add_argument("--visibility", choices=["private", "link", "public"], default="private")
+    cl = sub.add_parser("cldf", help="Write a saved release as a CLDF Wordlist zip with its provenance")
+    cl.add_argument("ref")
+    cl.add_argument("--release", default="latest")
+    cl.add_argument("--out", type=Path, required=True)
     rel = sub.add_parser("release")
     rel.add_argument("ref")
     rel.add_argument("--reviewed-only", action="store_true")
@@ -89,6 +94,12 @@ def main() -> None:
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": args.label,
                           "revision": result["inquiry"]["revision"], "counts": result["counts"],
                           "release_created": False}, indent=1))
+    elif args.cmd == "cldf":
+        from .cldf import dataset_zip
+        snap = store.release_view(args.ref, args.release)
+        data = dataset_zip(snap)
+        args.out.write_bytes(data)
+        print(json.dumps({"release": snap["release"]["release_id"], "out": str(args.out), "bytes": len(data)}, indent=1))
     elif args.cmd == "release":
         include = not args.reviewed_only
         view = add_exploration_fields(build_view(store, args.ref, include), store, args.ref, include)

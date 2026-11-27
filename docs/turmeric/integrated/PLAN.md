@@ -83,6 +83,12 @@ for the owner's review.
 
 - Source-family grouping (which citations go back to one collection) needs owner-reviewed lineage
   records; until then independence stays "not established".
-- A full CLDF package (languages, parameters, cognates, sources.bib) can be built from the same CSV.
+- ~~A full CLDF package~~ Built 28 Nov: `app/inquiry/cldf.py` turns any saved release into a CLDF Wordlist
+  (languages with Glottocodes from `reference_data/` and the Table 5 dataset, glosses, forms and
+  reconstructions, the documents' cognate sets, `sources.bib`) plus provenance tables (findings,
+  finding_forms, checks, differences, source_readings, evidence_needs). Served at
+  `GET /inquiries/{ref}/releases/{release_id}/cldf` (same read rules as the view), from the CLI
+  (`python -m app.inquiry cldf <ref> --out file.zip`) and from the Synthesis view. `cldf validate` passes.
+  Same release and reference files give the same bytes.
 - Re-running the builder after either input changes: new label or a versioned rebuild, never an
   in-place overwrite.
