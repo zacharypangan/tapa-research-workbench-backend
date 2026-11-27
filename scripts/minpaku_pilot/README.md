@@ -323,7 +323,8 @@ This proof checks operation, model and output shape, not scientific entailment.
 Each run does nothing if any Slurm job holds or waits for the GPU (ours or anyone
 else's). Otherwise it asks `GET /model-workers/demand` (worker token from
 `worker-turmeric.json`) and, if work is waiting, submits one
-`pilot.sbatch worker` job with `--slots 2 --idle-exit-minutes 20` (other options
+`pilot.sbatch worker` job with `--slots 2 --idle-exit-minutes 20 --max-keep-alive-seconds 900
+--max-loaded-models 3` (other options
 on the command line replace these). The worker gives the GPU back 20 minutes
 after its last task, or at the two-hour limit; if work remains, the next run
 starts another.
@@ -342,3 +343,17 @@ Decisions are logged, one line per change, in `logs/dispatcher.log`. To pause
 automatic starts, comment out the crontab line; running jobs are not touched.
 The embedding readiness probe is not marked yet: if embeddings move to the GPU,
 mark it as well, or page views will start the worker.
+
+### Keeping models loaded (28 Nov)
+
+With `OLLAMA_MAX_LOADED_MODELS=1` and keep-alive 0, a mix of translation,
+image-description and embedding tasks reloaded a model on nearly every task
+(job 107: 5,881 model loads in 22 minutes; an embedding took about 2.5 s; 40% of
+tasks failed with load failures, timeouts and 500s). All three models fit in the
+RTX 5090's 32 GB together (about 23 GB with 16k context for two slots), so the
+dispatcher now starts workers with `--max-loaded-models 3` and
+`--max-keep-alive-seconds 900`, and Railway sets `MODEL_GATEWAY_KEEP_ALIVE_SECONDS`
+so the gateway asks Ollama to keep them. Set that variable only after a worker
+that admits retention is running: an older worker rejects every task that asks
+for it.
+

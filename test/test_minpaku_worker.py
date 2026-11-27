@@ -298,4 +298,6 @@ class LauncherOptionTests(unittest.TestCase):
         self.assertIn("worker mode only", self.rejects("--mode", "serve", "--slots", "2"))
         self.assertIn("1 to 4 slots", self.rejects(*worker, "--slots", "8"))
         self.assertIn("900 seconds", self.rejects(*worker, "--max-keep-alive-seconds", "3600"))
+        self.assertIn("1 to 3 models", self.rejects(*worker, "--max-loaded-models", "4"))
+        self.assertIn("worker mode only", self.rejects("--mode", "serve", "--max-loaded-models", "3"))
         self.assertIn("12 successor", self.rejects(*worker, "--chain", "50", "--idle-exit-minutes", "10"))

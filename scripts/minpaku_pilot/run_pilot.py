@@ -59,17 +59,23 @@ def main():
     # Worker tuning (worker mode only). Benchmark slots 1, 2, then 4.
     parser.add_argument("--slots", type=int, default=1)
     parser.add_argument("--max-keep-alive-seconds", type=int, default=0)
+    # Models resident at once. 1 reloads a model whenever the task type changes
+    # (translation, image description, embedding); all three fit in 32 GB.
+    parser.add_argument("--max-loaded-models", type=int, default=1)
     parser.add_argument("--idle-exit-minutes", type=float, default=0)
     parser.add_argument("--chain", type=int, default=0,
                         help="Queue up to N successor allocations while the backend still has work")
     args = parser.parse_args()
     if (args.mode == "worker") != (args.worker_config is not None):
         parser.error("Worker mode requires --worker-config; other modes do not accept credentials")
-    tuned = (args.slots, args.max_keep_alive_seconds, args.idle_exit_minutes, args.chain) != (1, 0, 0, 0)
+    tuned = (args.slots, args.max_keep_alive_seconds, args.idle_exit_minutes, args.chain,
+             args.max_loaded_models) != (1, 0, 0, 0, 1)
     if tuned and args.mode != "worker":
         parser.error("Slots, retention, idle exit and chaining apply to worker mode only")
     if not 1 <= args.slots <= 4 or not 0 <= args.max_keep_alive_seconds <= 900:
         parser.error("Use 1 to 4 slots and at most 900 seconds of model retention")
+    if not 1 <= args.max_loaded_models <= 3:
+        parser.error("Keep 1 to 3 models loaded (there are three approved models)")
     if not 0 <= args.chain <= 12 or args.idle_exit_minutes < 0:
         parser.error("Chain at most 12 successor allocations; idle exit cannot be negative")
     if args.chain and not args.idle_exit_minutes:
@@ -114,7 +120,7 @@ def main():
         "LD_LIBRARY_PATH": str(runtime / "lib" / "ollama") + ":/usr/lib/wsl/lib",
         "OLLAMA_HOST": base, "OLLAMA_MODELS": str(models),
         "OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": str(args.slots),
-        "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_MAX_QUEUE": str(max(2, 2 * args.slots)),
+        "OLLAMA_MAX_LOADED_MODELS": str(args.max_loaded_models), "OLLAMA_MAX_QUEUE": str(max(2, 2 * args.slots)),
         "OLLAMA_CONTEXT_LENGTH": "4096", "OLLAMA_KEEP_ALIVE": "0",
     }
     budget = pin["budget_bytes"]
@@ -159,6 +165,7 @@ def main():
         command = [sbatch, "--dependency=afterany:" + job_id, "--output=" + str(logs / "slurm-%j.out"),
                    str(here / "pilot.sbatch"), str(here), str(project), "worker", str(args.worker_config),
                    "--slots", str(args.slots), "--max-keep-alive-seconds", str(args.max_keep_alive_seconds),
+                   "--max-loaded-models", str(args.max_loaded_models),
                    "--idle-exit-minutes", str(args.idle_exit_minutes), "--chain", str(args.chain - 1)]
         submitted = subprocess.run(command, capture_output=True, text=True, timeout=30)
         print(json.dumps({"event": "successor_submitted" if submitted.returncode == 0 else "successor_failed",

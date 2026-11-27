@@ -33,7 +33,11 @@ import urllib.request
 PROJECT = Path("/home/zachary/workbench-inference")
 WORKER_JOB_NAME = "stling-model-pilot"
 ACTIVE_STATES = {"PENDING", "RUNNING", "CONFIGURING", "COMPLETING", "SUSPENDED", "REQUEUED", "RESIZING"}
-DEFAULT_WORKER_OPTIONS = ["--slots", "2", "--idle-exit-minutes", "20"]
+# Keep all three models loaded and admit the gateway's keep-alive, so a mix of
+# translation, image-description and embedding tasks does not reload a model
+# on every switch (27 Nov: 5,881 loads in 22 minutes, 40% of tasks failed).
+DEFAULT_WORKER_OPTIONS = ["--slots", "2", "--idle-exit-minutes", "20",
+                          "--max-keep-alive-seconds", "900", "--max-loaded-models", "3"]
 MAX_LOG_BYTES = 512 * 1024
 
 
