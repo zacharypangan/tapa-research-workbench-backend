@@ -353,7 +353,8 @@ def compose(material_ids: list[str], join: bool = True, limit: int = VIEW_LIMIT,
     if entity_id or len(combined["entities"]) > limit:
         from .graph_views import network_view
         view = network_view(combined, entity_id=entity_id, hops=2 if entity_id else 1, limit=limit)
-        for key in ("read_only", "composed", "partial_extraction", "documents", "runs_used", "runs_skipped", "joined_groups", "joined_entities"):
+        for key in ("read_only", "composed", "partial_extraction", "documents", "runs_used", "runs_skipped", "joined_groups", "joined_entities",
+                    "shared_groups", "repeat_groups"):
             if key in combined:
                 view[key] = combined[key]
         return view

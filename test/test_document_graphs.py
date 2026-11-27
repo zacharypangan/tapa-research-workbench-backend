@@ -165,12 +165,43 @@ class ConceptMatchingTests(unittest.TestCase):
         mal1["label_en"], mal2["label_en"] = "Malay", "Malayalam"
         self.assertEqual(concept_matching.concept_groups({"entities": [mal1, mal2]}), [])
 
+    def test_repeated_mentions_in_one_document_become_one_node(self):
+        rows = [entity(f"g{i}", "Guam", "Language") for i in range(3)] + [entity("p", "Guam", "Place")]
+        groups = concept_matching.concept_groups({"entities": rows})
+        self.assertEqual([g["entity_ids"] for g in groups], [["g0", "g1", "g2"]])
+        self.assertEqual((groups[0]["account_count"], groups[0]["reasons"]), (1, ["the same name repeated in this source"]))
+        joined = concept_matching.join_graph({"entities": rows, "assertions": [], "sources": []}, groups)
+        self.assertEqual((joined["shared_groups"], joined["repeat_groups"], len(joined["entities"])), (0, 1, 2))
+
+    def test_same_spelling_in_different_languages_stays_apart_inside_one_document(self):
+        rows = [entity("t", "ango", "WordForm"), entity("s", "ango", "WordForm"),
+                entity("lt", "Tongan", "Language"), entity("ls", "Samoan", "Language")]
+        assertions = [{"subject_id": "t", "predicate": "attested_in_variety", "object_id": "lt"},
+                      {"subject_id": "s", "predicate": "attested_in_variety", "object_id": "ls"}]
+        groups = concept_matching.concept_groups({"entities": rows, "assertions": assertions})
+        self.assertFalse(any({"t", "s"} <= set(g["entity_ids"]) for g in groups))
+
+    def test_ocr_digits_hyphens_and_homonym_numbers_do_not_split_a_word_form(self):
+        pairs = [("goco1", "gocol"), ("ga1owA", "galowA"), ("damu-damu", "damudamu"), ("rang1", "rang")]
+        for left, right in pairs:
+            with self.subTest(pair=(left, right)):
+                rows = [entity("a", left, "WordForm"), entity("b", right, "WordForm", run="r2"),
+                        entity("l", "Woleaian", "Language")]
+                assertions = [{"subject_id": m, "predicate": "attested_in_variety", "object_id": "l"} for m in ("a", "b")]
+                groups = concept_matching.concept_groups({"entities": rows, "assertions": assertions})
+                self.assertEqual([g["entity_ids"] for g in groups], [["a", "b"]])
+        rows = [entity("p", "*aŋo", "WordForm"), entity("r", "aŋo", "WordForm", run="r2"), entity("l", "POc", "Language")]
+        assertions = [{"subject_id": m, "predicate": "attested_in_variety", "object_id": "l"} for m in ("p", "r")]
+        self.assertEqual(concept_matching.concept_groups({"entities": rows, "assertions": assertions}), [])
+
     def test_accounts_are_documents_even_when_the_run_is_shared(self):
         a, b = entity("a", "turmeric"), entity("b", "turmeric")
         a["source_id"], b["source_id"] = "document-a", "document-b"
         self.assertEqual(concept_matching.concept_groups({"entities": [a, b]})[0]["account_count"], 2)
         b["source_id"], b["origin_run_id"] = "document-a", "another-run"
-        self.assertEqual(concept_matching.concept_groups({"entities": [a, b]}), [])
+        # Two runs over one document merge for viewing but count as one account, never corroboration.
+        same_document = concept_matching.concept_groups({"entities": [a, b]})
+        self.assertEqual([(g["account_count"], g["reasons"]) for g in same_document], [(1, ["the same name repeated in this source"])])
         b.pop("source_id")
         self.assertEqual(concept_matching.concept_groups({"entities": [a, b]}), [])
 

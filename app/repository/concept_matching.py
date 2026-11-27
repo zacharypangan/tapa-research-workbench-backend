@@ -73,6 +73,29 @@ def _form_label(value) -> str:
     return unicodedata.normalize("NFC", " ".join(str(value or "").casefold().split()))
 
 
+def _form_keys(value) -> set[str]:
+    """A word form's spellings for matching, ignoring conventions that do not change the word.
+
+    Hyphens and spaces only split reduplications; an OCR digit between letters is the letter it imitates
+    (``b1ab1anga`` = ``blablanga``). A trailing digit is either a dictionary's
+    homonym number (Sohn's ``rang1`` = ``rang``) or an OCR ``l`` (``goco1`` =
+    ``gocol``), so both readings are kept. Accents, length, glottals and the
+    reconstruction asterisk still distinguish forms.
+    """
+    text = _form_label(value)  # ŋ and ng stay distinct: some transcriptions write [ŋg] as ng
+    for digit, letter in (("1", "l"), ("0", "o"), ("5", "s")):
+        text = re.sub(rf"(?<=[^\W\d_]){digit}(?=[^\W\d_])", letter, text)
+        text = re.sub(rf"^{digit}(?=[^\W\d_]{{2}})", letter, text)
+    text = re.sub(r"[\s\-‐‑–]+", "", text)
+    keys = {text}
+    match = re.fullmatch(r"(.*[^\W\d_])(\d+)", text)
+    if match:
+        keys = {match.group(1)}  # homonym number
+        if match.group(2) in {"1", "0", "5"}:
+            keys.add(match.group(1) + {"1": "l", "0": "o", "5": "s"}[match.group(2)])  # OCR letter
+    return {key for key in keys if key}
+
+
 def _kind(entity) -> str:
     return TYPE_CLASSES.get(entity.get("entity_type"), "type:" + str(entity.get("entity_type")))
 
@@ -197,11 +220,11 @@ def concept_groups(graph: dict) -> list[dict]:
         labels = _labels(entity)
         if kind == "form":
             # A word form is the same only in the same language; spelling alone is not enough.
-            spelling = _form_label(entity.get("label_original"))
-            if spelling and len(languages[entity_id]) == 1:
-                keys[("form", spelling, next(iter(languages[entity_id])))].append(entity_id)
-            if spelling and len(spelling) >= FORM_WITHOUT_LANGUAGE_MIN:
-                forms_by_spelling[spelling].append(entity_id)
+            for spelling in _form_keys(entity.get("label_original")):
+                if len(languages[entity_id]) == 1:
+                    keys[("form", spelling, next(iter(languages[entity_id])))].append(entity_id)
+                if len(spelling) >= FORM_WITHOUT_LANGUAGE_MIN:
+                    forms_by_spelling[spelling].append(entity_id)
         elif kind == "language":
             labels = {_language_label(entity), *(normalize_language(value) for value in entity.get("aliases", []))}
             if entity.get("label_en"):
@@ -214,12 +237,14 @@ def concept_groups(graph: dict) -> list[dict]:
                 keys[(kind, label)].append(entity_id)
     union = _Union()
 
-    def try_join(left, right, reason):
+    def try_join(left, right, reason, same_source=False):
         left_root, right_root = union.find(left), union.find(right)
         if left_root == right_root:
             return
         left_members, right_members = union.members[left_root], union.members[right_root]
-        if len({_source_of(entities[m]) for m in left_members | right_members}) < 2:
+        # Exact repeats inside one source (one node per passage) may merge;
+        # near matches still need two different sources.
+        if not same_source and len({_source_of(entities[m]) for m in left_members | right_members}) < 2:
             return
         # An unscoped/aliased node must never bridge incompatible known accounts.
         if not all(_compatible(entities[a], entities[b], entities, languages, blocked)
@@ -230,13 +255,15 @@ def concept_groups(graph: dict) -> list[dict]:
         reasons.setdefault(right, reason)
 
     for key, members in keys.items():
-        if len({_source_of(entities[m]) for m in members}) < 2:
+        if len(members) < 2:
             continue
-        reason = ("same word form in the same language" if key[0] == "form" else
+        single = len({_source_of(entities[m]) for m in members}) < 2
+        reason = ("the same name repeated in this source" if single else
+                  "same word form in the same language" if key[0] == "form" else
                   "same language name" if key[0] == "language" else "same name")
         for index, left in enumerate(members):
             for right in members[index + 1:]:
-                try_join(left, right, reason)
+                try_join(left, right, reason, same_source=True)
     # A form recorded without a language joins the same spelling only when every
     # member that does have a language agrees on one; otherwise it stays apart.
     for spelling, members in forms_by_spelling.items():
@@ -276,7 +303,7 @@ def concept_groups(graph: dict) -> list[dict]:
     groups = []
     for members in grouped.values():
         accounts = {_source_of(entities[m]) for m in members}
-        if len(members) < 2 or len(accounts) < 2:
+        if len(members) < 2:
             continue
         members.sort()
         label = Counter(entities[m].get("label_original") for m in members).most_common(1)[0][0]
@@ -363,5 +390,8 @@ def join_graph(graph: dict, groups: list[dict]) -> dict:
               "inferences": remap(graph.get("inferences", [])),
               "supported_relationships": remap(graph.get("supported_relationships", [])),
               "joined_groups": len(joined_nodes),
-              "joined_entities": len(replacement)}
+              "joined_entities": len(replacement),
+              # Shared across documents vs one document's repeated mentions.
+              "shared_groups": sum(len({row.get("source_id") for row in node["joined_from"]}) > 1 for node in joined_nodes),
+              "repeat_groups": sum(len({row.get("source_id") for row in node["joined_from"]}) <= 1 for node in joined_nodes)}
     return joined
