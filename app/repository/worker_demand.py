@@ -9,8 +9,9 @@ Demand comes from three places:
 - a gateway request refused because no worker was connected (readiness probes
   excluded, so opening the site does not wake the GPU);
 - the document graph queue pausing while it waits for a worker;
-- translation jobs that stopped because the worker was missing. These are put
-  back in the queue once a worker is connected, from their saved checkpoints.
+- translation jobs stopped by the GPU service (no worker, or a transient worker
+  or gateway error). These are put back in the queue once a worker is
+  connected and resume from their saved units.
 
 Kept out of `translations.py` and `knowledge_pipeline/` on purpose: both pin
 their own source hashes, and editing them would supersede existing jobs.
@@ -30,6 +31,10 @@ REQUEUE_INTERVAL_SECONDS = 60.0
 MAX_REQUEUE_PER_PASS = 20
 # The gateway's 503 when no worker is connected; worker-capacity 503s also count.
 WORKER_MISSING_STATUS = 503
+# Gateway answers that a later attempt can fix: no worker or capacity (503),
+# failed or lost worker task (502), deadline (504), throttling (408/425/429).
+RETRYABLE_STATUSES = {408, 425, 429, 502, 503, 504}
+MAX_STALLED_RETRIES = 3
 
 _lock = threading.Lock()
 _refusals: dict[str, float] = {}
@@ -56,8 +61,31 @@ def _translation_root() -> Path:
     return Path(repository.STORAGE_ROOT) / "translations"
 
 
+def _gpu_failure(unit: dict) -> bool:
+    if unit.get("status") != "error":
+        return False
+    return (unit.get("http_status") in RETRYABLE_STATUSES
+            or (unit.get("http_status") is None and "temporarily unreachable" in str(unit.get("error", ""))))
+
+
+def _units(directory: Path) -> list[dict]:
+    units = []
+    for checkpoint in directory.glob("*.json"):
+        if checkpoint.name not in {"job.json", "units.json"}:
+            try:
+                units.append(json.loads(checkpoint.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+    return units
+
+
 def stopped_translations(root: Path | None = None) -> list[str]:
-    """Translation jobs that ended because the model worker was missing."""
+    """Translation jobs stopped by the GPU service, which a worker can resume.
+
+    That is: a unit failed with a transient gateway status (no worker, capacity,
+    timeout, worker error) and automatic retries have not given up on the job.
+    Model-output failures are left for a person to retry.
+    """
     root = root if root is not None else _translation_root()
     if not root.exists():
         return []
@@ -65,15 +93,10 @@ def stopped_translations(root: Path | None = None) -> list[str]:
     for path in sorted(root.glob("*/job.json")):
         try:
             job = json.loads(path.read_text(encoding="utf-8"))
-            if job.get("status") not in {"error", "partial"}:
+            if job.get("status") not in {"error", "partial"} or (job.get("gpu_auto_retry") or {}).get("gave_up"):
                 continue
-            for checkpoint in path.parent.glob("*.json"):
-                if checkpoint.name in {"job.json", "units.json"}:
-                    continue
-                unit = json.loads(checkpoint.read_text(encoding="utf-8"))
-                if unit.get("status") == "error" and unit.get("http_status") == WORKER_MISSING_STATUS:
-                    stopped.append(job["job_id"])
-                    break
+            if any(_gpu_failure(unit) for unit in _units(path.parent)):
+                stopped.append(job["job_id"])
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
     return stopped
@@ -82,8 +105,11 @@ def stopped_translations(root: Path | None = None) -> list[str]:
 def requeue_stopped_translations(*, clock=time.monotonic, force: bool = False) -> int:
     """Put stopped translations back in the queue; at most once a minute.
 
-    Called when a worker claims, so the worker is known to be connected. Jobs
-    whose source or implementation changed are left for a person to retry.
+    Called when a worker claims, so the worker is known to be connected. Each
+    retry resumes from saved units. A job is given up (and stops counting as
+    demand) when its source changed, or after MAX_STALLED_RETRIES retries in a
+    row that translated nothing new; failures from a missing worker never count,
+    since they spent no GPU time.
     """
     global _last_requeue
     now = clock()
@@ -100,14 +126,27 @@ def requeue_stopped_translations(*, clock=time.monotonic, force: bool = False) -
     for job_id in stopped[:MAX_REQUEUE_PER_PASS]:
         try:
             job = scheduler.get(job_id)
+            state = dict(job.get("gpu_auto_retry") or {})
             if scheduler.is_stale(job):
+                scheduler.update(job_id, gpu_auto_retry={**state, "gave_up": "source_changed"})
                 continue
+            units = _units(scheduler.directory(job_id))
+            done = sum(unit.get("status") == "done" for unit in units)
+            worker_missing_only = all(unit.get("http_status") == WORKER_MISSING_STATUS
+                                      for unit in units if _gpu_failure(unit))
+            stalled = 0 if worker_missing_only or done > state.get("done", -1) else state.get("stalled", 0) + 1
+            if stalled >= MAX_STALLED_RETRIES:
+                scheduler.update(job_id, gpu_auto_retry={"done": done, "stalled": stalled, "gave_up": "no_progress"})
+                LOG.warning("Stopped retrying translation job=%s: no progress after %s retries", job_id, stalled)
+                continue
+            scheduler.update(job_id, gpu_auto_retry={"done": done, "stalled": stalled,
+                                                     "retries": state.get("retries", 0) + 1})
             scheduler.retry(job_id)
             requeued += 1
         except (OSError, ValueError, KeyError):
             continue
     if requeued:
-        LOG.info("Re-queued %s translation job(s) stopped by a missing model worker", requeued)
+        LOG.info("Re-queued %s translation job(s) stopped by the GPU service", requeued)
     return requeued
 
 

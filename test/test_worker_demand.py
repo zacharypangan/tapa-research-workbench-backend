@@ -30,17 +30,27 @@ def write_job(root, job_id, status, units):
 
 
 class FakeScheduler:
+    """Reads and writes job files like TranslationScheduler, without a database."""
     def __init__(self, root, stale=()):
         self.root, self.stale, self.retried = Path(root), set(stale), []
 
+    def directory(self, job_id):
+        return self.root / job_id
+
     def get(self, job_id):
-        return {"job_id": job_id}
+        return json.loads((self.directory(job_id) / "job.json").read_text())
+
+    def update(self, job_id, **values):
+        job = {**self.get(job_id), **values}
+        (self.directory(job_id) / "job.json").write_text(json.dumps(job))
+        return job
 
     def is_stale(self, job):
         return job["job_id"] in self.stale
 
     def retry(self, job_id):
         self.retried.append(job_id)
+        self.update(job_id, status="queued")
 
 
 class WorkerDemandApiTests(unittest.IsolatedAsyncioTestCase):
@@ -103,25 +113,69 @@ class StoppedTranslationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
         write_job(self.root, "worker-missing", "partial", [{"status": "done"}, {"status": "error", "http_status": 503}])
+        write_job(self.root, "worker-error", "partial", [{"status": "done"}, {"status": "error", "http_status": 502}])
         write_job(self.root, "other-error", "error", [{"status": "error", "http_status": 400}])
+        write_job(self.root, "bad-output", "partial", [{"status": "error", "http_status": None, "error": "Translation output was incomplete"}])
         write_job(self.root, "finished", "done", [{"status": "done"}])
         write_job(self.root, "changed-source", "error", [{"status": "error", "http_status": 503}])
 
     def tearDown(self):
         self.temporary.cleanup()
 
-    def test_only_worker_missing_failures_are_found(self):
-        self.assertEqual(worker_demand.stopped_translations(self.root), ["changed-source", "worker-missing"])
-
-    def test_requeue_skips_stale_jobs_and_is_throttled(self):
-        scheduler = FakeScheduler(self.root, stale={"changed-source"})
-        clock = iter([100.0, 110.0, 200.0]).__next__
+    def requeue(self, scheduler):
         with patch.object(worker_demand, "_translation_root", return_value=self.root), \
-                patch("app.repository.translations.get_translation_scheduler", return_value=scheduler), \
+                patch("app.repository.translations.get_translation_scheduler", return_value=scheduler):
+            return worker_demand.requeue_stopped_translations(force=True)
+
+    def fail_again(self, job_id, status=502):
+        directory = self.root / job_id
+        job = json.loads((directory / "job.json").read_text())
+        (directory / "job.json").write_text(json.dumps({**job, "status": "partial"}))
+        (directory / "u1.json").write_text(json.dumps({"status": "error", "http_status": status}))
+
+    def test_gpu_service_failures_are_found_and_output_failures_are_not(self):
+        self.assertEqual(worker_demand.stopped_translations(self.root), ["changed-source", "worker-error", "worker-missing"])
+
+    def test_requeue_resumes_jobs_and_gives_up_on_changed_sources(self):
+        scheduler = FakeScheduler(self.root, stale={"changed-source"})
+        self.assertEqual(self.requeue(scheduler), 2)
+        self.assertEqual(sorted(scheduler.retried), ["worker-error", "worker-missing"])
+        self.assertEqual(scheduler.get("changed-source")["gpu_auto_retry"]["gave_up"], "source_changed")
+        # Given-up jobs no longer count as demand, so they cannot keep waking the GPU.
+        self.fail_again("worker-error"), self.fail_again("worker-missing", 503)
+        self.assertNotIn("changed-source", worker_demand.stopped_translations(self.root))
+
+    def test_retries_without_progress_stop_after_the_limit(self):
+        scheduler = FakeScheduler(self.root)
+        for _ in range(worker_demand.MAX_STALLED_RETRIES + 2):
+            self.requeue(scheduler)
+            self.fail_again("worker-error")
+        self.assertEqual(scheduler.retried.count("worker-error"), worker_demand.MAX_STALLED_RETRIES)
+        self.assertEqual(scheduler.get("worker-error")["gpu_auto_retry"]["gave_up"], "no_progress")
+        self.assertNotIn("worker-error", worker_demand.stopped_translations(self.root))
+
+    def test_progress_resets_the_limit(self):
+        scheduler = FakeScheduler(self.root)
+        for number in range(worker_demand.MAX_STALLED_RETRIES + 2):
+            self.requeue(scheduler)
+            (self.root / "worker-error" / f"done-{number}.json").write_text(json.dumps({"status": "done"}))
+            self.fail_again("worker-error")
+        self.assertNotIn("gave_up", scheduler.get("worker-error")["gpu_auto_retry"])
+
+    def test_missing_worker_never_counts_against_the_limit(self):
+        scheduler = FakeScheduler(self.root)
+        for _ in range(worker_demand.MAX_STALLED_RETRIES + 2):
+            self.requeue(scheduler)
+            self.fail_again("worker-missing", 503)
+        self.assertNotIn("gave_up", scheduler.get("worker-missing")["gpu_auto_retry"])
+
+    def test_requeue_is_throttled(self):
+        clock = iter([100.0, 110.0]).__next__
+        with patch.object(worker_demand, "_translation_root", return_value=self.root), \
+                patch("app.repository.translations.get_translation_scheduler", return_value=FakeScheduler(self.root)), \
                 patch.object(worker_demand, "_last_requeue", 0.0):
-            self.assertEqual(worker_demand.requeue_stopped_translations(clock=clock), 1)
+            self.assertEqual(worker_demand.requeue_stopped_translations(clock=clock), 3)
             self.assertEqual(worker_demand.requeue_stopped_translations(clock=clock), 0)  # within a minute
-        self.assertEqual(scheduler.retried, ["worker-missing"])
 
     def test_old_refusals_expire(self):
         worker_demand._refusals.clear()
