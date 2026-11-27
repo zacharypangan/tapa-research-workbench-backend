@@ -33,7 +33,9 @@ MAX_BODY_BYTES = 8 * 1024 * 1024
 MAX_TEXT_CHARACTERS = 256 * 1024
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 POLICY_VERSION = "minpaku-bounded-v1"
-POLL_SECONDS = 0.25
+# Each waiting request polls the shared task store; 1 s keeps lock traffic low
+# (a model call takes several seconds) so worker heartbeats are not delayed.
+POLL_SECONDS = 1.0
 
 
 def gateway_keep_alive() -> int:

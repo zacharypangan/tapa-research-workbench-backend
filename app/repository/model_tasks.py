@@ -31,7 +31,10 @@ MAX_PAYLOAD_BYTES = 8 * 1024 * 1024
 MAX_STORAGE_BYTES = 64 * 1024 * 1024
 MIN_FREE_BYTES = 8 * 1024 * 1024
 MAX_PENDING = 32
-LEASE_SECONDS = 20
+# The worker renews every 5 s, but on the hosted volume a renewal can wait
+# behind the store lock. 25 s gives slack while MAX_ATTEMPTS leases still fit
+# inside the 80 s task deadline (so a dead worker's task can be re-dispatched).
+LEASE_SECONDS = 25
 MAX_ATTEMPTS = 3
 RETENTION_SECONDS = 300
 WORKER_MAX_AGE_SECONDS = 35

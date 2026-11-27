@@ -206,7 +206,8 @@ def documents() -> dict:
     counts = {}
     for row in rows:
         counts[row["status"]] = counts.get(row["status"], 0) + 1
-    return {"documents": rows, "counts": counts,
+    from .graph_library import model_worker_state
+    return {"documents": rows, "counts": counts, "model_worker": model_worker_state(),
             "policy": "Each file shows its most recent working extraction; a newer run must keep at least half of the file's largest graph to replace it."}
 
 
