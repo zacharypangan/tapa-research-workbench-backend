@@ -808,7 +808,8 @@ async def _probe_ollama_generation_readiness() -> tuple[bool, str]:
         async with httpx.AsyncClient(timeout=20.0) as client:
             response = await client.post(
                 ollama_endpoint("generate"),
-                headers=ollama_headers(),
+                # A status check must not wake the GPU server (see worker_demand).
+                headers={**ollama_headers(), "X-Workbench-Readiness-Probe": "1"},
                 json={
                     "model": OLLAMA_RETRIEVAL_MODEL,
                     "prompt": "Reply with OK.",

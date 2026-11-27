@@ -310,3 +310,35 @@ GPU from disconnected/unverified execution. Replayed results and heartbeats do
 not renew success proof. On a new cold worker, run the gateway conformance checks
 to establish per-model execution evidence; connection alone is not a success.
 This proof checks operation, model and output shape, not scientific entailment.
+
+## Automatic start when work is waiting (TUR-G4)
+
+`dispatch_worker.py` runs from the workstation user's crontab every two minutes:
+
+```cron
+# stling GPU worker: start only when the Workbench has work waiting and the GPU is free
+*/2 * * * * /home/zachary/.conda/envs/zac-research/bin/python /home/zachary/workbench-inference/scripts/minpaku_pilot/dispatch_worker.py >/dev/null 2>&1
+```
+
+Each run does nothing if any Slurm job holds or waits for the GPU (ours or anyone
+else's). Otherwise it asks `GET /model-workers/demand` (worker token from
+`worker-turmeric.json`) and, if work is waiting, submits one
+`pilot.sbatch worker` job with `--slots 2 --idle-exit-minutes 20` (other options
+on the command line replace these). The worker gives the GPU back 20 minutes
+after its last task, or at the two-hour limit; if work remains, the next run
+starts another.
+
+The backend reports demand when:
+- a real request was refused because no worker was connected, within the last
+  15 minutes. The services panel's readiness probe carries
+  `X-Workbench-Readiness-Probe: 1` and never counts, so opening the site does
+  not wake the GPU;
+- the document graph queue is paused waiting for a worker;
+- translations stopped because the worker was missing. Once a worker claims,
+  these are re-queued from their checkpoints (at most once a minute).
+
+`python3 dispatch_worker.py --dry-run` prints the decision without submitting.
+Decisions are logged, one line per change, in `logs/dispatcher.log`. To pause
+automatic starts, comment out the crontab line; running jobs are not touched.
+The embedding readiness probe is not marked yet: if embeddings move to the GPU,
+mark it as well, or page views will start the worker.

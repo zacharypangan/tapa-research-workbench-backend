@@ -22,6 +22,7 @@ import time
 
 from fastapi import APIRouter, HTTPException, Request
 
+from app.repository import worker_demand
 from app.repository.model_tasks import ModelTaskCapacity, ModelTaskConflict, ModelTaskStore
 from app.repository.settings import STORAGE_ROOT
 
@@ -433,6 +434,9 @@ async def model_gateway(operation: str, request: Request):
     body, timeout, audit = prepare_gateway_request(operation, original)
     store = get_model_task_store()
     if not await _broker(store.available_worker, body["model"], max_age_seconds=35):
+        if request.headers.get(worker_demand.PROBE_HEADER) != "1":
+            # Real work is waiting: the workstation dispatcher starts a worker.
+            worker_demand.record_refusal(body["model"])
         _error(503, "No recent private model worker is available for this model.")
     task = await _broker(store.enqueue, operation, body, timeout_seconds=timeout, request_audit=audit)
     deadline = time.monotonic() + timeout
@@ -463,6 +467,11 @@ async def claim_model_task(request: Request):
     if not isinstance(digests, dict) or set(digests) - set(models) or any(not isinstance(value, str) or not DIGEST.fullmatch(value) for value in digests.values()):
         _error(422, "Worker model digests are invalid.")
     task = await _broker(get_model_task_store().claim, worker, capabilities)
+    try:
+        # A worker is connected: resume translations it was missing for (throttled).
+        await asyncio.to_thread(worker_demand.requeue_stopped_translations)
+    except Exception:  # never fail a claim over the translation queue
+        pass
     return {"task": task, "poll_after_seconds": 2}
 
 
@@ -522,6 +531,15 @@ async def fail_model_task(request: Request):
 async def model_worker_status(request: Request):
     _authorize(request, "MODEL_GATEWAY_TOKEN")
     return await _broker(get_model_task_store().status)
+
+
+@router.get("/model-workers/demand")
+async def model_worker_demand(request: Request):
+    """Whether GPU work is waiting; the workstation dispatcher polls this."""
+    _authorize(request, "MODEL_WORKER_TOKEN")
+    status = await _broker(get_model_task_store().status)
+    from fastapi.responses import JSONResponse
+    return JSONResponse(await asyncio.to_thread(worker_demand.demand, status), headers={"Cache-Control": "no-store"})
 
 
 @router.get("/model-gateway/health")

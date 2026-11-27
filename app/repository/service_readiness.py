@@ -16,6 +16,13 @@ _OCR_RUNTIME_CACHE: dict = {}
 _OCR_RUNTIME_LOCK = threading.Lock()
 
 
+# The private gateway's answer when no GPU worker is connected. The workstation
+# dispatcher starts one when real work is refused (app/repository/worker_demand.py).
+WORKER_ASLEEP_MARKER = "No recent private model worker is available"
+WORKER_ASLEEP_DETAIL = ("The GPU server is idle. It starts automatically when work is requested "
+                        "or queued; the first results can take about five minutes.")
+
+
 def deferred_probe_verification(detail: str) -> str | None:
     """Recognize only the backend's local batch-deferral status message.
 
@@ -79,9 +86,11 @@ def service_capabilities(*, generation_configured: bool, generation_ready: bool,
                          ocr_runtime: dict | None = None) -> dict:
     def probed(configured, ready, provider, model, detail):
         deferred = deferred_probe_verification(detail)
+        standby = configured and not ready and not deferred and WORKER_ASLEEP_MARKER in (detail or "")
         return {"configured": configured, "ready": None if deferred == "probe_deferred" else ready,
-                "state": "busy" if deferred else "ready" if ready else "unavailable" if configured else "not_configured",
-                "provider": provider, "model": model, "detail": detail,
+                "state": "busy" if deferred else "ready" if ready else "standby" if standby
+                else "unavailable" if configured else "not_configured",
+                "provider": provider, "model": model, "detail": WORKER_ASLEEP_DETAIL if standby else detail,
                 "verification": deferred or "provider_probe"}
 
     generation = probed(generation_configured, generation_ready, generation_provider,
@@ -98,7 +107,7 @@ def service_capabilities(*, generation_configured: bool, generation_ready: bool,
                          "verification": "generation_" + generation["verification"] if busy else "generation_probe_only",
                          "detail": (f"{task} is implemented. {generation_detail} Task output still requires validation."
                                     if busy else f"{task} is implemented. The text model responds; an actual task and its output validation have not been tested by this health check."
-                                    if generation_ready else f"{task} requires the text model. {generation_detail}")}
+                                    if generation_ready else f"{task} requires the text model. {generation['detail']}")}
     services["image_description"] = {
         "configured": vision_configured,
         "ready": False if vision_failure or not vision_configured else None,
