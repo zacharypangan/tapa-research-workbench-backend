@@ -1,0 +1,1257 @@
+{
+  "audit_version": 1,
+  "status": "draft_awaiting_review",
+  "scope": "Read-only descriptive audit of the canonical findings file package; no source verification or scientific acceptance is implied.",
+  "units": {
+    "printed_row": "Unique Row_ID in Table 5; each row counts once in the denominator.",
+    "lexical_reading": "Unique (Row_ID, Form); printed alternatives count separately.",
+    "sense_record": "One CSV record; a lexical reading with two senses can occur twice.",
+    "place": "Package Language_ID label; area labels may share coordinates with another label.",
+    "source": "Cited publication string, not an independent observation or verified field event."
+  },
+  "table5": {
+    "printed_rows": 53,
+    "lexical_readings": 60,
+    "sense_records": 61,
+    "places": 34,
+    "by_set": {
+      "A": {
+        "printed_rows": 6,
+        "lexical_readings": 8,
+        "sense_records": 8,
+        "senses_all_row_ids": {
+          "turmeric_plant": [
+            "T5-01",
+            "T5-02",
+            "T5-03",
+            "T5-04",
+            "T5-05",
+            "T5-06"
+          ]
+        },
+        "senses_printed_only_row_ids": {
+          "turmeric_plant": [
+            "T5-01",
+            "T5-02",
+            "T5-03",
+            "T5-04",
+            "T5-05",
+            "T5-06"
+          ]
+        },
+        "excluded_from_printed_only_record_ids": [],
+        "places": 6,
+        "place_ids": [
+          "fais",
+          "ifaluk",
+          "palau",
+          "sonsorol",
+          "ulithi",
+          "yap"
+        ],
+        "island_type_place_counts": {
+          "atoll": 2,
+          "high": 1,
+          "mixed_region": 1,
+          "raised_coral": 1,
+          "unknown": 1
+        },
+        "source_cited_row_ids": {
+          "Barrau 1961": [
+            "T5-03"
+          ],
+          "Lessa 1977": [
+            "T5-02",
+            "T5-05"
+          ],
+          "McManus 1977": [
+            "T5-04"
+          ],
+          "Quackenbush 1968": [
+            "T5-01",
+            "T5-06"
+          ],
+          "Workman et al. 1994": [
+            "T5-03"
+          ]
+        }
+      },
+      "B": {
+        "printed_rows": 6,
+        "lexical_readings": 7,
+        "sense_records": 7,
+        "senses_all_row_ids": {
+          "turmeric_plant": [
+            "T5-07",
+            "T5-08",
+            "T5-09",
+            "T5-10",
+            "T5-11",
+            "T5-12"
+          ]
+        },
+        "senses_printed_only_row_ids": {
+          "turmeric_plant": [
+            "T5-07",
+            "T5-08",
+            "T5-09",
+            "T5-10",
+            "T5-11",
+            "T5-12"
+          ]
+        },
+        "excluded_from_printed_only_record_ids": [],
+        "places": 6,
+        "place_ids": [
+          "chuuk",
+          "nama",
+          "namonuito",
+          "pulap",
+          "puluwat",
+          "satawal"
+        ],
+        "island_type_place_counts": {
+          "atoll": 4,
+          "high": 1,
+          "unknown": 1
+        },
+        "source_cited_row_ids": {
+          "Hidikata 1984": [
+            "T5-07"
+          ],
+          "Lessa 1977": [
+            "T5-11"
+          ],
+          "Quackenbush 1968": [
+            "T5-07",
+            "T5-08",
+            "T5-09",
+            "T5-10",
+            "T5-11",
+            "T5-12"
+          ]
+        }
+      },
+      "C": {
+        "printed_rows": 11,
+        "lexical_readings": 11,
+        "sense_records": 11,
+        "senses_all_row_ids": {
+          "turmeric_product": [
+            "T5-13",
+            "T5-14",
+            "T5-15",
+            "T5-16",
+            "T5-17",
+            "T5-18",
+            "T5-19",
+            "T5-20",
+            "T5-21",
+            "T5-22",
+            "T5-23"
+          ]
+        },
+        "senses_printed_only_row_ids": {
+          "turmeric_product": [
+            "T5-13",
+            "T5-14",
+            "T5-15",
+            "T5-16",
+            "T5-17",
+            "T5-18",
+            "T5-19",
+            "T5-20",
+            "T5-21",
+            "T5-22",
+            "T5-23"
+          ]
+        },
+        "excluded_from_printed_only_record_ids": [],
+        "places": 11,
+        "place_ids": [
+          "chuuk",
+          "murilo",
+          "nama",
+          "namonuito",
+          "pulap",
+          "pulusuk",
+          "puluwat",
+          "satawal",
+          "sonsorol",
+          "woleai",
+          "yap"
+        ],
+        "island_type_place_counts": {
+          "atoll": 7,
+          "high": 2,
+          "unknown": 2
+        },
+        "source_cited_row_ids": {
+          "Hidikata 1984": [
+            "T5-16"
+          ],
+          "Lessa 1977": [
+            "T5-22"
+          ],
+          "Müller 1917": [
+            "T5-13"
+          ],
+          "Quackenbush 1968": [
+            "T5-14",
+            "T5-15",
+            "T5-17",
+            "T5-18",
+            "T5-19",
+            "T5-20",
+            "T5-21",
+            "T5-22",
+            "T5-23"
+          ]
+        }
+      },
+      "D": {
+        "printed_rows": 15,
+        "lexical_readings": 19,
+        "sense_records": 20,
+        "senses_all_row_ids": {
+          "turmeric_plant": [
+            "T5-24",
+            "T5-25",
+            "T5-26",
+            "T5-27",
+            "T5-28",
+            "T5-29",
+            "T5-30",
+            "T5-31",
+            "T5-32",
+            "T5-33",
+            "T5-34",
+            "T5-35",
+            "T5-36",
+            "T5-37",
+            "T5-38"
+          ],
+          "turmeric_product": [
+            "T5-27"
+          ]
+        },
+        "senses_printed_only_row_ids": {
+          "turmeric_plant": [
+            "T5-24",
+            "T5-25",
+            "T5-26",
+            "T5-27",
+            "T5-28",
+            "T5-29",
+            "T5-30",
+            "T5-31",
+            "T5-32",
+            "T5-33",
+            "T5-34",
+            "T5-35",
+            "T5-36",
+            "T5-37",
+            "T5-38"
+          ],
+          "turmeric_product": [
+            "T5-27"
+          ]
+        },
+        "excluded_from_printed_only_record_ids": [],
+        "places": 15,
+        "place_ids": [
+          "anuta",
+          "bellona",
+          "fiji",
+          "ifaluk",
+          "mariana_is",
+          "mokil",
+          "ontong_java",
+          "philippines",
+          "png",
+          "pohnpei",
+          "rennell",
+          "samoa",
+          "tikopia",
+          "tonga",
+          "woleai"
+        ],
+        "island_type_place_counts": {
+          "atoll": 4,
+          "high": 3,
+          "mixed_region": 4,
+          "raised_coral": 2,
+          "unknown": 2
+        },
+        "source_cited_row_ids": {
+          "Barrau 1961": [
+            "T5-24",
+            "T5-27",
+            "T5-29",
+            "T5-37",
+            "T5-38"
+          ],
+          "Gifford 1929": [
+            "T5-30"
+          ],
+          "Glassman 1952": [
+            "T5-27"
+          ],
+          "Harrison and Adbert 1977": [
+            "T5-28"
+          ],
+          "Lessa 1977": [
+            "T5-26",
+            "T5-27"
+          ],
+          "Quackenbush 1968": [
+            "T5-25"
+          ],
+          "Sofus 1975": [
+            "T5-34"
+          ],
+          "Tryon and Hackman 1983": [
+            "T5-31",
+            "T5-32",
+            "T5-33",
+            "T5-35",
+            "T5-36"
+          ],
+          "Workman et al. 1994": [
+            "T5-24"
+          ]
+        }
+      },
+      "E": {
+        "printed_rows": 15,
+        "lexical_readings": 15,
+        "sense_records": 15,
+        "senses_all_row_ids": {
+          "turmeric_product": [
+            "T5-39",
+            "T5-40",
+            "T5-41",
+            "T5-42",
+            "T5-43",
+            "T5-44",
+            "T5-45",
+            "T5-46",
+            "T5-47",
+            "T5-48",
+            "T5-49",
+            "T5-50",
+            "T5-51",
+            "T5-52",
+            "T5-53"
+          ]
+        },
+        "senses_printed_only_row_ids": {
+          "turmeric_product": [
+            "T5-40",
+            "T5-41",
+            "T5-43",
+            "T5-44",
+            "T5-45",
+            "T5-48",
+            "T5-49",
+            "T5-50",
+            "T5-51",
+            "T5-52",
+            "T5-53"
+          ]
+        },
+        "excluded_from_printed_only_record_ids": [
+          "T5-39",
+          "T5-42",
+          "T5-46",
+          "T5-47"
+        ],
+        "places": 15,
+        "place_ids": [
+          "anuta",
+          "bellona",
+          "faraulep",
+          "ontong_java",
+          "palau",
+          "pileni",
+          "rennell",
+          "satawal",
+          "sikaiana",
+          "tikopia",
+          "tobi",
+          "ulithi_area",
+          "woleai",
+          "woleai_area",
+          "yap"
+        ],
+        "island_type_place_counts": {
+          "atoll": 7,
+          "high": 3,
+          "mixed_region": 1,
+          "raised_coral": 3,
+          "unknown": 1
+        },
+        "source_cited_row_ids": {
+          "McManus 1977": [
+            "T5-39"
+          ],
+          "Müller 1917": [
+            "T5-40"
+          ],
+          "Quackenbush 1968": [
+            "T5-50",
+            "T5-51",
+            "T5-52",
+            "T5-53"
+          ],
+          "Sohn and Tawerilmang 1976": [
+            "T5-41",
+            "T5-42"
+          ],
+          "Tryon and Hackman 1983": [
+            "T5-43",
+            "T5-44",
+            "T5-45",
+            "T5-46",
+            "T5-47",
+            "T5-48",
+            "T5-49"
+          ]
+        }
+      }
+    },
+    "rows_with_multiple_lexical_readings": {
+      "T5-01": [
+        "gocol",
+        "ochol"
+      ],
+      "T5-05": [
+        "gerel",
+        "geval"
+      ],
+      "T5-11": [
+        "jafan",
+        "äfän"
+      ],
+      "T5-24": [
+        "[m]ango",
+        "[m]ango'"
+      ],
+      "T5-26": [
+        "ango[rlk]",
+        "yango[shik]"
+      ],
+      "T5-38": [
+        "angai",
+        "pangao",
+        "thango"
+      ]
+    },
+    "rows_with_multiple_senses": [
+      {
+        "row_id": "T5-27",
+        "record_ids": [
+          "T5-27-plant",
+          "T5-27-product"
+        ],
+        "form_readings": [
+          "ong"
+        ],
+        "senses": [
+          "turmeric_plant",
+          "turmeric_product"
+        ],
+        "printed_gloss": "turmeric (plant), powdered dye"
+      }
+    ],
+    "assumed_sense_records": [
+      {
+        "ID": "T5-39",
+        "Row_ID": "T5-39",
+        "Form": "reng",
+        "Set": "E",
+        "Parameter_ID": "turmeric_product",
+        "Concept_Basis": "assumed: preparation of turmeric (skin treatment) read as product",
+        "Comment": "turmeric (grated and boiled with oil and used as women's skin treatment)"
+      },
+      {
+        "ID": "T5-42",
+        "Row_ID": "T5-42",
+        "Form": "rang",
+        "Set": "E",
+        "Parameter_ID": "turmeric_product",
+        "Concept_Basis": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+        "Comment": "1. turmeric; 2. to apply turmeric on one's body"
+      },
+      {
+        "ID": "T5-46",
+        "Row_ID": "T5-46",
+        "Form": "kālena",
+        "Set": "E",
+        "Parameter_ID": "turmeric_product",
+        "Concept_Basis": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+        "Comment": "turmeric"
+      },
+      {
+        "ID": "T5-47",
+        "Row_ID": "T5-47",
+        "Form": "leiŋa",
+        "Set": "E",
+        "Parameter_ID": "turmeric_product",
+        "Concept_Basis": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+        "Comment": "turmeric"
+      }
+    ],
+    "set_cooccurrence": {
+      "B_and_C": [
+        "chuuk",
+        "nama",
+        "namonuito",
+        "pulap",
+        "puluwat",
+        "satawal"
+      ],
+      "C_without_B_in_table": [
+        "murilo",
+        "pulusuk",
+        "sonsorol",
+        "woleai",
+        "yap"
+      ],
+      "B_without_C_in_table": [],
+      "B_and_D": [],
+      "C_and_E": [
+        "satawal",
+        "woleai",
+        "yap"
+      ],
+      "caveat": "Missing rows are unsampled or unreported, not demonstrated lexical absence, replacement, contemporaneity or borrowing direction."
+    }
+  },
+  "place_coverage": {
+    "denominator_place_labels": 34,
+    "island_type_counts": {
+      "atoll": 15,
+      "high": 5,
+      "mixed_region": 5,
+      "raised_coral": 4,
+      "unknown": 5
+    },
+    "precision_counts": {
+      "island": 18,
+      "island_group": 10,
+      "region_centroid": 6
+    },
+    "missing_coordinate_place_ids": [],
+    "unknown_island_type_place_ids": [
+      "nama",
+      "pileni",
+      "samoa",
+      "sonsorol",
+      "tonga"
+    ],
+    "flagged_places": [
+      {
+        "ID": "palau",
+        "Precision": "island_group",
+        "Island_Type": "mixed_region",
+        "Flag": "point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Palau"
+      },
+      {
+        "ID": "chuuk",
+        "Precision": "island_group",
+        "Island_Type": "high",
+        "Flag": "lagoon centroid, not a single island",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Chuuk_Lagoon"
+      },
+      {
+        "ID": "nama",
+        "Precision": "island",
+        "Island_Type": "unknown",
+        "Flag": "coordinate unverified; language assignment unverified",
+        "Coord_Source": "approximate (not verified)"
+      },
+      {
+        "ID": "pulusuk",
+        "Precision": "island",
+        "Island_Type": "atoll",
+        "Flag": "language assignment unverified",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Pulusuk"
+      },
+      {
+        "ID": "murilo",
+        "Precision": "island",
+        "Island_Type": "atoll",
+        "Flag": "coordinate unverified; language assignment unverified",
+        "Coord_Source": "approximate (not verified)"
+      },
+      {
+        "ID": "mariana_is",
+        "Precision": "region_centroid",
+        "Island_Type": "mixed_region",
+        "Flag": "region-level label: point is a centroid, not a language location; Chamorro assumed for Mariana Is.",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Mariana_Islands"
+      },
+      {
+        "ID": "mokil",
+        "Precision": "island",
+        "Island_Type": "atoll",
+        "Flag": "coordinate unverified",
+        "Coord_Source": "approximate (not verified)"
+      },
+      {
+        "ID": "samoa",
+        "Precision": "region_centroid",
+        "Island_Type": "unknown",
+        "Flag": "region-level label: point is the capital Apia, not a language location",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Samoa"
+      },
+      {
+        "ID": "tonga",
+        "Precision": "region_centroid",
+        "Island_Type": "unknown",
+        "Flag": "region-level label: point is the capital Nuku'alofa, not a language location",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Tonga"
+      },
+      {
+        "ID": "png",
+        "Precision": "region_centroid",
+        "Island_Type": "mixed_region",
+        "Flag": "region-level label: point is a centroid, not a language location (Port Moresby)",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Papua_New_Guinea"
+      },
+      {
+        "ID": "fiji",
+        "Precision": "region_centroid",
+        "Island_Type": "mixed_region",
+        "Flag": "region-level label: point is a centroid, not a language location (Suva)",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Fiji"
+      },
+      {
+        "ID": "philippines",
+        "Precision": "region_centroid",
+        "Island_Type": "mixed_region",
+        "Flag": "region-level label: point is a centroid, not a language location",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Philippines"
+      },
+      {
+        "ID": "pileni",
+        "Precision": "island_group",
+        "Island_Type": "unknown",
+        "Flag": "point is Reef Islands group centre, not Pileni itself",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Reef_Islands"
+      },
+      {
+        "ID": "ulithi_area",
+        "Precision": "island_group",
+        "Island_Type": "atoll",
+        "Flag": "area label: same point as Ulithi",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Ulithi"
+      },
+      {
+        "ID": "woleai_area",
+        "Precision": "island_group",
+        "Island_Type": "atoll",
+        "Flag": "area label: same point as Woleai",
+        "Coord_Source": "https://en.wikipedia.org/wiki/Woleai"
+      }
+    ],
+    "shared_coordinate_groups": [
+      [
+        "woleai",
+        "woleai_area"
+      ],
+      [
+        "ulithi",
+        "ulithi_area"
+      ]
+    ],
+    "caveat": "Coordinates and island classes belong to heterogeneous point/area labels. Great-circle proximity alone cannot identify historical routes or distinguish phylogeny from exchange."
+  },
+  "source_coverage": {
+    "table5_denominator_rows": 53,
+    "historical_corroboration_entries": 52,
+    "entries_with_row_ids": 47,
+    "row_ids_with_any_check_record": 43,
+    "row_ids_without_check_record": [
+      "T5-03",
+      "T5-13",
+      "T5-16",
+      "T5-24",
+      "T5-29",
+      "T5-30",
+      "T5-34",
+      "T5-37",
+      "T5-38",
+      "T5-40"
+    ],
+    "row_ids_by_recorded_verdict": {
+      "differs": [
+        "T5-11"
+      ],
+      "not_checked": [
+        "T5-01",
+        "T5-04",
+        "T5-06",
+        "T5-07",
+        "T5-08",
+        "T5-09",
+        "T5-10",
+        "T5-11",
+        "T5-12",
+        "T5-14",
+        "T5-15",
+        "T5-17",
+        "T5-18",
+        "T5-19",
+        "T5-20",
+        "T5-21",
+        "T5-22",
+        "T5-23",
+        "T5-25",
+        "T5-27",
+        "T5-28",
+        "T5-31",
+        "T5-32",
+        "T5-33",
+        "T5-35",
+        "T5-36",
+        "T5-39",
+        "T5-41",
+        "T5-42",
+        "T5-43",
+        "T5-44",
+        "T5-45",
+        "T5-46",
+        "T5-47",
+        "T5-48",
+        "T5-49",
+        "T5-50",
+        "T5-51",
+        "T5-52",
+        "T5-53"
+      ],
+      "not_found": [
+        "T5-22",
+        "T5-27"
+      ],
+      "supports": [
+        "T5-02",
+        "T5-05",
+        "T5-26",
+        "T5-27"
+      ]
+    },
+    "quackenbush_newer_draft_audit": {
+      "denominator_rows": 22,
+      "verdict_counts": {
+        "differs_check": 1,
+        "form_present_row_unclear": 8,
+        "not_visible": 1,
+        "not_visible_here": 1,
+        "supports": 7,
+        "supports_check_spelling": 1,
+        "supports_partly": 3
+      },
+      "row_ids_by_verdict": {
+        "differs_check": [
+          "T5-22"
+        ],
+        "form_present_row_unclear": [
+          "T5-18",
+          "T5-19",
+          "T5-20",
+          "T5-21",
+          "T5-23",
+          "T5-51",
+          "T5-52",
+          "T5-53"
+        ],
+        "not_visible": [
+          "T5-14"
+        ],
+        "not_visible_here": [
+          "T5-15"
+        ],
+        "supports": [
+          "T5-06",
+          "T5-07",
+          "T5-08",
+          "T5-10",
+          "T5-12",
+          "T5-17",
+          "T5-50"
+        ],
+        "supports_check_spelling": [
+          "T5-25"
+        ],
+        "supports_partly": [
+          "T5-01",
+          "T5-09",
+          "T5-11"
+        ]
+      },
+      "caveat": "These draft checks are a separate artifact and do not revise corroboration.json or constitute human review. PDF page indexes differ from printed page numbers."
+    },
+    "kr2007_form_record_denominator": 136,
+    "kr2007_source_string_counts": {
+      "ABVD": 2,
+      "Adelaar 1992: 142": 1,
+      "Conklin 1955; 1956": 2,
+      "Conklin 1967": 2,
+      "Conklin 1967: 261": 3,
+      "Corner and Watanabe 1969; Hotta et al. 1989": 7,
+      "Dempwolff 1938: 84": 1,
+      "Dempwolff 1938; Zorc 1994": 2,
+      "Gueunier 1988": 1,
+      "Madulid 2001": 17,
+      "Reid 1971: 168": 6,
+      "Reid and Madulid 1972": 1,
+      "Richardson 1885": 2,
+      "Ross 1996b: 154": 1,
+      "Ross 1996b: 160": 1,
+      "Vanoverbergh 1933": 1,
+      "Vanoverbergh 1956": 1,
+      "Vanoverbergh 1972": 1,
+      "Verheijen 1984": 79,
+      "Vérin et al. 1969": 4,
+      "Wolff 1994: 513": 1
+    },
+    "k2010_alocasia_record_denominator": 45,
+    "k2010_alocasia_source_string_counts": {
+      "BB&AB 1997": 2,
+      "Beaujard 1998:62": 1,
+      "Blust n.d.": 20,
+      "Blust n.d.; Li 1994": 2,
+      "Boiteau Boiteau & Allorge-Boiteau 1997": 2,
+      "Boiteau, Boiteau & Allorge-Boiteau 1997; Kikusawa n.d.": 3,
+      "Kikusawa n.d.": 4,
+      "Kirch 1994:73": 1,
+      "Luomala 1974:18": 2,
+      "Richardson 1885": 1,
+      "Whistler 1991:58": 7
+    },
+    "caveat": "A source-check record marked not_checked does not mean verified. Verdict groups can overlap per row. Multiple citations and extracted graph edges can reproduce the same underlying source; count independent source lineages only after tracing them."
+  },
+  "time_and_botanical_limits": {
+    "proto_date_record_denominator": 16,
+    "proto_date_records": [
+      {
+        "ID": "P01",
+        "Proto-language": "Proto-Austronesian",
+        "Estimated date": "About 5,230 years ago (Gray et al. 2009)",
+        "Dating target and method": "Bayesian phylogenetic estimate of the family root",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "An estimate from a particular model, not the duration of the proto-language or the date of the first human arrival in Taiwan."
+      },
+      {
+        "ID": "P02",
+        "Proto-language": "Proto-Malayo-Polynesian",
+        "Estimated date": "Dispersal around 4,500 BP provides context; not a direct date for the proto-language split",
+        "Dating target and method": "Early MP dispersal dated in relation to archaeology",
+        "Contextual date (not a direct proto-language date)": "S03 dates Neolithic transmission from Taiwan to Batanes and northern Luzon to about 2200 BCE. Do not automatically equate this with the approximately 4500 BP in S02.",
+        "Cautions": "The figure does not directly measure formation or divergence. PMP? records Zorc’s reservation about the reconstruction level."
+      },
+      {
+        "ID": "P03",
+        "Proto-language": "Proto-Extra Formosan",
+        "Estimated date": "See P02 if equated with PMP; no separate estimate assigned",
+        "Dating target and method": "Cross-reference based on terminological correspondence",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "The authors adopt PEF because definitions of PMP differ among researchers. Do not assume that the labels denote the same phylogenetic node in every study."
+      },
+      {
+        "ID": "P04",
+        "Proto-language": "Proto Central Malayo-Polynesian",
+        "Estimated date": "No absolute date verified",
+        "Dating target and method": "No numerical estimate verified",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "A proposed subgroup. Present distribution is not automatically the homeland of a single proto-language. Do not interpolate a date between PMP and POc."
+      },
+      {
+        "ID": "P05",
+        "Proto-language": "Proto-Oceanic",
+        "Estimated date": "Dialect differentiation may have begun around 3,300 BP, with decisive breakup around 3,000–2,900 BP",
+        "Dating target and method": "Linguistic evidence compared with Lapita archaeology; onset and breakup are different events",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Not a single birth date. S05 discusses reassessment of early Lapita dates. BP is retained as in the source."
+      },
+      {
+        "ID": "P06",
+        "Proto-language": "Proto-Eastern Oceanic",
+        "Estimated date": "No absolute date assigned to a securely established single node",
+        "Dating target and method": "Reservations about the existence and scope of the phylogenetic unit",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "S07 uses the label as a provisional hypothesis unless supported by independent phonological and morphological evidence. Reconstructed meanings alone do not uniquely establish a homeland and date."
+      },
+      {
+        "ID": "P07",
+        "Proto-language": "Proto-Admiralty",
+        "Estimated date": "No separate absolute date verified",
+        "Dating target and method": "Only relative divergence from Oceanic established",
+        "Contextual date (not a direct proto-language date)": "A stage after POc differentiation. Do not reuse the overall POc range of 3300–2900 BP as a date specific to this proto-language.",
+        "Cautions": "Early human settlement of Manus, Austronesian arrival and proto-language formation are different events. No point homeland is identified."
+      },
+      {
+        "ID": "P08",
+        "Proto-language": "Proto-Southeast Solomons",
+        "Estimated date": "No separate absolute date verified",
+        "Dating target and method": "Only relative ordering after Oceanic established",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Treated as corresponding to Southeast Solomonic in S04. Present distribution is not direct evidence of a homeland; no centre is identified."
+      },
+      {
+        "ID": "P09",
+        "Proto-language": "Proto-North Central Vanuatu",
+        "Estimated date": "No separate absolute date verified",
+        "Dating target and method": "No numerical estimate verified",
+        "Contextual date (not a direct proto-language date)": "Lapita dispersal into Vanuatu around 3100–2850 BP is regional background (S05), not a measured date for PNCV.",
+        "Cautions": "Clark’s PNCV includes differentiation through a dialect linkage. Lynch (2000) reassesses the unity of NCV."
+      },
+      {
+        "ID": "P10",
+        "Proto-language": "Proto-South and Central Vanuatu",
+        "Estimated date": "Name must first be identified; date left unassigned",
+        "Dating target and method": "Requires checking the manuscript label against the cited source",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Table 2 reads South and Central Vanuatu, whereas the cited material is “PNCV interim listing”. A typographical error or alternative label is possible; no definitive correction is imposed."
+      },
+      {
+        "ID": "P11",
+        "Proto-language": "Proto-Central Pacific",
+        "Estimated date": "Migration into the Central Pacific about 3,000 years ago provides context; not a separate divergence date",
+        "Dating target and method": "Historical-linguistic interpretation and chronological context of early settlement",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "A dialect network rather than a uniform language at one point. Do not confuse its initial homeland with the entire later expansion area across Fiji, Rotuma and Polynesia."
+      },
+      {
+        "ID": "P12",
+        "Proto-language": "Proto-Polynesian",
+        "Estimated date": "A model places the emergence of a distinct culture and language around 500 BCE",
+        "Dating target and method": "Formation period inferred from archaeology and comparative linguistics",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Formation in Kirch’s model is distinct from the duration of the proto-language or the Tongic–Nuclear Polynesian split. Older dates for East Polynesian settlement are not transferred here."
+      },
+      {
+        "ID": "P13",
+        "Proto-language": "Proto-Micronesian",
+        "Estimated date": "About 2,500–2,000 BP (approximate internal differentiation, excluding Nauru)",
+        "Dating target and method": "Linguistic estimate of internal differentiation compared with settlement history",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Distinguish separation from other Oceanic languages from the age of a common ancestor within Micronesia. The definition depends on whether Nauruan is included. No single island is established as the homeland."
+      },
+      {
+        "ID": "P14",
+        "Proto-language": "Proto-Chuukic-Ponapeic",
+        "Estimated date": "Absolute date unresolved; a shared-innovation period of about 300–500 years is hypothesized",
+        "Dating target and method": "Duration of a shared-innovation period, not a date in years before present",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "After Proto-Micronesian and before the differentiation of Proto-Chuukic and Proto-Pohnpeic. Do not reinterpret 300–500 years as BP."
+      },
+      {
+        "ID": "P15",
+        "Proto-language": "Proto-Chuukic",
+        "Estimated date": "About 1,000 years ago (Marck’s rough estimate)",
+        "Dating target and method": "Rough lexicostatistical estimate of internal differentiation",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Marck’s own rough reconstruction cites Jackson 1983, Table 10. The original numerical estimates in Jackson have not been independently rechecked here."
+      },
+      {
+        "ID": "P16",
+        "Proto-language": "Proto-Lovongai-Nalik network",
+        "Estimated date": "No absolute date verified",
+        "Dating target and method": "Relative stage within Meso-Melanesian",
+        "Contextual date (not a direct proto-language date)": "",
+        "Cautions": "Lovongai/Lavongai are spelling variants. Kikusawa 2010, note 10, is attached to Proto-Polynesian but conflicts with the text and figures. The two proto-languages are not equated."
+      }
+    ],
+    "notes": [
+      "No dates were converted to numeric bounds. Source BP, years-ago, BCE and undated statements retain their original reference frames and cautions.",
+      "Proto-language dates do not directly date a crop's arrival, a word's borrowing, or the historical use of a plant. Publication dates are also not observation dates.",
+      "Modern herbarium attestations can support current species/name/place associations but do not establish prehistoric presence or transport direction.",
+      "An inherited lexical root can change referent; regularity alone does not demonstrate transport of the same botanical taxon.",
+      "Botanical names and identifications must remain as printed until checked against current taxonomic authority and, where possible, specimen vouchers."
+    ]
+  },
+  "graph_leads": {
+    "valid_connection_records": 39,
+    "connection_record_ids": [
+      "GC-01",
+      "GC-02",
+      "GC-03",
+      "GC-04",
+      "GC-05",
+      "GC-06",
+      "GC-07",
+      "GC-08",
+      "GC-09",
+      "GC-10",
+      "GC-11",
+      "GC-12",
+      "GC-13",
+      "GC-14",
+      "GC-15",
+      "GC-16",
+      "GC-17",
+      "GC-18",
+      "GC-19",
+      "GC-20",
+      "GC-21",
+      "GC-22",
+      "GC-23",
+      "GC-24",
+      "GC-25",
+      "GC-26",
+      "GC-27",
+      "GC-28",
+      "GC-29",
+      "GC-30",
+      "GC-31",
+      "GC-32",
+      "GC-33",
+      "GC-34",
+      "GC-35",
+      "GC-36",
+      "GC-37",
+      "GC-38",
+      "GC-39"
+    ],
+    "status_counts": {
+      "draft_awaiting_review": 39
+    },
+    "relation_counts": {
+      "check": 3,
+      "context": 1,
+      "extends": 5,
+      "gap": 1,
+      "supports": 29
+    },
+    "new_or_qualified_leads": [
+      {
+        "connection_id": "GC-03",
+        "finding_id": "TM2",
+        "relation": "gap",
+        "source": "Quackenbush 1968",
+        "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2",
+        "pdf_page": "202",
+        "form_or_statement": "cawyrijong (item 472)",
+        "language_or_place": "Tobi (2)",
+        "gloss_or_use": "turmeric plant",
+        "findings_rows": "",
+        "found_via": "graph_then_text",
+        "note": "Tobi plant term is not in Table 5 (Tobi has only the product row T5-50); not cognate-looking with A-E",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-10",
+        "finding_id": "TM6",
+        "relation": "extends",
+        "source": "Sohn and Tawerilmang 1976",
+        "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+        "pdf_page": "401;149",
+        "form_or_statement": "yangoyang; geyangoyango",
+        "language_or_place": "Woleaian",
+        "gloss_or_use": "'(to be) yellow; of ginger color'; 'make it yellow; dye it in yellow dye'",
+        "findings_rows": "",
+        "found_via": "graph_candidate",
+        "note": "Set D root survives in Woleaian colour and dyeing vocabulary",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-12",
+        "finding_id": "TM7;KU8",
+        "relation": "extends",
+        "source": "Sohn and Tawerilmang 1976",
+        "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+        "pdf_page": "289",
+        "form_or_statement": "rangerang; gerenga",
+        "language_or_place": "Woleaian",
+        "gloss_or_use": "'(to be) yellow'; 'make it yellow'",
+        "findings_rows": "",
+        "found_via": "graph_candidate",
+        "note": "Set E root becomes a colour term: an Oceanic parallel to *kúnij > 'yellow' (KU8)",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-16",
+        "finding_id": "KU13",
+        "relation": "context",
+        "source": "Lessa 1977",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b",
+        "pdf_page": "20;29;51",
+        "form_or_statement": "root mixed with basil for diarrhoea in babies; applied to rashes; Truk women's scalp treatment with grated coconut",
+        "language_or_place": "Ulithi; Truk",
+        "gloss_or_use": "medicine and body care",
+        "findings_rows": "",
+        "found_via": "graph_then_text",
+        "note": "Root uses on atolls and high islands",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-19",
+        "finding_id": "TM5;TM6",
+        "relation": "check",
+        "source": "Bender et al. 2003",
+        "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+        "pdf_page": "52;89",
+        "form_or_statement": "PMc *aro (as OCR'd)",
+        "language_or_place": "Proto-Micronesian",
+        "gloss_or_use": "'curcuma; turmeric; ginger; yellow'",
+        "findings_rows": "",
+        "found_via": "graph_candidate",
+        "note": "If the page reads *aŋo this is Set D at PMc level with a 'yellow' meaning; read the image before using",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-22",
+        "finding_id": "KU9",
+        "relation": "extends",
+        "source": "Ross 1996a",
+        "material_id": "5b21c461-124a-488d-abad-1ad36be21fae",
+        "pdf_page": "54",
+        "form_or_statement": "PSES *ria 'ginger' > Arosi ria; Kwaio lia",
+        "language_or_place": "SE Solomons",
+        "gloss_or_use": "'turmeric'",
+        "findings_rows": "",
+        "found_via": "graph_candidate",
+        "note": "Ginger word transferred to turmeric in Oceania (borrowed from POc *laqia per Ross)",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-25",
+        "finding_id": "KU7;KU12",
+        "relation": "check",
+        "source": "Wolff 1994",
+        "material_id": "c77031c3-aa20-4a86-898a-c274e08b3f57",
+        "pdf_page": "27",
+        "form_or_statement": "temu set: MLG tamu-tamu 'Curcuma'; FIJ damu-damu 'red; brown'; Tongan tamu-tamu 'be red' (fn. 33)",
+        "language_or_place": "Malagasy; Fijian; Tongan",
+        "gloss_or_use": "",
+        "findings_rows": "KR-TX-19",
+        "found_via": "graph_candidate",
+        "note": "Wolff lists the Oceanic 'red' forms in the *temu entry; KR2007 calls them chance resemblances; read fn. 33",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-27",
+        "finding_id": "KU9",
+        "relation": "extends",
+        "source": "Wolff 1994",
+        "material_id": "c77031c3-aa20-4a86-898a-c274e08b3f57",
+        "pdf_page": "21",
+        "form_or_statement": "Panay lampuyang",
+        "language_or_place": "Panay (Philippines)",
+        "gloss_or_use": "'turmeric' (elsewhere a ginger name)",
+        "findings_rows": "",
+        "found_via": "graph_then_text",
+        "note": "Second ginger > turmeric transfer (western)",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-32",
+        "finding_id": "TM1",
+        "relation": "check",
+        "source": "Safford 1905",
+        "material_id": "c81eaa0b-70d9-4c6c-aa19-1f2550c8e71b",
+        "pdf_page": "429",
+        "form_or_statement": "Mango (Guam); Mango halom-tano 'wild turmeric' = Canna indica",
+        "language_or_place": "Chamorro",
+        "gloss_or_use": "Curcuma longa",
+        "findings_rows": "",
+        "found_via": "graph_candidate",
+        "note": "Chamorro turmeric word is not in the findings; relation to *yaŋo needs a specialist",
+        "status": "draft_awaiting_review"
+      },
+      {
+        "connection_id": "GC-35",
+        "finding_id": "TM7;KU10",
+        "relation": "extends",
+        "source": "Kubary 1895",
+        "material_id": "79120782-076a-49dc-ba6a-44939ab42de2",
+        "pdf_page": "260;271",
+        "form_or_statement": "Curcuma powder prepared at the taking of chiefly title; dance regalia rubbed with Curcuma powder (certain families)",
+        "language_or_place": "Palau",
+        "gloss_or_use": "status and ritual use",
+        "findings_rows": "",
+        "found_via": "graph_then_text",
+        "note": "Use beyond women's cosmetics",
+        "status": "draft_awaiting_review"
+      }
+    ],
+    "scope": "Machine graph candidates and text-search connections are discovery aids. Only existing package artifacts were read; original page images and external sources were not reverified by this audit.",
+    "caveats": [
+      "Graph node/edge counts are not evidence counts or independent corroborations.",
+      "Cognate-looking strings, OCR matches and paths through shared plant/sense nodes do not establish cognacy, inheritance or contact.",
+      "A Proto-Chuukic reconstruction permits testing inheritance within Chuukic alongside borrowing outside it; the geographic origin of a product or crop requires separate evidence."
+    ]
+  },
+  "bundle_inventory": {
+    "bundle_version": 1,
+    "generated_at": "2026-11-26T04:51Z",
+    "status": "draft_awaiting_review",
+    "finding_count": 33,
+    "finding_status_counts": {
+      "draft_awaiting_review": 33
+    },
+    "place_count": 160
+  },
+  "issues_and_review_leads": [
+    {
+      "kind": "csv_column_count",
+      "file": "graph_connections/connections.csv",
+      "record_index": 40,
+      "record_id": "GC-40",
+      "expected_columns": 13,
+      "actual_columns": 12,
+      "action": "Excluded from parsed-record statistics; source unchanged."
+    },
+    {
+      "kind": "interpretation_vs_record",
+      "context_fact_id": "CF-11",
+      "statement": "French-Wright suggests *yaŋo referred to the turmeric plant and *deŋ(w)a to processed turmeric (powdered dye); in Micronesian and some Solomons languages reflexes of *deŋ(w)a name powdered dye, and no reflex of *yaŋo does.",
+      "record_ids": [
+        "T5-27-plant",
+        "T5-27-product"
+      ],
+      "observation": "The printed Pohnpei ong row includes both plant and powdered dye, although the context fact says no *yaŋo reflex names powdered dye.",
+      "next_step": "Compare original Table 5, Glassman and the cited source argument; preserve both readings pending specialist review."
+    },
+    {
+      "kind": "qualified_ecological_premise",
+      "context_fact_id": "CF-05",
+      "statement": "Turmeric grows only on high islands.",
+      "existing_qualification": "KR2007 p. 351 qualifies this: on atolls such as Ifaluk the plant can grow but yields rhizomes too small for powder (Burrows 1957, cited in Intoh 2005). See KU13.",
+      "next_step": "Separate plant survival, cultivation, rhizome productivity and powder production; do not code an atoll plant word as an ecological contradiction."
+    },
+    {
+      "kind": "report_csv_count_difference",
+      "file": "graph_connections/REPORT.md",
+      "report_wording": "8 rows match by dialect",
+      "csv_verdict_counts": {
+        "differs_check": 1,
+        "form_present_row_unclear": 8,
+        "not_visible": 1,
+        "not_visible_here": 1,
+        "supports": 7,
+        "supports_check_spelling": 1,
+        "supports_partly": 3
+      },
+      "note": "The report groups verdicts differently from the CSV. Use explicit CSV categories rather than an unqualified eight confirmed rows."
+    }
+  ],
+  "input_sha256": {
+    "context_facts.csv": "ecd5f0ecf41e62b55148a9ee92c3bb0e6c89e50319b326c07a0f2a96179cfc15",
+    "findings_bundle.json": "274db8e963b1b9774f68fb55ef84334a111459cd27ac4a1eee368f220806dfd0",
+    "graph_connections/REPORT.md": "271f83d9fa36d3cfd9999e5b48198afbb98b619a9d8a6f84682c5c34a273aca8",
+    "graph_connections/connections.csv": "bb5253dcfe34dc882cda4cc119e3c3b61e1e20f403ce3a446a76e4095749e12e",
+    "graph_connections/quackenbush_table5_check.csv": "d03545ec4bb9479f355c354ff5cc54d07851e0db6bf4bc056329eefa78c5835e",
+    "k2010/forms.csv": "c87833057ed7c9b2c51384aeec8daac4366a9629953a55e032e4db91c22719c4",
+    "kr2007/forms.csv": "1ec2f2fb23c2ad6f8bc5888dc022abc2e997576ea1514c7809c92ae2a14e9407",
+    "reference_data/proto_dates_and_homelands.csv": "fcb912ad63d871aeb54e62be7a2bf35cb50a35773e9c83d57478f363dfc5c6c2",
+    "table5_dataset/cldf/forms.csv": "ab8fe103cf8f41e349bce18ab42bb583a14360723b97c4ab07f4f6d32f5d8789",
+    "table5_dataset/cldf/languages.csv": "0537c0a11c18ad4962be322d6d94b1eb3352da790b219b151721a24816046cc6",
+    "table5_dataset/corroboration.json": "5cf205da5b42c032f54082f94c1fbd91dc7aab2b7c68e6dc01889c58010faaa9"
+  },
+  "reproduce": "python3 scripts/analyze_turmeric_exploration.py --package docs/turmeric/findings --output docs/turmeric/exploration/baseline_audit.json"
+}

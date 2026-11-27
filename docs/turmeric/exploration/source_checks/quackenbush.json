@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "read_on": "2026-11-27",
+  "purpose": "Proposed source comparisons after direct visual inspection of the local Quackenbush PDF. No canonical transcription, stored source check, review or release is changed.",
+  "source": {
+    "citation": "Quackenbush 1968",
+    "library_label": "B34",
+    "local_pdf_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/da0acf1f-16b5-4830-bfba-684f85595c46/20c39fda-2b51-4f06-b137-e50962a90b09_B34.pdf",
+    "pdf_sha256": "2684cd77baea656235237b7bc8a0d003e0ee094156aae515c32f2152b9cf8b3d",
+    "pdf_page_count": 228,
+    "url": null,
+    "access": "Existing local library PDF; no remote copy was fetched or verified in this pass.",
+    "field_observations_independently_verified": false,
+    "source_independence": "not_established"
+  },
+  "read_method": {
+    "renderer": "Bundled-runtime pypdfium2",
+    "inspection": "Direct visual inspection of complete page renders and focused crops; pdfplumber supplied text on the dialect-key page but no text for the three scanned appendix pages.",
+    "runtime_python": "/Users/zacpangan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "render_scale": 2.5,
+    "detail_render_scales": {"202": 5, "203": 1.7},
+    "page_numbering": "PDF page numbers below are one-based and were matched to the numbers visible on each page. Offsets vary; no universal subtraction rule was applied."
+  },
+  "page_map": [
+    {"pdf_page": 32, "printed_page": "23", "content": "Table 2 dialect-number key", "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-032.png"},
+    {"pdf_page": 119, "printed_page": "109", "content": "Appendix 1 word-list conventions", "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-119.png"},
+    {"pdf_page": 202, "printed_page": "191", "content": "Items 470–472, including the plant prompt", "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-202.png"},
+    {"pdf_page": 203, "printed_page": "192", "content": "Item 473, powder prompt", "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203.png"}
+  ],
+  "conventions_paraphrased": {
+    "missing_language_number": "The requested word was not collected for that numbered variety.",
+    "dash": "The informant judged that the prompt had no reasonably close equivalent.",
+    "ditto_mark": "The complete preceding entry is repeated.",
+    "scope": "These conventions describe elicitation records, not exhaustive inventories of a language's lexicon or plant knowledge."
+  },
+  "checks": [
+    {
+      "id": "QC-01",
+      "status": "draft",
+      "record_labels": ["EXP-LEAD-GC-03"],
+      "source": "Quackenbush 1968, local B34 PDF; source metadata and SHA-256 above",
+      "locator": {"pdf_page": 202, "printed_page": "191", "item": 472, "dialect_number": 2, "dialect_key_pdf_page": 32, "dialect_key_printed_page": "23", "dialect_key": "Tobi", "column": "right, lower block", "image_paths": ["/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-202.png", "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-202-item472-detail.png"]},
+      "source_observation": {"reading": "cawyrijȯng", "plain_search_form": "cawyrijong", "prompt": "turmeric plant", "description": "The entry is aligned with dialect number 2 beneath item 472. A dot is visible above the o following j; the other visible letters support the existing plain search reading. The adjacent sweet-potato list is a different column."},
+      "proposed_comparison": {"verdict": "supports", "scope": "Source-image reading and item/dialect alignment of the research lead", "detail": "The lead survives checking against this page image, with the source dot retained in the proposed transcription. Its status as an unassigned lexical research lead remains; this does not establish a new cognate set, an etymology or an independent attestation."},
+      "limitations": ["The phonetic interpretation of the dotted vowel and of the source orthography has not been established in this pass.", "No botanical voucher, independent Tobi lexical source, morphological analysis or historical transmission evidence was inspected.", "The evidence is the original source behind GC-03, not a second independent source."],
+      "confidence_of_reading": {"item_and_row_alignment": "high", "letter_sequence": "high", "dot_above_o_visible": "high", "phonetic_interpretation": "unresolved"},
+      "read_method": "Direct visual inspection of PDF 202 and its detail crop, with dialect number checked against PDF 32."
+    },
+    {
+      "id": "QC-02",
+      "status": "draft",
+      "record_labels": ["T5-14"],
+      "source": "Quackenbush 1968, local B34 PDF; source metadata and SHA-256 above",
+      "locator": {"pdf_page": 203, "printed_page": "192", "item": 473, "dialect_number": 1, "dialect_key_pdf_page": 32, "dialect_key_printed_page": "23", "dialect_key": "Sonsorol group, including Sonsorol, Pulo Anna and Merir", "conventions_pdf_page": 119, "conventions_printed_page": "109", "column": "left, upper block", "image_paths": ["/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203.png", "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203-item473-detail.png"]},
+      "source_observation": {"reading": "-", "prompt": "turmeric powder", "description": "Dialect number 1 has an explicit dash. The appendix conventions distinguish this from an omitted language number: the dash reports the informant's judgement about a close equivalent for the prompt."},
+      "proposed_comparison": {"verdict": "differs", "scope": "Exact inspected entry cited through Table 5", "existing_form": "teik", "detail": "The inspected source entry supplies a dash rather than the Table 5 form. The Quackenbush attribution for this row needs reconciliation; retain the existing Table 5 transcription as printed until reviewed."},
+      "limitations": ["This is not proof that the language lacks a powder term, that the product was unknown, or that the printed Table 5 form is impossible.", "The dialect label covers a group, and this check does not identify the individual informant or collection site.", "The rest of the source was not searched exhaustively for another occurrence of the Table 5 form."],
+      "confidence_of_reading": {"dash": "high", "dialect_alignment": "high", "lexical_absence_inference": "not_made"},
+      "read_method": "Direct visual inspection of PDF 203, dialect key PDF 32, and appendix conventions PDF 119."
+    },
+    {
+      "id": "QC-03",
+      "status": "draft",
+      "record_labels": ["T5-22"],
+      "source": "Quackenbush 1968, local B34 PDF; source metadata and SHA-256 above",
+      "locator": {"pdf_page": 203, "printed_page": "192", "item": 473, "dialect_number": 17, "dialect_key_pdf_page": 32, "dialect_key_printed_page": "23", "dialect_key": "Moen, Eastern Truk dialects", "comparison_dialect_number": 16, "comparison_dialect_key": "Fanapanges, Western Truk dialects", "column": "left, upper block", "image_paths": ["/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203.png", "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203-item473-detail.png"]},
+      "source_observation": {"reading": "tejuk", "adjacent_dialect_reading": "tejik", "description": "The Moen entry, number 17, contains u after j. The Fanapanges entry, number 16 immediately above it, contains i after j. These are distinct numbered entries."},
+      "proposed_comparison": {"verdict": "differs", "scope": "Exact spelling and dialect scope of the Quackenbush component of the Table 5 citation", "existing_form": "teik", "detail": "Neither inspected numbered entry is an exact string match to the Table 5 form. Table 5's broader Chuuk label should not silently collapse the two source varieties. This comparison does not decide whether the forms represent orthographic, phonetic or dialectal equivalents."},
+      "limitations": ["A source-orthography comparison is still needed before interpreting the spelling differences linguistically.", "The Lessa component of the Table 5 citation was not inspected in this check.", "No sound correspondence, borrowing direction or lexical replacement is inferred."],
+      "confidence_of_reading": {"Moen_u": "high", "Fanapanges_i": "high", "dialect_alignment": "high", "linguistic_equivalence": "unresolved"},
+      "read_method": "Direct visual inspection of PDF 203 and its detail crop, with both numbered varieties checked against PDF 32."
+    },
+    {
+      "id": "QC-04",
+      "status": "draft",
+      "record_labels": ["T5-25"],
+      "source": "Quackenbush 1968, local B34 PDF; source metadata and SHA-256 above",
+      "locator": {"pdf_page": 202, "printed_page": "191", "item": 472, "dialect_number": 5, "dialect_key_pdf_page": 32, "dialect_key_printed_page": "23", "dialect_key": "Falalap, Woleai", "column": "right, lower block", "image_paths": ["/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-202.png", "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-202-item472-detail.png"]},
+      "source_observation": {"reading": "jangoshig", "description": "Number 5 has a fully written plant entry ending in shig. No n is visible between its final i and g. Number 6 has a ditto, but this check concerns the explicit number-5 entry."},
+      "proposed_comparison": {"verdict": "differs", "scope": "Exact source spelling", "existing_form": "jango[shing]", "detail": "The source spelling differs in the final segment sequence from the Table 5 transcription. The bracketed segmentation also belongs to the Table 5 representation rather than this source line. Preserve both readings pending review."},
+      "limitations": ["This pass does not establish whether the difference originated in the manuscript, transcription, printing, dialect variation or an editorial convention.", "No morphological boundary, phonological analysis or cognacy decision is assigned.", "A second dictionary or field source was not inspected for this check."],
+      "confidence_of_reading": {"final_shig_sequence": "high", "dialect_alignment": "high", "reason_for_difference": "unresolved"},
+      "read_method": "Direct visual inspection of PDF 202 and its detail crop, with dialect number checked against PDF 32."
+    },
+    {
+      "id": "QC-05",
+      "status": "draft",
+      "record_labels": ["T5-15"],
+      "source": "Quackenbush 1968, local B34 PDF; source metadata and SHA-256 above",
+      "locator": {"pdf_page": 203, "printed_page": "192", "item": 473, "dialect_number": 5, "dialect_key_pdf_page": 32, "dialect_key_printed_page": "23", "dialect_key": "Falalap, Woleai", "inherited_entry_dialect_number": 3, "conventions_pdf_page": 119, "conventions_printed_page": "109", "column": "left, upper block", "image_paths": ["/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203.png", "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/quackenbush-pdf-203-item473-detail.png"]},
+      "source_observation": {"literal_entry": "ditto", "expanded_reading": "raang", "description": "Number 3 writes the powder entry in full; numbers 4, 5, 6 and 7 repeat it with ditto marks. Under the stated appendix convention, number 5 repeats that entry rather than supplying the Table 5 form."},
+      "proposed_comparison": {"verdict": "differs", "scope": "Quackenbush attribution of the Table 5 powder row", "existing_form": "taig", "detail": "The inspected Quackenbush item does not provide the Table 5 form for number 5. Reconcile the citation separately from whether the form is attested in Woleaian. An earlier graph/text lead reports it in Sohn and Tawerilmang 1976; that possible source has not been checked against its page image here."},
+      "limitations": ["The result does not imply absence of the Table 5 form from Woleaian or from another location in Quackenbush.", "Ditto expansion follows the source's explicit convention; it is not a new phonetic transcription.", "The proposed Sohn attestation remains a separate source check, with its independence and original collection history unestablished."],
+      "confidence_of_reading": {"ditto_marks_and_chain": "high", "dialect_alignment": "high", "external_Sohn_attestation": "not_checked_in_this_pass"},
+      "read_method": "Direct visual inspection of PDF 203, dialect key PDF 32, and appendix conventions PDF 119."
+    }
+  ],
+  "review_policy": "Every proposed verdict remains draft and requires researcher review. Page-image comparison verifies a reading in this local source, not the truth of the original field observation or a historical inference."
+}

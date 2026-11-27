@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "status": "draft_awaiting_review",
+  "read_date": "2026-11-27",
+  "inquiry_questions": [
+    "EXP-Q1",
+    "EXP-Q5",
+    "EXP-Q6"
+  ],
+  "purpose": "Source-page verification of the Pohnpei plant/product tension; no canonical rows, reviews or releases changed.",
+  "summary": {
+    "classification": "real_cross_document_semantic_scope_tension_with_unresolved_source_allocation",
+    "result": "K2010 truly prints the dual gloss; KR2007 truly states the powder exclusion while flagging further examination. Glassman gives botanical and pigment-use context, but the inspected original entries do not independently verify simple ong as a powder noun.",
+    "not_established": [
+      "two independent Pohnpei attestations",
+      "source-verified powder sense of simple ong",
+      "proto-language semantic direction",
+      "plant-introduction chronology"
+    ]
+  },
+  "sources": {
+    "k2010_table5_pohnpei": {
+      "document": "Kikusawa 2010",
+      "path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/ab4bb80f-959c-4107-896e-a5966bbd626f/2b128a49-ebd0-458a-845e-4495e0fb1a62_1a Kikusawa _2010_ The_Movement_of_People_and_Plants_in_the.pdf",
+      "sha256": "d1dbb6a3a9579969d6dd832e0d124ce822ad6fc1361355c79a8cef9a096b1609",
+      "printed_page": "14",
+      "pdf_page_1_based": 14,
+      "pdf_index_0_based": 13,
+      "locator": "Table 5 continued, first Pohnpei row, Set D",
+      "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/k2010-printed14-pdf14.png",
+      "image_sha256": "1219660ee4224d93629c93e52513619fb3de5a666b836667763a8238037cefee"
+    },
+    "kr2007_oceanic": {
+      "document": "Kikusawa and Reid 2007",
+      "path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/d0c38758-fe87-48cb-90de-529790ed3ef0/8af45022-ba2c-4ed0-a593-8926f64a598b_2 Kikusawa and Reid _2007_ Proto who utilized turmeric_ and how_A67.2007.pdf",
+      "sha256": "dfc26a29a7d1a726a415225c34a8c67f659e6d1379ad0901fb8ddc281502b099",
+      "printed_page": "350",
+      "pdf_page_1_based": 12,
+      "pdf_index_0_based": 11,
+      "locator": "Section 4, final paragraph and examples (4)-(5)",
+      "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/kr2007-printed350-pdf12.png",
+      "image_sha256": "1115806978e59a428d495e2a2bb303e74c43f12c6c584c1124629d7d2953b786"
+    },
+    "glassman_pigments": {
+      "document": "Glassman 1952, The Flora of Ponape",
+      "path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/3c686da6-37d9-4945-9c91-f94c32e8fbab/88d23784-5018-464c-9c75-91529169207d_B18.pdf",
+      "sha256": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a",
+      "printed_page": "19",
+      "pdf_page_1_based": 22,
+      "pdf_index_0_based": 21,
+      "locator": "Pigments and Oils, first paragraph",
+      "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed19-pdf22.png",
+      "image_sha256": "5efab3764abb16da28f11f2fa0226d54d311df3fc8e1736424439a9d23a54e5d"
+    },
+    "glassman_curcuma": {
+      "document": "Glassman 1952, The Flora of Ponape",
+      "path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/3c686da6-37d9-4945-9c91-f94c32e8fbab/88d23784-5018-464c-9c75-91529169207d_B18.pdf",
+      "sha256": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a",
+      "printed_page": "106",
+      "pdf_page_1_based": 109,
+      "pdf_index_0_based": 108,
+      "locator": "Zingiberaceae, Curcuma domestica entry at foot of page",
+      "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed106-pdf109.png",
+      "image_sha256": "34051b6035fda182cb94996630656036908b77d49f4908e327a7b09b0eac49ee"
+    },
+    "glassman_printed109": {
+      "document": "Glassman 1952, The Flora of Ponape",
+      "path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/3c686da6-37d9-4945-9c91-f94c32e8fbab/88d23784-5018-464c-9c75-91529169207d_B18.pdf",
+      "sha256": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a",
+      "printed_page": "109",
+      "pdf_page_1_based": 112,
+      "pdf_index_0_based": 111,
+      "locator": "Dioscoreaceae and Palmae; locator control",
+      "image_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed109-pdf112.png",
+      "image_sha256": "314f46349d6f610ea2dd0476c5da3dc4ce4eb353248b6dd15a5114d5f928118a"
+    }
+  },
+  "checks": [
+    {
+      "id": "POH-01",
+      "record_labels": [
+        "T5-27-plant",
+        "T5-27-product"
+      ],
+      "source_refs": [
+        "k2010_table5_pohnpei"
+      ],
+      "observation": "The Pohnpei entry prints one form, ong, in a single row with both plant and powdered-dye meanings. Barrau 1961, Glassman 1952 and Lessa 1977 are listed together without a sense-to-reference allocation.",
+      "essential_quote": "ong: turmeric (plant), powdered dye",
+      "proposed_comparison": {
+        "verdict": "supports_as_printed_transcription",
+        "detail": "The dual gloss is present in the paper itself. The two package labels are analytical sense views of one printed row, not independent observations."
+      },
+      "limitations": [
+        "The table supplies neither separate informants nor collection dates for the senses.",
+        "Which cited reference supports the simple form and which supports each sense remains unresolved.",
+        "An as-printed match does not verify a botanical referent, cognacy or the cited sources."
+      ],
+      "confidence": {
+        "page_reading": "high",
+        "independent_lexical_polysemy": "unresolved"
+      },
+      "status": "draft_awaiting_review",
+      "read_date": "2026-11-27",
+      "read_method": "pypdf_text_plus_pypdfium2_render_and_image_inspection",
+      "scientific_review": "pending",
+      "sha256": {
+        "k2010_table5_pohnpei": "d1dbb6a3a9579969d6dd832e0d124ce822ad6fc1361355c79a8cef9a096b1609"
+      },
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/k2010-printed14-pdf14.png"
+      ]
+    },
+    {
+      "id": "POH-02",
+      "record_labels": [
+        "CF-11",
+        "KU11",
+        "EXP-H1A",
+        "EXP-H1B"
+      ],
+      "source_refs": [
+        "kr2007_oceanic"
+      ],
+      "observation": "After presenting French-Wright's plant versus processed-product proposal, the authors contrast deŋ(w)a reflexes naming powdered dye with an exclusion of yaŋo reflexes from that meaning. They immediately call for careful examination. Example (5) on the same page also includes reconstructed chromatic and broader botanical glosses; a strictly plant-only semantic model is narrower than the complete page.",
+      "essential_quote": "while there is no reflex of *yaŋo that does. This needs to be examined carefully",
+      "proposed_comparison": {
+        "verdict": "cross_document_tension",
+        "detail": "A categorical reading of the powder exclusion is in tension with K2010's Pohnpei dual-gloss row. Preserve the tentative framing and the distinction between a reported reconstruction and a securely source-verified daughter-language sense."
+      },
+      "limitations": [
+        "French-Wright 1983 has not been inspected in this check.",
+        "The page does not cite the later 2010 table or settle its source allocation.",
+        "This is an across-version scope issue, not a demonstrated correction of the comparative reconstruction."
+      ],
+      "confidence": {
+        "page_reading": "high",
+        "historical_interpretation": "unresolved"
+      },
+      "status": "draft_awaiting_review",
+      "read_date": "2026-11-27",
+      "read_method": "pypdf_text_plus_pypdfium2_render_and_image_inspection",
+      "scientific_review": "pending",
+      "sha256": {
+        "kr2007_oceanic": "dfc26a29a7d1a726a415225c34a8c67f659e6d1379ad0901fb8ddc281502b099"
+      },
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/kr2007-printed350-pdf12.png"
+      ]
+    },
+    {
+      "id": "POH-03",
+      "record_labels": [
+        "T5-27-plant",
+        "T5-27-product",
+        "CF-11"
+      ],
+      "source_refs": [
+        "glassman_pigments",
+        "glassman_curcuma"
+      ],
+      "observation": "Glassman describes named Curcuma varieties producing reddish or yellowish pigments in the economic-botany section. The systematic Curcuma domestica entry lists varietal names and medicinal or soup-flavouring root uses. On these inspected pages the varietal names contain ong-like material, but there is no separate simple-ong dictionary entry explicitly assigning a powder noun meaning.",
+      "essential_forms": [
+        "ongitik",
+        "ong-eh-tili",
+        "luh-aroo",
+        "ongalap",
+        "ongkol",
+        "kisen-yong"
+      ],
+      "proposed_comparison": {
+        "verdict": "partial_context_support_not_lexical_product_verification",
+        "detail": "The original supports named plants and pigment uses. A plant being used to make dye does not by itself show that its name denotes dye or powder. Treat the powder sense of simple ong as unresolved pending the other cited references or a lexical source."
+      },
+      "limitations": [
+        "Only the relevant economic-botany and systematic entries were visually checked; this is not an exhaustive negative claim about every occurrence in the book.",
+        "Do not equate variant or compound-looking names across these entries without morphological analysis.",
+        "The tattoo-preparation instructions later in the pigments paragraph concern Aleurites, not an explicit Curcuma powder-production procedure.",
+        "The publication date is 1952; no collection date was established for these particular named varieties.",
+        "Barrau 1961 and Lessa 1977 were not verified in this check."
+      ],
+      "confidence": {
+        "page_reading": "high",
+        "compound_analysis": "not_attempted",
+        "simple_ong_product_sense": "unresolved"
+      },
+      "status": "draft_awaiting_review",
+      "read_date": "2026-11-27",
+      "read_method": "pypdf_text_plus_pypdfium2_render_and_image_inspection",
+      "scientific_review": "pending",
+      "sha256": {
+        "glassman_pigments": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a",
+        "glassman_curcuma": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a"
+      },
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed19-pdf22.png",
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed106-pdf109.png"
+      ]
+    },
+    {
+      "id": "POH-04",
+      "record_labels": [
+        "T5-27-plant",
+        "T5-27-product"
+      ],
+      "source_refs": [
+        "glassman_curcuma",
+        "glassman_printed109"
+      ],
+      "observation": "The turmeric systematic entry is on printed page 106, PDF page 109. Printed page 109 is PDF page 112 and covers yams and palms. The relevant pigment discussion is printed page 19, PDF page 22.",
+      "proposed_comparison": {
+        "verdict": "locator_correction",
+        "detail": "Any research lead saying Glassman p.109 must specify PDF pagination if it intends the Curcuma entry. Preserve printed and PDF locators separately."
+      },
+      "limitations": [
+        "Pagination was verified for this local 154-page scan and need not match another edition or scan."
+      ],
+      "confidence": {
+        "pagination": "high"
+      },
+      "status": "draft_awaiting_review",
+      "read_date": "2026-11-27",
+      "read_method": "pypdf_text_plus_pypdfium2_render_and_image_inspection",
+      "scientific_review": "pending",
+      "sha256": {
+        "glassman_curcuma": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a",
+        "glassman_printed109": "051e70668ba944b799c864aa37c2a81f132ff01ec897f68c6cd2374cb09d071a"
+      },
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed106-pdf109.png",
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/glassman1952-printed109-pdf112.png"
+      ]
+    }
+  ],
+  "quotation_policy": "Essential quotations/forms only; fewer than 25 quoted words per source across this file."
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "draft_awaiting_review",
+  "accessed_on": "2026-11-27",
+  "purpose": "Targeted external research leads; page reading is distinct from verification of the original observation and from scientific acceptance.",
+  "candidates": [
+    {
+      "id": "EXT-01",
+      "title": "Taro Swamps on Ontong Java Atoll: Past, Present, and Future",
+      "authors": "Tim Bayliss-Smith and Sebastian Steibl",
+      "publication_date": "2026-02-24",
+      "source_type": "research_article",
+      "url": "https://repository.naturalis.nl/pub/802272/Bayliss-Smith-2026-Taro-swamps-on-Ontong-Java-atoll.pdf",
+      "doi": "10.1080/00223344.2026.2613309",
+      "locator": "PDF p. 3, text below Figure 1; footnotes 8–9",
+      "observed_dates": [
+        "1970 (retrospectively reported cultivation)"
+      ],
+      "locality": "Luangiua and Pelau, Ontong Java atoll, Solomon Islands",
+      "observation": "The article reports turmeric cultivated with taro in freshwater swamps and cultivation continuing on Luangiua and Pelau in 1970 after cyclone damage elsewhere.",
+      "questions": [
+        "Q2",
+        "Q6"
+      ],
+      "proposed_implication": "A universal prohibition on atoll cultivation needs qualification; survival, cultivation and powder yield require separate variables.",
+      "limitations": [
+        "Ontong Java is a Polynesian Outlier in the Solomon Islands; it is a comparator, not a Micronesian survey.",
+        "The passage does not measure powder yields or establish prehistoric arrival or a borrowing route.",
+        "Earlier work cited in footnotes 8–9 belongs to this evidence lineage and has not been independently checked here.",
+        "The PDF notes a correction at DOI 10.1080/00223344.2026.2652759; its scope remains to be checked before final source verification."
+      ],
+      "review_status": "draft",
+      "access": {
+        "read_date": "2026-11-27",
+        "method": "pdf_image_and_text",
+        "original_observation_checked": false
+      }
+    },
+    {
+      "id": "EXT-02",
+      "title": "Curcuma domestica Valeton, Plants of the World Online",
+      "authors": "Royal Botanic Gardens, Kew",
+      "publication_date": null,
+      "source_type": "taxonomic_authority",
+      "url": "https://powo.science.kew.org/taxon/872366-1",
+      "locator": "Taxon heading and synonym statement",
+      "observed_dates": [],
+      "locality": null,
+      "observation": "Kew treats Curcuma domestica as a synonym of Curcuma longa.",
+      "questions": [
+        "Q1",
+        "Q2",
+        "Q5"
+      ],
+      "proposed_implication": "Retain both printed names and an authority-linked accepted name when comparing records; a nomenclatural difference alone is not evidence of two species.",
+      "limitations": [
+        "Taxonomic synonymy does not verify the botanical referent of a dictionary gloss or an unvouchered historical observation.",
+        "Do not merge Curcuma zedoaria or ginger records into this taxon.",
+        "This is a taxonomic lookup, not an independent field attestation."
+      ],
+      "review_status": "draft",
+      "access": {
+        "read_date": "2026-11-27",
+        "method": "web_page",
+        "original_observation_checked": false
+      }
+    },
+    {
+      "id": "EXT-03",
+      "title": "Tikopia entries in POLLEX Online",
+      "authors": "Polynesian Lexicon Project Online; underlying source Fth",
+      "publication_date": null,
+      "source_type": "comparative_database",
+      "url": "https://pollex.eva.mpg.de/language/tikopia/?page=15",
+      "locator": "MP.REGA Renga and PN.REGA-REGA Rengarenga; source Fth",
+      "observed_dates": [],
+      "locality": "Tikopia",
+      "observation": "The database distinguishes a ritual turmeric pigment term from a reduplicated chromatic or stained-state term in Tikopia.",
+      "questions": [
+        "Q1",
+        "Q6"
+      ],
+      "proposed_implication": "Compare product senses and morphologically related colour vocabulary without assuming a direction of semantic change.",
+      "limitations": [
+        "The original Fth lexical source has not been inspected here.",
+        "POLLEX and a paper citing Fth may represent the same observation.",
+        "A modern lexical association supplies no date for plant transport or the semantic innovation.",
+        "The direct protoform entry timed out; this accessible language page is the inspected source."
+      ],
+      "review_status": "draft",
+      "access": {
+        "read_date": "2026-11-27",
+        "method": "database_page",
+        "original_observation_checked": false
+      }
+    },
+    {
+      "id": "EXT-04",
+      "title": "Austronesian Comparative Dictionary Online version and citation statement",
+      "authors": "Robert Blust, Stephen Trussel, Alexander D. Smith and Robert Forkel",
+      "publication_date": null,
+      "source_type": "dataset_metadata",
+      "url": "https://acd.clld.org/",
+      "locator": "Homepage version and exact-version citation guidance",
+      "observed_dates": [],
+      "locality": null,
+      "observation": "The homepage identifies its served dataset as version 1.2 and asks users to cite the exact dataset version.",
+      "questions": [
+        "Q5"
+      ],
+      "proposed_implication": "Version comparative-database lookups so a later reconstruction or classification can be compared with the papers' source version.",
+      "limitations": [
+        "No kunij cognateset was successfully inspected during this lookup; this record supplies no new reconstruction judgement.",
+        "Version differences must be examined entry by entry rather than treated as errors in the older paper."
+      ],
+      "review_status": "draft",
+      "access": {
+        "read_date": "2026-11-27",
+        "method": "metadata_only",
+        "original_observation_checked": false
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@
         --label turmeric-findings --visibility private
     python -m app.inquiry release turmeric-findings
     python -m app.inquiry list
+    python -m app.inquiry --root /tmp/turmeric-exploration explore-turmeric \
+        docs/turmeric/findings/findings_bundle.json --label turmeric-exploration
 
 The store root defaults to <REPOSITORY_STORAGE_ROOT>/inquiries (override with --root).
 """
@@ -39,6 +41,11 @@ def main() -> None:
     imp.add_argument("--question", default=TURMERIC_QUESTION)
     imp.add_argument("--scope", default="All three plants (Alocasia, Cyrtosperma, turmeric) and all of KR2007")
     imp.add_argument("--visibility", choices=["private", "link", "public"], default="private")
+    explore = sub.add_parser("explore-turmeric", help="Create a separate draft exploration; never releases it")
+    explore.add_argument("bundle", type=Path)
+    explore.add_argument("--label", default="turmeric-exploration")
+    explore.add_argument("--external-candidates", type=Path, default=None,
+                         help="Local draft external context manifest; performs no network requests")
     rel = sub.add_parser("release")
     rel.add_argument("ref")
     rel.add_argument("--reviewed-only", action="store_true")
@@ -53,6 +60,16 @@ def main() -> None:
         release = store.save_release(args.label, build_view(store, args.label), actor="cli-import", include_drafts=True)
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "counts": result["counts"],
                           "release": release["release_id"]}, indent=1))
+    elif args.cmd == "explore-turmeric":
+        from .exploration import build_turmeric_exploration
+        try:
+            result = build_turmeric_exploration(store, args.bundle, label=args.label,
+                                               external_candidates=args.external_candidates)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": args.label,
+                          "baseline_counts": result["baseline_counts"], "added": result["added"],
+                          "release_created": False}, indent=1))
     elif args.cmd == "release":
         include = not args.reviewed_only
         print(json.dumps(store.save_release(args.ref, build_view(store, args.ref, include), "cli", include), indent=1))

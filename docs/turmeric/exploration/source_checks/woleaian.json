@@ -1,0 +1,320 @@
+{
+  "schema_version": "turmeric-exploration-source-checks/1",
+  "status": "draft_awaiting_review",
+  "checked_at_date": "2026-11-27",
+  "purpose": "Local source-image reading proposals for the exploratory inquiry; no source-check or scientific review decision was accepted in the application.",
+  "sources": {
+    "B42": {
+      "authors": "Sohn and Tawerilmang",
+      "year": "1976",
+      "title": "Woleaian-English Dictionary",
+      "pdf_path": "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-instance/storage/files/881f7e3f-8d4a-4346-ba97-7cfe9eadefaf/673c2d1d-1ed3-427b-8b95-28cdecde7fdb_B42.pdf",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "pdf_page_count": 958,
+      "citation_note": "PDF page numbers are one-based; visible printed footers were read independently. The conventions pages lack visible printed numbers."
+    }
+  },
+  "literal_forms": {
+    "F01": {
+      "literal": "taig",
+      "role": "citation_headword"
+    },
+    "F02": {
+      "literal": "taigo",
+      "role": "parenthesized_base_of_F01"
+    },
+    "F03": {
+      "literal": "rang1",
+      "role": "citation_headword_with_homograph_index; same spelling without index cited as Faraulep alternant of F01"
+    },
+    "F04": {
+      "literal": "ranga",
+      "role": "parenthesized_base_of_F03"
+    },
+    "F05": {
+      "literal": "rangerang",
+      "role": "citation_headword"
+    },
+    "F06": {
+      "literal": "ranga-ranga",
+      "role": "parenthesized_base_of_F05"
+    },
+    "F07": {
+      "literal": "gerangerenga",
+      "role": "continuous_form_recovered_across_line_break_in_F05_entry"
+    },
+    "F08": {
+      "literal": "yangoshig",
+      "role": "citation_headword"
+    },
+    "F09": {
+      "literal": "yango-shigi",
+      "role": "parenthesized_base_of_F08"
+    },
+    "F10": {
+      "literal": "yangoyang",
+      "role": "citation_headword"
+    },
+    "F11": {
+      "literal": "yango-yango",
+      "role": "parenthesized_base_of_F10"
+    },
+    "F12": {
+      "literal": "geyangoyango",
+      "role": "citation_headword"
+    },
+    "F13": {
+      "literal": "ga-yango-yango",
+      "role": "parenthesized_base_of_F12"
+    }
+  },
+  "quotation_policy": {
+    "natural_language_glosses": "paraphrased",
+    "literal_form_transcription": "Listed once in literal_forms and referenced by ID to avoid repeated quotation. Approximately 18 lexical word units if internal hyphens are treated as separators; no continuous source prose is quoted."
+  },
+  "review": {
+    "source_reading": "proposed_from_local_pdf_images",
+    "application_source_check": "not_saved_or_accepted",
+    "scientific_acceptance": "not_recorded",
+    "author_confirmation": "not_recorded"
+  },
+  "checks": [
+    {
+      "id": "WOLEA-C01",
+      "status": "draft_awaiting_review",
+      "record_labels": [],
+      "baseline_links": [],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          10,
+          11
+        ],
+        "printed_pages": [
+          null,
+          null
+        ],
+        "entry_form_ids": []
+      },
+      "source_observation": "The dictionary distinguishes citation headwords from parenthesized base forms. Hyphens in a base mark morpheme boundaries; omission may reflect either an obvious or an uncertain boundary. Subscript indices separate identically spelled entries with unrelated senses. Loan origins may remain unspecified when unknown.",
+      "proposed_comparison": "Interpret the base-form segmentation as the lexicographers' morphological analysis, not an independently reconstructed proto-form. An unmarked loan origin is not evidence of inheritance. Preserve homograph indices in graph identity.",
+      "limitations": [
+        "These conventions pages have no visible printed page numbers in this PDF; no offset-based printed numbers were invented.",
+        "Morphological segmentation supplies no date or direction of semantic change."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0010.png",
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0011.png"
+      ]
+    },
+    {
+      "id": "WOLEA-C02",
+      "status": "draft_awaiting_review",
+      "record_labels": [
+        "T5-15",
+        "T5-42"
+      ],
+      "baseline_links": [
+        "GC-13"
+      ],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          336
+        ],
+        "printed_pages": [
+          335
+        ],
+        "entry_form_ids": [
+          "F01",
+          "F02",
+          "F03"
+        ]
+      },
+      "source_observation": "The entry explicitly identifies the Faraulep equivalent before numbered nominal and intransitive senses. It refers both to the turmeric substance and to applying it to the body. Example sentences illustrate obtaining the substance from a mother and children applying it.",
+      "proposed_comparison": "The source supports the Woleaian form, a dialect-specific Faraulep equivalent, and substance/action polysemy. It does not explicitly restrict either dialect's referent to processed powder. Keep T5-42's product-only classification as an assumption requiring further evidence; do not treat it as a directly verified gloss.",
+      "limitations": [
+        "The dialect note is an equivalence statement, not an account of donor, recipient or borrowing direction.",
+        "T5-15 cites Quackenbush, so this dictionary is a comparison source rather than verification of that cited source's exact row.",
+        "The local dictionary entry does not establish the observational independence of all cited publications."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0336.png"
+      ]
+    },
+    {
+      "id": "WOLEA-C03",
+      "status": "draft_awaiting_review",
+      "record_labels": [
+        "T5-41"
+      ],
+      "baseline_links": [
+        "GC-11"
+      ],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          288
+        ],
+        "printed_pages": [
+          287
+        ],
+        "entry_form_ids": [
+          "F03",
+          "F04"
+        ]
+      },
+      "source_observation": "The first homograph includes turmeric and a yellow-to-orange preparation used as powder for infants. A separate second homograph denotes a sacred locality.",
+      "proposed_comparison": "The reading supports a powder use for the first homograph, but the entry also gives a general substance sense. Keep the sacred-place homograph separate from the turmeric node. This lexical entry does not by itself establish restriction to women or historical narrowing.",
+      "limitations": [
+        "A dictionary listing coexisting senses does not order their development.",
+        "The powder's precise botanical ingredients and preparation process are not given in this entry."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0288.png"
+      ]
+    },
+    {
+      "id": "WOLEA-C04",
+      "status": "draft_awaiting_review",
+      "record_labels": [],
+      "baseline_links": [
+        "GC-12"
+      ],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          289
+        ],
+        "printed_pages": [
+          288
+        ],
+        "entry_form_ids": [
+          "F05",
+          "F06",
+          "F07"
+        ]
+      },
+      "source_observation": "The headword is an intransitive/adjectival colour description ranging from yellow to yellowish. Its parenthesized base repeats a segment. The same entry gives a longer form for causing the colour. That longer form is split after its initial part at a line boundary.",
+      "proposed_comparison": {
+        "reading_correction": {
+          "reported_gc12_form": "gerenga",
+          "proposed_form_id": "F07",
+          "reason": "The extracted terminal line fragment was mistaken for the whole form; the full-page image joins both line fragments."
+        },
+        "linguistic_inference": "The entry supports a colour expression and a causative-related expression. The repeated base is consistent with a reduplicative analysis; the conventions verify its morphological boundaries. It supplies no plant-to-colour historical sequence."
+      },
+      "limitations": [
+        "The causative-related item here is embedded in the entry, not verified as a separate headword in this pass.",
+        "A shared segment across substance and colour entries motivates a lexical-family hypothesis; it is not an independently established diachronic derivation."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0289.png"
+      ]
+    },
+    {
+      "id": "WOLEA-C05",
+      "status": "draft_awaiting_review",
+      "record_labels": [
+        "T5-25"
+      ],
+      "baseline_links": [
+        "GC-09",
+        "GC-10"
+      ],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          401
+        ],
+        "printed_pages": [
+          400
+        ],
+        "entry_form_ids": [
+          "F08",
+          "F09",
+          "F10",
+          "F11"
+        ]
+      },
+      "source_observation": "Adjacent entries identify a swamp plant at genus level and a yellow/ginger-like colour. Their parenthesized bases share a segment, with repetition in the colour entry. The plant identification is botanical genus-level, not a species determination.",
+      "proposed_comparison": "The image confirms the candidate dictionary headwords and the lexicographers' morphological segmentation. The plant entry differs from the Table 5 transcription in initial-letter convention and final sequence; spelling normalization and the bracketed completion require explicit review. The shared segment makes a plant/colour association plausible without determining semantic direction or arrival chronology.",
+      "limitations": [
+        "The entry does not establish a unique modern Curcuma species.",
+        "Adjacency and shared morphology do not date the association or distinguish inheritance from diffusion.",
+        "T5-25 cites Quackenbush; checking this dictionary does not replace verifying that dissertation's row."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0401.png"
+      ]
+    },
+    {
+      "id": "WOLEA-C06",
+      "status": "draft_awaiting_review",
+      "record_labels": [],
+      "baseline_links": [
+        "GC-10"
+      ],
+      "source": "B42",
+      "locator": {
+        "pdf_pages_one_based": [
+          149
+        ],
+        "printed_pages": [
+          148
+        ],
+        "entry_form_ids": [
+          "F12",
+          "F13",
+          "F10"
+        ]
+      },
+      "source_observation": "The transitive entry explicitly bears a causative annotation, presents a prefix plus repeated base, and cross-refers to the colour headword. Its senses concern producing yellow coloration and dyeing.",
+      "proposed_comparison": "The source directly supports synchronic causative morphology relating a colour property to colouring/dyeing activity. It does not directly support a historical change from a plant name to that colour property; grammatical derivation and diachronic semantic direction must remain separate.",
+      "limitations": [
+        "No dye ingredient is specified in this entry.",
+        "Neither plant introduction nor a prehistoric date can be inferred from this morphological relationship alone."
+      ],
+      "confidence_of_reading": {
+        "level": "high",
+        "basis": "Relevant text was compared with full-page rendered images; interpretive uncertainty is separately recorded."
+      },
+      "read_method": "pypdf_text_layer_plus_pypdfium2_full_page_image_inspection",
+      "pdf_sha256": "18d834efc34f02e37c796c0cb8be0a2847a9ea23a6e8803721b12c16169bfad7",
+      "image_paths": [
+        "/Users/zacpangan/Documents/SpatioTemporal Linguistics/App/GIS/tmp/turmeric-exploration-2026-11-27/source-pages/woleaian-pdf-0149.png"
+      ]
+    }
+  ],
+  "historical_direction_assessment": "These entries document lexical senses, dialect equivalents and morphological relationships. None of the inspected entries supplies dates or evidence ordering plant, powder and colour senses, or establishes a borrowing direction. This is a bounded result for the inspected entries, not a statement that the entire dictionary lacks such evidence."
+}
