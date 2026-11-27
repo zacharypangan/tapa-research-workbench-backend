@@ -796,7 +796,10 @@ def ai_configured() -> bool:
 async def _probe_ollama_generation_readiness() -> tuple[bool, str]:
     if not ai_chat_configured():
         return False, ollama_status_message()
-    from app.repository.model_worker_readiness import bridge_readiness
+    from app.repository.model_worker_readiness import bridge_readiness, own_gateway_readiness
+    own = await asyncio.to_thread(own_gateway_readiness, effective_ollama_base_url(), OLLAMA_RETRIEVAL_MODEL)
+    if own is not None:
+        return own
     bridge = await bridge_readiness(effective_ollama_base_url(), ollama_headers(), OLLAMA_RETRIEVAL_MODEL)
     if bridge is not None:
         return bridge
@@ -832,7 +835,10 @@ async def _probe_embedding_readiness() -> tuple[bool, str]:
     if not ai_embedding_configured():
         return False, embedding_status_message()
     if active_embedding_provider() == "ollama":
-        from app.repository.model_worker_readiness import bridge_readiness
+        from app.repository.model_worker_readiness import bridge_readiness, own_gateway_readiness
+        own = await asyncio.to_thread(own_gateway_readiness, effective_ollama_base_url(), OLLAMA_EMBEDDING_MODEL)
+        if own is not None:
+            return own
         bridge = await bridge_readiness(effective_ollama_base_url(), ollama_headers(), OLLAMA_EMBEDDING_MODEL)
         if bridge is not None:
             return bridge

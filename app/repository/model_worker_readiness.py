@@ -6,7 +6,9 @@ origin. Other configured model providers retain their existing health probes.
 from __future__ import annotations
 
 import math
+import os
 import time
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -70,3 +72,34 @@ async def bridge_readiness(base_url: str, headers: dict, model: str) -> tuple[bo
                       f"execution was verified {age} seconds ago. " + queue)
     except (httpx.HTTPError, ValueError, TypeError, KeyError, OverflowError):
         return False, unavailable
+
+
+def own_gateway_readiness(base_url: str, model: str) -> tuple[bool, str] | None:
+    """Readiness through this app's own gateway, from its task store; no inference.
+
+    A test inference here queued behind the GPU's real work while it processed
+    a backlog, timed out, and made services that were working read as
+    unavailable; routes that check readiness first then turned requests away.
+    It also kept an idle worker busy on every status check. The worker's
+    heartbeat (every few seconds while it polls) and advertised models say
+    whether a request for this model will be served; queue counts say how soon.
+    None when the gateway is another service's (then the caller probes it).
+    """
+    if not isinstance(base_url, str) or "/model-gateway" not in base_url:
+        return None
+    domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip().lower()
+    if domain and (urlsplit(base_url).hostname or "").lower() != domain:
+        return None
+    from app.api.model_tasks import get_model_task_store
+    try:
+        store = get_model_task_store()
+        if not store.available_worker(model, max_age_seconds=35):
+            return False, "No recent private model worker is available for this model."
+        status = store.status()
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    queued, running = status.get("queued_count", 0), status.get("running_count", 0)
+    busy = (f" It is working on {running} task(s) with {queued} waiting; new requests queue by deadline."
+            if queued or running else "")
+    return True, "The GPU worker is connected and serves this model." + busy
+

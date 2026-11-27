@@ -207,6 +207,43 @@ class WakeOnRequestTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sent, ["1", None])
 
 
+class OwnGatewayReadinessTests(unittest.TestCase):
+    URL = "https://backend.invalid/api/v1/model-gateway"
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.now = 1000.0
+        self.store = ModelTaskStore(Path(self.temporary.name) / "tasks", clock=lambda: self.now)
+        patcher = patch.object(api, "get_model_task_store", return_value=self.store)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def readiness(self, url=None, model="qwen3:8b", domain="backend.invalid"):
+        from app.repository.model_worker_readiness import own_gateway_readiness
+        with patch.dict(os.environ, {"RAILWAY_PUBLIC_DOMAIN": domain}):
+            return own_gateway_readiness(url or self.URL, model)
+
+    def test_other_providers_and_other_services_gateways_are_probed_as_before(self):
+        self.assertIsNone(self.readiness("http://127.0.0.1:11437"))
+        self.assertIsNone(self.readiness(domain="elsewhere.invalid"))
+
+    def test_no_worker_reads_as_asleep_without_any_request(self):
+        ready, detail = self.readiness()
+        self.assertFalse(ready)
+        self.assertIn("No recent private model worker", detail)  # shown as "Starts on request"
+
+    def test_connected_worker_is_ready_even_while_busy(self):
+        self.store.claim("slot-0", {"models": ["qwen3:8b", "qwen3-embedding:0.6b"]})
+        self.store.enqueue("embed", {"model": "qwen3-embedding:0.6b", "input": "x", "truncate": False})
+        ready, detail = self.readiness()
+        self.assertTrue(ready)
+        self.assertIn("1 waiting", detail)
+        self.assertFalse(self.readiness(model="qwen3-vl:8b-instruct")[0])  # not advertised
+        self.now += 60  # heartbeat older than 35 s
+        self.assertFalse(self.readiness()[0])
+
+
 class StoppedTranslationTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
