@@ -25,6 +25,7 @@ from app.inquiry.packs import PACKS, validate_record
 from app.inquiry.checks import catalog as check_catalog
 from app.inquiry.runs import rerun, run_and_store
 from app.inquiry.release import build_view
+from app.inquiry.view_extras import add_exploration_fields
 from app.inquiry.store import InquiryStore, NotFound, RevisionConflict
 from app.repository.settings import STORAGE_ROOT
 
@@ -278,6 +279,7 @@ async def make_release(ref: str, body: ReleaseIn, token: str | None = Token) -> 
     store = get_store()
     try:
         view = await run_in_threadpool(build_view, store, ref, body.include_drafts)
+        view = await run_in_threadpool(add_exploration_fields, view, store, ref, body.include_drafts)
         return await run_in_threadpool(store.save_release, ref, view, ACTOR, body.include_drafts)
     except (NotFound, ValueError) as exc:
         raise mapped(exc)
