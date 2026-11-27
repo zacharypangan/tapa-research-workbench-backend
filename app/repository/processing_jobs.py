@@ -130,9 +130,11 @@ class ProcessingScheduler:
         from .knowledge_pipeline.processing import PROMPT_VERSION
         from .image_descriptions import PROMPT_VERSION as DESCRIPTION_VERSION
         index_key = getattr(repository, "active_embedding_index_key", repository.active_embedding_model_name)()
-        fingerprint = digest([inputs, PIPELINE_VERSION, REPRESENTATION_VERSION, representation_signature(), PROMPT_VERSION,
-                              DESCRIPTION_VERSION, repository.OLLAMA_VISION_MODEL,
-                              index_key, list(stages)])
+
+        def fingerprint_for(key):
+            return digest([inputs, PIPELINE_VERSION, REPRESENTATION_VERSION, representation_signature(), PROMPT_VERSION,
+                           DESCRIPTION_VERSION, repository.OLLAMA_VISION_MODEL, key, list(stages)])
+        fingerprint = fingerprint_for(index_key)
         if "graph" in stages:
             from .document_graph_runtime import candidate_identity, execution_identity, pipeline_identity
             # Preserve existing upload-job identities: deploying graph UI or
@@ -148,12 +150,41 @@ class ProcessingScheduler:
         with lock(path.with_suffix(".state.lock")):
             if path.exists():
                 return self.get(job_id)
+            completed = {}
+            if not force and "extract" in stages and "graph" not in stages:
+                reused = self._reusable_extraction(material_id, inputs, stages, index_key, fingerprint_for)
+                if reused:
+                    completed["extract"] = {"finished_at": stamp(), "result": {
+                        "status": "reused", "from_job_id": reused,
+                        "reason": "Same source files and text representation; only the embedding index changed"}}
             job = {"job_id": job_id, "material_id": material_id, "input_hash": fingerprint,
                    "inputs": inputs, "pipeline_version": PIPELINE_VERSION, "status": "queued",
-                   "stage": "queued", "stages": list(stages), "completed_stages": {},
+                   "stage": "queued", "stages": list(stages), "completed_stages": completed,
                    "created_at": stamp(), "updated_at": stamp(), "attempts": 0}
             save(path, job)
         return job
+
+    def _reusable_extraction(self, material_id, inputs, stages, index_key, fingerprint_for):
+        """An earlier job's finished extraction that a new job can keep.
+
+        Switching the embedding provider changes the job identity, and startup
+        discovery then queues every source again. Text extraction does not depend
+        on the embedding index, so redoing it for the whole library is wasted work.
+        Reuse it only when the earlier job is provably identical apart from the
+        index key: same inputs, and its identity recomputes with a known key.
+        """
+        from app.api import repository
+        known = {f"gemini:{repository.GEMINI_EMBEDDING_MODEL}:{repository.GEMINI_EMBEDDING_DIMENSIONS}",
+                 repository.OLLAMA_EMBEDDING_MODEL}
+        method = getattr(getattr(repository, "embedding_index", None), "INDEX_METHOD", None)
+        keys = {f"{name}|{method}" for name in known if method} | known
+        keys.discard(index_key)
+        identities = {fingerprint_for(key): key for key in keys}
+        for job in self.list_for(material_id):
+            if (job.get("input_hash") in identities and job.get("inputs") == inputs
+                    and job.get("stages") == list(stages) and "extract" in job.get("completed_stages", {})):
+                return job["job_id"]
+        return None
 
     def list_for(self, material_id):
         jobs = []
@@ -208,7 +239,8 @@ class ProcessingScheduler:
             from app.api.repository import clear_image_description_failure_guard
             clear_image_description_failure_guard()
         changes = {"completed_stages": {}} if job["status"] == "done" else {}
-        job = self.update(job["job_id"], status="queued", attempts=0, error=None,
+        # A retry starts automatic GPU retries afresh (worker_demand rewrites its record).
+        job = self.update(job["job_id"], status="queued", attempts=0, error=None, gpu_auto_retry=None,
                           stage_errors={}, retryable=None, detail="Retrying unfinished stages", **changes)
         self.wake()
         return job

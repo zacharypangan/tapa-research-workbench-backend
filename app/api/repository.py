@@ -837,7 +837,7 @@ async def _probe_embedding_readiness() -> tuple[bool, str]:
         if bridge is not None:
             return bridge
     try:
-        embedding = await request_embedding("health check", task_type="RETRIEVAL_QUERY")
+        embedding = await request_embedding("health check", task_type="RETRIEVAL_QUERY", probe=True)
         if embedding:
             return True, "Embedding health check succeeded."
         return False, "Embedding health check returned an empty vector."
@@ -845,6 +845,26 @@ async def _probe_embedding_readiness() -> tuple[bool, str]:
         return False, str(exc.detail)[:240]
     except Exception as exc:
         return False, f"Embedding health check failed: {type(exc).__name__}"
+
+
+GPU_STARTING_MESSAGE = ("The GPU server is starting for this request. Exact search still works now; "
+                        "try again in about five minutes.")
+
+
+def wake_gpu_for(model: str, detail: str) -> str | None:
+    """Someone asked for GPU work while the private worker is asleep.
+
+    Routes check readiness before calling the model, so without this their
+    requests never reach the gateway and never start the worker. Records the
+    request as demand (the workstation dispatcher then starts a worker) and
+    returns the message to show; None when the worker is not merely asleep.
+    """
+    from app.repository import worker_demand
+    from app.repository.service_readiness import WORKER_ASLEEP_MARKER
+    if WORKER_ASLEEP_MARKER not in (detail or ""):
+        return None
+    worker_demand.record_refusal(model)
+    return GPU_STARTING_MESSAGE
 
 
 async def _cached_readiness(kind: str, key: tuple, probe) -> tuple[bool, str]:
@@ -898,12 +918,13 @@ async def ollama_available() -> bool:
     return is_ready
 
 
-async def request_ollama_embedding(text: str) -> list[float]:
+async def request_ollama_embedding(text: str, probe: bool = False) -> list[float]:
     try:
         async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(
                 ollama_endpoint("embed"),
-                headers=ollama_headers(),
+                # A status check must not wake the GPU server (see worker_demand).
+                headers={**ollama_headers(), **({"X-Workbench-Readiness-Probe": "1"} if probe else {})},
                 json={
                     "model": OLLAMA_EMBEDDING_MODEL,
                     "input": text,
@@ -990,14 +1011,14 @@ async def request_gemini_embedding(text: str, task_type: str = "RETRIEVAL_DOCUME
     return normalize_vector(values)
 
 
-async def request_embedding(text: str, task_type: str = "RETRIEVAL_DOCUMENT") -> list[float]:
+async def request_embedding(text: str, task_type: str = "RETRIEVAL_DOCUMENT", probe: bool = False) -> list[float]:
     if len(text) > EMBEDDING_TEXT_LIMIT:
         raise HTTPException(status_code=400, detail="Embedding input exceeds the span limit; split it with text_spans first.")
     provider = active_embedding_provider()
     if provider == "gemini":
         return await request_gemini_embedding(text, task_type=task_type)
     if provider == "ollama":
-        return await request_ollama_embedding(text)
+        return await request_ollama_embedding(text, probe=probe)
     raise HTTPException(
         status_code=502,
         detail=f"Unsupported embedding provider: {provider}",
@@ -1678,7 +1699,9 @@ def keyword_review_segments(payload: SemanticSearchRequest) -> dict:
 
 
 async def review_retrieval(payload: SemanticSearchRequest, image_payload=None):
-    ready, _ = await check_embedding_readiness()
+    ready, detail = await check_embedding_readiness()
+    if not ready:
+        wake_gpu_for(OLLAMA_EMBEDDING_MODEL, detail)  # keyword review answers now
     if ready:
         try:
             vector = await query_embedding_for_search(payload.query)
@@ -3868,14 +3891,17 @@ async def get_image_index_job(job_id: str):
 
 @router.post("/ai/semantic-search")
 async def semantic_search(payload: SemanticSearchRequest):
-    if not (await check_ollama_generation_readiness())[0]:
+    ready, detail = await check_ollama_generation_readiness()
+    if not ready:
+        starting = wake_gpu_for(OLLAMA_RETRIEVAL_MODEL, detail)
         return {
             "query": payload.query,
             "mode": "semantic_evidence_search",
             "provider_configured": False,
+            "gpu_starting": bool(starting),
             "results": [],
             "related_observations": [],
-            "evidence_note": (
+            "evidence_note": starting or (
                 "Related-reference search is available when Ollama Cloud is configured and reachable."
             ),
         }
@@ -3885,15 +3911,18 @@ async def semantic_search(payload: SemanticSearchRequest):
 
 @router.post("/ai/multimodal-search")
 async def multimodal_search(payload: MultimodalSearchRequest):
-    if not (await check_ollama_generation_readiness())[0]:
+    ready, detail = await check_ollama_generation_readiness()
+    if not ready:
+        starting = wake_gpu_for(OLLAMA_RETRIEVAL_MODEL, detail)
         return {
             "query": payload.query,
             "mode": "multimodal_evidence_search",
             "provider_configured": False,
+            "gpu_starting": bool(starting),
             "results": [],
             "image_results": [],
             "related_observations": [],
-            "evidence_note": (
+            "evidence_note": starting or (
                 "Text and image assisted review is available when Ollama Cloud is configured and reachable."
             ),
         }
@@ -3929,7 +3958,9 @@ async def multimodal_search(payload: MultimodalSearchRequest):
 async def ask_corpus(payload: AskCorpusRequest):
     generation_ready, generation_detail = await check_ollama_generation_readiness()
     if not generation_ready:
-        raise HTTPException(status_code=503, detail="Answer generation is unavailable. Exact search remains available. " + generation_detail)
+        starting = wake_gpu_for(OLLAMA_RETRIEVAL_MODEL, generation_detail)
+        raise HTTPException(status_code=503, detail=starting or
+                            "Answer generation is unavailable. Exact search remains available. " + generation_detail)
     semantic_payload = SemanticSearchRequest(
         query=payload.question,
         material_id=payload.material_id,
@@ -3986,13 +4017,16 @@ async def ask_corpus(payload: AskCorpusRequest):
 
 @router.post("/ai/evidence-report")
 async def generate_ai_evidence_report(payload: SemanticSearchRequest):
-    if not (await check_ollama_generation_readiness())[0]:
+    ready, detail = await check_ollama_generation_readiness()
+    if not ready:
+        starting = wake_gpu_for(OLLAMA_RETRIEVAL_MODEL, detail)
         return {
             "query": payload.query,
             "provider_configured": False,
+            "gpu_starting": bool(starting),
             "themes": [],
             "related_observations": [],
-            "evidence_note": (
+            "evidence_note": starting or (
                 "Organized assisted review reports are available when Ollama Cloud is configured and reachable."
             ),
         }

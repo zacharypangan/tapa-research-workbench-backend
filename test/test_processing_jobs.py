@@ -32,6 +32,50 @@ class PreparationJobTests(unittest.TestCase):
                 "status": "done" if job_id == "done" else "queued"}))
         self.assertEqual([job["job_id"] for job in scheduler.pending()], ["new-describe", "old-extract"])
 
+    def index_keys(self):
+        from app.api import repository
+        from app.repository import embedding_index
+        method = embedding_index.INDEX_METHOD
+        return (f"gemini:{repository.GEMINI_EMBEDDING_MODEL}:{repository.GEMINI_EMBEDDING_DIMENSIONS}|{method}",
+                f"{repository.OLLAMA_EMBEDDING_MODEL}|{method}")
+
+    def enqueue_with_key(self, scheduler, key, stages=("extract", "text_index", "image_index")):
+        with patch("app.api.repository.active_embedding_index_key", return_value=key):
+            return scheduler.enqueue("fixture", stages)
+
+    def test_switching_embeddings_keeps_the_finished_extraction(self):
+        scheduler = ProcessingScheduler(self.root)
+        old_key, new_key = self.index_keys()
+        old = self.enqueue_with_key(scheduler, old_key)
+        scheduler.update(old["job_id"], status="error", completed_stages={"extract": {"finished_at": "then", "result": {}}})
+        new = self.enqueue_with_key(scheduler, new_key)
+        self.assertNotEqual(new["job_id"], old["job_id"])
+        self.assertEqual(new["completed_stages"]["extract"]["result"]["status"], "reused")
+        self.assertEqual(new["completed_stages"]["extract"]["result"]["from_job_id"], old["job_id"])
+
+    def test_extraction_is_redone_when_anything_but_the_index_differs(self):
+        scheduler = ProcessingScheduler(self.root)
+        old_key, new_key = self.index_keys()
+        self.enqueue_with_key(scheduler, old_key)
+        self.assertEqual(self.enqueue_with_key(scheduler, new_key)["completed_stages"], {})  # nothing finished
+        other = ProcessingScheduler(self.root / "other")
+        unknown = self.enqueue_with_key(other, "some-other-model|method")
+        other.update(unknown["job_id"], completed_stages={"extract": {"finished_at": "then", "result": {}}})
+        # The earlier job's identity does not recompute with a known key, so it is not trusted.
+        self.assertEqual(self.enqueue_with_key(other, new_key)["completed_stages"], {})
+        finished = self.enqueue_with_key(scheduler, old_key)
+        scheduler.update(finished["job_id"], completed_stages={"extract": {"finished_at": "then", "result": {}}})
+        with_graph = self.enqueue_with_key(scheduler, new_key, ("extract", "graph", "text_index", "image_index"))
+        self.assertEqual(with_graph["completed_stages"], {})
+        self.inputs["files"][0]["sha256"] = "changed"
+        self.assertEqual(self.enqueue_with_key(scheduler, new_key)["completed_stages"], {})
+
+    def test_retry_resets_the_automatic_gpu_retry_record(self):
+        scheduler = ProcessingScheduler(self.root)
+        job = scheduler.enqueue("fixture", ("text_index",))
+        scheduler.update(job["job_id"], status="error", gpu_auto_retry={"done": 0, "stalled": 3, "gave_up": "no_progress"})
+        self.assertIsNone(scheduler.retry(job["job_id"])["gpu_auto_retry"])
+
     def test_enqueue_is_idempotent_and_reopens_from_disk(self):
         scheduler = ProcessingScheduler(self.root)
         first = scheduler.enqueue("fixture")

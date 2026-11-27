@@ -472,8 +472,8 @@ async def claim_model_task(request: Request):
         _error(422, "Worker model digests are invalid.")
     task = await _broker(get_model_task_store().claim, worker, capabilities)
     try:
-        # A worker is connected: resume translations it was missing for (throttled).
-        await asyncio.to_thread(worker_demand.requeue_stopped_translations)
+        # A worker is connected: resume translations and indexing it was missing for (throttled).
+        await asyncio.to_thread(worker_demand.requeue_stopped_work)
     except Exception:  # never fail a claim over the translation queue
         pass
     return {"task": task, "poll_after_seconds": 2}

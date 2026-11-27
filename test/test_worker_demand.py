@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from fastapi import FastAPI
 import httpx
@@ -61,7 +61,8 @@ class WorkerDemandApiTests(unittest.IsolatedAsyncioTestCase):
         self.store = ModelTaskStore(Path(self.temporary.name) / "tasks", clock=lambda: 1000.0)
         self.patches = [patch.dict(os.environ, {"MODEL_GATEWAY_TOKEN": GATEWAY, "MODEL_WORKER_TOKEN": WORKER}),
                         patch.object(api, "get_model_task_store", return_value=self.store),
-                        patch.object(worker_demand, "_translation_root", return_value=self.translations)]
+                        patch.object(worker_demand, "_translation_root", return_value=self.translations),
+                        patch.object(worker_demand, "_processing_root", return_value=Path(self.temporary.name) / "processing_jobs")]
         for item in self.patches:
             item.start()
         application = FastAPI()
@@ -103,9 +104,107 @@ class WorkerDemandApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.demand(GATEWAY)).status_code, 401)
         self.assertEqual((await self.client.get(ROOT + "/model-workers/demand")).status_code, 401)
 
+    async def test_stopped_search_indexing_is_demand(self):
+        write_preparation(Path(self.temporary.name) / "processing_jobs", "index-job")
+        body = (await self.demand()).json()
+        self.assertTrue(body["demand"])
+        self.assertEqual(body["preparations_waiting"], 1)
+
     async def test_translation_stopped_by_missing_worker_is_demand(self):
         write_job(self.translations, "a", "error", [{"status": "error", "http_status": 503}])
         self.assertEqual((await self.demand()).json()["translations_waiting"], 1)
+
+
+def write_preparation(root, job_id, status="error", stage_errors=None, indexed=0, **extra):
+    root.mkdir(parents=True, exist_ok=True)
+    job = {"job_id": job_id, "status": status, "stages": ["extract", "text_index", "image_index"],
+           "stage_errors": stage_errors if stage_errors is not None else {"text_index": {"retryable": True}},
+           "stage_progress": {"text_index": {"indexed_count": indexed}}, **extra}
+    (root / f"{job_id}.json").write_text(json.dumps(job))
+
+
+class FakeProcessingScheduler(FakeScheduler):
+    def get(self, job_id):
+        return json.loads((self.root / f"{job_id}.json").read_text())
+
+    def update(self, job_id, **values):
+        job = {**self.get(job_id), **values}
+        (self.root / f"{job_id}.json").write_text(json.dumps(job))
+        return job
+
+
+class StoppedPreparationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        write_preparation(self.root, "gpu-stopped")
+        write_preparation(self.root, "image-stopped", stage_errors={"image_index": {"retryable": True}})
+        write_preparation(self.root, "not-configured", stage_errors={"text_index": {"retryable": False}}, retryable=False)
+        write_preparation(self.root, "extract-failed", stage_errors={"extract": {"retryable": True}})
+        write_preparation(self.root, "running", status="running")
+        write_preparation(self.root, "given-up", gpu_auto_retry={"gave_up": "no_progress"})
+        (self.root / "group.json").write_text(json.dumps({"job_id": "group", "kind": "group", "status": "error"}))
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def requeue(self, scheduler):
+        with patch.object(worker_demand, "_processing_root", return_value=self.root), \
+                patch("app.repository.processing_jobs.get_processing_scheduler", return_value=scheduler):
+            return worker_demand._requeue_preparations()
+
+    def test_only_index_stages_stopped_by_retryable_failures_are_found(self):
+        self.assertEqual(worker_demand.stopped_preparations(self.root), ["gpu-stopped", "image-stopped"])
+
+    def test_requeue_resumes_and_gives_up_without_progress(self):
+        scheduler = FakeProcessingScheduler(self.root)
+        for _ in range(worker_demand.MAX_STALLED_RETRIES + 2):
+            self.requeue(scheduler)
+            scheduler.update("gpu-stopped", status="error")  # failed again, nothing indexed
+            scheduler.update("image-stopped", status="error",
+                             stage_progress={"text_index": {"indexed_count": 10 * len(scheduler.retried)}})
+        self.assertEqual(scheduler.retried.count("gpu-stopped"), worker_demand.MAX_STALLED_RETRIES)
+        self.assertEqual(scheduler.get("gpu-stopped")["gpu_auto_retry"]["gave_up"], "no_progress")
+        self.assertNotIn("gave_up", scheduler.get("image-stopped")["gpu_auto_retry"])  # it kept progressing
+        self.assertEqual(worker_demand.stopped_preparations(self.root), ["image-stopped"])
+
+
+class WakeOnRequestTests(unittest.IsolatedAsyncioTestCase):
+    ASLEEP = ('Ollama generation health check failed with HTTP 503: '
+              '{"detail":"No recent private model worker is available for this model."}')
+
+    def setUp(self):
+        worker_demand._refusals.clear()
+        self.addCleanup(worker_demand._refusals.clear)
+
+    async def test_search_while_the_gpu_sleeps_wakes_it_and_says_so(self):
+        from app.api import repository
+        from app.repository.schemas import SemanticSearchRequest
+        with patch.object(repository, "check_ollama_generation_readiness", AsyncMock(return_value=(False, self.ASLEEP))):
+            response = await repository.semantic_search(SemanticSearchRequest(query="turmeric"))
+        self.assertTrue(response["gpu_starting"])
+        self.assertEqual(response["evidence_note"], repository.GPU_STARTING_MESSAGE)
+        self.assertIn(repository.OLLAMA_RETRIEVAL_MODEL, worker_demand.recent_refusals())
+
+    async def test_other_failures_do_not_wake_the_gpu(self):
+        from app.api import repository
+        self.assertIsNone(repository.wake_gpu_for("qwen3:8b", "Gemini embedding API key is missing."))
+        self.assertEqual(worker_demand.recent_refusals(), {})
+
+    async def test_embedding_status_check_is_marked_as_a_probe(self):
+        from app.api import repository
+        sent = []
+
+        async def handler(request):
+            sent.append(request.headers.get(worker_demand.PROBE_HEADER))
+            return httpx.Response(200, json={"embeddings": [[1.0, 0.0]]})
+        client_class = httpx.AsyncClient
+        with patch.object(repository, "ollama_endpoint", return_value="https://gateway.invalid/api/embed"), \
+                patch.object(repository.httpx, "AsyncClient",
+                             side_effect=lambda **kwargs: client_class(transport=httpx.MockTransport(handler), **kwargs)):
+            await repository.request_ollama_embedding("health check", probe=True)
+            await repository.request_ollama_embedding("a passage")
+        self.assertEqual(sent, ["1", None])
 
 
 class StoppedTranslationTests(unittest.TestCase):
