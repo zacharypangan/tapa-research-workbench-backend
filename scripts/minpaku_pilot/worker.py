@@ -206,12 +206,23 @@ class Worker:
                              "digests": {name: installed[name] for name in APPROVED_MODELS}}
         return self.capabilities
 
-    def process_task(self, task):
-        credentials = {"task_id": task.get("id"), "worker_id": self.config["worker_id"],
+    def slot_worker_id(self, index):
+        """Each slot claims under its own identity when there are several.
+
+        The backend hands a worker back any task it already holds (so a
+        restarted worker resumes its lease). With one shared identity, a second
+        slot would receive the first slot's task and run it again.
+        """
+        base = self.config["worker_id"]
+        return base if self.slots == 1 else f"{base[:60]}-s{index}"
+
+    def process_task(self, task, worker_id=None):
+        worker_id = worker_id or self.config["worker_id"]
+        credentials = {"task_id": task.get("id"), "worker_id": worker_id,
                        "lease_token": task.get("lease_token")}
         try:
             operation, body = validate_task(task, max_keep_alive=self.max_keep_alive)
-            if task["worker_id"] != self.config["worker_id"]:
+            if task["worker_id"] != worker_id:
                 raise ValueError("Task belongs to another worker")
         except (TypeError, ValueError):
             self.broker("failure", {**credentials, "category": "request_rejected", "retryable": False})
@@ -285,7 +296,7 @@ class Worker:
     def run(self):
         """Run every slot until drained or stopped; returns why it ended."""
         self.inventory()
-        threads = [threading.Thread(target=self._slot, name=f"model-slot-{index}", daemon=True)
+        threads = [threading.Thread(target=self._slot, args=(index,), name=f"model-slot-{index}", daemon=True)
                    for index in range(self.slots)]
         for thread in threads:
             thread.start()
@@ -294,18 +305,19 @@ class Worker:
                 thread.join(timeout=1)
         return "idle" if self.idle_exit else "drained" if self.drain.is_set() and not self.stop.is_set() else "stopped"
 
-    def _slot(self):
+    def _slot(self, index=0):
         failures = 0
+        worker_id = self.slot_worker_id(index)
         while not self.stop.is_set() and not self.drain.is_set():
             try:
-                reply = self.broker("claim", {"worker_id": self.config["worker_id"],
+                reply = self.broker("claim", {"worker_id": worker_id,
                                                "capabilities": self.capabilities})
                 task = reply.get("task")
                 if task is not None:
                     with self._activity:
                         self.in_flight += 1
                     try:
-                        state = self.process_task(task)
+                        state = self.process_task(task, worker_id)
                     finally:
                         with self._activity:
                             self.in_flight -= 1

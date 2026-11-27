@@ -189,6 +189,7 @@ class WorkerSlotTests(unittest.TestCase):
                     issued[0] += 1
                     current = task()
                     current["id"] = "task-" + str(issued[0])
+                    current["worker_id"] = payload["worker_id"]  # the backend leases to the claimer
                     return {"task": current}
             if operation == "result":
                 results.append(payload["task_id"])
@@ -209,6 +210,48 @@ class WorkerSlotTests(unittest.TestCase):
         self.assertEqual(worker.run(), "drained")
         self.assertEqual(peak[0], 2)
         self.assertEqual(sorted(results), ["task-1", "task-2"])
+
+    def test_slots_never_run_the_same_task_twice(self):
+        """The backend returns a worker's own running task on claim; slots must not share it."""
+        import threading
+        worker = self.worker(slots=2)
+        lock, queued, running, runs, results = threading.Lock(), ["task-1", "task-2"], {}, [], []
+
+        def broker(operation, payload):
+            with lock:
+                if operation == "claim":
+                    claimer = payload["worker_id"]
+                    held = [task_id for task_id, owner in running.items() if owner == claimer]
+                    if held:  # same rule as ModelTaskStore.claim
+                        task_id = held[0]
+                    elif queued:
+                        task_id = queued.pop(0)
+                        running[task_id] = claimer
+                    else:
+                        if not running:
+                            worker.drain.set()
+                        return {"task": None, "poll_after_seconds": 1}
+                    current = task()
+                    current["id"], current["worker_id"] = task_id, claimer
+                    return {"task": current}
+                if operation in {"result", "failure"}:
+                    results.append((payload["task_id"], payload["worker_id"]))
+                    running.pop(payload["task_id"], None)
+                return {"lease_until": time.time() + 20}
+
+        def local(url, payload=None, **kwargs):
+            with lock:
+                runs.append(threading.current_thread().name)
+            time.sleep(0.1)
+            return {"model": payload["model"], "done": True, "message": {"content": "OK"}}
+
+        worker.broker, worker.http = broker, local
+        worker.run()
+        self.assertEqual(len(runs), 2)  # one model call per task, not one per slot
+        self.assertEqual(sorted(task_id for task_id, _ in results), ["task-1", "task-2"])
+        self.assertEqual({owner for _, owner in results}, {"fixture-worker-s0", "fixture-worker-s1"})
+        self.assertEqual(worker.slot_worker_id(0), "fixture-worker-s0")
+        self.assertEqual(self.worker(slots=1).slot_worker_id(0), "fixture-worker")
 
     def test_idle_worker_releases_the_allocation(self):
         worker = self.worker(idle_exit_seconds=0.05)
