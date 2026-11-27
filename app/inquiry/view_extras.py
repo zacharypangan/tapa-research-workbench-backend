@@ -10,15 +10,119 @@ paper-replication shape, so a release would lose what the explorer's synthesis n
 
 Fields are added only where a claim has them, so a replication release is unchanged. Visibility follows the
 release's own rule: rejected items never appear, drafts only when the release includes drafts.
+
+An integrated inquiry (`meta.integration`, made by integration.py) also gets its provenance in the release:
+`integration` (the input inquiries and their revisions), `provenance` on each finding with attested forms or
+reconstructions (the sources they cite, the documents they were transcribed from, and the source checks made on them),
+and `source_checks` on each evidence row that has been read against its source.
 """
 from __future__ import annotations
 
 from typing import Any
 
-from .release import _visible
+import re
+from collections import Counter
+
+from .release import BUCKETS, _visible
 from .store import InquiryStore
 
 PLAIN_KINDS = ("paper", "method")
+AGENDA_KINDS = ("sub_question", "hypothesis")
+DATA_TYPES = ("form", "reconstruction")  # sourced data; sets and correspondences are the documents' own analysis
+DATA_ROLES = ("data", "key_example", "premise")
+
+
+def source_key(name: str) -> str:
+    """One key for spellings of the same reference: 'Biggs & Clark 1996' and 'Biggs and Clark 1996'."""
+    return " ".join(name.lower().replace("&", " and ").replace(",", " ").split())
+
+
+def cited_sources(value: object) -> list[str]:
+    """'Barrau 1961; Whistler 1991:58' -> ['Barrau 1961', 'Whistler 1991']. Page references are dropped, a bare
+    year takes the author before it ('Conklin 1967; 1956' -> Conklin 1967, Conklin 1956), and spellings of
+    the same reference count once (the first spelling is kept)."""
+    names, keys, author = [], set(), ""
+    for part in str(value or "").split(";"):
+        name = re.sub(r"\s*[:,]\s*(pp?\.\s*)?[\divxlc]+([-–][\divxlc]+)?\s*$", "", part.strip(), flags=re.I).strip()
+        if re.fullmatch(r"\d{4}[a-z]?|n\.d\.", name) and author:
+            name = f"{author} {name}"
+        if not name:
+            continue
+        author = re.sub(r"\s*(\d{4}[a-z]?|n\.d\.)\s*$", "", name).strip() or author
+        if source_key(name) not in keys:
+            keys.add(source_key(name))
+            names.append(name)
+    return names
+
+
+def _check_summary(check: dict) -> dict:
+    return {"label": check["label"], "verdict": check.get("verdict") or "not_checked",
+            "source": (check.get("source") or {}).get("name", ""), "reading": check.get("source_reading_label", ""),
+            "detail": check.get("detail", "")}
+
+
+def add_provenance(view: dict, store: InquiryStore, ref: str, include_drafts: bool) -> dict:
+    meta = store.get(ref)
+    if not meta.get("integration"):
+        return view
+    if int(meta.get("revision", 0)) != int((view.get("inquiry") or {}).get("revision") or 0):
+        raise ValueError("The inquiry changed while the release was being made. Make the release again.")
+    claims, records = store.items(ref, "claims"), store.items(ref, "records")
+    links, checks = store.items(ref, "links"), store.items(ref, "source_checks")
+    by_record: dict[str, list[dict]] = {}
+    for sc in sorted(checks.values(), key=lambda c: (c.get("created_at", ""), c["label"])):
+        if _visible(sc, include_drafts) and sc.get("record_id") in records:
+            by_record.setdefault(sc["record_id"], []).append(_check_summary(sc))
+    view["integration"] = {k: meta["integration"].get(k) for k in ("version", "inputs", "policy", "counts")}
+    for inp in view["integration"].get("inputs") or []:
+        inp.pop("digests", None)
+
+    # Evidence rows carry the record's fields, not its id: match them by bucket and transcribed id.
+    by_row = {(BUCKETS.get(r["type"], r["type"]), r["fields"].get("id") or r["label"]): rid for rid, r in records.items()}
+    claim_of = {c["label"]: cid for cid, c in claims.items()}
+    for finding in view.get("findings", []):
+        for bucket, rows in finding.get("evidence", {}).items():
+            for row in rows:
+                rid = by_row.get((bucket, row.get("id")))
+                if rid and by_record.get(rid):
+                    row["source_checks"] = by_record[rid]
+        cid = claim_of.get(finding["id"])
+        if cid is None or (claims[cid].get("origin") or {}).get("kind") in AGENDA_KINDS:
+            continue  # an agenda item's links are comparisons, not the data it rests on
+        data = [records[lk["target_id"]] for lk in links.values()
+                if lk["claim_id"] == cid and lk["target_kind"] == "record" and lk.get("role") in DATA_ROLES
+                and _visible(lk, include_drafts) and lk["target_id"] in records
+                and records[lk["target_id"]]["type"] in DATA_TYPES and _visible(records[lk["target_id"]], include_drafts)]
+        if not data:
+            continue
+        seen, unique = set(), []
+        for rec in data:
+            if rec["id"] not in seen:
+                seen.add(rec["id"]); unique.append(rec)
+        sources, spelling, documents, methods, uncited = Counter(), {}, Counter(), Counter(), 0
+        checked, verdicts, notes = 0, Counter(), []
+        for rec in unique:
+            names = cited_sources(rec["fields"].get("source") or rec["fields"].get("sources")
+                                  or (rec.get("provenance") or {}).get("cited_source"))
+            for name in names:
+                sources[spelling.setdefault(source_key(name), name)] += 1
+            uncited += not names
+            prov = rec.get("provenance") or {}
+            documents[(prov.get("anchor") or {}).get("document_label") or rec["fields"].get("dataset") or ""] += 1
+            methods[prov.get("method") or "manual"] += 1
+            if by_record.get(rec["id"]):
+                checked += 1
+                for c in by_record[rec["id"]]:
+                    verdicts[c["verdict"]] += 1
+                    notes.append({"record": rec["label"], **c})
+        finding["provenance"] = {
+            "data_points": len(unique), "uncited": uncited,
+            "cited_sources": [[k, n] for k, n in sorted(sources.items(), key=lambda kv: (-kv[1], kv[0]))],
+            "documents": [[k, n] for k, n in sorted(documents.items(), key=lambda kv: (-kv[1], kv[0])) if k],
+            "methods": dict(sorted(methods.items())), "read_against_source": checked,
+            "verdicts": dict(sorted(verdicts.items())), "checks": notes,
+            "independence": "not_established"}
+    return view
 
 
 def add_exploration_fields(view: dict[str, Any], store: InquiryStore, ref: str, include_drafts: bool) -> dict[str, Any]:
@@ -53,4 +157,4 @@ def add_exploration_fields(view: dict[str, Any], store: InquiryStore, ref: str, 
             finding["baseline"] = list(baseline)
         if needs.get(claim["id"]):
             finding["needs"] = needs[claim["id"]]
-    return view
+    return add_provenance(view, store, ref, include_drafts)

@@ -6,6 +6,9 @@
     python -m app.inquiry list
     python -m app.inquiry --root /tmp/turmeric-exploration explore-turmeric \
         docs/turmeric/findings/findings_bundle.json --label turmeric-exploration
+    python -m app.inquiry integrate turmeric-findings turmeric-exploration --label turmeric-integrated
+
+`release` makes the same release as the API route, exploration and provenance fields included.
 
 The store root defaults to <REPOSITORY_STORAGE_ROOT>/inquiries (override with --root).
 """
@@ -19,6 +22,7 @@ from pathlib import Path
 from .importer import import_findings_bundle
 from .release import build_view
 from .store import InquiryStore
+from .view_extras import add_exploration_fields
 
 TURMERIC_TITLE = "Rebuilding the findings of Kikusawa (2010), the 2009 slides and Kikusawa & Reid (2007)"
 TURMERIC_QUESTION = ("Recreate every finding in the three documents and show the data points, references and "
@@ -46,6 +50,11 @@ def main() -> None:
     explore.add_argument("--label", default="turmeric-exploration")
     explore.add_argument("--external-candidates", type=Path, default=None,
                          help="Local draft external context manifest; performs no network requests")
+    integ = sub.add_parser("integrate", help="Join a replication inquiry and its exploration; never releases it")
+    integ.add_argument("replication")
+    integ.add_argument("exploration")
+    integ.add_argument("--label", default="turmeric-integrated")
+    integ.add_argument("--visibility", choices=["private", "link", "public"], default="private")
     rel = sub.add_parser("release")
     rel.add_argument("ref")
     rel.add_argument("--reviewed-only", action="store_true")
@@ -70,9 +79,20 @@ def main() -> None:
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": args.label,
                           "baseline_counts": result["baseline_counts"], "added": result["added"],
                           "release_created": False}, indent=1))
+    elif args.cmd == "integrate":
+        from .integration import build_integrated
+        try:
+            result = build_integrated(store, args.replication, args.exploration, label=args.label,
+                                      visibility=args.visibility)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": args.label,
+                          "revision": result["inquiry"]["revision"], "counts": result["counts"],
+                          "release_created": False}, indent=1))
     elif args.cmd == "release":
         include = not args.reviewed_only
-        print(json.dumps(store.save_release(args.ref, build_view(store, args.ref, include), "cli", include), indent=1))
+        view = add_exploration_fields(build_view(store, args.ref, include), store, args.ref, include)
+        print(json.dumps(store.save_release(args.ref, view, "cli", include), indent=1))
     else:
         for m in store.list():
             print(m["label"], m["inquiry_id"], m["visibility"], f"rev {m['revision']}", m["title"])
