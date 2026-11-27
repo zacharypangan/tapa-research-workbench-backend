@@ -185,6 +185,43 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
                 pending.cancel()
                 await asyncio.gather(pending, return_exceptions=True)
 
+    async def gateway_failure(self, retryable):
+        await self.claim()
+        pending = asyncio.create_task(self.post("/model-gateway/api/chat", {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Private synthetic passage"}]}, GATEWAY))
+        try:
+            task = None
+            for _ in range(100):
+                task = (await self.claim()).json()["task"]
+                if task:
+                    break
+                await asyncio.sleep(0.005)
+            self.assertIsNotNone(task)
+            for attempt in range(3 if retryable else 1):
+                if attempt:
+                    self.now += 10  # past the retry backoff
+                    task = None
+                    for _ in range(100):
+                        task = (await self.claim()).json()["task"]
+                        if task:
+                            break
+                        await asyncio.sleep(0.005)
+                failure = {"task_id": task["id"], "worker_id": task["worker_id"], "lease_token": task["lease_token"],
+                           "category": "provider_http_error", "retryable": retryable}
+                self.assertEqual((await self.post("/model-workers/failure", failure)).status_code, 200)
+            return await asyncio.wait_for(pending, 2)
+        finally:
+            if not pending.done():
+                pending.cancel()
+                await asyncio.gather(pending, return_exceptions=True)
+
+    async def test_permanent_worker_failure_is_422_so_callers_move_on(self):
+        response = await self.gateway_failure(retryable=False)
+        self.assertEqual(response.status_code, 422)
+        self.assertNotIn("Private synthetic passage", response.text)
+
+    async def test_transient_worker_failure_stays_502(self):
+        self.assertEqual((await self.gateway_failure(retryable=True)).status_code, 502)
+
     async def test_bad_vectors_truncation_and_wrong_model_are_rejected(self):
         await self.enqueue(model="qwen3-embedding:0.6b", operation="embed", input=["one", "two"], dimensions=2)
         task = (await self.claim("qwen3-embedding:0.6b")).json()["task"]

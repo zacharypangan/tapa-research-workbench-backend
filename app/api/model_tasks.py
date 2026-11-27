@@ -445,6 +445,10 @@ async def model_gateway(operation: str, request: Request):
         if current["status"] == "succeeded":
             return {**current["result"], "workbench_model_audit": {"task_id": task["id"], **current.get("result_audit", audit)}}
         if current["status"] == "failed":
+            if (current.get("error") or {}).get("transient") is False:
+                # Retrying the same request cannot help (e.g. the answer hit the
+                # output limit), so callers should move on rather than wait.
+                _error(422, "Private model task output was rejected; the same request will fail again.")
             _error(502, "Private model task failed; provider output was not returned.")
         if current["status"] == "expired" or time.monotonic() >= deadline:
             _error(504, "Private model task exceeded its bounded deadline.")

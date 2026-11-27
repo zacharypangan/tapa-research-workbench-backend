@@ -119,6 +119,28 @@ class TranslationJobsTests(TranslationFixture, IsolatedAsyncioTestCase):
         self.assertEqual(self.provider.await_count, 2)
         self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 0, "failed": 1, "pending": 2})
 
+    async def test_rejected_unit_is_left_failed_and_the_rest_is_translated(self):
+        job = self.job_with_plan(3)
+        rejected = module.TranslationError("Translation provider returned HTTP 422.", http_status=422, skip_unit=True)
+        self.provider.side_effect = [{"translation_text": "First page"}, rejected, {"translation_text": "Third page"}]
+        await self.scheduler.process(job["job_id"])
+        self.assertEqual(self.provider.await_count, 3)  # one try for the rejected unit, then on
+        self.assertEqual(self.scheduler.get(job["job_id"])["status"], "partial")
+        self.assertEqual(self.scheduler.artifact(job["job_id"])["coverage"], {"total": 3, "done": 2, "failed": 1, "pending": 0})
+
+    async def test_retry_by_a_person_resets_automatic_retries(self):
+        job = self.job_with_plan(1)
+        self.scheduler.update(job["job_id"], status="partial", gpu_auto_retry={"done": 0, "stalled": 3, "gave_up": "no_progress"})
+        self.scheduler.retry(job["job_id"])
+        self.assertIsNone(self.scheduler.get(job["job_id"])["gpu_auto_retry"])
+
+    async def test_jobs_from_the_output_equivalent_version_stay_current(self):
+        job = self.job_with_plan(1)
+        self.scheduler.update(job["job_id"], implementation_sha256=module._OUTPUT_EQUIVALENT_TO)
+        await self.scheduler.process(job["job_id"])
+        self.assertEqual(self.scheduler.get(job["job_id"])["status"], "done")
+        self.assertEqual(self.scheduler.enqueue("source")["job_id"], job["job_id"])  # a repeat request finds it
+
     async def test_mismatched_checkpoint_is_not_reused(self):
         job = self.job_with_plan(1)
         save(self.scheduler.directory(job["job_id"]) / "unit0.json", {"status": "done", "original_sha256": "wrong", "translation_text": "Wrong source"})
@@ -205,6 +227,14 @@ class TranslationProviderTests(IsolatedAsyncioTestCase):
                     await self.request(httpx.Response(status, text="secret provider response"))
                 self.assertEqual(failure.exception.retryable, status in {429, 503})
                 self.assertNotIn("secret", str(failure.exception))
+
+    async def test_rejected_answer_skips_the_unit_but_gateway_errors_stop_the_job(self):
+        with self.assertRaises(module.TranslationError) as rejected:
+            await self.request(httpx.Response(422, text="rejected"))
+        self.assertEqual((rejected.exception.skip_unit, rejected.exception.stop_job, rejected.exception.retryable), (True, False, False))
+        with self.assertRaises(module.TranslationError) as failed:
+            await self.request(httpx.Response(502, text="failed"))
+        self.assertEqual((failed.exception.skip_unit, failed.exception.stop_job, failed.exception.retryable), (False, True, True))
 
     async def test_incomplete_invalid_and_oversized_outputs_are_rejected(self):
         responses = [httpx.Response(200, json={"done": True, "done_reason": "length", "message": {"content": "Partial English"}}),

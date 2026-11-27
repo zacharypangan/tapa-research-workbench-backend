@@ -139,9 +139,10 @@ def requeue_stopped_translations(*, clock=time.monotonic, force: bool = False) -
                 scheduler.update(job_id, gpu_auto_retry={"done": done, "stalled": stalled, "gave_up": "no_progress"})
                 LOG.warning("Stopped retrying translation job=%s: no progress after %s retries", job_id, stalled)
                 continue
+            # retry() clears the record (a person's retry starts afresh), so write it after.
+            scheduler.retry(job_id)
             scheduler.update(job_id, gpu_auto_retry={"done": done, "stalled": stalled,
                                                      "retries": state.get("retries", 0) + 1})
-            scheduler.retry(job_id)
             requeued += 1
         except (OSError, ValueError, KeyError):
             continue

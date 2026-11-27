@@ -173,6 +173,13 @@ class ModelTaskStoreTests(unittest.TestCase):
         with self.assertRaises(ModelTaskConflict):
             self.store.complete(claim["id"], "worker", claim["lease_token"], changed)
 
+    def test_failure_keeps_the_workers_transient_judgement(self):
+        self.enqueue()
+        claim = self.store.claim("worker", CAPABILITIES)
+        failed = self.store.fail(claim["id"], "worker", claim["lease_token"], "provider_http_error", retryable=False)
+        self.assertEqual(failed["status"], "failed")
+        self.assertEqual(failed["error"], {"category": "provider_http_error", "retryable": False, "transient": False})
+
     def test_failure_backoff_and_attempt_ceiling(self):
         self.enqueue()
         for attempt in range(1, MAX_ATTEMPTS + 1):

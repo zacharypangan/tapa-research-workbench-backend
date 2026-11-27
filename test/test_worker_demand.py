@@ -48,9 +48,9 @@ class FakeScheduler:
     def is_stale(self, job):
         return job["job_id"] in self.stale
 
-    def retry(self, job_id):
+    def retry(self, job_id):  # like TranslationScheduler.retry, which resets the auto-retry record
         self.retried.append(job_id)
-        self.update(job_id, status="queued")
+        self.update(job_id, status="queued", gpu_auto_retry=None)
 
 
 class WorkerDemandApiTests(unittest.IsolatedAsyncioTestCase):

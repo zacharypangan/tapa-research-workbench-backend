@@ -400,7 +400,9 @@ class ModelTaskStore:
             task.update(status="queued" if retry else "failed", worker_id=None,
                         lease_token=None, lease_until=None,
                         available_at=min(now + 2 ** task["attempts"], task["deadline_at"]),
-                        error={"category": category, "retryable": retry})
+                        # "transient" is the worker's own judgement: False means the same
+                        # request will fail again (e.g. output rejected as incomplete).
+                        error={"category": category, "retryable": retry, "transient": retryable})
             if not retry:
                 task.update(finished_at=now, body=None)
             self._worker_seen(worker_id, now)

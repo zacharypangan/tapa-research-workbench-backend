@@ -22,15 +22,34 @@ MAX_INPUT_CHARACTERS = 2000
 MAX_RESPONSE_BYTES = 128 * 1024
 MAX_UNITS = 5000
 LABEL = "Machine translation — requires review"
+UNIT_REJECTED_STATUS = 422
+# Reading copies from this file match those of the version with this hash: later
+# edits changed only failure handling. Jobs keep that identity, so existing copies
+# stay current and a repeat request finds the existing job instead of a new one.
+# Clear it (set to None) when a change alters the reading copies themselves.
+_OUTPUT_EQUIVALENT_TO = "132fceb8c37598d21556fd2d6d02928b14fd4e7f76c360eff6a8e97437f1756b"
+
+
+def _file_hash():
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
+def implementation_identity():
+    return _OUTPUT_EQUIVALENT_TO or _file_hash()
+
+
+def current_implementation(value):
+    return value in {implementation_identity(), _file_hash()}
 _scheduler = None
 LOG = logging.getLogger(__name__)
 
 
 class TranslationError(RuntimeError):
-    def __init__(self, detail, *, retryable=False, http_status=None, stop_job=False):
+    def __init__(self, detail, *, retryable=False, http_status=None, stop_job=False, skip_unit=False):
         super().__init__(detail)
         self.retryable, self.http_status = retryable, http_status
-        self.stop_job = stop_job
+        # skip_unit: this unit cannot be translated as sent; keep it failed and continue.
+        self.stop_job, self.skip_unit = stop_job, skip_unit
 
 
 def configured_model():
@@ -58,8 +77,12 @@ async def translate_text(text, model):
                                      headers=repository.ollama_headers(), json=payload) as response:
                 if response.status_code != 200:
                     status = response.status_code
+                    # 422: this unit's answer was rejected (e.g. it hit the output limit) and
+                    # will be again; leave the unit failed for review and go on with the rest.
+                    rejected = status == UNIT_REJECTED_STATUS
                     raise TranslationError(f"Translation provider returned HTTP {status}.",
-                                           retryable=status in {408, 425, 429} or status >= 500, http_status=status, stop_job=True)
+                                           retryable=status in {408, 425, 429} or status >= 500, http_status=status,
+                                           stop_job=not rejected, skip_unit=rejected)
                 raw = bytearray()
                 async for chunk in response.aiter_bytes():
                     raw.extend(chunk)
@@ -131,7 +154,7 @@ class TranslationScheduler:
         if unsupported:
             raise ValueError("Select a supported PDF, DOCX or text file for translation.")
         model = configured_model()
-        implementation = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        implementation = implementation_identity()
         fingerprint = digest([inputs, file_id, model, PROMPT_VERSION, implementation, representation_signature()])
         job_id = str(uuid.uuid5(uuid.NAMESPACE_URL, "english-translation:" + fingerprint))
         directory = self.directory(job_id)
@@ -166,7 +189,7 @@ class TranslationScheduler:
 
     def is_stale(self, job, current=None):
         try:
-            if job.get("implementation_sha256") != hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
+            if not current_implementation(job.get("implementation_sha256")):
                 return True
             if current is not None:
                 current = {**current, "files": [item for item in current["files"]
@@ -182,7 +205,8 @@ class TranslationScheduler:
             self.update(job_id, status="superseded", replacement_job_id=replacement["job_id"])
             return replacement
         if job["status"] not in {"running", "queued", "done"}:
-            self.update(job_id, status="queued", error=None, detail=None)
+            # A person's retry starts automatic retries afresh (see worker_demand).
+            self.update(job_id, status="queued", error=None, detail=None, gpu_auto_retry=None)
         self.wake()
         return self.get(job_id)
 
@@ -260,7 +284,7 @@ class TranslationScheduler:
                 return
             self.update(job_id, status="running", detail="Preparing original page text")
             try:
-                if job.get("implementation_sha256") != hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
+                if not current_implementation(job.get("implementation_sha256")):
                     self.update(job_id, status="superseded", detail="Translation implementation changed; retry to create a current reading copy.")
                     return
                 if await asyncio.to_thread(self.is_stale, job):
@@ -299,7 +323,7 @@ class TranslationScheduler:
                     artifact = self.artifact(job_id)
                     self.update(job_id, coverage=artifact["coverage"], warnings=plan["warnings"],
                                 detail=f"Translated {artifact['coverage']['done']} of {artifact['coverage']['total']} source units")
-                    if failure and (not failure.retryable or failure.stop_job):
+                    if failure and not failure.skip_unit and (not failure.retryable or failure.stop_job):
                         break
                 if await asyncio.to_thread(self.is_stale, job):
                     self.update(job_id, status="superseded", detail="The source changed; retry to translate its current version.")
