@@ -4,6 +4,7 @@ import time
 from collections import OrderedDict
 import asyncio
 import base64
+import io
 import hashlib
 import json
 import math
@@ -1188,6 +1189,39 @@ _IMAGE_DESCRIPTION_TOKEN_LIMIT = 256
 _IMAGE_DESCRIPTION_RAW_LIMIT = 4096
 _IMAGE_DESCRIPTION_RESPONSE_LIMIT = 64 * 1024
 _IMAGE_DESCRIPTION_INPUT_LIMIT = 10 * 1024 * 1024
+# The private GPU gateway accepts at most 4 MiB per image, as PNG, JPEG, GIF or
+# WebP (app/api/model_tasks.py). Larger page scans and other formats were refused
+# with 422 before reaching the GPU (2,039 images on 28 Nov), so those are sent as
+# a reduced JPEG copy; images that already fit are sent unchanged.
+_VISION_IMAGE_BYTES = 4 * 1024 * 1024
+_VISION_IMAGE_SIDES = (2048, 1600, 1024)
+_VISION_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
+
+
+def vision_rendition(data: bytes) -> tuple[bytes | None, dict | None]:
+    """Bytes to send for one image description, and how they were reduced (None: as is)."""
+    supported = data.startswith(_VISION_SIGNATURES) or (data.startswith(b"RIFF") and data[8:12] == b"WEBP")
+    if supported and len(data) <= _VISION_IMAGE_BYTES:
+        return data, None
+    try:
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as image:
+            image.load()
+            original = image.size
+            image = image.convert("RGB") if image.mode not in {"RGB", "L"} else image
+            for side, quality in zip(_VISION_IMAGE_SIDES, (88, 82, 75)):
+                copy = image.copy()
+                copy.thumbnail((side, side))
+                out = io.BytesIO()
+                copy.save(out, "JPEG", quality=quality, optimize=True)
+                if out.tell() <= _VISION_IMAGE_BYTES:
+                    return out.getvalue(), {"reason": "format" if not supported else "size",
+                                            "original_bytes": len(data), "original_size": list(original),
+                                            "sent_size": list(copy.size), "sent_bytes": out.tell(),
+                                            "sent_format": "jpeg", "jpeg_quality": quality}
+    except Exception:  # not readable here: send as before if it fits, and let the gateway decide
+        pass
+    return (data, None) if len(data) <= _VISION_IMAGE_BYTES else (None, None)
 _IMAGE_DESCRIPTION_CONTEXT_LIMIT = 1600
 
 
@@ -1280,6 +1314,14 @@ async def _request_image_caption_uncached(image_path: str, context_text: str = "
         record.update(failure_category="input_limit_exceeded", retryable=False, provider_request_skipped=True)
         image_descriptions.save_record(STORAGE_ROOT, record)
         return ""
+    image_bytes, rendition = await asyncio.to_thread(vision_rendition, image_bytes)
+    if image_bytes is None:
+        record.update(failure_category="input_limit_exceeded", retryable=False, provider_request_skipped=True,
+                      input_byte_limit=_VISION_IMAGE_BYTES)
+        image_descriptions.save_record(STORAGE_ROOT, record)
+        return ""
+    if rendition:
+        record["sent_rendition"] = rendition  # the model saw a reduced copy of the original image
     encoded = base64.b64encode(image_bytes).decode("ascii")
     context_block = f"\n\nSource section text near this image:\n{context_text}\n" if context_text else ""
     prompt = (
