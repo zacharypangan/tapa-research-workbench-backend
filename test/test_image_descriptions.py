@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from app.api import repository
+from app.api import model_tasks, repository
 from app.repository import image_descriptions
 
 
@@ -144,6 +144,21 @@ class ImageDescriptionTests(unittest.TestCase):
                 self.assertEqual(client.post.await_args.kwargs["json"]["options"]["num_predict"], 256)
                 inputs = image_descriptions.description_input(str(image), "context", "fixture")
                 self.assertTrue(repository._caption_failure(inputs)["retryable"])
+
+    def test_an_answer_cut_at_the_token_budget_keeps_the_labels_that_ended_before_the_cut(self):
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "image.png"
+            image.write_bytes(b"synthetic pixels")
+            client = Client(raw="Map; Palau; scale bar; Kurku")
+            client.json = lambda: {"message": {"content": client.raw}, "done": True, "done_reason": "length"}
+            with patch.object(repository, "STORAGE_ROOT", temp), patch.object(repository, "OLLAMA_VISION_MODEL", "fixture"), patch.object(repository.httpx, "AsyncClient", return_value=client):
+                self.assertEqual(asyncio.run(repository.request_image_caption(str(image), "context")), "map; palau; scale bar")
+            self.assertEqual(client.post.await_count, 1)
+            # The gateway returns such an answer only to requests that opt in.
+            self.assertEqual(client.post.await_args.kwargs["headers"][model_tasks.OUTPUT_LIMIT_HEADER], "1")
+            record = image_descriptions.read_record(temp, image_descriptions.description_input(str(image), "context", "fixture")["key"])
+            self.assertEqual((record["status"], record["output_limit_reached"]), ("complete", True))
+            self.assertEqual(record["raw_response"], "Map; Palau; scale bar; Kurku")
 
     def test_oversized_output_is_not_accepted_or_retried_and_provenance_is_bounded(self):
         with tempfile.TemporaryDirectory() as temp:

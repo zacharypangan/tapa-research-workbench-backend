@@ -1338,7 +1338,11 @@ async def _request_image_caption_uncached(image_path: str, context_text: str = "
         for attempt in range(2):
             item = {"at": now_iso(), "attempt": attempt + 1}
             try:
-                async with client.stream("POST", ollama_endpoint("chat"), headers=ollama_headers(), json={
+                # Labels stay usable when the answer stops at the token budget, so ask the
+                # private gateway to return such an answer instead of rejecting it
+                # (OUTPUT_LIMIT_HEADER in app/api/model_tasks.py). A direct Ollama ignores it.
+                async with client.stream("POST", ollama_endpoint("chat"),
+                                         headers={**ollama_headers(), "X-Workbench-Accept-Output-Limit": "1"}, json={
                     "model": OLLAMA_VISION_MODEL, "messages": [{"role": "user", "content": prompt, "images": [encoded]}],
                     "stream": False, "options": {"temperature": 0.1, "num_predict": _IMAGE_DESCRIPTION_TOKEN_LIMIT}}) as response:
                     item["http_status"] = response.status_code
@@ -1365,6 +1369,12 @@ async def _request_image_caption_uncached(image_path: str, context_text: str = "
                             elif data.get("done") is False:
                                 item["failure_category"] = "incomplete_response"
                             else:
+                                if data.get("done_reason") in {"length", "max_tokens"}:
+                                    # The label list ran to the token budget (dense pages invite
+                                    # long lists). Keep the labels that ended before the cut; the
+                                    # last one may be cut mid-word.
+                                    item["output_limit_reached"] = record["output_limit_reached"] = True
+                                    raw = raw[:max(raw.rfind(";"), raw.rfind(","), raw.rfind("\n"), 0)]
                                 caption = normalize_image_label_text(raw)
                                 item["normalized_caption"] = caption
                                 record["normalized_caption"] = caption

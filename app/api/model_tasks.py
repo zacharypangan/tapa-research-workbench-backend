@@ -37,6 +37,12 @@ POLICY_VERSION = "minpaku-bounded-v1"
 # Each waiting request polls the shared task store; 1 s keeps lock traffic low
 # (a model call takes several seconds) so worker heartbeats are not delayed.
 POLL_SECONDS = 1.0
+# A caller whose answer stays usable when cut off at its num_predict limit (a
+# short label list) sends this header set to "1". The task's audited policy then
+# records accept_output_limit, and such an answer is returned with done_reason
+# "length". Every other request, translations included, keeps the rule that an
+# answer stopped by the output limit is incomplete and rejected.
+OUTPUT_LIMIT_HEADER = "X-Workbench-Accept-Output-Limit"
 
 
 def gateway_keep_alive() -> int:
@@ -274,8 +280,12 @@ def _bound_graph_schema(body):
     return True
 
 
-def prepare_gateway_request(operation, original):
-    """Validate first, then deep-copy and narrow only the effective request."""
+def prepare_gateway_request(operation, original, *, accept_output_limit=False):
+    """Validate first, then deep-copy and narrow only the effective request.
+
+    accept_output_limit (chat/generate only): the caller can use an answer cut
+    off at num_predict; see OUTPUT_LIMIT_HEADER.
+    """
     if operation not in {"chat", "generate", "embed", "embeddings"}:
         _error(404, "Model operation is not supported.")
     model = original.get("model")
@@ -353,6 +363,7 @@ def prepare_gateway_request(operation, original):
                  **({"think": False, "num_predict": options["num_predict"]} if operation in {"chat", "generate"} else {"truncate": False}),
                  **({"max_entities": 6, "max_assertions": 6, "max_evidence_spans": 2} if graph else {}),
                  **({"schema_branch_required": branch_fixes} if branch_fixes else {}),
+                 **({"accept_output_limit": True} if accept_output_limit and operation in {"chat", "generate"} else {}),
              }}
     return body, timeout, audit
 
@@ -386,11 +397,16 @@ def _validated_result(task, result):
                 _error(422, "Worker embedding values are invalid.")
         safe["embeddings" if operation == "embed" else "embedding"] = vectors if operation == "embed" else vectors[0]
     else:
-        if result.get("done") is not True or result.get("done_reason") in {"length", "max_tokens"}:
-            _error(422, "Worker model output is incomplete.")
-        safe.update(done=True, done_reason=result.get("done_reason", "stop"))
-        if safe["done_reason"] not in {"stop"}:
+        policy = (task.get("request_audit") or {}).get("effective_policy") or {}
+        limit_accepted = policy.get("accept_output_limit") is True
+        reason = result.get("done_reason", "stop")
+        if not isinstance(reason, str):
             _error(422, "Worker model completion reason is invalid.")
+        if result.get("done") is not True or (reason in {"length", "max_tokens"} and not limit_accepted):
+            _error(422, "Worker model output is incomplete.")
+        if reason not in ({"stop", "length", "max_tokens"} if limit_accepted else {"stop"}):
+            _error(422, "Worker model completion reason is invalid.")
+        safe.update(done=True, done_reason="length" if reason == "max_tokens" else reason)
         if operation == "chat":
             message = result.get("message")
             if not isinstance(message, dict) or message.get("role", "assistant") != "assistant":
@@ -435,7 +451,8 @@ async def _broker(method, *args, **kwargs):
 async def model_gateway(operation: str, request: Request):
     _authorize(request, "MODEL_GATEWAY_TOKEN")
     original = await _read_json(request)
-    body, timeout, audit = prepare_gateway_request(operation, original)
+    body, timeout, audit = prepare_gateway_request(
+        operation, original, accept_output_limit=request.headers.get(OUTPUT_LIMIT_HEADER) == "1")
     store = get_model_task_store()
     if not await _broker(store.available_worker, body["model"], max_age_seconds=35):
         if request.headers.get(worker_demand.PROBE_HEADER) != "1":

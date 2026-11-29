@@ -240,6 +240,40 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
                        {"model": "other", "done": True, "message": {"content": "Wrong model"}}):
             self.assertEqual((await self.post("/model-workers/result", self.result_payload(chat, result))).status_code, 422)
 
+    async def test_a_label_request_may_accept_an_answer_cut_at_the_output_limit(self):
+        vision = "qwen3-vl:8b-instruct"
+        image = base64.b64encode(b"\x89PNG\r\n\x1a\nfixture").decode()
+        messages = [{"role": "user", "content": "Label this", "images": [image]}]
+        original = {"model": vision, "messages": messages, "options": {"num_predict": 256}}
+        cut = {"model": vision, "done": True, "done_reason": "length",
+               "message": {"role": "assistant", "content": "map; palau; scale"}}
+        self.assertNotIn("accept_output_limit", api.prepare_gateway_request("chat", original)[2]["effective_policy"])
+        embed = api.prepare_gateway_request("embed", {"model": "qwen3-embedding:0.6b", "input": ["x"]}, accept_output_limit=True)
+        self.assertNotIn("accept_output_limit", embed[2]["effective_policy"])
+        await self.claim(vision)
+        pending = asyncio.create_task(self.client.post(ROOT + "/model-gateway/api/chat", json=original, headers={
+            "Authorization": "Bearer " + GATEWAY, api.OUTPUT_LIMIT_HEADER: "1"}))
+        try:
+            task = None
+            for _ in range(100):
+                task = (await self.claim(vision)).json()["task"]
+                if task:
+                    break
+                await asyncio.sleep(0.005)
+            self.assertIsNotNone(task)
+            self.assertIs(self.store.get(task["id"])["request_audit"]["effective_policy"]["accept_output_limit"], True)
+            self.assertEqual((await self.post("/model-workers/result", self.result_payload(task, cut))).status_code, 200)
+            response = await pending
+        finally:
+            pending.cancel()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual((response.json()["done_reason"], response.json()["message"]["content"]), ("length", "map; palau; scale"))
+        # The same answer to a request that did not opt in is still incomplete.
+        await self.enqueue(model=vision, messages=messages)
+        strict = (await self.claim(vision)).json()["task"]
+        self.assertEqual((await self.post("/model-workers/result", self.result_payload(strict, cut))).status_code, 422)
+        self.assertEqual((await self.post("/model-workers/result", self.result_payload(strict, {**cut, "done_reason": ["length"]}))).status_code, 422)
+
     async def test_malformed_typed_inputs_produce_422_not_server_errors(self):
         for original in ({"model": [], "messages": []},
                          {"model": "qwen3:8b", "messages": [{"role": "user", "content": "Fixture"}], "options": {"num_ctx": 10**1000}}):
