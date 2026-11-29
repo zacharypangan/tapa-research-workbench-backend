@@ -5,7 +5,7 @@ their URL and access date -> propose a comparison -> the researcher saves a sour
 Nothing here edits evidence records: a source check sits beside the record it checks, so a lookup never
 resets a record's review. When a database cannot be reached, the same save works by hand.
 
-Adapters read the open CLLD web apps (CC BY 4.0) through their DataTables JSON. Requests are rate-limited
+Adapters read the open CLLD web apps (CC BY 4.0: the ACD and Glottolog) through their DataTables JSON. Requests are rate-limited
 per host, respect robots.txt and are cached on the volume with the URL and fetch date; only short snippets
 are kept.
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import threading
 import time
@@ -197,9 +198,13 @@ class ACD:
     record_types = ("reconstruction",)
     help = "Looks up proto-forms by form and by meaning. ACD covers PAN to POC; lower Oceanic levels are in POLLEX."
 
+    query_fields = ({"key": "form", "label": "Form to search", "hint": "Blank uses the record's form."},
+                    {"key": "meaning", "label": "Meaning to search", "hint": "One word works best."})
+
     def describe(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name, "title": self.title, "kind": self.kind, "url": self.base,
-                "license": self.license, "record_types": list(self.record_types), "help": self.help}
+                "license": self.license, "record_types": list(self.record_types), "help": self.help,
+                "query_fields": [dict(f) for f in self.query_fields]}
 
     def default_query(self, fields: dict[str, Any]) -> dict[str, str]:
         variants = form_variants(str(fields.get("form", "")))
@@ -249,7 +254,97 @@ class ACD:
                 "accessed_at": max((r["fetched_at"] for r in requests), default=now_iso())}
 
 
-ADAPTERS: dict[str, Any] = {a.id: a for a in (ACD(),)}
+def _name_key(name: str) -> str:
+    return re.sub(r"[^a-z]", "", strip_marks(name).lower())
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    (la1, lo1), (la2, lo2) = (tuple(map(math.radians, p)) for p in (a, b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+def _point(lat: Any, lon: Any) -> tuple[float, float] | None:
+    try:
+        return float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+
+
+NEAR_KM = 250.0
+
+
+def compare_language(fields: dict[str, Any], candidate: dict[str, Any]) -> dict[str, Any]:
+    """Name and location of a language record against a Glottolog languoid. A proposal: the researcher decides."""
+    ours = str(fields.get("matched") or fields.get("name") or "").strip()
+    theirs = candidate.get("name", "")
+    a, b = _name_key(re.sub(r"\([^)]*\)", "", ours)), _name_key(theirs)
+    name = "same" if a and a == b else ("partial" if a and b and (a in b or b in a) else "different")
+    here, there = _point(fields.get("lat"), fields.get("lon")), _point(candidate.get("latitude"), candidate.get("longitude"))
+    km = round(_km(here, there)) if here and there else None
+    location = "not_stated" if km is None else ("near" if km <= NEAR_KM else "far")
+    detail = f"Glottolog has {theirs} [{candidate.get('glottocode', '')}]"
+    detail += f" in {candidate['family']}." if candidate.get("family") else "."
+    if name != "same":
+        detail += f" The record names {ours or '(no name)'}."
+    if km is not None:
+        detail += f" Its point is {km} km from the record's point" + (" (more than %d km)." % NEAR_KM if location == "far" else ".")
+    verdict = "supports" if name in ("same", "partial") and location != "far" else "differs"
+    return {"name": name, "location": location, "distance_km": km, "verdict": verdict, "detail": detail}
+
+
+class Glottolog:
+    id = "glottolog"
+    name = "Glottolog"
+    title = "Glottolog"
+    kind = "database"
+    base = "https://glottolog.org"
+    license = "CC BY 4.0"
+    record_types = ("language_ref",)
+    help = ("Looks up a language by name and lists Glottolog languages with their Glottocode, family and point. "
+            "Glottolog lists languages, not islands: a place record is checked through the language it names.")
+    query_fields = ({"key": "name", "label": "Language to search", "hint": "Blank uses the record's language name."},)
+
+    def describe(self) -> dict[str, Any]:
+        return {"id": self.id, "name": self.name, "title": self.title, "kind": self.kind, "url": self.base,
+                "license": self.license, "record_types": list(self.record_types), "help": self.help,
+                "query_fields": [dict(f) for f in self.query_fields]}
+
+    def default_query(self, fields: dict[str, Any]) -> dict[str, str]:
+        name = str(fields.get("matched") or fields.get("name") or fields.get("language") or "")
+        return {"name": re.sub(r"\s*\([^)]*\)", "", name).strip()}   # 'Ulithian (Fais dialect)' -> 'Ulithian'
+
+    def lookup(self, fields: dict[str, Any], fetcher: Fetcher, query: dict[str, str] | None = None) -> dict[str, Any]:
+        q = {**self.default_query(fields), **{k: v.strip() for k, v in (query or {}).items() if isinstance(v, str)}}
+        if not q.get("name"):
+            raise ValueError("Give a language name to look up")
+        params = {"sEcho": "1", "iDisplayStart": "0", "iDisplayLength": "25", "sSearch_1": q["name"]}
+        url = f"{self.base}/glottolog/language?{urllib.parse.urlencode(params)}"
+        data, fetched_at, cached = fetcher.get_json(url, {"X-Requested-With": "XMLHttpRequest"})
+        candidates = []
+        for row in (data or {}).get("aaData", []):
+            if len(row) < 8 or not re.fullmatch(r"[a-z0-9]{4}[0-9]{4}", str(row[0])):
+                continue
+            code, lname, family = str(row[0]), _cell_text(str(row[1])), _cell_text(str(row[2]))
+            c = {"source_id": f"glottolog:{code}", "url": f"{self.base}/resource/languoid/id/{code}",
+                 "glottocode": code, "name": lname, "family": family, "iso": _cell_text(str(row[3] or "")),
+                 "latitude": row[6], "longitude": row[7],
+                 # the fields every adapter fills, as the API and the panel show them
+                 "protolanguage": "", "protolanguage_name": family, "form": f"{lname} [{code}]",
+                 "meaning": "; ".join(x for x in (family, _cell_text(str(row[4] or "")),
+                                                  f"{row[6]}, {row[7]}" if row[6] not in (None, "") else "") if x)[:SNIPPET_MAX],
+                 "found_value": f"{lname} [{code}]"}
+            c["comparison"] = compare_language(fields, c)
+            candidates.append(c)
+        rank = {"same": 0, "partial": 1, "different": 2}
+        candidates.sort(key=lambda c: (rank[c["comparison"]["name"]], c["comparison"]["distance_km"] is None,
+                                       c["comparison"]["distance_km"] or 0, c["name"]))
+        return {"adapter": self.describe(), "query": q,
+                "requests": [{"url": url, "fetched_at": fetched_at, "from_cache": cached, "matches": len(candidates)}],
+                "candidates": candidates[:12], "accessed_at": fetched_at}
+
+
+ADAPTERS: dict[str, Any] = {a.id: a for a in (ACD(), Glottolog())}
 
 
 def adapters_for(record_type: str) -> list[str]:

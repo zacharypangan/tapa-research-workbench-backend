@@ -467,7 +467,7 @@ async def add_source_check(ref: str, body: SourceCheckIn, token: str | None = To
             comparison = hit["comparison"]
             entry = {"source": {"kind": info["kind"], "name": f"{info['title']} ({info['name']})", "url": hit["url"],
                                 "accessed_at": result["accessed_at"], "license": info["license"]},
-                     "found_value": f"{hit['protolanguage']} {hit['form']}".strip(),
+                     "found_value": hit.get("found_value") or f"{hit['protolanguage']} {hit['form']}".strip(),
                      "found": {k: hit[k] for k in ("source_id", "protolanguage", "protolanguage_name", "form", "meaning")},
                      "comparison": comparison, "proposed_verdict": comparison["verdict"],
                      "verdict": body.verdict or comparison["verdict"],

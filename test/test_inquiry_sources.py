@@ -18,7 +18,8 @@ from fastapi.testclient import TestClient
 from app.api import inquiries
 from app.inquiry import scan
 from app.inquiry.importer import import_findings_bundle
-from app.inquiry.sources import ACD, Fetcher, SourceUnavailable, base_form, compare, form_variants
+from app.inquiry.sources import (ACD, Fetcher, Glottolog, SourceUnavailable, base_form, compare, compare_language,
+                                 form_variants)
 from app.inquiry.store import InquiryStore
 
 TOKEN = "t" * 40
@@ -51,6 +52,8 @@ class FakeFetcher:
         if self.down:
             raise SourceUnavailable("acd.clld.org did not answer (URLError)")
         self.calls.append(url)
+        if url.startswith("https://glottolog.org/"):
+            return GlottologFetcher().get_json(url, headers)
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
         key = ("form", q["sSearch_1"]) if "sSearch_1" in q else ("meaning", q["sSearch_3"])
         return {"aaData": ACD_ROWS.get(key, []), "sEcho": "1"}, "2026-11-26T09:00:00+00:00", False
@@ -138,7 +141,9 @@ class SourceCheckApiTests(unittest.TestCase):
 
     def test_adapters_are_listed(self):
         r = self.client.get("/api/v1/inquiries/source-adapters")
-        self.assertEqual([a["id"] for a in r.json()], ["acd"])
+        self.assertEqual([a["id"] for a in r.json()], ["acd", "glottolog"])
+        self.assertEqual([f["key"] for f in r.json()[0]["query_fields"]], ["form", "meaning"])
+        self.assertEqual([f["key"] for f in r.json()[1]["query_fields"]], ["name"])
 
     def test_lookup_save_review_path(self):
         queue = self.client.get(self.url("source-checks/queue"), headers=OWNER).json()
@@ -186,6 +191,27 @@ class SourceCheckApiTests(unittest.TestCase):
                              json={"record": "P1", "adapter": "acd", "candidate_id": "acd:99999"})
         self.assertEqual(r.status_code, 422)
 
+    def test_glottolog_check_on_a_language_record(self):
+        r = self.client.post("/api/v1/inquiries/demo/records", headers=OWNER,
+                             json={"label": "L1", "type": "language_ref",
+                                   "fields": {"name": "Ulithi", "matched": "Ulithian", "lat": "9.9667", "lon": "139.6667"}})
+        self.assertEqual(r.status_code, 201, r.text)
+        queue = self.client.get(self.url("source-checks/queue"), headers=OWNER).json()
+        self.assertEqual({q["label"]: q["adapters"] for q in queue}, {"L1": ["glottolog"], "P1": ["acd"], "P2": ["acd"]})
+        r = self.client.post(self.url("source-checks/lookup"), headers=OWNER, json={"record": "L1"})
+        self.assertEqual(r.status_code, 422)                                  # the default database is the ACD
+        r = self.client.post(self.url("source-checks/lookup"), headers=OWNER, json={"record": "L1", "adapter": "glottolog"})
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.json()["query"], {"name": "Ulithian"})
+        r = self.client.post(self.url("source-checks"), headers=OWNER,
+                             json={"record": "L1", "adapter": "glottolog", "candidate_id": "glottolog:ulit1238"})
+        self.assertEqual(r.status_code, 201, r.text)
+        sc = r.json()
+        self.assertEqual((sc["label"], sc["found_value"], sc["verdict"], sc["review"]["status"]),
+                         ("SC-L1-1", "Ulithian [ulit1238]", "supports", "draft"))
+        self.assertEqual((sc["source"]["name"], sc["source"]["url"], sc["source"]["license"]),
+                         ("Glottolog (Glottolog)", "https://glottolog.org/resource/languoid/id/ulit1238", "CC BY 4.0"))
+
     def test_wrong_record_type_and_unavailable_database(self):
         r = self.client.post(self.url("source-checks/lookup"), headers=OWNER, json={"record": "F1"})
         self.assertEqual(r.status_code, 422)
@@ -201,6 +227,60 @@ class SourceCheckApiTests(unittest.TestCase):
                                    "source": {"kind": "cited_reference", "name": "Blust 1980", "url": "https://example.org/b"}})
         self.assertEqual(r.status_code, 201, r.text)
         self.assertEqual((r.json()["method"], r.json()["source"]["name"]), ("manual", "Blust 1980"))
+
+
+def glotto_row(code, name, family, lat, lon):
+    return [code, f'<span class="level-language"><a class="Language" href="https://glottolog.org/resource/languoid/id/{code}" title="{name}">{name}</a></span>',
+            f'<span class="level-family"><a class="Language" href="https://glottolog.org/resource/languoid/id/aust1307" title="{family}">{family}</a></span>',
+            "", "Papunesia", 0, lat, lon]
+
+
+GLOTTOLOG_ROWS = {   # shaped like the live /glottolog/language DataTables JSON (checked 30 Nov 2026)
+    "Ulithian": [glotto_row("ulit1238", "Ulithian", "Austronesian", "10.02", "139.79")],
+    "Rote": [glotto_row("iyoj1235", "Riverine Chorote", "Mataguayan", "-22.19", "-63.24")],
+    "Woleaian": [glotto_row("wole1240", "Woleaian", "Austronesian", "7.37", "143.91"),
+                 glotto_row("", "a row without a code", "Austronesian", "", "")],
+}
+
+
+class GlottologFetcher:
+    def __init__(self):
+        self.calls = []
+
+    def get_json(self, url, headers=None):
+        self.calls.append(url)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        return {"aaData": GLOTTOLOG_ROWS.get(q["sSearch_1"], []), "sEcho": "1"}, "2026-11-30T02:00:00+00:00", False
+
+
+class GlottologTests(unittest.TestCase):
+    def test_query_uses_the_matched_language_without_dialect_note(self):
+        self.assertEqual(Glottolog().default_query({"name": "Fais", "matched": "Ulithian (Fais dialect)"}), {"name": "Ulithian"})
+        self.assertEqual(Glottolog().default_query({"name": "Yap"}), {"name": "Yap"})
+
+    def test_name_and_distance(self):
+        rec = {"name": "Ulithi", "matched": "Ulithian", "lat": "9.9667", "lon": "139.6667"}
+        r = Glottolog().lookup(rec, GlottologFetcher())
+        hit = r["candidates"][0]
+        self.assertEqual((hit["glottocode"], hit["found_value"], hit["url"]),
+                         ("ulit1238", "Ulithian [ulit1238]", "https://glottolog.org/resource/languoid/id/ulit1238"))
+        self.assertEqual((hit["comparison"]["name"], hit["comparison"]["location"], hit["comparison"]["verdict"]),
+                         ("same", "near", "supports"))
+        r = Glottolog().lookup({"name": "Roti", "matched": "Rote", "lat": "-10.7", "lon": "123.1"}, GlottologFetcher())
+        c = r["candidates"][0]["comparison"]          # a substring hit far away is listed but does not support
+        self.assertEqual((c["name"], c["location"], c["verdict"]), ("partial", "far", "differs"))
+        self.assertIn("km", c["detail"])
+
+    def test_rows_without_a_glottocode_are_dropped_and_coordinates_optional(self):
+        r = Glottolog().lookup({"name": "Woleai", "matched": "Woleaian"}, GlottologFetcher())
+        self.assertEqual([c["glottocode"] for c in r["candidates"]], ["wole1240"])
+        self.assertEqual(r["candidates"][0]["comparison"]["location"], "not_stated")
+        with self.assertRaises(ValueError):
+            Glottolog().lookup({"name": ""}, GlottologFetcher())
+
+    def test_compare_language_without_points(self):
+        c = compare_language({"name": "Yap", "matched": "Yapese"}, {"name": "Yapese", "glottocode": "yape1248"})
+        self.assertEqual((c["name"], c["distance_km"], c["verdict"]), ("same", None, "supports"))
 
 
 class ConsistencyScanTests(unittest.TestCase):
