@@ -1,0 +1,38 @@
+figure,circle,px_x,px_y,legend_type,reading_note
+K2010-F12,1,79,86,volcanic,on the Yap dot
+K2010-F12,2,50,98,volcanic,on the Palau dot
+K2010-F12,3,94,80,atoll,on the Ulithi dot
+K2010-F12,4,100,86,atoll,beside Ulithi at the Fais label
+K2010-F12,5,127,104,atoll,at the Woleai label; no second circle east of it
+K2010-F12,6,32,121,atoll,on the Sonsorol dot
+K2010-F13,1,199,104,volcanic,on Chuuk lagoon
+K2010-F13,2,181,89,atoll,top of the group north-west of Chuuk
+K2010-F13,3,180,96,atoll,middle of that group
+K2010-F13,4,172,103,atoll,on the Puluwat dot
+K2010-F13,5,180,104,atoll,east of the Puluwat dot
+K2010-F13,6,220,108,atoll,east-south-east of Chuuk; no island dot inside
+K2010-F14,1,80,84,volcanic,on the Yap dot
+K2010-F14,2,199,104,volcanic,on Chuuk lagoon
+K2010-F14,3,31,120,atoll,on the Sonsorol dot
+K2010-F14,4,127,102,atoll,at the Woleai label
+K2010-F14,5,156,100,atoll,on the Satawal dots
+K2010-F14,6,181,88,atoll,top of the chain north-west of Chuuk
+K2010-F14,7,177,94,atoll,chain
+K2010-F14,8,174,100,atoll,chain
+K2010-F14,9,172,106,atoll,bottom of the chain
+K2010-F14,10,218,98,atoll,east-north-east of Chuuk; no island dot inside
+K2010-F14,11,218,108,atoll,east-south-east of Chuuk; no island dot inside
+K2010-F15,1,135,55,volcanic,on the Guam dot
+K2010-F15,2,128,102,atoll,at the Woleai label
+K2010-F15,3,135,103,atoll,just east of the Woleai circle
+K2010-F15,4,254,108,volcanic,on the Pohnpei dot
+K2010-F15,5,264,110,atoll,on the Mokil dot
+K2010-F16,1,50,98,volcanic,on the Palau dot
+K2010-F16,2,79,85,volcanic,on the Yap dot
+K2010-F16,3,253,106,volcanic,on the Pohnpei dot
+K2010-F16,4,95,81,atoll,on the Ulithi dot
+K2010-F16,5,104,83,atoll,beside Ulithi at the Fais label
+K2010-F16,6,126,102,atoll,at the Woleai label
+K2010-F16,7,156,98,atoll,on the Satawal dots
+K2010-F16,8,264,111,atoll,on the Mokil dot
+K2010-F16,9,18,140,atoll,on the Tobi dot

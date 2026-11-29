@@ -1,0 +1,25 @@
+item_id,kind,style_as_drawn,legend_meaning,from_as_printed,to_as_printed,time_span_as_printed,note,document,page,status
+F2-R01,route,red dashed,migration with no clear routes known,the Asian mainland (north-west of Taiwan),Taiwan,,,K2010,p. 3,draft_awaiting_review
+F2-R02,route,red solid,supported by linguistic evidence,Taiwan,the Philippines and on to the Celebes Sea / Sulawesi,,one line through Luzon to the south of the Philippines,K2010,p. 3,draft_awaiting_review
+F2-R03,route,red dashed,migration with no clear routes known,Indonesia (Borneo / Java area),Madagascar,,,K2010,p. 3,draft_awaiting_review
+F2-R04,route,red solid,supported by linguistic evidence,Fiji,Tonga,,,K2010,p. 3,draft_awaiting_review
+F2-R05,route,red solid,supported by linguistic evidence,Tonga,Samoa,,,K2010,p. 3,draft_awaiting_review
+F2-Y01,route,yellow,supported by linguistic and archaeological evidence,the Philippines,The Marianas,,,K2010,p. 3,draft_awaiting_review
+F2-Y02,route,yellow,supported by linguistic and archaeological evidence,Mindanao,Belau,,,K2010,p. 3,draft_awaiting_review
+F2-Y03,route,yellow,supported by linguistic and archaeological evidence,Carolinian Is (Chuuk / Pohnpei area),Yap / Belau (westward),,,K2010,p. 3,draft_awaiting_review
+F2-Y04,route,yellow,supported by linguistic and archaeological evidence,eastern Carolines,Gilbert Is (over the Marshall Is),,,K2010,p. 3,draft_awaiting_review
+F2-Y05,route,yellow,supported by linguistic and archaeological evidence,Sulawesi / north coast of New Guinea,Admiralty Is / Bismarck Is,,,K2010,p. 3,draft_awaiting_review
+F2-Y06,route,yellow,supported by linguistic and archaeological evidence,Bismarck Is / Solomon Is,eastern Carolines (towards Pohnpei),,a short arrow north from the Solomons,K2010,p. 3,draft_awaiting_review
+F2-Y07,route,yellow,supported by linguistic and archaeological evidence,Solomon Is,Vanuatu,,,K2010,p. 3,draft_awaiting_review
+F2-Y08,route,yellow,supported by linguistic and archaeological evidence,Solomon Is / Vanuatu,Fiji,,,K2010,p. 3,draft_awaiting_review
+F2-Y09,route,yellow,supported by linguistic and archaeological evidence,Vanuatu,New Caledonia,,,K2010,p. 3,draft_awaiting_review
+F2-Y10,route,yellow,supported by linguistic and archaeological evidence,Samoa,Marquesas Is,,,K2010,p. 3,draft_awaiting_review
+F2-Y11,route,yellow,supported by linguistic and archaeological evidence,Marquesas Is,Hawai'i,,,K2010,p. 3,draft_awaiting_review
+F2-Y12,route,yellow,supported by linguistic and archaeological evidence,Marquesas Is,Rapa Nui (Easter I),,,K2010,p. 3,draft_awaiting_review
+F2-Y13,route,yellow,supported by linguistic and archaeological evidence,central East Polynesia (Marquesas / Society Is),New Zealand,,a long arc south-west,K2010,p. 3,draft_awaiting_review
+F2-T1,time_span,blue outline,time span of Austronesian migration into the area,,Taiwan,4000–3000BC,,K2010,p. 3,draft_awaiting_review
+F2-T2,time_span,blue outline,time span of Austronesian migration into the area,,the Philippines (the outline also runs east around the Marianas and Guam),2500–2000BC,"read at 1123 x 561 px: the thin outline seems to enclose the Marianas, which would date them with the Philippines rather than with the rest of Micronesia; confirm",K2010,p. 3,draft_awaiting_review
+F2-T3,time_span,blue shaded,time span of Austronesian migration into the area,,Indonesia (Sumatra to Sulawesi),1500–500BC,,K2010,p. 3,draft_awaiting_review
+F2-T4,time_span,blue shaded,time span of Austronesian migration into the area,,Melanesia (Bismarck Is to New Caledonia and Fiji),1500–1000BC,,K2010,p. 3,draft_awaiting_review
+F2-T5,time_span,blue shaded,time span of Austronesian migration into the area,,Micronesia (label placed in the eastern Carolines),500BC–AD500,"the shaded area covers Belau, Yap and the Carolines to the Marshalls and Gilberts; the Marianas fall inside the 2500–2000BC outline (F2-T2)",K2010,p. 3,draft_awaiting_review
+F2-T6,time_span,blue shaded,time span of Austronesian migration into the area,,Polynesia,AD300–1200,,K2010,p. 3,draft_awaiting_review

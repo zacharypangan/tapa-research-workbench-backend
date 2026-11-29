@@ -1,0 +1,27 @@
+k2010_row,language_printed,form_printed,acd_language,acd_forms,verdict,same_form_in_acd_under,source,status
+K10-T1-01,Rukai (Tona),biʔa,Rukai (Tona),biʔa,same,Rukai,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-02,Rukai (Mantauran),viʔa,Rukai (Mantauran),viʔa,same,Rukai,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-03,Isneg,bi'xa,Isneg,bíxa,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-04,Dumagat,bi'ha,Casiguran Dumagat,bíha,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-05,Ifugao,bi'la,Ifugaw,bíla; bīla; bīla,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-06,Ilokano,bi'ga,Ilokano,bíga,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-07,Cebuano,bi'gaʔ,Cebuano,pa-bígaʔ; bigaʔ-ún; bígaʔ,same,Aklanon; Bikol,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-08,Ngadju Dayak,biha,Ngaju Dayak,biha,same,Sangir,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-09,Malay,birah,Malay,birah,same,Acehnese; Dairi-Pakpak Batak; Iban; Karo Batak,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-10,Toba Batak,bira,Toba Batak,bira,same,Makassarese,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-11,Sasak,biraʔ,Sasak,biraʔ,same,Tiruray,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-12,Sangil,biha,Sangir,biha; bem-biha,same,Ngaju Dayak,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-13,Makassar,bira,Makassarese,bira,same,Toba Batak,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-14,Palauan,bi'seʔ,Palauan,bísəʔ,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-15,Chamorro,pigaʔ,Chamorro,pigaʔ,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-16,Bima,wia,Bimanese,wia,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-17,Roti,wiraʔ,Rotinese,fia,differs,Rembong,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-18,Tetun,fia,Tetun,fia,same,Rotinese,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-19,Yamdena,bire,Yamdena,bire,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T1-20,Buru,fiha,Buruese,fiha,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-T3-02,Tongan,(via),,,language_not_in_acd_entry,Fijian; Kilivila; Malagasy,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-TX-01,Amis,filaʔ,Amis,filaʔ,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-TX-02,Paiwan,viaq,Paiwan,viaq,same,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-TX-03,Malagasy,via,Malagasy,via,same,Fijian; Kilivila,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-TX-04,Malagasy,viha,Malagasy,via,in_acd_note,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review
+K10-TX-05,Malagasy,vihana,Malagasy,via,differs,,https://acd.clld.org/cognatesets/25504,draft_awaiting_review

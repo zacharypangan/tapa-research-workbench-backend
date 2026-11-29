@@ -1,0 +1,21 @@
+node_id,label_as_printed,parent_id,edge_as_drawn,label_style,proto_ref,note
+AN,Austronesian,,root,plain,P01,
+AN-RUK,Rukai,AN,solid,plain,,
+AN-PAI,Paiwan,AN,solid,plain,,
+AN-ETC,…,AN,solid,plain,,an ellipsis label: further Formosan branches not named
+AN-X,,AN,solid,plain,,a fifth line from the root with no label (probably further Formosan groups; ask the author)
+EF,East-Formosan,AN,solid,plain,,
+EF-AMI,Amis,EF,solid,plain,,
+EXF,Extra-Formosan (Malayo–Polynesian),EF,solid,plain,P03; P02,P03 Proto-Extra Formosan is equated with PMP (P02) in the reference table
+WMP,(Western Malayo–Polynesian),EXF,dotted,grey; parenthesised,,drawn as a dotted line with a grey label in brackets: a geographic grouping shown for reference rather than a subgroup
+WMP-PHI,Philippines,WMP,hanging line,plain,,hangs from the grey label without an apex
+WMP-GB,Greater Barito,WMP,hanging line,plain,,hangs from the grey label without an apex
+WMP-MLY,Malayic,WMP,hanging line,plain,,hangs from the grey label without an apex
+WMP-CHA,Chamorro,WMP,arrow,plain,,a curved arrow from the Malayic line points to Chamorro; no subgroup line
+CEMP,Central–Eastern Malayo–Polynesian,EXF,solid,plain,,
+CMP,Central Malayo–Polynesian,CEMP,solid,plain,P04,
+EMP,Eastern Malayo–Polynesian,CEMP,solid,plain,,
+SHWNG,South H West New Guinea,EMP,solid,plain,,printed as 'South H West New Guinea'; presumably South Halmahera–West New Guinea (the label looks truncated)
+OC,Oceanic,EMP,solid,plain,P05,
+OC-X1,,OC,solid,plain,,unlabelled daughter line at the bottom edge of the frame
+OC-X2,,OC,solid,plain,,unlabelled daughter line at the bottom edge of the frame

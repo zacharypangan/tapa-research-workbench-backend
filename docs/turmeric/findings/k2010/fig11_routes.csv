@@ -1,0 +1,8 @@
+route_id,colour_as_drawn,from_as_printed,to_as_printed,from_place,to_place,kind,arrowhead_position,note,document,page,status
+F11-R1,red,The Philippines,The Marianas (Guam),philippines,mariana_is,settlement into Micronesia,west of Guam,one of the 'at least four ... human settlements into Micronesia' (p. 12),K2010,p. 12,draft_awaiting_review
+F11-R2,red,Mindanao / Sulu Archipelago,Belau,philippines,palau,settlement into Micronesia,east of Mindanao towards Belau,,K2010,p. 12,draft_awaiting_review
+F11-R3,red,Bismarck Is / Solomon Is,eastern Carolines (between Chuuk and Pohnpei),png,,settlement into Micronesia,just south-west of Pohnpei,the arrow ends between the Chuuk and Pohnpei labels; it names no island,K2010,p. 12,draft_awaiting_review
+F11-R4,red,east of Tuvalu towards Samoa,eastern Carolines (towards Pohnpei and Kosrae),samoa,,settlement into Micronesia,at the equator line below Pohnpei and Kosrae,a long arc from the south-east; the arrowhead stops at the equator line,K2010,p. 12,draft_awaiting_review
+F11-B1,blue,Pohnpei / Chuuk,Belau (past Lamotrek and Satawal),pohnpei,palau,spread within Micronesia,at the Belau label,westward along the Caroline chain,K2010,p. 12,draft_awaiting_review
+F11-B2,blue,east of Pohnpei and Kosrae,Gilbert Is (over the Marshall Is),pohnpei,,spread within Micronesia,above the Gilbert Is label,eastward and south over the Marshalls,K2010,p. 12,draft_awaiting_review
+F11-G,grey,Taiwan,Samoa (through the Philippines; Sulawesi; New Guinea; Bismarck Is; Solomon Is; Vanuatu; New Caledonia; Fiji; Tonga),,,Austronesian dispersal (context),several heads,the grey chain of arrows outside Micronesia; context for R1 to R4 rather than a route into Micronesia,K2010,p. 12,draft_awaiting_review
