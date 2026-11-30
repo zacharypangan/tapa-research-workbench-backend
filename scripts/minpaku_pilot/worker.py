@@ -94,13 +94,17 @@ def backend_offset(reply, sent):
     task (job 149: 422 of 4,451 runs, 201 of them finished answers). Claims and
     heartbeats carry server_time; `sent` is the monotonic time the request left,
     which is before the backend read its clock, so mapped times are never later
-    than the backend's own. A backend without server_time gets one wall-clock
-    reading, as before.
+    than the backend's own. None when the reply has no usable server_time.
     """
     server_time = reply.get("server_time") if isinstance(reply, dict) else None
     if isinstance(server_time, bool) or not isinstance(server_time, (int, float)) or not math.isfinite(server_time):
-        return time.monotonic() - time.time()
+        return None
     return sent - server_time
+
+
+def wall_offset():
+    """Older backends send no server_time: one wall-clock reading, the previous rule."""
+    return time.monotonic() - time.time()
 
 
 def keep_alive_allowed(value, maximum):
@@ -242,7 +246,7 @@ class Worker:
         """Run one leased task; `offset` is backend_offset() of the claim reply."""
         worker_id = worker_id or self.config["worker_id"]
         if offset is None:
-            offset = backend_offset(None, time.monotonic())
+            offset = wall_offset()
         credentials = {"task_id": task.get("id"), "worker_id": worker_id,
                        "lease_token": task.get("lease_token")}
         try:
@@ -263,20 +267,25 @@ class Worker:
             return "request_rejected"
         finished, lost = threading.Event(), threading.Event()
         # Monotonic times from here on: the wall clock is never compared with backend times.
-        deadline = task["deadline_at"] + offset
-        lease_until = [min(task["lease_until"] + offset, deadline)]
+        deadline = [task["deadline_at"] + offset]
+        lease_until = [min(task["lease_until"] + offset, deadline[0])]
 
         def heartbeat():
             while not finished.wait(self.heartbeat_seconds):
-                if self.stop.is_set() or time.monotonic() >= deadline:
+                if self.stop.is_set() or time.monotonic() >= deadline[0]:
                     lost.set()
                     return
                 sent = time.monotonic()
                 try:
                     reply = self.broker("heartbeat", credentials)
+                    shift = backend_offset(reply, sent)
+                    if shift is not None and reply.get("deadline_at") is not None:
+                        # Placed again on every reply: stl_workstation's monotonic clock ran
+                        # 9.6% fast on 30 Nov, so a deadline placed once drifts early.
+                        deadline[0] = float(reply["deadline_at"]) + shift
                     renewed = reply.get("lease_until")
-                    lease_until[0] = min(sent + 15 if renewed is None else float(renewed) + backend_offset(reply, sent),
-                                         deadline)
+                    lease_until[0] = min(sent + 15 if renewed is None else
+                                         float(renewed) + (wall_offset() if shift is None else shift), deadline[0])
                 except HTTPError as exc:
                     if exc.code in {401, 403, 404, 409, 410}:
                         lost.set()
@@ -290,12 +299,12 @@ class Worker:
         thread = threading.Thread(target=heartbeat, name="model-task-heartbeat", daemon=True)
         thread.start()
         try:
-            timeout = min(75, deadline - time.monotonic() - 1)
+            timeout = min(75, deadline[0] - time.monotonic() - 1)
             if timeout <= 0:
                 raise TimeoutError("Task deadline reached")
             result = self.http(self.local_base + "/" + operation, body,
                                timeout=timeout, cancelled=lost)
-            if lost.is_set() or self.stop.is_set() or time.monotonic() >= min(deadline, lease_until[0]):
+            if lost.is_set() or self.stop.is_set() or time.monotonic() >= min(deadline[0], lease_until[0]):
                 return "lease_lost"
             inferred_model = operation == "embeddings" and "model" not in result
             if not inferred_model and result.get("model") != body["model"]:
@@ -319,7 +328,7 @@ class Worker:
         finally:
             finished.set()
             thread.join(timeout=9)
-        if not lost.is_set() and time.monotonic() < deadline:
+        if not lost.is_set() and time.monotonic() < deadline[0]:
             self.broker("failure", {**credentials, "category": category, "retryable": retryable})
         return category
 
@@ -357,7 +366,8 @@ class Worker:
                     with self._activity:
                         self.in_flight += 1
                     try:
-                        state = self.process_task(task, worker_id, offset=backend_offset(reply, sent))
+                        offset = backend_offset(reply, sent)
+                        state = self.process_task(task, worker_id, offset=wall_offset() if offset is None else offset)
                     finally:
                         with self._activity:
                             self.in_flight -= 1

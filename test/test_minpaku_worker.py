@@ -168,12 +168,7 @@ class WallClockStepTests(unittest.TestCase):
     def process(self, server_time, step_at):
         from unittest.mock import patch
         real, step, calls = time.time, [0.0], []
-        worker = MODULE.Worker({"backend_base_url": "https://" + MODULE.TURMERIC_HOST + "/api/v1",
-                                "worker_id": "fixture-worker", "token": "fixture-" + "x" * 32},
-                               "http://127.0.0.1:11437")
-        worker.capabilities = {"models": list(MODULE.APPROVED_MODELS),
-                               "digests": {name: "a" * 64 for name in MODULE.APPROVED_MODELS}}
-        worker.heartbeat_seconds = 0.005
+        worker = self.fixture_worker()
         current = task()  # deadline_at and lease_until on the backend's (true) clock
 
         def broker(operation, payload):
@@ -212,8 +207,39 @@ class WallClockStepTests(unittest.TestCase):
         self.assertEqual(MODULE.backend_offset({"server_time": 1000.0}, 50.0), -950.0)
         for value in (None, True, float("nan"), float("inf"), "1000"):
             with self.subTest(value=value):
-                self.assertAlmostEqual(MODULE.backend_offset({"server_time": value}, 50.0),
-                                       time.monotonic() - time.time(), delta=0.5)
+                self.assertIsNone(MODULE.backend_offset({"server_time": value}, 50.0))
+        self.assertIsNone(MODULE.backend_offset(None, 50.0))
+        self.assertAlmostEqual(MODULE.wall_offset(), time.monotonic() - time.time(), delta=0.5)
+
+    def test_each_heartbeat_places_the_deadline_again(self):
+        """The workstation's monotonic clock ran 9.6% fast (30 Nov); here the backend runs at half speed."""
+        worker, start = self.fixture_worker(), time.time()
+        backend = lambda: start + 0.5 * (time.time() - start)
+        current = task()
+        current["deadline_at"] = current["lease_until"] = start + 1.2  # backend seconds
+
+        def broker(operation, payload):
+            now = backend()
+            return {"status": "running", "server_time": now, "deadline_at": current["deadline_at"],
+                    "lease_until": min(now + 25, current["deadline_at"])}
+
+        def local(url, payload=None, **kwargs):
+            time.sleep(0.3)  # 0.15 backend seconds: well inside the deadline
+            return {"model": payload["model"], "done": True, "message": {"content": "OK"}}
+
+        worker.broker, worker.http = broker, local
+        offset = MODULE.backend_offset({"server_time": backend()}, time.monotonic())
+        # Placed once, the deadline would fall 1.2 s after the claim and the 1 s lease margin at 0.2 s.
+        self.assertEqual(worker.process_task(current, offset=offset), "succeeded")
+
+    def fixture_worker(self):
+        worker = MODULE.Worker({"backend_base_url": "https://" + MODULE.TURMERIC_HOST + "/api/v1",
+                                "worker_id": "fixture-worker", "token": "fixture-" + "x" * 32},
+                               "http://127.0.0.1:11437")
+        worker.capabilities = {"models": list(MODULE.APPROVED_MODELS),
+                               "digests": {name: "a" * 64 for name in MODULE.APPROVED_MODELS}}
+        worker.heartbeat_seconds = 0.005
+        return worker
 
 
 class WorkerSlotTests(unittest.TestCase):
