@@ -4656,10 +4656,13 @@ async def search_extracted_text(
             if material_id:
                 ensure_material(con, material_id)
             rows = lexical_search.search_rows(con, query, material_id, limit, advanced)
+            # Image labels and OCR text are matched literally; advanced FTS syntax covers text only.
+            images = [] if advanced else lexical_search.search_image_rows(con, query, material_id, limit=min(limit, 30))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     from app.repository.knowledge_pipeline.search import search_graph_entities
     graph_results = search_graph_entities(query, material_id=material_id, limit=min(limit, 20))
     return {"query": query, "mode": "advanced" if advanced else "literal",
             "results": [{key: value for key, value in row.items() if key != "content_text"} for row in rows],
+            "image_results": [{**row, "image_url": image_url(row["material_id"], row["image_id"])} for row in images],
             "graph_results": graph_results}
