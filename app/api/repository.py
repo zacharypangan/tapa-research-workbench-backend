@@ -3818,15 +3818,50 @@ def get_material_extracted(material_id: str, limit: int = Query(200, ge=1, le=20
     }
 
 
+_STATUS_COVERAGE: dict = {}
+STATUS_COVERAGE_SECONDS = 60
+
+
+def _status_coverage() -> dict:
+    init_repository_db()
+    with get_connection() as con:
+        return embedding_coverage(con)
+
+
+async def status_coverage() -> dict:
+    """Corpus-wide index coverage for /ai/status, computed off the event loop.
+
+    It re-checks every stored vector: 14-34 s for the hosted corpus (6,266
+    passages, 5,345 images). On the event loop that held up every other
+    request meanwhile, the GPU worker's claims and heartbeats and the
+    dispatcher's demand check included (29-30 Nov). Concurrent callers share
+    one computation, and its result serves for a minute like a readiness check.
+    """
+    key = (str(DB_PATH), active_embedding_index_key(), active_embedding_model_name())
+    cached = _STATUS_COVERAGE.get(key)
+    if cached and 0 <= time.monotonic() - cached[0] < STATUS_COVERAGE_SECONDS:
+        return cached[1]
+    task_key = (id(asyncio.get_running_loop()), "status_coverage", key)
+    task = _QUERY_INFLIGHT.get(task_key)
+    if task is None:
+        task = asyncio.ensure_future(asyncio.to_thread(_status_coverage))
+        _QUERY_INFLIGHT[task_key] = task
+    try:
+        coverage = await asyncio.shield(task)
+        _STATUS_COVERAGE[key] = (time.monotonic(), coverage)
+        return coverage
+    finally:
+        if task.done():
+            _QUERY_INFLIGHT.pop(task_key, None)
+
+
 @router.get("/ai/status")
 async def get_ai_status():
-    init_repository_db()
-    (is_chat_available, chat_status_detail), (is_embedding_available, embedding_status_detail), ocr_runtime = await asyncio.gather(
-        check_ollama_generation_readiness(), check_embedding_readiness(), local_ocr_runtime())
+    ((is_chat_available, chat_status_detail), (is_embedding_available, embedding_status_detail),
+     ocr_runtime, coverage) = await asyncio.gather(
+        check_ollama_generation_readiness(), check_embedding_readiness(), local_ocr_runtime(), status_coverage())
     ollama_base_url = effective_ollama_base_url()
     embedding_model_name = active_embedding_model_name()
-    with get_connection() as con:
-        coverage = embedding_coverage(con)
     vision_diagnostics = image_description_diagnostics()
     provider_label = "Ollama Cloud" if ollama_provider_name() == "ollama-cloud" else "Ollama"
     vision_configured = bool(ollama_base_url and OLLAMA_VISION_MODEL and (
