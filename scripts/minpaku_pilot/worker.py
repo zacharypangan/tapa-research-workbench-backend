@@ -85,6 +85,24 @@ class TaskExpired(ValueError):
     """The task's time ran out before this slot could start it (not a bad request)."""
 
 
+def backend_offset(reply, sent):
+    """Seconds to add to a backend timestamp to place it on this host's monotonic clock.
+
+    deadline_at and lease_until are read on the backend's clock. This host's wall
+    clock can step: on 30 Nov stl_workstation's WSL2 clock jumped ~27 s ahead for
+    ~0.25 s every ~5.5 s, and every lease check that fell in a jump dropped the
+    task (job 149: 422 of 4,451 runs, 201 of them finished answers). Claims and
+    heartbeats carry server_time; `sent` is the monotonic time the request left,
+    which is before the backend read its clock, so mapped times are never later
+    than the backend's own. A backend without server_time gets one wall-clock
+    reading, as before.
+    """
+    server_time = reply.get("server_time") if isinstance(reply, dict) else None
+    if isinstance(server_time, bool) or not isinstance(server_time, (int, float)) or not math.isfinite(server_time):
+        return time.monotonic() - time.time()
+    return sent - server_time
+
+
 def keep_alive_allowed(value, maximum):
     if value in (0, "0", "0s"):
         return True
@@ -220,12 +238,16 @@ class Worker:
         base = self.config["worker_id"]
         return base if self.slots == 1 else f"{base[:60]}-s{index}"
 
-    def process_task(self, task, worker_id=None):
+    def process_task(self, task, worker_id=None, offset=None):
+        """Run one leased task; `offset` is backend_offset() of the claim reply."""
         worker_id = worker_id or self.config["worker_id"]
+        if offset is None:
+            offset = backend_offset(None, time.monotonic())
         credentials = {"task_id": task.get("id"), "worker_id": worker_id,
                        "lease_token": task.get("lease_token")}
         try:
-            operation, body = validate_task(task, max_keep_alive=self.max_keep_alive)
+            operation, body = validate_task(task, now=time.monotonic() - offset,
+                                            max_keep_alive=self.max_keep_alive)
             if task["worker_id"] != worker_id:
                 raise ValueError("Task belongs to another worker")
         except TaskExpired:
@@ -240,35 +262,40 @@ class Worker:
             self.broker("failure", {**credentials, "category": "request_rejected", "retryable": False})
             return "request_rejected"
         finished, lost = threading.Event(), threading.Event()
-        lease_until = [task["lease_until"]]
+        # Monotonic times from here on: the wall clock is never compared with backend times.
+        deadline = task["deadline_at"] + offset
+        lease_until = [min(task["lease_until"] + offset, deadline)]
 
         def heartbeat():
             while not finished.wait(self.heartbeat_seconds):
-                if self.stop.is_set() or time.time() >= task["deadline_at"]:
+                if self.stop.is_set() or time.monotonic() >= deadline:
                     lost.set()
                     return
+                sent = time.monotonic()
                 try:
                     reply = self.broker("heartbeat", credentials)
-                    lease_until[0] = min(float(reply.get("lease_until", time.time() + 15)), task["deadline_at"])
+                    renewed = reply.get("lease_until")
+                    lease_until[0] = min(sent + 15 if renewed is None else float(renewed) + backend_offset(reply, sent),
+                                         deadline)
                 except HTTPError as exc:
                     if exc.code in {401, 403, 404, 409, 410}:
                         lost.set()
                         return
-                except (OSError, ValueError):
+                except (OSError, ValueError, TypeError):
                     pass
-                if time.time() >= lease_until[0] - 1:
+                if time.monotonic() >= lease_until[0] - 1:
                     lost.set()
                     return
 
         thread = threading.Thread(target=heartbeat, name="model-task-heartbeat", daemon=True)
         thread.start()
         try:
-            timeout = min(75, task["deadline_at"] - time.time() - 1)
+            timeout = min(75, deadline - time.monotonic() - 1)
             if timeout <= 0:
                 raise TimeoutError("Task deadline reached")
             result = self.http(self.local_base + "/" + operation, body,
                                timeout=timeout, cancelled=lost)
-            if lost.is_set() or self.stop.is_set() or time.time() >= min(task["deadline_at"], lease_until[0]):
+            if lost.is_set() or self.stop.is_set() or time.monotonic() >= min(deadline, lease_until[0]):
                 return "lease_lost"
             inferred_model = operation == "embeddings" and "model" not in result
             if not inferred_model and result.get("model") != body["model"]:
@@ -292,7 +319,7 @@ class Worker:
         finally:
             finished.set()
             thread.join(timeout=9)
-        if not lost.is_set() and time.time() < task["deadline_at"]:
+        if not lost.is_set() and time.monotonic() < deadline:
             self.broker("failure", {**credentials, "category": category, "retryable": retryable})
         return category
 
@@ -322,6 +349,7 @@ class Worker:
         worker_id = self.slot_worker_id(index)
         while not self.stop.is_set() and not self.drain.is_set():
             try:
+                sent = time.monotonic()
                 reply = self.broker("claim", {"worker_id": worker_id,
                                                "capabilities": self.capabilities})
                 task = reply.get("task")
@@ -329,7 +357,7 @@ class Worker:
                     with self._activity:
                         self.in_flight += 1
                     try:
-                        state = self.process_task(task, worker_id)
+                        state = self.process_task(task, worker_id, offset=backend_offset(reply, sent))
                     finally:
                         with self._activity:
                             self.in_flight -= 1

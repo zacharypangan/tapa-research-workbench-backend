@@ -156,6 +156,66 @@ class WorkerTests(unittest.TestCase):
         self.assertTrue(result["audit"]["response_model_inferred"])
 
 
+class WallClockStepTests(unittest.TestCase):
+    """On 30 Nov stl_workstation's WSL2 clock stepped ~27 s ahead for ~0.25 s every ~5.5 s.
+
+    Leases (25 s) are shorter than the step, so any check made during a step dropped the
+    task: job 149 refused 221 fresh claims and discarded 201 finished answers.
+    """
+
+    STEP = 27.0
+
+    def process(self, server_time, step_at):
+        from unittest.mock import patch
+        real, step, calls = time.time, [0.0], []
+        worker = MODULE.Worker({"backend_base_url": "https://" + MODULE.TURMERIC_HOST + "/api/v1",
+                                "worker_id": "fixture-worker", "token": "fixture-" + "x" * 32},
+                               "http://127.0.0.1:11437")
+        worker.capabilities = {"models": list(MODULE.APPROVED_MODELS),
+                               "digests": {name: "a" * 64 for name in MODULE.APPROVED_MODELS}}
+        worker.heartbeat_seconds = 0.005
+        current = task()  # deadline_at and lease_until on the backend's (true) clock
+
+        def broker(operation, payload):
+            calls.append(operation)
+            reply = {"status": "running", "lease_until": real() + 25}
+            return {**reply, "server_time": real()} if server_time else reply
+
+        def local(url, payload=None, **kwargs):
+            if step_at == "model call":
+                step[0] = self.STEP
+            time.sleep(0.03)  # several heartbeats at heartbeat_seconds=0.005
+            return {"model": payload["model"], "done": True, "message": {"content": "OK"}}
+
+        worker.broker, worker.http = broker, local
+        claim = {"task": current, **({"server_time": real()} if server_time else {})}
+        step[0] = self.STEP if step_at == "claim" else 0.0
+        with patch.object(MODULE.time, "time", lambda: real() + step[0]):
+            state = worker.process_task(current, offset=MODULE.backend_offset(claim, time.monotonic()))
+        return state, calls
+
+    def test_leases_survive_a_wall_clock_step_when_the_backend_sends_its_clock(self):
+        for step_at in ("claim", "model call"):
+            with self.subTest(step_at=step_at):
+                state, calls = self.process(server_time=True, step_at=step_at)
+                self.assertEqual(state, "succeeded")
+                self.assertIn("heartbeat", calls)
+                self.assertIn("result", calls)
+
+    def test_without_server_time_the_old_wall_clock_rule_still_applies(self):
+        self.assertEqual(self.process(server_time=False, step_at="claim")[0], "deadline_exceeded")
+        state, calls = self.process(server_time=False, step_at="model call")
+        self.assertEqual(state, "lease_lost")
+        self.assertNotIn("result", calls)
+
+    def test_offset_uses_only_a_finite_numeric_server_time(self):
+        self.assertEqual(MODULE.backend_offset({"server_time": 1000.0}, 50.0), -950.0)
+        for value in (None, True, float("nan"), float("inf"), "1000"):
+            with self.subTest(value=value):
+                self.assertAlmostEqual(MODULE.backend_offset({"server_time": value}, 50.0),
+                                       time.monotonic() - time.time(), delta=0.5)
+
+
 class WorkerSlotTests(unittest.TestCase):
     """Parallel slots, bounded retention, drain and idle exit (TUR-G2)."""
 

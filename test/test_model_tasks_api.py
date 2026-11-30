@@ -14,7 +14,7 @@ import httpx
 from app.api import model_tasks as api
 from app.repository.knowledge_pipeline.ontologies import ontology_template
 from app.repository.knowledge_pipeline.processing import extraction_schema
-from app.repository.model_tasks import ModelTaskStore
+from app.repository.model_tasks import LEASE_SECONDS, ModelTaskStore
 
 
 GATEWAY = "fixture-gateway-" + "g" * 32
@@ -116,7 +116,7 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
         task = (await self.claim()).json()["task"]
         heartbeat = await self.post("/model-workers/heartbeat", {"task_id": task["id"], "worker_id": task["worker_id"], "lease_token": task["lease_token"]})
         self.assertEqual(heartbeat.status_code, 200)
-        self.assertEqual(set(heartbeat.json()), {"status", "lease_until", "deadline_at"})
+        self.assertEqual(set(heartbeat.json()), {"status", "lease_until", "deadline_at", "server_time"})
         result = {"model": "qwen3:8b", "done": True, "message": {"role": "assistant", "content": "Synthetic answer"}}
         payload = self.result_payload(task, result)
         self.assertEqual((await self.post("/model-workers/result", payload)).json(), {"status": "succeeded"})
@@ -130,6 +130,21 @@ class ModelTaskApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("Private synthetic passage", status.text)
         self.assertNotIn("Synthetic answer", status.text)
         self.assertNotIn(task["lease_token"], status.text)
+
+    async def test_claim_and_heartbeat_replies_carry_the_backend_clock(self):
+        """Workers measure leases from server_time, not their own wall clock (job 149: ~27 s steps)."""
+        await self.enqueue()
+        claim = (await self.claim()).json()
+        task = claim["task"]
+        self.assertEqual(claim["server_time"], self.now)
+        self.assertEqual(task["lease_until"] - claim["server_time"], LEASE_SECONDS)
+        self.now += 7
+        heartbeat = (await self.post("/model-workers/heartbeat", {"task_id": task["id"], "worker_id": task["worker_id"],
+                                                                  "lease_token": task["lease_token"]})).json()
+        self.assertEqual(heartbeat["server_time"], self.now)
+        self.assertEqual(heartbeat["lease_until"] - heartbeat["server_time"], LEASE_SECONDS)
+        idle = (await self.claim(worker="fixture-other-worker")).json()
+        self.assertEqual(idle, {"task": None, "poll_after_seconds": 2, "server_time": self.now})
 
     async def test_result_hash_stale_lease_and_terminal_tasks_are_conflicts(self):
         await self.enqueue()

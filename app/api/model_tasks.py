@@ -492,13 +492,16 @@ async def claim_model_task(request: Request):
         _error(422, "Worker models are outside the approved allowlist.")
     if not isinstance(digests, dict) or set(digests) - set(models) or any(not isinstance(value, str) or not DIGEST.fullmatch(value) for value in digests.values()):
         _error(422, "Worker model digests are invalid.")
-    task = await _broker(get_model_task_store().claim, worker, capabilities)
+    store = get_model_task_store()
+    task = await _broker(store.claim, worker, capabilities)
     try:
         # A worker is connected: resume translations and indexing it was missing for (throttled).
         await asyncio.to_thread(worker_demand.requeue_stopped_work)
     except Exception:  # never fail a claim over the translation queue
         pass
-    return {"task": task, "poll_after_seconds": 2}
+    # server_time: the store clock as the reply leaves. Workers judge deadline_at and
+    # lease_until against it, not against their own wall clock, which can step.
+    return {"task": task, "poll_after_seconds": 2, "server_time": store.clock()}
 
 
 @router.post("/model-workers/heartbeat")
@@ -507,8 +510,9 @@ async def heartbeat_model_task(request: Request):
     body = await _read_json(request)
     if set(body) != {"task_id", "worker_id", "lease_token"}:
         _error(422, "Worker heartbeat fields are invalid.")
-    task = await _broker(get_model_task_store().heartbeat, *_lease_fields(body))
-    return {key: task[key] for key in ("status", "lease_until", "deadline_at")}
+    store = get_model_task_store()
+    task = await _broker(store.heartbeat, *_lease_fields(body))
+    return {**{key: task[key] for key in ("status", "lease_until", "deadline_at")}, "server_time": store.clock()}
 
 
 @router.post("/model-workers/result")
