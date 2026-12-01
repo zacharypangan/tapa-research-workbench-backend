@@ -16,7 +16,12 @@ from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
+from app.inquiry.participation import ResearchRoute, can_contribute, key_hash
 from app.inquiry import scan as consistency
+from app.inquiry.comparison import (ComparisonCaptureIn, ComparisonGroupIn, ComparisonPatch,
+                                    assign_group, capture_observation, comparison_view, patch_comparison)
+from app.inquiry.reasoning import (ReasoningIn, ReasoningReviewIn, reasoning_view, review_reasoning,
+                                  save_reasoning)
 from app.inquiry.models import (ClaimIn, ClaimPatch, InquiryCreate, InquiryPatch, LinkIn, LookupIn, RecordIn,
                                 RecordPatch, RequirementIn, RequirementPatch, ReviewBatch, ScanIn, SourceCheckIn)
 from app.inquiry.sources import (ADAPTERS, SNIPPET_MAX, Fetcher, SourceUnavailable, check_label,
@@ -29,8 +34,14 @@ from app.inquiry.cldf import dataset_zip
 from app.inquiry.view_extras import add_exploration_fields
 from app.inquiry.store import InquiryStore, NotFound, RevisionConflict
 from app.repository.settings import STORAGE_ROOT
+from app.api.inquiry_revision import router as revision_router
+from app.api.inquiry_composition import router as composition_router
+from app.api.inquiry_spatial import router as spatial_router
 
-router = APIRouter(prefix="/inquiries", tags=["inquiries"])
+router = APIRouter(prefix="/inquiries", tags=["inquiries"], route_class=ResearchRoute)
+router.include_router(revision_router)
+router.include_router(composition_router)
+router.include_router(spatial_router)
 ACTOR = "owner"
 
 
@@ -68,14 +79,15 @@ def require_owner(token: str | None) -> None:
 
 
 def can_read(meta: dict, token: str | None, key: str | None) -> bool:
-    if meta.get("visibility") == "public" or is_owner(token):
+    if meta.get("visibility") == "public" or is_owner(token) or can_contribute(meta):
         return True
     return meta.get("visibility") == "link" and bool(key) and secrets.compare_digest(
         str(key).encode(), str(meta.get("link_key", "")).encode())
 
 
 def public_meta(meta: dict, owner: bool) -> dict:
-    return meta if owner else {k: v for k, v in meta.items() if k not in ("link_key", "source_package")}
+    return {**{k: v for k, v in meta.items() if k != "contribution_access" and (owner or k not in ("link_key", "source_package"))},
+            "can_contribute": owner or can_contribute(meta), "contribution_link_enabled": bool((meta.get("contribution_access") or {}).get("enabled")) if owner else False}
 
 
 def guard_read(store: InquiryStore, ref: str, token: str | None, key: str | None) -> dict:
@@ -145,6 +157,33 @@ async def get_inquiry(ref: str, token: str | None = Token, key: str | None = Que
     return public_meta(guard_read(get_store(), ref, token, key), is_owner(token))
 
 
+@router.post('/{ref}/contribution-link')
+async def invite_contributor(ref: str, token: str | None = Token, if_match: str | None = Header(default=None)):
+    require_owner(token)
+    secret = secrets.token_urlsafe(32)
+    def invite():
+        with get_store().transaction(ref, ACTOR, expected_revision(if_match)) as tx:
+            tx.set_meta({'contribution_access':{'enabled':True,'key_hash':key_hash(secret)}})
+        return {'key':secret,'inquiry':ref,'revision':get_store().get(ref)['revision']}
+    try:
+        return await run_in_threadpool(invite)
+    except (NotFound, RevisionConflict, ValueError) as exc:
+        raise mapped(exc)
+
+
+@router.delete('/{ref}/contribution-link')
+async def revoke_contributor(ref: str, token: str | None = Token, if_match: str | None = Header(default=None)):
+    require_owner(token)
+    def revoke():
+        with get_store().transaction(ref, ACTOR, expected_revision(if_match)) as tx:
+            tx.set_meta({'contribution_access':{'enabled':False}})
+        return {'revoked':True,'revision':get_store().get(ref)['revision']}
+    try:
+        return await run_in_threadpool(revoke)
+    except (NotFound, RevisionConflict, ValueError) as exc:
+        raise mapped(exc)
+
+
 @router.patch("/{ref}")
 async def patch_inquiry(ref: str, body: InquiryPatch, token: str | None = Token,
                         if_match: str | None = Header(default=None)) -> dict:
@@ -181,15 +220,87 @@ for _collection in ("claims", "records", "links", "check_runs", "requirements", 
 
 
 async def _write(ref: str, token: str | None, if_match: str | None, fn) -> Any:
-    require_owner(token)
-
     def run():
-        with get_store().transaction(ref, ACTOR, expected_revision(if_match)) as tx:
+        with get_store().transaction(ref, ACTOR if is_owner(token) else "contributor") as tx:
+            if not is_owner(token) and not can_contribute(tx.meta):
+                raise HTTPException(403, "Open an enabled contribution link to edit this inquiry")
+            expected = expected_revision(if_match)
+            if expected is not None and int(tx.meta["revision"]) != expected:
+                raise RevisionConflict(f"revision is {tx.meta['revision']}, not {expected}")
             return fn(tx)
     try:
         return await run_in_threadpool(run)
-    except (NotFound, RevisionConflict, ValueError) as exc:
+    except NotFound as exc:
+        if not is_owner(token):
+            raise HTTPException(403, "Open an enabled contribution link to edit this inquiry")
         raise mapped(exc)
+    except (RevisionConflict, ValueError) as exc:
+        raise mapped(exc)
+
+
+@router.get("/{ref}/comparison")
+async def get_comparison(ref: str, token: str | None = Token, key: str | None = Query(default=None)):
+    store = get_store()
+    guard_read(store, ref, token, key)
+
+    def read():
+        # One lock gives the sheet and its map a consistent revision.
+        with store.transaction(ref, "reader") as tx:
+            return comparison_view(tx)
+    try:
+        return await run_in_threadpool(read)
+    except (NotFound, ValueError) as exc:
+        raise mapped(exc)
+
+
+@router.patch("/{ref}/comparison/{record}")
+async def edit_comparison(ref: str, record: str, body: ComparisonPatch, token: str | None = Token,
+                          if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: patch_comparison(tx, record, body))
+
+
+@router.post("/{ref}/comparison/groups")
+async def group_comparison(ref: str, body: ComparisonGroupIn, token: str | None = Token,
+                           if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: assign_group(tx, body))
+
+
+@router.post("/{ref}/comparison/capture", status_code=201)
+async def capture_comparison(ref: str, body: ComparisonCaptureIn, token: str | None = Token,
+                             if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: capture_observation(tx, body))
+
+
+@router.get("/{ref}/reasoning")
+async def get_reasoning(ref: str, token: str | None = Token, key: str | None = Query(default=None)):
+    store = get_store()
+    guard_read(store, ref, token, key)
+
+    def read():
+        with store.transaction(ref, "reader") as tx:
+            return reasoning_view(tx)
+    try:
+        return await run_in_threadpool(read)
+    except (NotFound, ValueError) as exc:
+        raise mapped(exc)
+
+
+@router.post("/{ref}/reasoning", status_code=201)
+async def add_reasoning(ref: str, body: ReasoningIn, token: str | None = Token,
+                        if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: save_reasoning(tx, body))
+
+
+@router.patch("/{ref}/reasoning/{cref}")
+async def edit_reasoning(ref: str, cref: str, body: ReasoningIn, token: str | None = Token,
+                         if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: save_reasoning(tx, body, cref))
+
+
+@router.post("/{ref}/reasoning/{cref}/review")
+async def record_reasoning_review(ref: str, cref: str, body: ReasoningReviewIn, token: str | None = Token,
+                                  if_match: str | None = Header(default=None)):
+    return await _write(ref, token, if_match, lambda tx: review_reasoning(tx, cref, body))
 
 
 @router.post("/{ref}/claims", status_code=201)
@@ -205,7 +316,15 @@ async def add_claim(ref: str, body: ClaimIn, token: str | None = Token, if_match
 @router.patch("/{ref}/claims/{cref}")
 async def patch_claim(ref: str, cref: str, body: ClaimPatch, token: str | None = Token,
                       if_match: str | None = Header(default=None)):
-    return await _write(ref, token, if_match, lambda tx: tx.update("claims", cref, body.model_dump(exclude_none=True)))
+    def fn(tx):
+        key = tx.resolve("claims", cref)
+        claim = tx.items("claims")[key]
+        changes = body.model_dump(exclude_none=True)
+        if claim.get("analysis") and any(field in changes and changes[field] != claim.get(field)
+                                         for field in ("statement", "depends_on", "competes_with", "reasoning")):
+            raise ValueError("Edit this explanation through Develop explanations so its assumptions and reviews remain consistent")
+        return tx.update("claims", key, changes)
+    return await _write(ref, token, if_match, fn)
 
 
 @router.post("/{ref}/records", status_code=201)
@@ -265,6 +384,8 @@ async def patch_requirement(ref: str, rref: str, body: RequirementPatch, token: 
 
 @router.post("/{ref}/review")
 async def review(ref: str, body: ReviewBatch, token: str | None = Token, if_match: str | None = Header(default=None)):
+    if any(item.status == "author_confirmed" for item in body.items):
+        require_owner(token)
     def fn(tx):
         return [tx.review(i.collection, i.target, i.status, i.note) for i in body.items]
     return await _write(ref, token, if_match, fn)
@@ -449,10 +570,10 @@ async def source_check_lookup(ref: str, body: LookupIn, token: str | None = Toke
 @router.post("/{ref}/source-checks", status_code=201)
 async def add_source_check(ref: str, body: SourceCheckIn, token: str | None = Token,
                            if_match: str | None = Header(default=None)) -> dict:
-    require_owner(token)
     store = get_store()
     entry: dict[str, Any]
     if body.adapter:
+        require_owner(token)
         try:
             _, result = await run_in_threadpool(_lookup, store, ref, body.record, body.adapter, body.query)
         except SourceUnavailable as exc:

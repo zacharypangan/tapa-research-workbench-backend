@@ -19,12 +19,16 @@ and `source_checks` on each evidence row that has been read against its source.
 from __future__ import annotations
 
 from typing import Any
+from copy import deepcopy
 
 import re
 from collections import Counter
 
 from .release import BUCKETS, _visible
 from .store import InquiryStore
+from .reasoning import input_changes
+from .composition import frozen_pages
+from .impact import impact_report
 
 PLAIN_KINDS = ("paper", "method")
 AGENDA_KINDS = ("sub_question", "hypothesis")
@@ -128,6 +132,8 @@ def add_provenance(view: dict, store: InquiryStore, ref: str, include_drafts: bo
 def add_exploration_fields(view: dict[str, Any], store: InquiryStore, ref: str, include_drafts: bool) -> dict[str, Any]:
     claims = store.items(ref, "claims")
     requirements = store.items(ref, "requirements")
+    records = store.items(ref, "records")
+    source_checks = store.items(ref, "source_checks")
     # build_view read one revision; refuse to mix it with a later one (the owner can simply try again).
     if int(store.get(ref).get("revision", 0)) != int((view.get("inquiry") or {}).get("revision") or 0):
         raise ValueError("The inquiry changed while the release was being made. Make the release again.")
@@ -157,4 +163,33 @@ def add_exploration_fields(view: dict[str, Any], store: InquiryStore, ref: str, 
             finding["baseline"] = list(baseline)
         if needs.get(claim["id"]):
             finding["needs"] = needs[claim["id"]]
-    return add_provenance(view, store, ref, include_drafts)
+        if claim.get("analysis"):
+            # Freeze the researcher's stated argument and its selected input
+            # versions. Do not fetch today's working records when reading it.
+            analysis = deepcopy(claim["analysis"])
+            selected = list(dict.fromkeys(item["record_id"] for item in analysis.get("observations", [])))
+            visible = {rid for rid in selected if rid in records and _visible(records[rid], include_drafts)}
+            finding["analysis"] = analysis
+            finding["analysis_records"] = [deepcopy(records[rid]) for rid in selected if rid in visible]
+            finding["analysis_source_checks"] = [deepcopy(check) for check in source_checks.values()
+                                                  if check.get("record_id") in visible and _visible(check, include_drafts)]
+            finding["analysis_omitted_records"] = len(selected) - len(visible)
+            finding["analysis_inputs_changed"] = input_changes(claim, records)
+    view = add_provenance(view, store, ref, include_drafts)
+    with store.transaction(ref, 'reader') as tx:
+        if int(tx.meta.get('revision', 0)) != int((view.get('inquiry') or {}).get('revision') or 0):
+            raise ValueError('The inquiry changed while the release was being made. Make the release again.')
+        if tx.meta.get('composition'):
+            pages, omitted = frozen_pages(tx, include_drafts)
+            view['authored_pages'] = pages
+            view['authored_pages_omitted'] = omitted
+        if tx.meta.get('source_lineage'):
+            view['source_lineage'] = deepcopy(tx.meta['source_lineage'])
+        if any(claim.get('analysis') for claim in tx.items('claims').values()):
+            report = impact_report(tx)
+            by_label = {item['label']:item for item in report['items']}
+            view['revision_impact'] = report
+            for finding in view.get('findings', []):
+                if finding.get('analysis') and finding['id'] in by_label:
+                    finding['analysis_impact'] = deepcopy(by_label[finding['id']])
+    return view
