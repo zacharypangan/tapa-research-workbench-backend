@@ -1,0 +1,23 @@
+disc_id,item_id,kind,what,paper_says,evidence_says,evidence
+KD-01,K10-p05-01,typo,Word for the plant family,alums,aroids,
+KD-02,K10-fn08,typo,Quotation from Kirch 2000,Ocaenia,Oceania,
+KD-03,K10-p08-02,internal,Gloss of the Table 4 compound,bia-like taro (text),via-like taro (Table 4),K10-T4
+KD-04,K10-p17-03,typo,Name of the Set D forms,yanga-like,yango-like (p. 16),
+KD-05,K10-p17-01,internal,Form of the Set B word,"afan, or yafan","jafan (Table 5, Set B)",K10-T5
+KD-06,K10-F15; K10-F16,internal,Table named in the captions of Sets D and E,Table 6,Table 5 (Sets D and E),K10-T5
+KD-07,K10-T5,citation,Author of the Satawal source,Hidikata 1984,Hijikata 1984 (reference list),
+KD-08,K10-T5,citation,Co-author of the Mokilese dictionary,Harrison and Adbert 1977,Harrison and Albert 1977,
+KD-09,K10-T5,typo,Place names,Sonsoror; Belona,Sonsorol; Bellona,
+KD-10,K10-p10-04,internal,Sounds said to mismatch,*r and *l,"none of *pulak, *pʷulaka, *pulaka has an r",K10-p10-01
+KD-11,K10-p15-09,internal,Back-reference,"'where, again, turmeric plants grew'",the paper has not said this before p. 15,
+KD-12,K10-T3,internal,Kiribati correspondence columns,"k, Ø | Ø, b, bw",kapi and kabe both have k; kapi has p,K10-T3-08-v1; K10-T3-08-v2
+KD-13,K10-Pi,internal,Regular correspondence and the initial migration,regular terms reflect the initial migration,*kape is regular within Polynesian yet a later Polynesian innovation (Table 2 note 2),K10-T2-n2
+KD-14,K10-p17-01,internal,Atolls and yango-like words,yango-like words were lost on atolls,Woleai and Ifaluk (atolls) keep yango-like forms in Table 5,check:C5
+KD-15,references,citation,Reference list,Biggs and Clark 1996 and Kirch 2000 entries cut off; Takayama 1993 listed but not cited; 'Kikusawa and Intoh in prep.' cited but not listed; 'Sofus' used as a surname,"complete entries; Christiansen, Sofus (1975)",check:C7
+KD-16,K10-T5,source,Philippine name for turmeric (T5-38),thango (Philippines),Safford 1905: Thango (Fiji); Dilao (Philippines),X27
+KD-17,K10-T4,source,Meaning of Betsimisaraka saombia,Alocasia ('via-like taro'),Richardson 1885: Typhonodorum sp.; malagasyword (botanical index): Alocasia macrorrhizos,X28; E18
+KD-18,K10-p07-08,source,Range of Typhonodorum lindleyanum,"endemic to Madagascar, the Comoros, Zanzibar and Mauritius","World Checklist: native to Comoros, Madagascar, Tanzania; introduced to Mauritius",E12
+KD-19,K10-p16-02,source,Level of the turmeric-product reconstruction,Proto-Oceanic *deŋ(w)a,Ross 1996a: PEOc *reŋ(w)a; POLLEX: REGA at Malayo-Polynesian,X14; X55
+KD-20,K10-p08-13,source,Proto-Oceanic word for Cyrtosperma,none reconstructible,Ross 1996a: POc *bulaka; POLLEX: PULAKA at Oceanic,X10; E10
+KD-21,K10-fn09,source,Level of the Micronesian reconstruction,Proto-Chuukic-Ponapeic,Bender et al. 2003: PMc *pʷulaka₂,X16
+KD-22,K10-T6,source,Meaning of PMP *leŋa,'name of a plant' (Dempwolff 1938),ACD: PMP *leŋa 'sesame',E08

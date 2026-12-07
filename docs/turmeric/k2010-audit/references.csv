@@ -1,0 +1,50 @@
+ref_id,citation,in_reference_list,cited_by,holding,hosted_material_id,note
+adelaar2009,Adelaar 2009,yes,K10-p07-10a; K10-fn05,citation_only,,"Library record 94b32c0b, no file."
+barrau1956,Barrau 1956,yes,K10-p08-08a; K10-F6,citation_only,,Source of the Figure 6 map.
+barrau1961,Barrau 1961,yes,K10-T5,citation_only,,"Table 5 Set D rows (Marianas, Samoa, PNG, Fiji, Philippines)."
+beaujard1998,Beaujard 1998,yes,K10-T4,citation_only,,Printed as Beaujard 1998:62 in Table 4 (DX-01).
+beaujard2003,Beaujard 2003,yes,K10-p07-10a; K10-fn05; K10-p08-03; K10-fn07,citation_only,,
+bender2003,Bender et al. 2003,yes,K10-T2; K10-T2-n1; K10-T6,held_text,b689e9c4-c0a9-4180-8584-17bdc3fdbece,
+biggs_clark1996,Biggs and Clark 1996,partial,K10-p04-07; K10-T3; K10-T6,open_database,d26b31aa-eefa-46f3-8069-4bf388a37507,Reference-list entry is cut off (only '…base). Auckland: Department of Anthropology' survives). Checked against POLLEX online (pollex.org.nz).
+blust_nd,Blust n.d.,yes,K10-p02-08; K10-p04-01; K10-p06-05; K10-T1,open_database,,Computer files; checked against the online ACD (acd.clld.org).
+boiteau1997,"Boiteau, Boiteau and Allorge-Boiteau 1997",yes,K10-p07-06; K10-T4,citation_only,,malagasyword.org entries carry a botanical index with the same content; not confirmed to be this work.
+bown2000,Bown 2000,yes,K10-p07-08; K10-F4,citation_only,,
+clark1986,Clark 1986,yes,K10-p16-02; K10-T6,citation_only,,Computer printout.
+crowley_bowern2010,Crowley and Bowern 2010,yes,K10-fn02,citation_only,,
+dahl1991,Dahl 1991,yes,K10-p07-10a; K10-fn05,citation_only,,
+dempwolff1938,Dempwolff 1938,yes,K10-T6,citation_only,,Reported in POLLEX REGA notes (X55).
+french_wright1983,French-Wright 1983,yes,K10-p08-08b; K10-p16-02; K10-T6,citation_only,,"MA thesis; reported in POLLEX notes (E10, E11)."
+geraghty1990,Geraghty 1990,yes,K10-p08-08b; K10-p16-02; K10-T6,citation_only,,Reported in Ross 1996a (X11) and POLLEX notes.
+geraghty_pc,Geraghty p.c.,no,K10-p04-09,personal_communication,,
+gifford1929,Gifford 1929,yes,K10-T5,citation_only,,Table 5 Tonga row.
+glassman1952,Glassman 1952,yes,K10-T5,held_text,3da4b730-a53a-4685-88d1-630eb784c301,
+harrison_albert1977,Harrison and Albert 1977,yes,K10-T5,held_text,968c9b5f-1dec-4fd9-b3fc-fcd45bd2803d,Printed 'Harrison and Adbert' in Table 5 (KD-08).
+hijikata1984,Hijikata 1984,yes,K10-T5,citation_only,,Printed 'Hidikata' in Table 5 (KD-07).
+kikusawa2003,Kikusawa 2003,yes,K10-p08-12; K10-p08-13; K10-p08-14; K10-p10-01; K10-p12-01,citation_only,,The Cyrtosperma section summarises it; its data are not in K2010.
+kikusawa2005,Kikusawa 2005,yes,K10-fn02,citation_only,,
+kikusawa_nd,Kikusawa n.d.,yes,K10-p07-06; K10-T4,unpublished,,Unpublished Malagasy fieldnotes.
+kikusawa_intoh2006,Kikusawa and Intoh 2006,yes,K10-p12-h3; K10-p12-10,citation_only,,Workshop paper.
+kikusawa_intoh_inprep,Kikusawa and Intoh in prep.,no,K10-p12-h3; K10-p12-10,unpublished,,Not in the reference list. KR2007 and Intoh 2007 (held) cover much of the same ground.
+kirch1994,Kirch 1994,yes,K10-T3,citation_only,,Table 3 East Futunan row.
+kirch2000,Kirch 2000,partial,K10-p08-08a; K10-fn08,citation_only,,Reference-list entry is cut off (only '…islands before European contact. California: University of California Press.' survives).
+lessa1977,Lessa 1977,yes,K10-T5,held_text,0e179cd4-1cd8-467d-bf8e-b349537f489b,
+li1994,Li 1994,yes,K10-p06-05,held_text,095ca38c-f710-47c9-a0a2-572228e7efbd,
+luomala1974,Luomala 1974,yes,K10-p05-03; K10-T3; K10-T3-n2,citation_only,,
+mcmanus1977,McManus 1977,yes,K10-p17-05; K10-T5,citation_only,,
+muller1917,Müller 1917,yes,K10-p17-05; K10-T5,held_text,2861e143-1dda-4f45-a467-bc246e1b59ec,
+nme2007,National Museum of Ethnology 2007,yes,K10-p01-13; K10-F2,citation_only,,Source of Figure 2.
+quackenbush1968,Quackenbush 1968,yes,K10-T5,held_text,f9b02a71-fb79-4842-bd24-0be6441a28b2,Checked row by row in exploration/source_checks/quackenbush.json.
+rehg_pc,Rehg p.c.,no,K10-p10-08,personal_communication,,
+richardson1885,Richardson 1885,yes,K10-T4; K10-T4-n1,held_scan,f55ed9c4-8de5-43dc-a44d-5fc6efef683b,OCR text only.
+ross1988,Ross 1988,yes,K10-p10-08,held_text,d369f16d-47f8-4c49-913f-b34d3bfe8bf0,PDF page = printed page - 12.
+ross1992,Ross 1992,yes,K10-fn03,citation_only,,
+ross1996a,Ross 1996a,yes,K10-p08-08b,held_text,,
+ross1996b,Ross 1996b,yes,K10-p15-03,citation_only,,Also reported in KR2007 p. 351 (CF-09).
+sakiyama2009,Sakiyama 2009,yes,K10-p08-03; K10-fn07,held_text,e6131e22-69b4-4928-a1da-a2f57bb852a0,No passage on via or Alocasia found (X29).
+sofus1975,Christiansen 1975,yes,K10-T5,citation_only,,Listed and cited as 'Sofus' (the author's given name); the author is Sofus Christiansen.
+sohn1976,Sohn and Tawerilmang 1976,yes,K10-T5,held_text,3c258f24-a7d8-4ea1-9620-35a67efa42bf,Checked in exploration/source_checks/woleaian.json.
+takayama1993,Takayama 1993,yes,,citation_only,,In the reference list but not cited in the text or tables.
+tryon_hackman1983,Tryon and Hackman 1983,yes,K10-T5,held_text,6d638414-58ee-49b8-89a0-64add91b84f2,
+whistler1991,Whistler 1991,yes,K10-T3,citation_only,,Also cited through Ross 1996a fn. 12 (X12).
+wolff1994,Wolff 1994,yes,K10-p07-11; K10-fn06,held_text,c77031c3-aa20-4a86-898a-c274e08b3f57,
+workman1994,Workman et al. 1994,yes,K10-T5,citation_only,,Table 5 Marianas row.

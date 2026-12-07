@@ -1,0 +1,284 @@
+{
+ "schema": "k2010-audit-checks/1",
+ "checks": [
+  {
+   "id": "C1",
+   "bears_on": [
+    "K10-T1",
+    "K10-p02-08",
+    "K10-p04-01"
+   ],
+   "what": "Table 1 forms against the ACD *biRaq₁ entry (k2010/k2010_t1_vs_acd.csv)",
+   "result": {
+    "rows": 20,
+    "by_verdict": {
+     "differs": 1,
+     "same": 19
+    },
+    "differs": [
+     "K10-T1-17 Roti wiraʔ (ACD fia)"
+    ]
+   },
+   "note": "All 20 Table 1 languages are under the ACD *biRaq₁ set, which supports the cognate judgement; regularity itself is the ACD compilers' judgement, not recomputed here."
+  },
+  {
+   "id": "C2",
+   "bears_on": [
+    "K10-p06-05",
+    "K10-p07-06",
+    "K10-p07-07"
+   ],
+   "what": "Reflexes named in the text (Amis, Paiwan, Malagasy) against the ACD",
+   "result": {
+    "K10-TX-01": "Amis filaʔ: same",
+    "K10-TX-02": "Paiwan viaq: same",
+    "K10-TX-03": "Malagasy via: same",
+    "K10-TX-04": "Malagasy viha: in_acd_note",
+    "K10-TX-05": "Malagasy vihana: differs"
+   },
+   "note": "vihana is not in the ACD entry; viha is only in the ACD note."
+  },
+  {
+   "id": "C3",
+   "bears_on": [
+    "K10-T3",
+    "K10-p04-07",
+    "K10-p04-05"
+   ],
+   "what": "Polynesian Table 3 forms have the shape [k|ʔ]ape (PPn *k > ʔ in Tahitian, Hawaiian, south Marquesan)",
+   "result": {
+    "polynesian_forms": 7,
+    "matching": 7,
+    "other": [
+     "Tongan via",
+     "cf. Kiribati kapi",
+     "cf. Kiribati kabe"
+    ]
+   },
+   "note": "Shape check only; the *k > ʔ shift in these languages is standard and also shown by POLLEX KAPE.1."
+  },
+  {
+   "id": "C4",
+   "bears_on": [
+    "K10-T4",
+    "K10-p08-01",
+    "K10-p08-02"
+   ],
+   "what": "Each Table 4 Alocasia word begins with a Colocasia word (saonjo, sôña) from the table note",
+   "result": {
+    "compounds": 6,
+    "begin_with_taro_word": 6,
+    "forms": [
+     "saonjo kira",
+     "saonjobia",
+     "saombia",
+     "sôña bè",
+     "sômbè",
+     "sôña fleur"
+    ]
+   },
+   "note": "saombia and sômbè are fused compounds (n + v > mb; sôña + bè)."
+  },
+  {
+   "id": "C5",
+   "bears_on": [
+    "K10-p12-11",
+    "K10-p15-02",
+    "K10-p15-08",
+    "K10-p15-09",
+    "K10-p16-03",
+    "K10-p17-01",
+    "K10-p15-10a"
+   ],
+   "what": "Sets A-E in the Table 5 dataset: counts, island types, distance from Chuuk, meanings",
+   "result": {
+    "sets": 5,
+    "A": {
+     "rows": 6,
+     "forms": 8,
+     "places": 6,
+     "island_types": {
+      "atoll": 2,
+      "high": 1,
+      "mixed_region": 1,
+      "raised_coral": 1,
+      "unknown": 1
+     },
+     "atoll_places": [
+      "ifaluk",
+      "ulithi"
+     ],
+     "max_km_from_chuuk": 2169,
+     "farthest": "sonsorol",
+     "meanings": {
+      "turmeric_plant": 8
+     }
+    },
+    "B": {
+     "rows": 6,
+     "forms": 7,
+     "places": 6,
+     "island_types": {
+      "atoll": 4,
+      "high": 1,
+      "unknown": 1
+     },
+     "atoll_places": [
+      "namonuito",
+      "pulap",
+      "puluwat",
+      "satawal"
+     ],
+     "max_km_from_chuuk": 518,
+     "farthest": "satawal",
+     "meanings": {
+      "turmeric_plant": 7
+     }
+    },
+    "C": {
+     "rows": 11,
+     "forms": 11,
+     "places": 11,
+     "island_types": {
+      "atoll": 7,
+      "high": 2,
+      "unknown": 2
+     },
+     "atoll_places": [
+      "murilo",
+      "namonuito",
+      "pulap",
+      "pulusuk",
+      "puluwat",
+      "satawal",
+      "woleai"
+     ],
+     "max_km_from_chuuk": 2169,
+     "farthest": "sonsorol",
+     "meanings": {
+      "turmeric_product": 11
+     }
+    },
+    "D": {
+     "rows": 15,
+     "forms": 20,
+     "places": 15,
+     "island_types": {
+      "atoll": 4,
+      "high": 3,
+      "mixed_region": 4,
+      "raised_coral": 2,
+      "unknown": 2
+     },
+     "atoll_places": [
+      "ifaluk",
+      "mokil",
+      "ontong_java",
+      "woleai"
+     ],
+     "max_km_from_chuuk": 4807,
+     "farthest": "tonga",
+     "meanings": {
+      "turmeric_plant": 19,
+      "turmeric_product": 1
+     }
+    },
+    "E": {
+     "rows": 15,
+     "forms": 15,
+     "places": 15,
+     "island_types": {
+      "atoll": 7,
+      "high": 3,
+      "mixed_region": 1,
+      "raised_coral": 3,
+      "unknown": 1
+     },
+     "atoll_places": [
+      "faraulep",
+      "ontong_java",
+      "satawal",
+      "sikaiana",
+      "ulithi_area",
+      "woleai",
+      "woleai_area"
+     ],
+     "max_km_from_chuuk": 2914,
+     "farthest": "anuta",
+     "meanings": {
+      "turmeric_product": 15
+     }
+    }
+   },
+   "note": "Island types are from table5_dataset/cldf/languages.csv; 'unknown' and 'mixed_region' are not atolls."
+  },
+  {
+   "id": "C6",
+   "bears_on": [
+    "K10-F12",
+    "K10-F13",
+    "K10-F14",
+    "K10-F15",
+    "K10-F16",
+    "K10-T5"
+   ],
+   "what": "Figures 12-16 against Table 5 (TUR-13, figure_checks/)",
+   "result": {
+    "circle_status": {
+     "K2010-F12 match": 6,
+     "K2010-F13 displaced": 2,
+     "K2010-F13 match": 4,
+     "K2010-F14 displaced": 2,
+     "K2010-F14 match": 9,
+     "K2010-F15 match": 5,
+     "K2010-F15 outside_drawn_area": 10,
+     "K2010-F16 circled_not_in_set": 3,
+     "K2010-F16 in_table5_not_circled": 1,
+     "K2010-F16 match": 6,
+     "K2010-F16 outside_drawn_area": 7
+    },
+    "differences": [
+     "FC-01 K2010-F13: Satawal in Set B",
+     "FC-02 K2010-F16: Pohnpei and Mokil in Set E",
+     "FC-03 K2010-F16: Fais and Faraulep in Set E",
+     "FC-04 K2010-F12: Ifaluk vs Woleai in Set A",
+     "FC-05 K2010-F12; F13; F14; F15; F16: Island type as drawn",
+     "FC-06 K2010-F13; F14: Schematic placement",
+     "FC-07 K2010-F15; F16: Area drawn"
+    ]
+   },
+   "note": "Re-uses TUR-13; nothing recomputed from images here."
+  },
+  {
+   "id": "C7",
+   "bears_on": [
+    "K10-fn02",
+    "K10-fn05",
+    "K10-fn07",
+    "K10-p08-08b",
+    "K10-p16-02"
+   ],
+   "what": "Citations in the text against the reference list, and what the system holds",
+   "result": {
+    "works": 49,
+    "cited_but_not_listed": [
+     "geraghty_pc",
+     "kikusawa_intoh_inprep",
+     "rehg_pc"
+    ],
+    "listed_but_not_cited": [
+     "takayama1993"
+    ],
+    "holding": {
+     "citation_only": 29,
+     "held_scan": 1,
+     "held_text": 13,
+     "open_database": 2,
+     "personal_communication": 2,
+     "unpublished": 2
+    }
+   },
+   "note": "From references.csv, which was compiled by reading the paper's reference list."
+  }
+ ]
+}

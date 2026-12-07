@@ -78,10 +78,15 @@ def build_view(store: InquiryStore, ref: str, include_drafts: bool = True) -> di
             "figure_to_rebuild": c.get("figure_to_rebuild", ""),
             "depends_on": [label_of.get(d, d) for d in c.get("depends_on", [])],
             "status": LEGACY_STATUS.get(review.get("status", "draft"), "draft_awaiting_review"),
-            "review": review, "evidence": evidence, "linked": bool(claim_links)})
+            "review": review, "evidence": evidence, "linked": bool(claim_links),
+            **({"audit": c["audit"]} if c.get("audit") else {})})
 
     places = {r["label"]: dict(r["fields"]) for r in records.values() if r["type"] == "language_ref"}
     presentation = meta.get("presentation", {})
+    paper = presentation.get("paper")
+    if paper:  # boxes only for the items this view shows
+        shown = {f["id"] for f in findings}
+        paper = {**paper, "items": {k: v for k, v in paper.get("items", {}).items() if k in shown}}
     return {
         "bundle_version": 2,
         "generated_at": now(),
@@ -89,6 +94,7 @@ def build_view(store: InquiryStore, ref: str, include_drafts: bool = True) -> di
         "notice": presentation.get("notice", ""),
         "documents": presentation.get("documents", {}),
         "sections": presentation.get("sections", []),
+        **({"paper": paper} if paper else {}),
         "findings": findings,
         "places": places,
         "inquiry": {k: meta.get(k) for k in ("inquiry_id", "label", "title", "type", "question", "scope", "pack",

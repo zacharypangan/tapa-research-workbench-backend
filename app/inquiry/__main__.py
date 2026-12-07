@@ -8,6 +8,9 @@
         docs/turmeric/findings/findings_bundle.json --label turmeric-exploration
     python -m app.inquiry integrate turmeric-findings turmeric-exploration --label turmeric-integrated
     python -m app.inquiry cldf turmeric-integrated --out turmeric-integrated-cldf.zip
+    python -m app.inquiry audit-paper docs/turmeric/k2010-audit
+    python -m app.inquiry attach-paper k2010-claim-audit docs/turmeric/k2010-audit/anchors.json \
+        --material <library material id> --file <its PDF file id> --pdf <that PDF, to check its hash>
 
 `release` makes the same release as the API route, exploration and provenance fields included.
 
@@ -51,6 +54,15 @@ def main() -> None:
     explore.add_argument("--label", default="turmeric-exploration")
     explore.add_argument("--external-candidates", type=Path, default=None,
                          help="Local draft external context manifest; performs no network requests")
+    audit = sub.add_parser("audit-paper", help="Create a draft claim-by-claim audit of one paper; never releases it")
+    audit.add_argument("package", type=Path, help="Audit package folder, e.g. docs/turmeric/k2010-audit")
+    audit.add_argument("--label", default=None, help="Defaults to the package's inquiry_label")
+    attach = sub.add_parser("attach-paper", help="Put the paper's highlight boxes into an inquiry; never releases it")
+    attach.add_argument("ref")
+    attach.add_argument("anchors", type=Path, help="anchors.json written by anchor_paper.py")
+    attach.add_argument("--material", required=True, help="Library material that holds the PDF")
+    attach.add_argument("--file", required=True, help="The PDF's file id in that material")
+    attach.add_argument("--pdf", type=Path, default=None, help="A copy of that PDF; its hash must match the boxes")
     integ = sub.add_parser("integrate", help="Join a replication inquiry and its exploration; never releases it")
     integ.add_argument("replication")
     integ.add_argument("exploration")
@@ -84,6 +96,26 @@ def main() -> None:
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": args.label,
                           "baseline_counts": result["baseline_counts"], "added": result["added"],
                           "release_created": False}, indent=1))
+    elif args.cmd == "audit-paper":
+        from .paper_audit import build_paper_audit
+        try:
+            result = build_paper_audit(store, args.package, label=args.label)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "label": result["inquiry"]["label"],
+                          "visibility": result["inquiry"]["visibility"], "counts": result["counts"],
+                          "release_created": False}, indent=1))
+    elif args.cmd == "attach-paper":
+        import hashlib
+        from .paper_audit import attach_paper
+        try:
+            sha = hashlib.sha256(args.pdf.read_bytes()).hexdigest() if args.pdf else None
+            result = attach_paper(store, args.ref, json.loads(args.anchors.read_text(encoding="utf-8")),
+                                  material_id=args.material, file_id=args.file, pdf_sha256=sha)
+        except (OSError, ValueError, KeyError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "revision": result["inquiry"]["revision"],
+                          "placed": result["placed"], "unplaced": result["unplaced"], "release_created": False}, indent=1))
     elif args.cmd == "integrate":
         from .integration import build_integrated
         try:
