@@ -93,6 +93,10 @@ def build_view(store: InquiryStore, ref: str, include_drafts: bool = True) -> di
             if f["id"] in ai.get("items", {}):
                 f["ai_inference"] = ai["items"][f["id"]]
         ai = {k: v for k, v in ai.items() if k != "items"} | {"items": sorted(k for k in ai.get("items", {}) if k in shown)}
+    reading = presentation.get("reading")
+    if reading:  # the reader's menu data, for the figures and tables this view shows
+        reading = {**reading, "trees": {k: v for k, v in reading.get("trees", {}).items() if k in shown},
+                   "tables": {k: v for k, v in reading.get("tables", {}).items() if k in shown}}
     return {
         "bundle_version": 2,
         "generated_at": now(),
@@ -102,6 +106,7 @@ def build_view(store: InquiryStore, ref: str, include_drafts: bool = True) -> di
         "sections": presentation.get("sections", []),
         **({"paper": paper} if paper else {}),
         **({"ai_inference": ai} if ai else {}),
+        **({"reading": reading} if reading else {}),
         "findings": findings,
         "places": places,
         "inquiry": {k: meta.get(k) for k in ("inquiry_id", "label", "title", "type", "question", "scope", "pack",

@@ -16,6 +16,10 @@
 
 `attach-ai` puts a results file from docs/turmeric/k2010-audit/ai_infer.py in as the labelled AI-inference layer.
 
+    python -m app.inquiry attach-reading k2010-claim-audit docs/turmeric/k2010-audit/reading.json
+
+`attach-reading` puts the data behind the paper reader's reading instructions (reading_build.py) in as a layer.
+
 `release` makes the same release as the API route, exploration and provenance fields included.
 
 The store root defaults to <REPOSITORY_STORAGE_ROOT>/inquiries (override with --root).
@@ -70,6 +74,9 @@ def main() -> None:
     attach_ai = sub.add_parser("attach-ai", help="Put AI-inference results in as a labelled layer; never releases it")
     attach_ai.add_argument("ref")
     attach_ai.add_argument("results", type=Path, help="results written by docs/turmeric/k2010-audit/ai_infer.py")
+    attach_rd = sub.add_parser("attach-reading", help="Put the reading-tools data in as a layer; never releases it")
+    attach_rd.add_argument("ref")
+    attach_rd.add_argument("data", type=Path, help="reading.json written by docs/turmeric/k2010-audit/reading_build.py")
     integ = sub.add_parser("integrate", help="Join a replication inquiry and its exploration; never releases it")
     integ.add_argument("replication")
     integ.add_argument("exploration")
@@ -131,6 +138,15 @@ def main() -> None:
             ap.error(str(exc))
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "revision": result["inquiry"]["revision"],
                           "items": result["items"], "failed": result["failed"], "release_created": False}, indent=1))
+    elif args.cmd == "attach-reading":
+        from .reading import attach_reading
+        try:
+            result = attach_reading(store, args.ref, json.loads(args.data.read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "revision": result["inquiry"]["revision"],
+                          "trees": result["trees"], "tables": result["tables"], "rows": result["rows"],
+                          "release_created": False}, indent=1))
     elif args.cmd == "integrate":
         from .integration import build_integrated
         try:

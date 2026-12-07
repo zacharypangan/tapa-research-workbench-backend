@@ -1,0 +1,3063 @@
+{
+ "method": "paper-reading-tools/1",
+ "built_at": "2026-12-07T16:27:43Z",
+ "inquiry": "k2010-claim-audit",
+ "scope": "Alocasia taro (pp. 1–8)",
+ "sources": [
+  {
+   "name": "Glottolog",
+   "url": "https://glottolog.org",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "name": "ACD",
+   "url": "https://acd.clld.org/cognatesets/25504",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "name": "POLLEX",
+   "url": "https://pollex.org.nz/entry/kape1/",
+   "license": "CC BY-NC 4.0",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "name": "Coordinate workbook",
+   "url": "docs/turmeric/findings/reference_data/languages_and_regions.csv"
+  }
+ ],
+ "sections": [
+  {
+   "id": "abstract",
+   "label": "Abstract",
+   "pages": [
+    1,
+    1
+   ],
+   "items": [
+    "K10-p01-01",
+    "K10-p01-02",
+    "K10-p01-03"
+   ]
+  },
+  {
+   "id": "introduction",
+   "label": "Introduction",
+   "pages": [
+    1,
+    3
+   ],
+   "items": [
+    "K10-p01-04",
+    "K10-p01-05",
+    "K10-p01-06",
+    "K10-p01-07",
+    "K10-p01-08",
+    "K10-p01-09",
+    "K10-p01-10",
+    "K10-p01-11",
+    "K10-p01-12",
+    "K10-p01-13",
+    "K10-p02-01",
+    "K10-p02-02",
+    "K10-p02-03",
+    "K10-p02-04",
+    "K10-p02-05",
+    "K10-fn01",
+    "K10-fn02",
+    "K10-F1",
+    "K10-F2"
+   ]
+  },
+  {
+   "id": "alocasia",
+   "label": "Alocasia",
+   "pages": [
+    2,
+    8
+   ],
+   "items": [
+    "K10-p02-h1",
+    "K10-p02-06",
+    "K10-p02-07",
+    "K10-p02-08",
+    "K10-p04-01",
+    "K10-p04-02",
+    "K10-p04-03",
+    "K10-p04-04",
+    "K10-p04-05",
+    "K10-p04-06",
+    "K10-p04-07",
+    "K10-p04-08a",
+    "K10-p04-08b",
+    "K10-p04-09",
+    "K10-p05-01",
+    "K10-p05-02",
+    "K10-p05-03",
+    "K10-p05-04",
+    "K10-p06-01",
+    "K10-p06-02",
+    "K10-p06-03",
+    "K10-p06-04a",
+    "K10-p06-04b",
+    "K10-p06-05",
+    "K10-p07-01",
+    "K10-p07-02",
+    "K10-p07-03",
+    "K10-p07-04",
+    "K10-p07-05",
+    "K10-p07-06",
+    "K10-p07-07",
+    "K10-p07-08",
+    "K10-p07-09",
+    "K10-p07-10a",
+    "K10-p07-10b",
+    "K10-p07-11",
+    "K10-p07-12",
+    "K10-p08-01",
+    "K10-p08-02",
+    "K10-p08-03",
+    "K10-fn03",
+    "K10-fn04",
+    "K10-fn05",
+    "K10-fn06",
+    "K10-fn07",
+    "K10-T1-n1",
+    "K10-T2-n1",
+    "K10-T2-n2",
+    "K10-T3-n1",
+    "K10-T3-n2",
+    "K10-T4-n1",
+    "K10-T4-n2",
+    "K10-F3",
+    "K10-F4",
+    "K10-T1",
+    "K10-T2",
+    "K10-T3",
+    "K10-T4"
+   ]
+  },
+  {
+   "id": "cyrtosperma",
+   "label": "Cyrtosperma",
+   "pages": [
+    8,
+    12
+   ],
+   "items": [
+    "K10-p08-h2",
+    "K10-p08-04",
+    "K10-p08-05",
+    "K10-p08-06",
+    "K10-p08-07",
+    "K10-p08-08a",
+    "K10-p08-08b",
+    "K10-p08-09",
+    "K10-p08-10",
+    "K10-p08-11",
+    "K10-p08-12",
+    "K10-p08-13",
+    "K10-p08-14",
+    "K10-p10-01",
+    "K10-p10-02",
+    "K10-p10-03",
+    "K10-p10-04",
+    "K10-p10-05",
+    "K10-p10-06",
+    "K10-p10-07",
+    "K10-p10-08",
+    "K10-p10-09",
+    "K10-p10-10",
+    "K10-p12-01",
+    "K10-p12-02",
+    "K10-p12-03",
+    "K10-fn08",
+    "K10-fn09",
+    "K10-fn10",
+    "K10-F5",
+    "K10-F6",
+    "K10-F7",
+    "K10-F8",
+    "K10-F9",
+    "K10-F10"
+   ]
+  },
+  {
+   "id": "turmeric",
+   "label": "Turmeric",
+   "pages": [
+    12,
+    17
+   ],
+   "items": [
+    "K10-p12-h3",
+    "K10-p12-04",
+    "K10-p12-05",
+    "K10-p12-06",
+    "K10-p12-07",
+    "K10-p12-08a",
+    "K10-p12-08b",
+    "K10-p12-09",
+    "K10-p12-10",
+    "K10-p12-11",
+    "K10-p12-12",
+    "K10-p12-13",
+    "K10-p15-01",
+    "K10-p15-02",
+    "K10-p15-03",
+    "K10-p15-04",
+    "K10-p15-05",
+    "K10-p15-06",
+    "K10-p15-07",
+    "K10-p15-08",
+    "K10-p15-09",
+    "K10-p15-10a",
+    "K10-p15-10b",
+    "K10-p15-11",
+    "K10-p15-12",
+    "K10-p16-01",
+    "K10-p16-02",
+    "K10-p16-03",
+    "K10-p16-04",
+    "K10-p16-05",
+    "K10-p16-06",
+    "K10-p16-07",
+    "K10-p17-01",
+    "K10-p17-02",
+    "K10-p17-03",
+    "K10-p17-04",
+    "K10-p17-05",
+    "K10-p17-06",
+    "K10-p17-07",
+    "K10-fn11",
+    "K10-fn12",
+    "K10-F11",
+    "K10-F12",
+    "K10-F13",
+    "K10-F14",
+    "K10-F15",
+    "K10-F16",
+    "K10-T5",
+    "K10-T6"
+   ]
+  },
+  {
+   "id": "concluding-remarks",
+   "label": "Concluding remarks",
+   "pages": [
+    17,
+    18
+   ],
+   "items": [
+    "K10-p17-08",
+    "K10-p17-09",
+    "K10-Pi",
+    "K10-Pii",
+    "K10-Piii",
+    "K10-p18-01"
+   ]
+  },
+  {
+   "id": "first-part",
+   "label": "Start to the end of Alocasia",
+   "pages": [
+    1,
+    8
+   ],
+   "items": [
+    "K10-p01-01",
+    "K10-p01-02",
+    "K10-p01-03",
+    "K10-p01-04",
+    "K10-p01-05",
+    "K10-p01-06",
+    "K10-p01-07",
+    "K10-p01-08",
+    "K10-p01-09",
+    "K10-p01-10",
+    "K10-p01-11",
+    "K10-p01-12",
+    "K10-p01-13",
+    "K10-p02-01",
+    "K10-p02-02",
+    "K10-p02-03",
+    "K10-p02-04",
+    "K10-p02-05",
+    "K10-fn01",
+    "K10-fn02",
+    "K10-F1",
+    "K10-F2",
+    "K10-p02-h1",
+    "K10-p02-06",
+    "K10-p02-07",
+    "K10-p02-08",
+    "K10-p04-01",
+    "K10-p04-02",
+    "K10-p04-03",
+    "K10-p04-04",
+    "K10-p04-05",
+    "K10-p04-06",
+    "K10-p04-07",
+    "K10-p04-08a",
+    "K10-p04-08b",
+    "K10-p04-09",
+    "K10-p05-01",
+    "K10-p05-02",
+    "K10-p05-03",
+    "K10-p05-04",
+    "K10-p06-01",
+    "K10-p06-02",
+    "K10-p06-03",
+    "K10-p06-04a",
+    "K10-p06-04b",
+    "K10-p06-05",
+    "K10-p07-01",
+    "K10-p07-02",
+    "K10-p07-03",
+    "K10-p07-04",
+    "K10-p07-05",
+    "K10-p07-06",
+    "K10-p07-07",
+    "K10-p07-08",
+    "K10-p07-09",
+    "K10-p07-10a",
+    "K10-p07-10b",
+    "K10-p07-11",
+    "K10-p07-12",
+    "K10-p08-01",
+    "K10-p08-02",
+    "K10-p08-03",
+    "K10-fn03",
+    "K10-fn04",
+    "K10-fn05",
+    "K10-fn06",
+    "K10-fn07",
+    "K10-T1-n1",
+    "K10-T2-n1",
+    "K10-T2-n2",
+    "K10-T3-n1",
+    "K10-T3-n2",
+    "K10-T4-n1",
+    "K10-T4-n2",
+    "K10-F3",
+    "K10-F4",
+    "K10-T1",
+    "K10-T2",
+    "K10-T3",
+    "K10-T4"
+   ]
+  }
+ ],
+ "trees": {
+  "K10-F1": {
+   "item": "K10-F1",
+   "caption": "A Family Tree of Austronesian Languages",
+   "page": 2,
+   "transcribed_from": "findings/k2010/fig1_tree.csv",
+   "max_depth": 6,
+   "nodes": [
+    {
+     "id": "AN",
+     "name": "Austronesian",
+     "printed": "Austronesian",
+     "parent": null,
+     "depth": 0,
+     "drawn": "root",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Austronesian",
+      "code": "aust1307",
+      "url": "https://glottolog.org/resource/languoid/id/aust1307"
+     }
+    },
+    {
+     "id": "AN-RUK",
+     "name": "Rukai",
+     "printed": "Rukai",
+     "parent": "AN",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Rukai",
+      "code": "ruka1240",
+      "url": "https://glottolog.org/resource/languoid/id/ruka1240"
+     }
+    },
+    {
+     "id": "AN-PAI",
+     "name": "Paiwan",
+     "printed": "Paiwan",
+     "parent": "AN",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Paiwan",
+      "code": "paiw1248",
+      "url": "https://glottolog.org/resource/languoid/id/paiw1248"
+     }
+    },
+    {
+     "id": "AN-ETC",
+     "name": "unlabeled-1",
+     "printed": "…",
+     "parent": "AN",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "ellipsis",
+     "note": "an ellipsis label: further Formosan branches not named",
+     "glottolog": null
+    },
+    {
+     "id": "AN-X",
+     "name": "unlabeled-2",
+     "printed": "",
+     "parent": "AN",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "unlabelled",
+     "note": "a fifth line from the root with no label (probably further Formosan groups; ask the author)",
+     "glottolog": null
+    },
+    {
+     "id": "EF",
+     "name": "East-Formosan",
+     "printed": "East-Formosan",
+     "parent": "AN",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "East Formosan",
+      "code": "east2493",
+      "url": "https://glottolog.org/resource/languoid/id/east2493"
+     }
+    },
+    {
+     "id": "EF-AMI",
+     "name": "Amis",
+     "printed": "Amis",
+     "parent": "EF",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Amis",
+      "code": "amis1246",
+      "url": "https://glottolog.org/resource/languoid/id/amis1246"
+     }
+    },
+    {
+     "id": "EXF",
+     "name": "Extra-Formosan",
+     "printed": "Extra-Formosan (Malayo–Polynesian)",
+     "parent": "EF",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "P03 Proto-Extra Formosan is equated with PMP (P02) in the reference table",
+     "glottolog": {
+      "name": "Malayo-Polynesian",
+      "code": "mala1545",
+      "url": "https://glottolog.org/resource/languoid/id/mala1545"
+     }
+    },
+    {
+     "id": "WMP",
+     "name": "Western Malayo–Polynesian",
+     "printed": "(Western Malayo–Polynesian)",
+     "parent": "EXF",
+     "depth": 3,
+     "drawn": "dotted",
+     "style": "grey; parenthesised",
+     "kind": "geographic",
+     "note": "drawn as a dotted line with a grey label in brackets: a geographic grouping shown for reference rather than a subgroup; printed grey, in brackets",
+     "glottolog": null
+    },
+    {
+     "id": "WMP-PHI",
+     "name": "Philippines",
+     "printed": "Philippines",
+     "parent": "WMP",
+     "depth": 4,
+     "drawn": "hanging line",
+     "style": "plain",
+     "kind": "geographic",
+     "note": "hangs from the grey label without an apex",
+     "glottolog": null
+    },
+    {
+     "id": "WMP-GB",
+     "name": "Greater Barito",
+     "printed": "Greater Barito",
+     "parent": "WMP",
+     "depth": 4,
+     "drawn": "hanging line",
+     "style": "plain",
+     "kind": "printed",
+     "note": "hangs from the grey label without an apex",
+     "glottolog": {
+      "name": "Greater Barito linkage",
+      "code": "grea1283",
+      "url": "https://glottolog.org/resource/languoid/id/grea1283"
+     }
+    },
+    {
+     "id": "WMP-MLY",
+     "name": "Malayic",
+     "printed": "Malayic",
+     "parent": "WMP",
+     "depth": 4,
+     "drawn": "hanging line",
+     "style": "plain",
+     "kind": "printed",
+     "note": "hangs from the grey label without an apex",
+     "glottolog": {
+      "name": "Malayic",
+      "code": "mala1538",
+      "url": "https://glottolog.org/resource/languoid/id/mala1538"
+     }
+    },
+    {
+     "id": "WMP-CHA",
+     "name": "Chamorro",
+     "printed": "Chamorro",
+     "parent": "WMP",
+     "depth": 4,
+     "drawn": "arrow",
+     "style": "plain",
+     "kind": "printed",
+     "note": "a curved arrow from the Malayic line points to Chamorro; no subgroup line",
+     "glottolog": {
+      "name": "Chamorro",
+      "code": "cham1312",
+      "url": "https://glottolog.org/resource/languoid/id/cham1312"
+     }
+    },
+    {
+     "id": "CEMP",
+     "name": "Central–Eastern Malayo–Polynesian",
+     "printed": "Central–Eastern Malayo–Polynesian",
+     "parent": "EXF",
+     "depth": 3,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "CMP",
+     "name": "Central Malayo–Polynesian",
+     "printed": "Central Malayo–Polynesian",
+     "parent": "CEMP",
+     "depth": 4,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "EMP",
+     "name": "Eastern Malayo–Polynesian",
+     "printed": "Eastern Malayo–Polynesian",
+     "parent": "CEMP",
+     "depth": 4,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Eastern Malayo-Polynesian",
+      "code": "east2712",
+      "url": "https://glottolog.org/resource/languoid/id/east2712"
+     }
+    },
+    {
+     "id": "SHWNG",
+     "name": "South Halmahera–West New Guinea",
+     "printed": "South H West New Guinea",
+     "parent": "EMP",
+     "depth": 5,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "printed as 'South H West New Guinea'; presumably South Halmahera–West New Guinea (the label looks truncated); printed 'South H West New Guinea'; the label looks truncated",
+     "glottolog": null
+    },
+    {
+     "id": "OC",
+     "name": "Oceanic",
+     "printed": "Oceanic",
+     "parent": "EMP",
+     "depth": 5,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "",
+     "glottolog": {
+      "name": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241"
+     }
+    },
+    {
+     "id": "OC-X1",
+     "name": "unlabeled-3",
+     "printed": "",
+     "parent": "OC",
+     "depth": 6,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "unlabelled",
+     "note": "unlabelled daughter line at the bottom edge of the frame",
+     "glottolog": null
+    },
+    {
+     "id": "OC-X2",
+     "name": "unlabeled-4",
+     "printed": "",
+     "parent": "OC",
+     "depth": 6,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "unlabelled",
+     "note": "unlabelled daughter line at the bottom edge of the frame",
+     "glottolog": null
+    }
+   ],
+   "fill_ins": [
+    {
+     "node": "AN",
+     "printed": [
+      "Rukai",
+      "Paiwan",
+      "…",
+      "(unlabelled line)",
+      "East-Formosan"
+     ],
+     "elided": [
+      "AN-ETC",
+      "AN-X"
+     ],
+     "note": "Fig. 1 draws five lines from Austronesian: Rukai, Paiwan, two unlabelled lines ending at '…', and East-Formosan.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Austronesian",
+      "code": "aust1307",
+      "url": "https://glottolog.org/resource/languoid/id/aust1307",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Atayalic",
+       "code": "atay1246",
+       "url": "https://glottolog.org/resource/languoid/id/atay1246",
+       "drawn_as": ""
+      },
+      {
+       "name": "Bunun",
+       "code": "bunu1267",
+       "url": "https://glottolog.org/resource/languoid/id/bunu1267",
+       "drawn_as": ""
+      },
+      {
+       "name": "East Formosan",
+       "code": "east2493",
+       "url": "https://glottolog.org/resource/languoid/id/east2493",
+       "drawn_as": "East-Formosan"
+      },
+      {
+       "name": "Malayo-Polynesian",
+       "code": "mala1545",
+       "url": "https://glottolog.org/resource/languoid/id/mala1545",
+       "drawn_as": "Extra-Formosan (Malayo–Polynesian), under East-Formosan"
+      },
+      {
+       "name": "Northwest Formosan",
+       "code": "nort2899",
+       "url": "https://glottolog.org/resource/languoid/id/nort2899",
+       "drawn_as": ""
+      },
+      {
+       "name": "Paiwan",
+       "code": "paiw1248",
+       "url": "https://glottolog.org/resource/languoid/id/paiw1248",
+       "drawn_as": "Paiwan"
+      },
+      {
+       "name": "Puyuma",
+       "code": "puyu1239",
+       "url": "https://glottolog.org/resource/languoid/id/puyu1239",
+       "drawn_as": ""
+      },
+      {
+       "name": "Rukai",
+       "code": "ruka1240",
+       "url": "https://glottolog.org/resource/languoid/id/ruka1240",
+       "drawn_as": "Rukai"
+      },
+      {
+       "name": "Tsouic",
+       "code": "tsou1250",
+       "url": "https://glottolog.org/resource/languoid/id/tsou1250",
+       "drawn_as": ""
+      },
+      {
+       "name": "Western Plains Austronesian",
+       "code": "west2572",
+       "url": "https://glottolog.org/resource/languoid/id/west2572",
+       "drawn_as": ""
+      }
+     ],
+     "differences": [
+      "Glottolog puts Malayo-Polynesian directly under Austronesian; Fig. 1 draws Extra-Formosan (Malayo–Polynesian) under East-Formosan."
+     ]
+    },
+    {
+     "node": "EF",
+     "printed": [
+      "Amis",
+      "Extra-Formosan (Malayo–Polynesian)"
+     ],
+     "elided": [],
+     "note": "Fig. 1 shows only Amis and Extra-Formosan under East-Formosan.",
+     "source": {
+      "name": "Glottolog",
+      "group": "East Formosan",
+      "code": "east2493",
+      "url": "https://glottolog.org/resource/languoid/id/east2493",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Central East Formosan",
+       "code": "cent2103",
+       "url": "https://glottolog.org/resource/languoid/id/cent2103",
+       "drawn_as": "Amis (Glottolog's Amis is in Central East Formosan)"
+      },
+      {
+       "name": "Northern East Formosan",
+       "code": "nort2900",
+       "url": "https://glottolog.org/resource/languoid/id/nort2900",
+       "drawn_as": ""
+      },
+      {
+       "name": "Sirayaic",
+       "code": "sira1267",
+       "url": "https://glottolog.org/resource/languoid/id/sira1267",
+       "drawn_as": ""
+      }
+     ],
+     "differences": [
+      "Glottolog's East Formosan does not contain Malayo-Polynesian."
+     ]
+    },
+    {
+     "node": "OC",
+     "printed": [
+      "(unlabelled line)",
+      "(unlabelled line)"
+     ],
+     "elided": [
+      "OC-X1",
+      "OC-X2"
+     ],
+     "note": "Fig. 1 draws two unlabelled lines under Oceanic.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Admiralty Islands",
+       "code": "admi1239",
+       "url": "https://glottolog.org/resource/languoid/id/admi1239",
+       "drawn_as": ""
+      },
+      {
+       "name": "Central Pacific linkage",
+       "code": "cent2060",
+       "url": "https://glottolog.org/resource/languoid/id/cent2060",
+       "drawn_as": ""
+      },
+      {
+       "name": "Micronesian",
+       "code": "micr1243",
+       "url": "https://glottolog.org/resource/languoid/id/micr1243",
+       "drawn_as": ""
+      },
+      {
+       "name": "North and Central Vanuatu",
+       "code": "nort3195",
+       "url": "https://glottolog.org/resource/languoid/id/nort3195",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southeast Solomonic",
+       "code": "sout2853",
+       "url": "https://glottolog.org/resource/languoid/id/sout2853",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southern Melanesian",
+       "code": "sout3173",
+       "url": "https://glottolog.org/resource/languoid/id/sout3173",
+       "drawn_as": ""
+      },
+      {
+       "name": "St. Matthias",
+       "code": "stma1240",
+       "url": "https://glottolog.org/resource/languoid/id/stma1240",
+       "drawn_as": ""
+      },
+      {
+       "name": "Temotu",
+       "code": "temo1244",
+       "url": "https://glottolog.org/resource/languoid/id/temo1244",
+       "drawn_as": ""
+      },
+      {
+       "name": "Western Oceanic linkage",
+       "code": "west2818",
+       "url": "https://glottolog.org/resource/languoid/id/west2818",
+       "drawn_as": ""
+      },
+      {
+       "name": "Yapesic",
+       "code": "yape1250",
+       "url": "https://glottolog.org/resource/languoid/id/yape1250",
+       "drawn_as": ""
+      }
+     ],
+     "differences": []
+    }
+   ],
+   "placement_rules": [
+    "1. If Glottolog classifies the language under a group the figure names (Rukai, Paiwan, East Formosan, Amis, Greater Barito, Malayic, Chamorro, Eastern Malayo-Polynesian, Oceanic), it goes to the deepest such node.",
+    "2. Otherwise, if the ACD lists the form under CMP, it goes to Central Malayo–Polynesian (Glottolog has no CMP group).",
+    "3. Otherwise, a Malayo-Polynesian language spoken in the Philippines goes to 'Philippines', which the figure hangs from (Western Malayo–Polynesian) as a geographic label.",
+    "4. Otherwise a Malayo-Polynesian language goes to the dotted (Western Malayo–Polynesian) grouping itself."
+   ]
+  }
+ },
+ "elevation_tree": "K10-F1",
+ "tables": {
+  "K10-T1": {
+   "item": "K10-T1",
+   "caption": "Examples of terms referring to Alocasia taro in Austronesian languages (extracted from Blust n.d.)",
+   "page": 5,
+   "source_given": "Blust n.d.",
+   "rows": [
+    {
+     "id": "K10-T1-01",
+     "row": "1",
+     "language": "Rukai (Tona)",
+     "label": "Rukai (Tona)",
+     "form": "biʔa",
+     "printed": "biʔa",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Meaning not specified = Alocasia taro (Table 1 note 1)",
+     "page": "5",
+     "place": {
+      "lat": 22.7738,
+      "lon": 120.844,
+      "basis": "The ACD's point for Rukai (Tona), the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/970"
+     },
+     "node": {
+      "id": "AN-RUK",
+      "name": "Rukai",
+      "depth": 1,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Rukai, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tona1238",
+      "glottolog_name": "Tona",
+      "lineage_note": "",
+      "acd_language": "Rukai (Tona)",
+      "area": "Taiwan",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Rukai (Tona)",
+       "forms": "biʔa",
+       "verdict": "same",
+       "group": "Formosan",
+       "also_under": "Rukai"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-02",
+     "row": "2",
+     "language": "Rukai (Mantauran)",
+     "label": "Rukai (Mantauran)",
+     "form": "viʔa",
+     "printed": "viʔa",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 22.7738,
+      "lon": 120.844,
+      "basis": "The ACD's point for Rukai (Mantauran), the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/968"
+     },
+     "node": {
+      "id": "AN-RUK",
+      "name": "Rukai",
+      "depth": 1,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Rukai, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "mant1271",
+      "glottolog_name": "Mantauran",
+      "lineage_note": "",
+      "acd_language": "Rukai (Mantauran)",
+      "area": "Taiwan",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Rukai (Mantauran)",
+       "forms": "viʔa",
+       "verdict": "same",
+       "group": "Formosan",
+       "also_under": "Rukai"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-03",
+     "row": "3",
+     "language": "Isneg",
+     "label": "Isneg",
+     "form": "bi'xa",
+     "printed": "bi'xa",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 18.2139,
+      "lon": 121.16,
+      "basis": "The ACD's point for Isneg, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/647"
+     },
+     "node": {
+      "id": "WMP-PHI",
+      "name": "Philippines",
+      "depth": 4,
+      "rule": "area",
+      "basis": "A Malayo-Polynesian language spoken in the Philippines; the figure's 'Philippines' is a geographic label."
+     },
+     "language_info": {
+      "glottocode": "isna1241",
+      "glottolog_name": "Isnag",
+      "lineage_note": "",
+      "acd_language": "Isneg",
+      "area": "Philippines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Isneg",
+       "forms": "bíxa",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-04",
+     "row": "4",
+     "language": "Dumagat",
+     "label": "Dumagat",
+     "form": "bi'ha",
+     "printed": "bi'ha",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 16.2176,
+      "lon": 121.878,
+      "basis": "The ACD's point for Casiguran Dumagat, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/569"
+     },
+     "node": {
+      "id": "WMP-PHI",
+      "name": "Philippines",
+      "depth": 4,
+      "rule": "area",
+      "basis": "A Malayo-Polynesian language spoken in the Philippines; the figure's 'Philippines' is a geographic label."
+     },
+     "language_info": {
+      "glottocode": "casi1235",
+      "glottolog_name": "Casiguran-Nagtipunan Agta",
+      "lineage_note": "The ACD lists this form under Casiguran Dumagat; Glottolog's Casiguran-Nagtipunan Agta is at the same point.",
+      "acd_language": "Casiguran Dumagat",
+      "area": "Philippines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Casiguran Dumagat",
+       "forms": "bíha",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-05",
+     "row": "5",
+     "language": "Ifugao",
+     "label": "Ifugao",
+     "form": "bi'la",
+     "printed": "bi'la",
+     "gloss": "Kind of wild taro which serves as food for the pigs.",
+     "meaning": "wild_taro",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 16.9984,
+      "lon": 121.29,
+      "basis": "The ACD's point for Ifugaw, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/636"
+     },
+     "node": {
+      "id": "WMP-PHI",
+      "name": "Philippines",
+      "depth": 4,
+      "rule": "area",
+      "basis": "A Malayo-Polynesian language spoken in the Philippines; the figure's 'Philippines' is a geographic label."
+     },
+     "language_info": {
+      "glottocode": "ifug1247",
+      "glottolog_name": "Ifugaw",
+      "lineage_note": "",
+      "acd_language": "Ifugaw",
+      "area": "Philippines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Ifugaw",
+       "forms": "bíla; bīla; bīla",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-06",
+     "row": "6",
+     "language": "Ilokano",
+     "label": "Ilokano",
+     "form": "bi'ga",
+     "printed": "bi'ga",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 15.9361,
+      "lon": 120.993,
+      "basis": "The ACD's point for Ilokano, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/279"
+     },
+     "node": {
+      "id": "WMP-PHI",
+      "name": "Philippines",
+      "depth": 4,
+      "rule": "area",
+      "basis": "A Malayo-Polynesian language spoken in the Philippines; the figure's 'Philippines' is a geographic label."
+     },
+     "language_info": {
+      "glottocode": "ilok1237",
+      "glottolog_name": "Iloko",
+      "lineage_note": "",
+      "acd_language": "Ilokano",
+      "area": "Philippines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Ilokano",
+       "forms": "bíga",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-07",
+     "row": "7",
+     "language": "Cebuano",
+     "label": "Cebuano",
+     "form": "bi'gaʔ",
+     "printed": "bi'gaʔ",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 8.38799,
+      "lon": 124.367,
+      "basis": "The ACD's point for Cebuano, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/252"
+     },
+     "node": {
+      "id": "WMP-PHI",
+      "name": "Philippines",
+      "depth": 4,
+      "rule": "area",
+      "basis": "A Malayo-Polynesian language spoken in the Philippines; the figure's 'Philippines' is a geographic label."
+     },
+     "language_info": {
+      "glottocode": "cebu1242",
+      "glottolog_name": "Cebuano",
+      "lineage_note": "",
+      "acd_language": "Cebuano",
+      "area": "Philippines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Cebuano",
+       "forms": "pa-bígaʔ; bigaʔ-ún; bígaʔ",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Aklanon; Bikol"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-08",
+     "row": "8",
+     "language": "Ngadju Dayak",
+     "label": "Ngadju Dayak",
+     "form": "biha",
+     "printed": "biha",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -1.58463,
+      "lon": 112.794,
+      "basis": "The ACD's point for Ngaju Dayak, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/18577"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "ngaj1237",
+      "glottolog_name": "Ngaju",
+      "lineage_note": "",
+      "acd_language": "Ngaju Dayak",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Ngaju Dayak",
+       "forms": "biha",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Sangir"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-09",
+     "row": "9",
+     "language": "Malay",
+     "label": "Malay",
+     "form": "birah",
+     "printed": "birah",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 1.85856,
+      "lon": 103.0,
+      "basis": "The ACD's point for Malay, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/326"
+     },
+     "node": {
+      "id": "WMP-MLY",
+      "name": "Malayic",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Malayic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "stan1306",
+      "glottolog_name": "Standard Malay",
+      "lineage_note": "Classified as Standard Malay; the workbook's 'Malay (individual language)' has no classification.",
+      "acd_language": "Malay",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Malay",
+       "forms": "birah",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Acehnese; Dairi-Pakpak Batak; Iban; Karo Batak"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-10",
+     "row": "10",
+     "language": "Toba Batak",
+     "label": "Toba Batak",
+     "form": "bira",
+     "printed": "bira",
+     "gloss": "Tuberous plant with large leaves resembling the suhat; its roots are eaten.",
+     "meaning": "tuberous_plant",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 2.35498,
+      "lon": 99.1761,
+      "basis": "The ACD's point for Toba Batak, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/427"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "bata1289",
+      "glottolog_name": "Batak Toba",
+      "lineage_note": "",
+      "acd_language": "Toba Batak",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Toba Batak",
+       "forms": "bira",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Makassarese"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-11",
+     "row": "11",
+     "language": "Sasak",
+     "label": "Sasak",
+     "form": "biraʔ",
+     "printed": "biraʔ",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -8.58349,
+      "lon": 116.284,
+      "basis": "The ACD's point for Sasak, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/404"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "sasa1249",
+      "glottolog_name": "Sasak",
+      "lineage_note": "",
+      "acd_language": "Sasak",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Sasak",
+       "forms": "biraʔ",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Tiruray"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-12",
+     "row": "12",
+     "language": "Sangil",
+     "label": "Sangil",
+     "form": "biha",
+     "printed": "biha",
+     "gloss": "Kind of taro plant.",
+     "meaning": "taro_kind",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 3.0,
+      "lon": 125.5,
+      "basis": "The ACD's point for Sangir, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/402"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "sang1337",
+      "glottolog_name": "Sangil",
+      "lineage_note": "",
+      "acd_language": "Sangir",
+      "area": "Indonesia",
+      "note": "K2010 prints Sangil, but the ACD gives this form under Sangir (Sangihe Islands, Indonesia), and its point is used. Glottolog's Sangil is spoken in the southern Philippines: if Sangil is meant, the point moves there and the language goes to 'Philippines' (one level lower)."
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Sangir",
+       "forms": "biha; bem-biha",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Ngaju Dayak"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-13",
+     "row": "13",
+     "language": "Makassar",
+     "label": "Makassar",
+     "form": "bira",
+     "printed": "bira",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -5.65551,
+      "lon": 119.838,
+      "basis": "The ACD's point for Makassarese, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/325"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "maka1311",
+      "glottolog_name": "Makasar",
+      "lineage_note": "",
+      "acd_language": "Makassarese",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Makassarese",
+       "forms": "bira",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": "Toba Batak"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-14",
+     "row": "14",
+     "language": "Palauan",
+     "label": "Palauan",
+     "form": "bi'seʔ",
+     "printed": "bi'seʔ",
+     "gloss": "Wild taro (makes mouth itchy)",
+     "meaning": "wild_taro",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 7.34138,
+      "lon": 134.476678,
+      "basis": "The ACD's point for Palauan, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/372"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "pala1344",
+      "glottolog_name": "Palauan",
+      "lineage_note": "",
+      "acd_language": "Palauan",
+      "area": "Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Palauan",
+       "forms": "bísəʔ",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-15",
+     "row": "15",
+     "language": "Chamorro",
+     "label": "Chamorro",
+     "form": "pigaʔ",
+     "printed": "pigaʔ",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": 13.438011,
+      "lon": 144.74474,
+      "basis": "The ACD's point for Chamorro, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/573"
+     },
+     "node": {
+      "id": "WMP-CHA",
+      "name": "Chamorro",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Chamorro, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "cham1312",
+      "glottolog_name": "Chamorro",
+      "lineage_note": "",
+      "acd_language": "Chamorro",
+      "area": "Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Chamorro",
+       "forms": "pigaʔ",
+       "verdict": "same",
+       "group": "WMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-16",
+     "row": "16",
+     "language": "Bima",
+     "label": "Bima",
+     "form": "wia",
+     "printed": "wia",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -8.57376,
+      "lon": 118.445,
+      "basis": "The ACD's point for Bimanese, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/241"
+     },
+     "node": {
+      "id": "CMP",
+      "name": "Central Malayo–Polynesian",
+      "depth": 4,
+      "rule": "acd",
+      "basis": "The ACD lists this form under CMP, a group the figure names."
+     },
+     "language_info": {
+      "glottocode": "bima1247",
+      "glottolog_name": "Bima",
+      "lineage_note": "",
+      "acd_language": "Bimanese",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Bimanese",
+       "forms": "wia",
+       "verdict": "same",
+       "group": "CMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-17",
+     "row": "17",
+     "language": "Roti",
+     "label": "Roti",
+     "form": "wiraʔ",
+     "printed": "wiraʔ",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -10.6503,
+      "lon": 123.307,
+      "basis": "The ACD's point for Rotinese, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/395"
+     },
+     "node": {
+      "id": "CMP",
+      "name": "Central Malayo–Polynesian",
+      "depth": 4,
+      "rule": "acd",
+      "basis": "The ACD lists this form under CMP, a group the figure names."
+     },
+     "language_info": {
+      "glottocode": "term1237",
+      "glottolog_name": "Termanu",
+      "lineage_note": "The ACD lists this form under Rotinese; Glottolog's Termanu is the Rote variety nearest its point.",
+      "acd_language": "Rotinese",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Rotinese",
+       "forms": "fia",
+       "verdict": "differs",
+       "group": "CMP",
+       "also_under": "Rembong"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-18",
+     "row": "18",
+     "language": "Tetun",
+     "label": "Tetun",
+     "form": "fia",
+     "printed": "fia",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -9.11217,
+      "lon": 125.528,
+      "basis": "The ACD's point for Tetun, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/1060"
+     },
+     "node": {
+      "id": "CMP",
+      "name": "Central Malayo–Polynesian",
+      "depth": 4,
+      "rule": "acd",
+      "basis": "The ACD lists this form under CMP, a group the figure names."
+     },
+     "language_info": {
+      "glottocode": "tetu1245",
+      "glottolog_name": "Tetum",
+      "lineage_note": "",
+      "acd_language": "Tetun",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Tetun",
+       "forms": "fia",
+       "verdict": "same",
+       "group": "CMP",
+       "also_under": "Rotinese"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-19",
+     "row": "19",
+     "language": "Yamdena",
+     "label": "Yamdena",
+     "form": "bire",
+     "printed": "bire",
+     "gloss": "Large native tuber.",
+     "meaning": "large_native_tuber",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -7.73722,
+      "lon": 131.44,
+      "basis": "The ACD's point for Yamdena, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/1130"
+     },
+     "node": {
+      "id": "CMP",
+      "name": "Central Malayo–Polynesian",
+      "depth": 4,
+      "rule": "acd",
+      "basis": "The ACD lists this form under CMP, a group the figure names."
+     },
+     "language_info": {
+      "glottocode": "yamd1240",
+      "glottolog_name": "Yamdena",
+      "lineage_note": "",
+      "acd_language": "Yamdena",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Yamdena",
+       "forms": "bire",
+       "verdict": "same",
+       "group": "CMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T1-20",
+     "row": "20",
+     "language": "Buru",
+     "label": "Buru",
+     "form": "fiha",
+     "printed": "fiha",
+     "gloss": "Wild taro.",
+     "meaning": "wild_taro",
+     "etymon": "biRaq",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "",
+     "page": "5",
+     "place": {
+      "lat": -3.43957,
+      "lon": 126.632,
+      "basis": "The ACD's point for Buruese, the language it lists this form under.",
+      "url": "https://acd.clld.org/languages/251"
+     },
+     "node": {
+      "id": "CMP",
+      "name": "Central Malayo–Polynesian",
+      "depth": 4,
+      "rule": "acd",
+      "basis": "The ACD lists this form under CMP, a group the figure names."
+     },
+     "language_info": {
+      "glottocode": "buru1303",
+      "glottolog_name": "Buru (Indonesia)",
+      "lineage_note": "",
+      "acd_language": "Buruese",
+      "area": "Indonesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Blust n.d.",
+       "ref_id": "blust_nd",
+       "holding": "open_database",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "Buruese",
+       "forms": "fiha",
+       "verdict": "same",
+       "group": "CMP",
+       "also_under": ""
+      },
+      "notes": []
+     }
+    }
+   ],
+   "unmapped": [],
+   "notes": []
+  },
+  "K10-T2": {
+   "item": "K10-T2",
+   "caption": "Some reconstructed forms indicating Alocasia taro",
+   "page": 6,
+   "source_given": "Blust n.d.; Bender et al. 2003; others",
+   "rows": [],
+   "unmapped": [
+    {
+     "id": "K10-P-01",
+     "label": "Proto-Austronesian *biRaq",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-02",
+     "label": "Proto-Oceanic *piRaq",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-03",
+     "label": "Proto-Eastern Oceanic *viRa",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-04",
+     "label": "Proto-Micronesian -",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-05",
+     "label": "Proto-Chuukic (*finee)",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-06",
+     "label": "Proto-Southeast Solomons *vila",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-07",
+     "label": "Proto-South and Central Vanuatu *vila",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-08",
+     "label": "Proto-Central Pacific *via",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "K10-P-09",
+     "label": "Proto-Polynesian (*kape)",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    }
+   ],
+   "notes": []
+  },
+  "K10-T3": {
+   "item": "K10-T3",
+   "caption": "Terms referring to Alocasia taro in Polynesian languages",
+   "page": 6,
+   "source_given": "Biggs and Clark 1996; Whistler 1991; Kirch 1994; Luomala 1974",
+   "rows": [
+    {
+     "id": "K10-T3-01",
+     "row": "1",
+     "language": "Tongan",
+     "label": "Tongan",
+     "form": "kape",
+     "printed": "kape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences k p",
+     "page": "6",
+     "place": {
+      "lat": -21.17,
+      "lon": -175.25,
+      "basis": "Coordinate workbook (Glottolog point: Tonga (Tonga Islands)).",
+      "url": "https://glottolog.org/resource/languoid/id/tong1325"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tong1325",
+      "glottolog_name": "Tonga (Tonga Islands)",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Tongan",
+       "forms": "Cabe; Kape",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-02",
+     "row": "2",
+     "language": "Tongan",
+     "label": "Tongan",
+     "form": "via",
+     "printed": "(via)",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "biRaq",
+     "status": "borrowed",
+     "formation": "bare",
+     "comment": "Table 3 note 1: probably borrowed from Fijian; a regular reflex would be fia",
+     "page": "6",
+     "place": {
+      "lat": -21.17,
+      "lon": -175.25,
+      "basis": "Coordinate workbook (Glottolog point: Tonga (Tonga Islands)).",
+      "url": "https://glottolog.org/resource/languoid/id/tong1325"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tong1325",
+      "glottolog_name": "Tonga (Tonga Islands)",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "ACD",
+       "entry": "*biRaq₁",
+       "url": "https://acd.clld.org/cognatesets/25504",
+       "language": "",
+       "forms": "",
+       "verdict": "language_not_in_acd_entry",
+       "group": null,
+       "also_under": "Fijian; Kilivila; Malagasy"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-03",
+     "row": "3",
+     "language": "East Futunan",
+     "label": "East Futunan",
+     "form": "kape",
+     "printed": "kape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences k p",
+     "page": "6",
+     "place": {
+      "lat": -14.278717,
+      "lon": -178.137222,
+      "basis": "Coordinate workbook (Glottolog point: East Futuna).",
+      "url": "https://glottolog.org/resource/languoid/id/east2447"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "east2447",
+      "glottolog_name": "East Futuna",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Kirch 1994:73",
+       "ref_id": "kirch1994",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "East Futuna",
+       "forms": "Kape",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-04",
+     "row": "4",
+     "language": "Rarotongan",
+     "label": "Rarotongan",
+     "form": "kape",
+     "printed": "kape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences k p",
+     "page": "6",
+     "place": {
+      "lat": -21.23,
+      "lon": -159.78,
+      "basis": "Glottolog's Southern Cook Island Maori point (Rarotonga); the Rarotongan languoid has none.",
+      "url": "https://glottolog.org/resource/languoid/id/raro1241"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "raro1242",
+      "glottolog_name": "Rarotonga",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Rarotongan",
+       "forms": "Kape",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-05",
+     "row": "5",
+     "language": "Society Islands",
+     "label": "Society Islands",
+     "form": "ʔape",
+     "printed": "ʔape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences ʔ p",
+     "page": "6",
+     "place": {
+      "lat": -17.17568,
+      "lon": -150.38631,
+      "basis": "Coordinate workbook (point for the place name: Society Islands).",
+      "url": "https://www.geonames.org/4033681/"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tahi1242",
+      "glottolog_name": "Tahitian",
+      "lineage_note": "K2010 names the islands; classified as Tahitian.",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Tahitian",
+       "forms": "ʔApe",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-06-v1",
+     "row": "6",
+     "language": "Marquesas",
+     "label": "Marquesas",
+     "form": "kape",
+     "printed": "kape, ʔape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences k p",
+     "page": "6",
+     "place": {
+      "lat": -9.31899,
+      "lon": -139.61426,
+      "basis": "Coordinate workbook (point for the place name: Marquesas Islands).",
+      "url": "https://www.geonames.org/4019977/"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2845",
+      "glottolog_name": "North Marquesan",
+      "lineage_note": "K2010 names the islands; classified as North Marquesan (South Marquesan is in the same group).",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Marquesas",
+       "forms": "Koppe; Kape; ʔape",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-06-v2",
+     "row": "6",
+     "language": "Marquesas",
+     "label": "Marquesas",
+     "form": "ʔape",
+     "printed": "kape, ʔape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences ʔ p",
+     "page": "6",
+     "place": {
+      "lat": -9.31899,
+      "lon": -139.61426,
+      "basis": "Coordinate workbook (point for the place name: Marquesas Islands).",
+      "url": "https://www.geonames.org/4019977/"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2845",
+      "glottolog_name": "North Marquesan",
+      "lineage_note": "K2010 names the islands; classified as North Marquesan (South Marquesan is in the same group).",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Marquesas",
+       "forms": "Koppe; Kape; ʔape",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-07",
+     "row": "7",
+     "language": "Hawaiian",
+     "label": "Hawaiian",
+     "form": "ʔape",
+     "printed": "ʔape",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "reflex_regular",
+     "formation": "bare",
+     "comment": "Correspondences ʔ p",
+     "page": "6",
+     "place": {
+      "lat": 19.6297,
+      "lon": -155.43,
+      "basis": "Coordinate workbook (Glottolog point: Hawaiian).",
+      "url": "https://glottolog.org/resource/languoid/id/hawa1245"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "hawa1245",
+      "glottolog_name": "Hawaiian",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Polynesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Whistler 1991:58",
+       "ref_id": "whistler1991",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Hawaiian",
+       "forms": "ʔApe",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-08-v1",
+     "row": "8",
+     "language": "cf. Kiribati",
+     "label": "Kiribati",
+     "form": "kapi",
+     "printed": "(kapi, kabe)",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "borrowed",
+     "formation": "bare",
+     "comment": "Table 3 note 2: probably borrowed from a Polynesian language; correspondences k, Ø / Ø, b, bw are irregular (p. 5)",
+     "page": "6",
+     "place": {
+      "lat": 0.179,
+      "lon": 173.64,
+      "basis": "Coordinate workbook (Glottolog point: Gilbertese).",
+      "url": "https://glottolog.org/resource/languoid/id/gilb1244"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "gilb1244",
+      "glottolog_name": "Gilbertese",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Luomala 1974:18",
+       "ref_id": "luomala1974",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Gilbertese",
+       "forms": "Kabe",
+       "verdict": "differs"
+      },
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T3-08-v2",
+     "row": "8",
+     "language": "cf. Kiribati",
+     "label": "Kiribati",
+     "form": "kabe",
+     "printed": "(kapi, kabe)",
+     "gloss": "",
+     "meaning": "alocasia",
+     "etymon": "kape",
+     "status": "borrowed",
+     "formation": "bare",
+     "comment": "Table 3 note 2: probably borrowed from a Polynesian language",
+     "page": "6",
+     "place": {
+      "lat": 0.179,
+      "lon": 173.64,
+      "basis": "Coordinate workbook (Glottolog point: Gilbertese).",
+      "url": "https://glottolog.org/resource/languoid/id/gilb1244"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "gilb1244",
+      "glottolog_name": "Gilbertese",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Luomala 1974:18",
+       "ref_id": "luomala1974",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": {
+       "name": "POLLEX",
+       "entry": "*kape.1",
+       "url": "https://pollex.org.nz/entry/kape1/",
+       "language": "Gilbertese",
+       "forms": "Kabe",
+       "verdict": "same"
+      },
+      "notes": []
+     }
+    }
+   ],
+   "unmapped": [],
+   "notes": [
+    {
+     "id": "DX-04",
+     "text": "Source for PPn *kape: K2010 has Biggs & Clark 1996; elsewhere Biggs 1990 (K2010 Table 3 vs slide 12). The citation differs"
+    }
+   ]
+  },
+  "K10-T4": {
+   "item": "K10-T4",
+   "caption": "Terms referring to Alocasia taro in Malagasy languages",
+   "page": 8,
+   "source_given": "Beaujard 1998; Boiteau et al. 1997; Kikusawa n.d.",
+   "rows": [
+    {
+     "id": "K10-T4-01",
+     "row": "1",
+     "language": "Merina",
+     "label": "Merina",
+     "form": "saonjo kira",
+     "printed": "saonjo kira",
+     "gloss": "'kira-like taro' (< saonjo + kira)",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "kira ~ vira (Table 4 note 2)",
+     "page": "8",
+     "place": {
+      "lat": -19.5907,
+      "lon": 47.1211,
+      "basis": "Merina is a dialect of Plateau Malagasy; Glottolog's Plateau Malagasy point.",
+      "url": "https://glottolog.org/resource/languoid/id/plat1254"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "meri1243",
+      "glottolog_name": "Merina",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Beaujard 1998:62",
+       "ref_id": "beaujard1998",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": [
+       {
+        "id": "DX-01",
+        "text": "Citation for Merina saonjo kira: K2010 has Beaujard 1998:62; elsewhere Beaujard 2004:62 (K2010 Table 4 vs slide 15). The year differs; the reference list has Beaujard 1998 (dictionary) and 2003"
+       }
+      ]
+     }
+    },
+    {
+     "id": "K10-T4-02",
+     "row": "2",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "saonjobia",
+     "printed": "saonjobia",
+     "gloss": "'via-like taro' (< saonjo + n + via)",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "Contains via (the Typhonodorum word)",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Boiteau Boiteau & Allorge-Boiteau 1997",
+       "ref_id": "boiteau1997",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-03",
+     "row": "3",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "saombia",
+     "printed": "saombia",
+     "gloss": "'via-like taro' (< sôña via)",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "Contains via (the Typhonodorum word)",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Boiteau Boiteau & Allorge-Boiteau 1997",
+       "ref_id": "boiteau1997",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-04",
+     "row": "4",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sôña bè",
+     "printed": "sôña bè,",
+     "gloss": "'big taro'",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Kikusawa n.d.",
+       "ref_id": "kikusawa_nd",
+       "holding": "unpublished",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-05",
+     "row": "5",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sômbè",
+     "printed": "sômbè",
+     "gloss": "'big taro' (< sôña bè)",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Kikusawa n.d.",
+       "ref_id": "kikusawa_nd",
+       "holding": "unpublished",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-06",
+     "row": "6",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sôña fleur",
+     "printed": "sôña fleur",
+     "gloss": "'flower taro, ornamental taro'",
+     "meaning": "alocasia",
+     "etymon": "other",
+     "status": "compound_with_taro",
+     "formation": "compound",
+     "comment": "",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Kikusawa n.d.",
+       "ref_id": "kikusawa_nd",
+       "holding": "unpublished",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-N1",
+     "row": "note1",
+     "language": "Merina",
+     "label": "Merina",
+     "form": "saonjo",
+     "printed": "saonjo",
+     "gloss": "Colocasia esculenta ('taro, dasheen, cocoyam, etc.')",
+     "meaning": "colocasia",
+     "etymon": "other",
+     "status": "other_etymon",
+     "formation": "bare",
+     "comment": "Table 4 note 1",
+     "page": "8",
+     "place": {
+      "lat": -19.5907,
+      "lon": 47.1211,
+      "basis": "Merina is a dialect of Plateau Malagasy; Glottolog's Plateau Malagasy point.",
+      "url": "https://glottolog.org/resource/languoid/id/plat1254"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "meri1243",
+      "glottolog_name": "Merina",
+      "lineage_note": "",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Richardson 1885",
+       "ref_id": "richardson1885",
+       "holding": "held_scan",
+       "material_id": "f55ed9c4-8de5-43dc-a44d-5fc6efef683b"
+      },
+      "database": null,
+      "notes": [
+       {
+        "id": "DX-02",
+        "text": "Citation for Merina saonjo 'Colocasia': K2010 has Richardson 1885; elsewhere Richardson 1887 (K2010 Table 4 note 1 vs slide 15). The reference list has Richardson 1885"
+       }
+      ]
+     }
+    },
+    {
+     "id": "K10-T4-N2",
+     "row": "note1",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sauna",
+     "printed": "sauna",
+     "gloss": "Colocasia esculenta ('taro, dasheen, cocoyam, etc.')",
+     "meaning": "colocasia",
+     "etymon": "other",
+     "status": "other_etymon",
+     "formation": "bare",
+     "comment": "Table 4 note 1; slide 15 prints saoña instead",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "BB&AB 1997",
+       "ref_id": "boiteau1997",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": [
+       {
+        "id": "DX-03",
+        "text": "Betsimisaraka word for Colocasia (BB&AB 1997): K2010 has sauna; elsewhere saoña (K2010 Table 4 note 1 vs slide 15). Spelling differs; check against Boiteau et al. 1997"
+       }
+      ]
+     }
+    },
+    {
+     "id": "K10-T4-N3",
+     "row": "note1",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sahoña",
+     "printed": "sahoña",
+     "gloss": "Colocasia esculenta ('taro, dasheen, cocoyam, etc.')",
+     "meaning": "colocasia",
+     "etymon": "other",
+     "status": "other_etymon",
+     "formation": "bare",
+     "comment": "Table 4 note 1",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "BB&AB 1997",
+       "ref_id": "boiteau1997",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    },
+    {
+     "id": "K10-T4-N4",
+     "row": "note1",
+     "language": "Betsimisaraka",
+     "label": "Betsimisaraka",
+     "form": "sôña",
+     "printed": "sôña",
+     "gloss": "Colocasia esculenta ('taro, dasheen, cocoyam, etc.')",
+     "meaning": "colocasia",
+     "etymon": "other",
+     "status": "other_etymon",
+     "formation": "bare",
+     "comment": "Table 4 note 1",
+     "page": "8",
+     "place": {
+      "lat": -19.9184,
+      "lon": 48.812,
+      "basis": "Glottolog's Northern Betsimisaraka Malagasy point (Table 4 does not say Northern or Southern).",
+      "url": "https://glottolog.org/resource/languoid/id/nort2890"
+     },
+     "node": {
+      "id": "WMP-GB",
+      "name": "Greater Barito",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Greater Barito linkage, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "nort2890",
+      "glottolog_name": "Northern Betsimisaraka Malagasy",
+      "lineage_note": "Table 4 does not say Northern or Southern Betsimisaraka; Northern Betsimisaraka Malagasy is used.",
+      "acd_language": "",
+      "area": "Madagascar",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Kikusawa n.d.",
+       "ref_id": "kikusawa_nd",
+       "holding": "unpublished",
+       "material_id": ""
+      },
+      "database": null,
+      "notes": []
+     }
+    }
+   ],
+   "unmapped": [],
+   "notes": []
+  }
+ }
+}
