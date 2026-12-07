@@ -12,6 +12,10 @@
     python -m app.inquiry attach-paper k2010-claim-audit docs/turmeric/k2010-audit/anchors.json \
         --material <library material id> --file <its PDF file id> --pdf <that PDF, to check its hash>
 
+    python -m app.inquiry attach-ai k2010-claim-audit docs/turmeric/k2010-audit/ai_inference.json
+
+`attach-ai` puts a results file from docs/turmeric/k2010-audit/ai_infer.py in as the labelled AI-inference layer.
+
 `release` makes the same release as the API route, exploration and provenance fields included.
 
 The store root defaults to <REPOSITORY_STORAGE_ROOT>/inquiries (override with --root).
@@ -63,6 +67,9 @@ def main() -> None:
     attach.add_argument("--material", required=True, help="Library material that holds the PDF")
     attach.add_argument("--file", required=True, help="The PDF's file id in that material")
     attach.add_argument("--pdf", type=Path, default=None, help="A copy of that PDF; its hash must match the boxes")
+    attach_ai = sub.add_parser("attach-ai", help="Put AI-inference results in as a labelled layer; never releases it")
+    attach_ai.add_argument("ref")
+    attach_ai.add_argument("results", type=Path, help="results written by docs/turmeric/k2010-audit/ai_infer.py")
     integ = sub.add_parser("integrate", help="Join a replication inquiry and its exploration; never releases it")
     integ.add_argument("replication")
     integ.add_argument("exploration")
@@ -116,6 +123,14 @@ def main() -> None:
             ap.error(str(exc))
         print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "revision": result["inquiry"]["revision"],
                           "placed": result["placed"], "unplaced": result["unplaced"], "release_created": False}, indent=1))
+    elif args.cmd == "attach-ai":
+        from .ai_inference import attach_ai_inference
+        try:
+            result = attach_ai_inference(store, args.ref, json.loads(args.results.read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError) as exc:
+            ap.error(str(exc))
+        print(json.dumps({"inquiry_id": result["inquiry"]["inquiry_id"], "revision": result["inquiry"]["revision"],
+                          "items": result["items"], "failed": result["failed"], "release_created": False}, indent=1))
     elif args.cmd == "integrate":
         from .integration import build_integrated
         try:

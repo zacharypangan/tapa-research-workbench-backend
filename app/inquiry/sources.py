@@ -71,6 +71,13 @@ class Fetcher:
 
     def get_json(self, url: str, headers: dict[str, str] | None = None) -> tuple[Any, str, bool]:
         """Return (data, fetched_at, from_cache)."""
+        return self._get(url, {"Accept": "application/json", **(headers or {})}, json.loads)
+
+    def get_text(self, url: str, headers: dict[str, str] | None = None) -> tuple[str, str, bool]:
+        """An HTML page as text, with the same pause, robots.txt check and cache. Returns (text, fetched_at, from_cache)."""
+        return self._get(url, {"Accept": "text/html", **(headers or {})}, lambda body: body)
+
+    def _get(self, url: str, headers: dict[str, str], decode) -> tuple[Any, str, bool]:
         path = self._cache_path(url)
         if path is not None and path.is_file():
             try:
@@ -88,11 +95,10 @@ class Fetcher:
             if wait > 0:
                 time.sleep(wait)
             self._last[host] = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
-                                                   **(headers or {})})
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **headers})
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                data = decode(resp.read().decode("utf-8"))
         except Exception as exc:  # network error, HTTP error or a non-JSON page
             raise SourceUnavailable(f"{host} did not answer ({type(exc).__name__})") from exc
         fetched_at = now_iso()

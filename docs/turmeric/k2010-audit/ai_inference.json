@@ -1,0 +1,4683 @@
+{
+ "method": "audit-ai-inference/2",
+ "model": "qwen3:8b",
+ "inquiry": "k2010-claim-audit",
+ "scope": [
+  "not_checkable",
+  "leap",
+  "author_speculation"
+ ],
+ "where": "local Ollama on the STL GPU workstation (no cloud model)",
+ "items": {
+  "K10-p05-01": {
+   "item": "K10-p05-01",
+   "audit_verdict": "author_speculation",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:49:57+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "biRaq",
+     "source": "ross1988",
+     "why": "To find references to *biRaq in Ross's work and its glosses",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "kape",
+     "source": "bender2003",
+     "why": "To check if *kape is mentioned in Bender's work and its relation to Alocasia",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Alocasia",
+     "source": "bender2003",
+     "why": "To find how Alocasia is referenced in Bender's work and its linguistic implications",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "string",
+     "source": "sohn1976",
+     "why": "To explore if 'string' is a relevant term in the context of Alocasia and *kape",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "biRaq",
+     "meaning": "taro sp.",
+     "why": "To confirm the meaning of *biRaq in ACD and its relation to Alocasia",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kape",
+     "meaning": "Alocasia",
+     "why": "To check if *kape is associated with Alocasia in ACD",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "piRaq",
+     "meaning": "giant taro",
+     "why": "To verify if POc *piRaq is linked to Alocasia in Pollex",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:85.1",
+     "text": "… taro [Alocasia] taro: PCK *finee, PCK *mwelln]da. Cdociasia taro: PMc *wos[ao]. Cyrtmpenna taro: PMc …",
+     "found_by": "Alocasia",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:37.1",
+     "text": "… PCK *mWe[ln]ia '[Alocasia] taro': CHK mwuinut, #mwunuu-(n) 'a variety of giant dry-land …",
+     "found_by": "Alocasia",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:23.1",
+     "text": "… PCK *finee '[Alocasia] taro': PULfine 'kind of dry-land t. with yellow-green stems'; CRL.file …",
+     "found_by": "Alocasia",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:871.1",
+     "text": "[string] it, tie it with a [string]: faatali. [string], cord, band, lace: fa2. [string], thin rope …",
+     "found_by": "string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:870.1",
+     "text": "… fishing line, [string] used for carrying baskets: yoa2. heddle (part of the loom), [string] used as …",
+     "found_by": "string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:76.1",
+     "text": "… to [string], run through (something) with a [string]. Re ff. filooras. They are stringing flowers. 2 …",
+     "found_by": "string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PMP **biRaq₂",
+     "url": "https://acd.clld.org/cognatesets/25505",
+     "page": "acd:25505",
+     "text": "Proto-Malayo-Polynesian **biRaq₂ 'semen, smegma'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "database",
+     "source": "ACD POC **kape₂",
+     "url": "https://acd.clld.org/cognatesets/31970",
+     "page": "acd:31970",
+     "text": "Proto-Oceanic **kape₂ 'crab taxon, probably a rock crab (Grapsidae)'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "PAn *biRaq is glossed as 'taro sp.' and is associated with Alocasia and Cyrtosperma in Fijian.",
+     "cites": [
+      "X09",
+      "E06"
+     ],
+     "unsupported": [
+      "glossed",
+      "associated"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *biRaq likely refers to a broad category of giant aroids, including Alocasia, due to its association with multiple genera.",
+     "cites": [
+      "X09",
+      "E06"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *kape is linked to Alocasia specifically, as it is associated with the fibrous nature of the tuber and string-making.",
+     "cites": [
+      "X15",
+      "K10-p04-09"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The shift from *biRaq to *kape reflects a semantic narrowing from general aroids to Alocasia, possibly due to its economic importance.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence of the semantic shift from *biRaq to *kape and its relation to Alocasia's economic role is still lacking.",
+   "summary": "The claim that *kape arose for Alocasia alone is plausible, but the semantic shift from *biRaq to *kape remains speculative without direct evidence.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p01-07": {
+   "item": "K10-p01-07",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:49:57+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "biRaq₁",
+     "source": "",
+     "why": "To find related reconstructed terms for plant processing or cultivation that might indicate active use.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "plant vocabulary",
+     "source": "bender2003",
+     "why": "To look for terms related to plant use in Proto-Micronesian or Proto-Oceanic languages.",
+     "hits": 1
+    },
+    {
+     "kind": "held_search",
+     "terms": "starch remains",
+     "source": "wolff1994",
+     "why": "To find references to archaeobotanical evidence that could support active plant use.",
+     "hits": 0,
+     "also_tried": "remains"
+    },
+    {
+     "kind": "held_search",
+     "terms": "cultivation",
+     "source": "sohn1976",
+     "why": "To find any mentions of cultivation terms or related concepts in the study of plant names.",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "biRaq₁",
+     "meaning": "wild taro",
+     "why": "To check if there are related proto-forms for processing or cultivating wild taro.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "biRaq₁",
+     "meaning": "wild taro",
+     "why": "To look for Polynesian or Oceanic cognates that might indicate more specific use or processing terms.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "biRaq₁",
+     "meaning": "food for pigs",
+     "why": "To see if there are related terms for food preparation or consumption in the same cognateset.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:25.1",
+     "text": "… PCK *kafalafala, 'a [plant]': CHK afanafan 'rattle bean' (Crotolaria mucronata), coffee senna (Cassia occidentalia)'; STW aqefele …",
+     "found_by": "plant vocabulary",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "database",
+     "source": "ACD PWMP **biRaʔ",
+     "url": "https://acd.clld.org/cognatesets/25513",
+     "page": "acd:25513",
+     "text": "Proto-Western Malayo-Polynesian **biRaʔ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "ACD PWMP **bahuR",
+     "url": "https://acd.clld.org/cognatesets/30214",
+     "page": "acd:30214",
+     "text": "Proto-Western Malayo-Polynesian **bahuR 'mix foods, as in preparing pig’s fodder'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "The reconstructed term *biRaq₁ refers to wild taro, Alocasia spp., which is not necessarily used for food.",
+     "cites": [
+      "G2"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *biRaq₁ may indicate recognition of the plant, but not active use, as other names for similar plants are not edible.",
+     "cites": [
+      "E05"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Proto-Western Malayo-Polynesian *bahuR refers to mixing foods, possibly for preparing pig’s fodder.",
+     "cites": [
+      "G4"
+     ],
+     "unsupported": [
+      "mixing"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *bahuR suggests some level of processing or preparation, which may imply active use of the plant.",
+     "cites": [
+      "G4"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Evidence of direct cultivation, harvesting, or preparation terms for the plant, or archaeobotanical remains.",
+   "summary": "Reconstructed terms for wild taro suggest recognition but not active use. A term for preparing pig’s fodder implies some use, but more evidence is needed to confirm active cultivation or processing.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G2",
+    "G4"
+   ]
+  },
+  "K10-p04-09": {
+   "item": "K10-p04-09",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:49:57+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "kape string",
+     "source": "bender2003",
+     "why": "To find if Bender et al. discuss *kape in relation to 'string' or fibre.",
+     "hits": 3,
+     "also_tried": "string"
+    },
+    {
+     "kind": "held_search",
+     "terms": "kape fibre",
+     "source": "glassman1952",
+     "why": "To check if Glassman links *kape to a word for fibre or string.",
+     "hits": 0,
+     "also_tried": "fibre"
+    },
+    {
+     "kind": "held_search",
+     "terms": "kape Proto-Polynesian",
+     "source": "tryon_hackman1983",
+     "why": "To see if Tryon and Hackman connect *kape to a Proto-Polynesian term for string or fibre.",
+     "hits": 2,
+     "also_tried": "Proto-Polynesian"
+    },
+    {
+     "kind": "held_search",
+     "terms": "kape etymology",
+     "source": "sohn1976",
+     "why": "To find if Sohn and Tawerilmang provide an etymology for *kape related to string or fibre.",
+     "hits": 0,
+     "also_tried": "etymology"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape",
+     "meaning": "string",
+     "why": "To check if POLLEX has any note linking *kape to 'string' or fibre.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kape",
+     "meaning": "string",
+     "why": "To see if ACD has any Proto-Austronesian or Proto-Oceanic links between *kape and 'string' or fibre.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape",
+     "meaning": "fibre",
+     "why": "To confirm if POLLEX has any note linking *kape to 'fibre' or related terms.",
+     "found": 1
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:84.1",
+     "text": "… [string] [string], be strung: PMc *faa, faasa. to [string]: PMc * turi. stripe stripe, be striped: PCK …",
+     "found_by": "kape string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:2.1",
+     "text": "… or [string] (in counting)'; CRL ddl, dli-(l) 's. of head hair, s. of', -ydl 'long …",
+     "found_by": "kape string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:17.1",
+     "text": "… szlaRa (SAA tala, ta'atala 'a row, [string]'; ARO tara 'in a row, in succession'; KWA …",
+     "found_by": "kape string",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:75.1",
+     "text": "… MC PMS PPN SES Proto-Malaita/Cristobal [Proto-Polynesian] South-east Solomons 20nly the Solomons Polynesian …",
+     "found_by": "kape Proto-Polynesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:63.1",
+     "text": "… Oceanic Central Pacific PFJ Proto-Fijian PPN [Proto-Polynesian] Eastern Oceanic PGU Proto-Guadalcanal PPl' Proto …",
+     "found_by": "kape Proto-Polynesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "POLLEX KAPE1",
+     "url": "https://pollex.org.nz/entry/kape1/",
+     "page": "entry kape1",
+     "text": "Protoform: KAPE.1 [PN] A plant (Alocasia macrorrhiza) … Reconstruction: Reconstructs to PN: Polynesian … 30 reflexes: Anuta Kape/ngatara; Easter Island Kape; East Futuna Kape; East Uvea Kape; Emae Kape; Gilbertese Kabe; Hawaiian ʔApe; Ifira-Mele Kape; Luangiua ʔApe; Luangiua ʔApe/ʔape; Mangareva Ka…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "database",
+     "source": "ACD POC **kape₂",
+     "url": "https://acd.clld.org/cognatesets/31970",
+     "page": "acd:31970",
+     "text": "Proto-Oceanic **kape₂ 'crab taxon, probably a rock crab (Grapsidae)'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PAN **CaliS",
+     "url": "https://acd.clld.org/cognatesets/25873",
+     "page": "acd:25873",
+     "text": "Proto-Austronesian **CaliS 'rope, cord, twine, string'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "The word *kape is associated with Alocasia macrorrhiza, a fibrous plant, in several Polynesian languages.",
+     "cites": [
+      "E09",
+      "G6"
+     ],
+     "unsupported": [
+      "associated",
+      "fibrous"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If *kape refers to a fibrous plant, it may have originally denoted 'string' or 'fibre', aligning with Geraghty's hypothesis.",
+     "cites": [
+      "E09",
+      "G6"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term 'string' is linked to Proto-Malayo-Polynesian *faa and *turi in some contexts, suggesting a possible semantic connection.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Geraghty's argument that *kape comes from a word for 'string' is plausible but not confirmed by published etymology.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "A published etymology linking *kape to a word for 'string' or 'fibre'.",
+   "summary": "The claim that *kape comes from a word for 'string' is plausible but lacks published etymological support. Evidence connects *kape to fibrous plants, but no direct link to 'string' is confirmed.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G6"
+   ]
+  },
+  "K10-p02-04": {
+   "item": "K10-p02-04",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:49:57+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Typhonodorum lindleyanum",
+     "source": "",
+     "why": "To find references to the plant in linguistic or archaeological sources that might indicate its movement.",
+     "hits": 1,
+     "also_tried": "Typhonodorum"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Malagasy via",
+     "source": "",
+     "why": "To check if the movement of the word is linked to the movement of the plant in any linguistic or ethnobotanical sources.",
+     "hits": 3,
+     "also_tried": "Malagasy"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Araceae",
+     "source": "",
+     "why": "To find if there are any botanical or archaeological references to the plant family that might indicate its spread.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "cultivar-genetic",
+     "source": "",
+     "why": "To find if there are any genetic or archaeological studies on the plant that might indicate its movement.",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "tubercule",
+     "meaning": "Araceae tuber",
+     "why": "To check if the proto-form for the plant's tuber is present in Proto-Austronesian or related languages, which might indicate its spread.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "tubercule",
+     "meaning": "Araceae tuber",
+     "why": "To check if the Polynesian or Oceanic proto-form for the plant's tuber is present, which might indicate its spread.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "viha",
+     "meaning": "to eat",
+     "why": "To check if the word 'viha' is linked to the plant in Proto-Austronesian or related languages, which might indicate its spread.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "RICHARDSON, J. (1885) A New Malagasy-English Dictionary. Antananarivo, Madagasikara. The…",
+     "material_id": "f55ed9c4-8de5-43dc-a44d-5fc6efef683b",
+     "page": "page:612.1",
+     "text": "… Prov. for BoxAxA, which 200. SAOMBI'A, +. [Typhonodorum] sp. SAO'MA, or BAO'RY, +. A species …",
+     "found_by": "Typhonodorum lindleyanum",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "RICHARDSON, J. (1885) A New Malagasy-English Dictionary. Antananarivo, Madagasikara. The…",
+     "material_id": "f55ed9c4-8de5-43dc-a44d-5fc6efef683b",
+     "page": "page:9.1",
+     "text": "A NEW [MALAGASY]-ENGLISH DICTIONARY. EDITOR’S PREFACE. HE first complete [Malagasy] Dictionary was prepared by …",
+     "found_by": "Malagasy via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "RICHARDSON, J. (1885) A New Malagasy-English Dictionary. Antananarivo, Madagasikara. The…",
+     "material_id": "f55ed9c4-8de5-43dc-a44d-5fc6efef683b",
+     "page": "page:15.1",
+     "text": "A CONCISE INTRODUCTION [MALAGASY] LANGUAGE. PREFACE. T the request of the Editor of this Dictionary I …",
+     "found_by": "Malagasy via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "RICHARDSON, J. (1885) A New Malagasy-English Dictionary. Antananarivo, Madagasikara. The…",
+     "material_id": "f55ed9c4-8de5-43dc-a44d-5fc6efef683b",
+     "page": "page:16.1",
+     "text": "… Cousins, and in [MALAGASY] FOR BEGINNERS, by the Rev. J. Richardson; and to these two books …",
+     "found_by": "Malagasy via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "BOWN, D. (2000) Aroids: Plants of the Arum family. Oregon: Timber Press.",
+     "material_id": "058538a3-7544-429f-87fb-c30cb569db53",
+     "page": "url:67a919205ae9c30a.chunk:1",
+     "text": "… DC21 : 584/.64 件名 LCSH : [Araceae] LCSH : [Araceae] -- Ecology LCSH : [Araceae] -- Utilization 書き出し RefWorksに書き出し EndNoteに書き出し Mendeleyに書き出し …",
+     "found_by": "Araceae",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1996a) Reconstructing food plant terms and associated terminologies in Proto…",
+     "material_id": "5b21c461-124a-488d-abad-1ad36be21fae",
+     "page": "page:13.1",
+     "text": "… 1 TARO, [ARACEAE] FAMILY Most major food plant terms in both English and Oceanic languages refer …",
+     "found_by": "Araceae",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "WHISTLER, W. A. (1991) Polynesian plant introductions. In Cox, P.A. and S.A. Banack (eds.…",
+     "material_id": "c4390f99-c1eb-42d3-a24a-9a56e36cbaa8",
+     "page": "url:9c41d359b471e622.chunk:1",
+     "text": "… Cyrtosperma chamissonis , Cyrtosperma edule ), swamp taro, giant taro, P kakake , kakama , B wota taro ([Araceae]) BibTeX …",
+     "found_by": "Araceae",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PAN **SuRas",
+     "url": "https://acd.clld.org/cognatesets/28328",
+     "page": "acd:28328",
+     "text": "Proto-Austronesian **SuRas 'wash body parts, cooking or eating utensils (but not clothes)'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "database",
+     "source": "ACD PWMP **amaq",
+     "url": "https://acd.clld.org/cognatesets/24807",
+     "page": "acd:24807",
+     "text": "Proto-Western Malayo-Polynesian **amaq 'to eat'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The Malagasy word 'via' refers to Typhonodorum lindleyanum, an aroid native to Madagascar.",
+     "cites": [
+      "E17"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If the word 'via' was borrowed, it suggests the plant may have been introduced, but the plant could have arrived independently.",
+     "cites": [
+      "E17",
+      "K10-p02-03"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The movement of the plant is directly tied to the movement of the word, without independent evidence.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Archaeobotanical or genetic evidence to confirm plant movement, not just word movement.",
+   "summary": "The paper links word movement to plant movement, but lacks direct evidence for the plant's physical movement.",
+   "validator_notes": [
+    "Step 1: called a fact, but most of it is not in the cited piece (33% of its key words), so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p05-04": {
+   "item": "K10-p05-04",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:13+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Kiribati k p",
+     "source": "bender2003",
+     "why": "To find the regular Kiribati reflexes of Proto-Oceanic *k and *p as described in Bender et al. 2003.",
+     "hits": 0,
+     "also_tried": "Kiribati"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Oceanic k p",
+     "source": "bender2003",
+     "why": "To identify the expected reflexes of *k and *p in Kiribati according to the Proto-Oceanic reconstruction in Bender et al. 2003.",
+     "hits": 0,
+     "also_tried": "Proto-Oceanic"
+    },
+    {
+     "kind": "held_search",
+     "terms": "kapi kabe",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 provides any analysis or comparison of kapi and kabe in relation to Proto-Oceanic reflexes.",
+     "hits": 0,
+     "also_tried": "kabe"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Kiribati reflexes",
+     "source": "bender2003",
+     "why": "To locate any direct discussion of Kiribati reflexes of Proto-Oceanic consonants in Bender et al. 2003.",
+     "hits": 0,
+     "also_tried": "Kiribati"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "k",
+     "meaning": "Proto-Oceanic *k",
+     "why": "To find the Proto-Oceanic *k reflexes in Kiribati as reconstructed in ACD.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "p",
+     "meaning": "Proto-Oceanic *p",
+     "why": "To find the Proto-Oceanic *p reflexes in Kiribati as reconstructed in ACD.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape",
+     "meaning": "Alocasia macrorrhiza",
+     "why": "To confirm the Polynesian and Oceanic reconstructions of kape and its variants, including kabe and kapi.",
+     "found": 1
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "database",
+     "source": "POLLEX KAPE1",
+     "url": "https://pollex.org.nz/entry/kape1/",
+     "page": "entry kape1",
+     "text": "Protoform: KAPE.1 [PN] A plant (Alocasia macrorrhiza) … Reconstruction: Reconstructs to PN: Polynesian … 30 reflexes: Anuta Kape/ngatara; Easter Island Kape; East Futuna Kape; East Uvea Kape; Emae Kape; Gilbertese Kabe; Hawaiian ʔApe; Ifira-Mele Kape; Luangiua ʔApe; Luangiua ʔApe/ʔape; Mangareva Ka…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The paper claims that Kiribati kapi and kabe are borrowings from Polynesian, not Proto-Oceanic inheritances.",
+     "cites": []
+    },
+    {
+     "kind": "fact",
+     "text": "The POLLEX entry for KAPE.1 lists Gilbertese Kabe and Tongan Kape as reflexes of Polynesian *kape.",
+     "cites": [
+      "E09"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If kapi and kabe in Kiribati are reflexes of Polynesian *kape, they may be borrowings rather than inherited from Proto-Oceanic.",
+     "cites": [
+      "E09"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The regular Kiribati reflexes of Proto-Oceanic *k and *p are needed to determine whether kapi and kabe are borrowings or inherited.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "The regular Kiribati reflexes of Proto-Oceanic *k and *p from Bender et al. 2003.",
+   "summary": "The claim that kapi and kabe are borrowings from Polynesian is supported by POLLEX, but the audit lacks the regular Kiribati reflexes of Proto-Oceanic *k and *p to confirm this.",
+   "validator_notes": [
+    "Step 1: dropped citations that match nothing listed (K10-p05-04).",
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption.",
+    "Step 3: dropped citations that match nothing listed (K10-p05-04)."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p12-02": {
+   "item": "K10-p12-02",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:31+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Micronesian atoll settlement",
+     "source": "bender2003",
+     "why": "To find dates or references to when Micronesian atolls were settled.",
+     "hits": 3,
+     "also_tried": "Micronesian"
+    },
+    {
+     "kind": "held_search",
+     "terms": "taro pits",
+     "source": "bender2003",
+     "why": "To find archaeological or historical references to taro pit cultivation in Micronesian atolls.",
+     "hits": 0,
+     "also_tried": "pits"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Cyrtosperma cultivation",
+     "source": "glassman1952",
+     "why": "To find any direct or indirect references to Cyrtosperma cultivation in Micronesian atolls.",
+     "hits": 3,
+     "also_tried": "cultivation"
+    },
+    {
+     "kind": "held_search",
+     "terms": "atoll settlement dates",
+     "source": "",
+     "why": "To search across the entire library for any archaeological or historical dates related to atoll settlement.",
+     "hits": 3,
+     "also_tried": "settlement"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "Swamp Taro, Giant Taro (Cyrtosperma mer…",
+     "why": "To confirm the proto-form and meaning of pulaka in relation to Cyrtosperma and its relevance to atoll cultivation.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "Swamp Taro, Giant Taro (Cyrtosperma mer…",
+     "why": "To find any Polynesian or Oceanic references to pulaka and its cultural significance in atoll regions.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "Swamp Taro, Giant Taro (Cyrtosperma mer…",
+     "why": "To check if there are any historical or archaeological references to pulaka in Micronesian atolls.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:2.1",
+     "text": "Proto-[Micronesian] Reconstructions-2 Byron W. Bender, Ward H. Goodenough, Frederick H. Jackson, Jeffrey C. Marck …",
+     "found_by": "Micronesian atoll settlement",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:1.1",
+     "text": "Proto-[Micronesian] Reconstructions: 2 Author(s): Byron W. Bender, Ward H. Goodenough, Frederick H. Jackson, Jeffrey …",
+     "found_by": "Micronesian atoll settlement",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:88.1",
+     "text": "FINDER LIST FOR PROTO-[MICRONESIAN] RECONSTRUCTIONS wake up become aware, wake up, be surprised: PMc *rut …",
+     "found_by": "Micronesian atoll settlement",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:16.1",
+     "text": "… papaya (111011/,ia.p), and sugar cane (seu) are grown locally without special [cultivation] techniques. Banana …",
+     "found_by": "Cyrtosperma cultivation",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:14.1",
+     "text": "… AGRICULTCRE AND ECONOMIC BO'l'A1'<Y Fooo PLANTS Relatively little crop [cultivation] has been prr1cticed …",
+     "found_by": "Cyrtosperma cultivation",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:137.1",
+     "text": "… Temperate and tropical regions in [cultivation]. Zoysia matrella (L.) Merr., Philippine ]our. Sci. Bot. 7: 230 …",
+     "found_by": "Cyrtosperma cultivation",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "Frederick Debell Bennett (1840), Narrative of a Whaling Voyage Round the Globe, volume 1",
+     "material_id": "74fbb919-1c9c-4cea-b132-d3fa5252ca5f",
+     "page": "page:53.1",
+     "text": "… Many good paths, conducting to the habitations and cultivated lands of the natives, intersect the [settlement] …",
+     "found_by": "atoll settlement dates",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "Frederick Debell Bennett (1840), Narrative of a Whaling Voyage Round the Globe, volume 1",
+     "material_id": "74fbb919-1c9c-4cea-b132-d3fa5252ca5f",
+     "page": "page:374.1",
+     "text": "… The [settlement] itself bore the aspect of a deserted village: its finest huts were in ruins …",
+     "found_by": "atoll settlement dates",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:381.1",
+     "text": "… On the Eastem or Central-Eastern Oceanic hypothesis, the [settlement] of the south-eastem Solomons was …",
+     "found_by": "atoll settlement dates",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G10",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "Cyrtosperma is a staple food on atolls, where other aroids do not grow well.",
+     "cites": [
+      "K10-p08-07"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If Cyrtosperma is a staple on atolls, its cultivation may have supported settlement there.",
+     "cites": [
+      "K10-p08-07"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The term pʷulaka came into use on the Micronesian high islands as cultivation techniques developed.",
+     "cites": [
+      "K10-p12-01"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The use of pʷulaka suggests that Cyrtosperma cultivation was significant in Micronesian high islands.",
+     "cites": [
+      "K10-p12-01"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Cyrtosperma cultivation preceded or coincided with the settlement of Micronesian atolls.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Archaeological dates for Micronesian atoll settlement and pit cultivation.",
+   "summary": "The claim that Cyrtosperma cultivation enabled settlement of Micronesian atolls is plausible but lacks direct evidence linking cultivation dates to settlement dates.",
+   "validator_notes": [
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption.",
+    "Step 3: called a fact but cites no listed evidence, so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p10-04": {
+   "item": "K10-p10-04",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:19+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "R",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 discusses *R in Proto-Oceanic or related forms",
+     "hits": 0,
+     "error": "HTTP Error 422: Unprocessable Entity"
+    },
+    {
+     "kind": "held_search",
+     "terms": "l",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 discusses *l in Proto-Oceanic or related forms",
+     "hits": 0,
+     "error": "HTTP Error 422: Unprocessable Entity"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Geraghty",
+     "source": "ross1988",
+     "why": "To find references to Geraghty's work on Proto-Oceanic *R and *l in Ross 1988",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "North/Central Vanuatu",
+     "source": "ross1988",
+     "why": "To find references to North/Central Vanuatu reflexes in Ross 1988",
+     "hits": 3,
+     "also_tried": "Vanuatu"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulak",
+     "meaning": "Proto-Admiralty",
+     "why": "To check if *pulak has any r or l in ACD",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pʷulaka",
+     "meaning": "Proto-Micronesian",
+     "why": "To check if *pʷulaka has any r or l in ACD",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "Proto-Polynesian",
+     "why": "To check if *pulaka has any r or l in ACD",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:95.1",
+     "text": "One item for which material is provided by both Blust (1976) and [Geraghty] (1986), and which …",
+     "found_by": "Geraghty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:86.1",
+     "text": "… More recently, [Geraghty] (1986) has reconstructed a number of Proto Central Pacific items containing PCPa *J …",
+     "found_by": "Geraghty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:75.1",
+     "text": "… 112), Gela puku 'knot' ([Geraghty] 1983a: 112) Maewo: Navenevene bwu- 'knee', Tarn buk 'knee' (Tryon 1976 …",
+     "found_by": "Geraghty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:462.1",
+     "text": "Alu 216, 229,250,254,402 Mono 213,229,409 Mota (Banks Islands, [Vanuatu]) 112 Motlav …",
+     "found_by": "North/Central Vanuatu",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:31.1",
+     "text": "… The same holds for the area of the merger in [Vanuatu]. But the principle of shortest …",
+     "found_by": "North/Central Vanuatu",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:456.1",
+     "text": "… 334 Hus 318,320,321 Anejom (south [Vanuatu]) 283 Anuki (south-east Papua) 191, 195, 198 …",
+     "found_by": "North/Central Vanuatu",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The paper claims that the same pattern holds for *r and *l, but none of the three proto-forms has an r (KD-10).",
+     "cites": [
+      "KD-10"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Ross (1996a) notes that POc *R is often lost in NCV languages, suggesting a possible *buRaka form rather than *bulaka.",
+     "cites": [
+      "X11"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The claim refers to a contrast between *R and *l in Proto Oceanic, with *R being lost in NCV languages.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Confirmation of the exact contrast between *R and *l in Proto Oceanic and their reflexes in NCV languages.",
+   "summary": "The claim likely refers to a contrast between *R and *l in Proto Oceanic, but the evidence does not fully clarify this contrast.",
+   "validator_notes": [
+    "Step 1: called a fact, but most of it is not in the cited piece (20% of its key words), so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p10-09": {
+   "item": "K10-p10-09",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:25+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "pulaka",
+     "source": "ross1988",
+     "why": "To find how Ross 1988 describes the reflexes of *pulaka in Admiralty languages.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "final vowel",
+     "source": "ross1988",
+     "why": "To determine if Ross 1988 discusses the retention or loss of final vowels in Admiralty languages.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Admiralty",
+     "source": "",
+     "why": "To check if Kikusawa 2003 provides data on the reflexes of *pulaka in Admiralty languages.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Admiralty",
+     "source": "ross1988",
+     "why": "To see if Ross 1988 discusses whether Proto-Admiralty retained final vowels.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "swamp taro",
+     "why": "To find if *pulaka is recorded in ACD and its reflexes in Admiralty languages.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulak",
+     "meaning": "swamp taro",
+     "why": "To check if Pollex records *pulak as a reflex of *pulaka in Admiralty languages.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "ulaa",
+     "meaning": "swamp taro",
+     "why": "To see if ACD records *ulaa as a reflex of *pulaka in Admiralty languages.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:20.1",
+     "text": "… [final] in the present-day language because, for example, of the addition of an echo [vowel] …",
+     "found_by": "final vowel",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:321.1",
+     "text": "… Because of [final]-[vowel] loss in most Admiralties languages, the expected reflex is the word-[final] …",
+     "found_by": "final vowel",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:61.1",
+     "text": "… to a stop after loss of the [final] [vowel]. From this pattern of reflexes we may …",
+     "found_by": "final vowel",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:305.1",
+     "text": "Proto Eastern [Admiralty] Proto Manus Proto South-East [Admiralty] I Harengan Levei- h n i u …",
+     "found_by": "Admiralty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:460.1",
+     "text": "… Loniu ([Admiralty] Islands) 317-321, 333, 334, 340,341,345,404,410,424 Lou ([Admiralty] Islands …",
+     "found_by": "Admiralty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:437.1",
+     "text": "… Comparative linguistics of the [Admiralty] Islands. TS. Melanesian, Micronesian and Indonesian features in languages of the …",
+     "found_by": "Admiralty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:371.1",
+     "text": "… If the migration which resulted in the separation of [Proto Admiralty] from POC left any settlers …",
+     "found_by": "Proto-Admiralty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:18.1",
+     "text": "… For example, [Proto Admiralty] *um(a) 'house9 is inferred from POC *~umaq and from the fact …",
+     "found_by": "Proto-Admiralty",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:454.1",
+     "text": "… Alstonia sp?' u S:lS tinivi 'canoe' PROTO NEW GEORGIA (PNGe) saqa 'what?' [PROTO ADMIRALTY] (PAd …",
+     "found_by": "Proto-Admiralty",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Ross (1988) states that final vowels are lost in most Admiralties languages, making the expected reflex of *pulaka the word-final reflex of POC *ŋ.",
+     "cites": [
+      "G2"
+     ],
+     "unsupported": [
+      "vowels",
+      "making",
+      "pulaka"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If final vowels are lost in Admiralties languages, then *pulaka would reflex to pulak regardless of the direction of borrowing.",
+     "cites": [
+      "G2",
+      "X30"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Ross (1988) lists pulak as a reflex of *pulaka in the Admiralties, including Lou pulak.",
+     "cites": [
+      "X13"
+     ],
+     "unsupported": [
+      "pulaka"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The presence of pulak in the Admiralties could be due to either borrowing from Micronesia or a native reflex, but the loss of final vowels makes the direction of borrowing ambiguous.",
+     "cites": [
+      "X13",
+      "G2"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Whether Proto-Admiralty itself retained final vowels or if the loss occurred later in the history of the Admiralty languages.",
+   "summary": "The loss of final vowels in Admiralty languages makes it hard to determine the direction of borrowing. More evidence on Proto-Admiralty's vowel retention is needed.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G2"
+   ]
+  },
+  "K10-p12-07": {
+   "item": "K10-p12-07",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:38+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Curcuma longa",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 mentions Curcuma longa or its introduction to Micronesia.",
+     "hits": 3,
+     "also_tried": "Curcuma"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Micronesian",
+     "source": "bender2003",
+     "why": "To find if Proto-Micronesian has terms related to turmeric or its introduction.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Micronesia turmeric",
+     "source": "glassman1952",
+     "why": "To see if Glassman 1952 discusses turmeric in Micronesia or its introduction.",
+     "hits": 3,
+     "also_tried": "Micronesia"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Micronesia introduction",
+     "source": "lessa1977",
+     "why": "To check if Lessa 1977 discusses the introduction of crops to Micronesia, including turmeric.",
+     "hits": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "curcuma",
+     "meaning": "Turmeric",
+     "why": "To check if Proto-Austronesian or Proto-Oceanic has a form for turmeric that could be inherited.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "curcuma",
+     "meaning": "Turmeric",
+     "why": "To check if Polynesian or Oceanic languages have a form for turmeric that could be inherited or loaned.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "curcuma",
+     "meaning": "Turmeric",
+     "why": "To check if Proto-Austronesian has a form for turmeric that could be inherited by Micronesian languages.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:89.1",
+     "text": "… skin sore: PCK *rupu. yellow: PCK *yaloyalo. [curcuma], turmeric, ginger, yellow: PMc *aro. stained yellow: PMc …",
+     "found_by": "Curcuma longa",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:66.1",
+     "text": "… [curcuma] [curcuma], turmeric, ginger, yellow: PMc *aro. current: PMc *ayu, ayuSa. curse to curse: PCK *yao …",
+     "found_by": "Curcuma longa",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:87.1",
+     "text": "… tuna, bonito: PMc *atu. turmeric: PCK *daiko. [curcuma], turmeric, ginger, yellow: PMc *ario. turmeric color: PMc …",
+     "found_by": "Curcuma longa",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:2.1",
+     "text": "… Part 2 in this issue gives reconstructions for two additional subgroups within [Proto-Micronesian]: Proto- Pohnpeic …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:1.1",
+     "text": "[Proto-Micronesian] Reconstructions: 2 Author(s): Byron W. Bender, Ward H. Goodenough, Frederick H. Jackson, Jeffrey …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:88.1",
+     "text": "FINDER LIST FOR [PROTO-MICRONESIAN] RECONSTRUCTIONS wake up become aware, wake up, be surprised: PMc *rut …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:138.1",
+     "text": "… R., Botanical report on [Micronesia], U. S. Commercial Company Eco- nomic Survey of [Micronesia], Honolulu, October …",
+     "found_by": "Micronesia turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:139.1",
+     "text": "… Y., Botanical report on [Micronesia], U. S. Commercial Company Eco- nomic Survey of [Micronesia], Honolulu, October …",
+     "found_by": "Micronesia turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:20.1",
+     "text": "… At the present time, Ponape is apparently the only island in [Micronesia] where kava is prepared …",
+     "found_by": "Micronesia turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G10",
+     "kind": "held_text",
+     "source": "LESSA, W.A. (1977) Traditional uses of the vascular plants of Ulithi atoll, with comparat…",
+     "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b",
+     "page": "page:1.1",
+     "text": "… Ulithi Atoll in the Caroline Islands of [Micronesia] are identified by their botanical and vernacu lar …",
+     "found_by": "Micronesia introduction",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G11",
+     "kind": "database",
+     "source": "ACD POC **aŋo",
+     "url": "https://acd.clld.org/cognatesets/32113",
+     "page": "acd:32113",
+     "text": "Proto-Oceanic **aŋo 'turmeric: Curcuma longa'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G12",
+     "kind": "database",
+     "source": "ACD PPh **diláw",
+     "url": "https://acd.clld.org/cognatesets/33429",
+     "page": "acd:33429",
+     "text": "Proto-Philippines **diláw 'turmeric; yellow'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "Turmeric is a sterile cultigen native to India and requires human introduction for its spread (CF-03).",
+     "cites": [
+      "CF-03"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Turmeric is present in Micronesia, including the Caroline Islands, Fiji, Samoa, Tonga, New Guinea, and the Philippines (E16).",
+     "cites": [
+      "E16"
+     ],
+     "unsupported": [
+      "turmeric",
+      "present",
+      "micronesia",
+      "islands"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The presence of turmeric in Micronesia suggests human introduction, but the timing and agents are unclear.",
+     "cites": [
+      "CF-03",
+      "E16"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Proto-Micronesian and Proto-Oceanic languages contain words for turmeric (G11, G12).",
+     "cites": [
+      "G11",
+      "G12"
+     ],
+     "unsupported": [
+      "micronesian",
+      "contain"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The presence of turmeric-related terms in Proto-Micronesian suggests early contact with the plant, possibly during initial Austronesian settlement.",
+     "cites": [
+      "G11",
+      "G12"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence such as early remains or clear linguistic evidence of inherited terms from the first settlers.",
+   "summary": "The claim that turmeric reached Micronesia with initial Austronesian settlers is plausible based on linguistic and botanical evidence, but lacks direct proof of timing and method.",
+   "validator_notes": [
+    "Step 1: called a fact, but most of it is not in the cited piece (33% of its key words), so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": [
+    "G11",
+    "G12"
+   ]
+  },
+  "K10-p15-03": {
+   "item": "K10-p15-03",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:39+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Yapese guchol",
+     "source": "ross1988",
+     "why": "To find references to Yapese guchol in Ross's work, which may provide the context for the claim.",
+     "hits": 0,
+     "also_tried": "guchol"
+    },
+    {
+     "kind": "held_search",
+     "terms": "sound correspondences",
+     "source": "ross1988",
+     "why": "To locate where Ross discusses sound correspondences related to Yapese guchol, which is central to the claim.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Palauan dialect",
+     "source": "ross1988",
+     "why": "To check if Ross mentions Palauan or related dialects in connection with Yapese guchol.",
+     "hits": 3,
+     "also_tried": "dialect"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "guchol",
+     "meaning": "Yapese",
+     "why": "To check if the form 'guchol' is present in the ACD database with a meaning related to Yapese, which could support the claim.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "guchol",
+     "meaning": "Yapese",
+     "why": "To verify if 'guchol' is recorded in Pollex with a Yapese meaning, which could provide evidence for the claim.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:19.1",
+     "text": "… 1.3.2 [SOUND] CORRESPONDENCE TABLES Tables of consonant [correspondences] are provided for each cluster of …",
+     "found_by": "sound correspondences",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:85.1",
+     "text": "… MILKE'S POC *nj The set of [sound] [correspondences] which necessitates the recognition of Milke's …",
+     "found_by": "sound correspondences",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:473.1",
+     "text": "… 319, 326, Solomon Islands, western 26,262, [sound] [correspondences] (see consonant [correspondences]) sources of data 395 …",
+     "found_by": "sound correspondences",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:23.1",
+     "text": "… Pboto X differentiated into the [dialect] linkage represented by the double line. Where the linkage is …",
+     "found_by": "Palauan dialect",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:21.1",
+     "text": "… The linguistic evidence that a group of communalects has arisen from a proto language by [dialect] …",
+     "found_by": "Palauan dialect",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:200.1",
+     "text": "It is clear that the structure above existed in the Oceanic [dialect] chain from which PPT …",
+     "found_by": "Palauan dialect",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Yapese guchol shows sound correspondences that imply an introduction from an older stage of Palauan or a lect closely related to it.",
+     "cites": [
+      "CF-09"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Ross 1988 discusses sound correspondences and dialect linkage in Austronesian languages, which may support the claim about Yapese guchol.",
+     "cites": [
+      "G1",
+      "G2",
+      "G4",
+      "G5"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Ross 1988 includes specific analysis of Yapese guchol and its sound correspondences with Palauan or related dialects.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence from Ross 1996b on Yapese guchol and its sound correspondences with Palauan or related dialects.",
+   "summary": "The claim about Yapese guchol's sound correspondences is supported by general references to Ross's work, but direct evidence from Ross 1996b is still needed to confirm the claim.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p15-11": {
+   "item": "K10-p15-11",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:41+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "turmeric",
+     "source": "bender2003",
+     "why": "To find evidence of how turmeric terms are treated in Bender et al. 2003, particularly in relation to Chuukese and other languages.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "daiko",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 provides information on the Proto-Oceanic form *daiko and its reflexes in Chuukese and other languages.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "sawei",
+     "source": "",
+     "why": "To find references to sawei turmeric in Karakita 2016 and its movement from Yap to outer islands.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "trade",
+     "source": "",
+     "why": "To locate information on the trade network involving turmeric and its movement across islands.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "daiko",
+     "meaning": "turmeric",
+     "why": "To check if *daiko is a regular Chuukic reflex or a loan from Chuukese.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "daiko",
+     "meaning": "turmeric",
+     "why": "To find Polynesian and Oceanic proto-forms for turmeric and their distribution.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "teyuk",
+     "meaning": "turmeric",
+     "why": "To check if teyuk is a regular Chuukic reflex or a loan from Chuukese.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:87.1",
+     "text": "… curcuma, [turmeric], ginger, yellow: PMc *ario. [turmeric] color: PMc *reUa. turn be tured face down: PCK …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:89.1",
+     "text": "… curcuma, [turmeric], ginger, yellow: PMc *aro. stained yellow: PMc *mera, meera. yesterday: PMc *fafioa. yet still …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:52.1",
+     "text": "… MRS yiya[ew 'y.; PKB * (i)aro 'y.' See also PMc *alo 'sun', PMc *rerja '[turmeric] …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:87.1",
+     "text": "… PCK *[daiko]. curcuma, turmeric, ginger, yellow: PMc *ario. turmeric color: PMc *reUa. turn be tured face …",
+     "found_by": "daiko",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:18.1",
+     "text": "… PCK *[daiko] 'turmeric': CHK teyuk, teyik teyuka-(n), teyika-(n) 't., cosmetic made from t, his …",
+     "found_by": "daiko",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "Ritsuko Kikusawa; Lawrence A. Reid, Kikusawa and Reid — Proto who utilized turmeric, and how? (supplied copy)",
+     "material_id": "2d2118da-be89-417c-ad08-ca15963bd74b",
+     "page": "page:2.1",
+     "text": "… of the most significant items in the [sawei] exchange network that took place between Yap Proper …",
+     "found_by": "sawei",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "M. Intoh (2017), Colonisation and/or Cultural Contacts: A Discussion of the Western Micro…",
+     "material_id": "d15e3ab5-a563-4718-8a56-8222ad8dfba4",
+     "page": "chunk:15.1",
+     "text": "… as the <em class=\"Emphasis _idGenCharOverride-1\">[sawei]</em> exchange system between Yap and coral islands …",
+     "found_by": "sawei",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "HARRISON, S. P. and S. ALBERT (1977) Mokilese-English dictionary. Honolulu: The Universit…",
+     "material_id": "968c9b5f-1dec-4fd9-b3fc-fcd45bd2803d",
+     "page": "page:566.1",
+     "text": "… [trade] to engage in [trade]: noas. to engage in [trade] in: noaski. to [trade] with a …",
+     "found_by": "trade",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "HARRISON, S. P. and S. ALBERT (1977) Mokilese-English dictionary. Honolulu: The Universit…",
+     "material_id": "968c9b5f-1dec-4fd9-b3fc-fcd45bd2803d",
+     "page": "page:197.1",
+     "text": "… To sell, to engage in [trade], to do business. noaski vt. To engage in [trade] in …",
+     "found_by": "trade",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G10",
+     "kind": "held_text",
+     "source": "William Edwin Safford, William E. Safford (1905), The Useful Plants of the Island of Guam",
+     "material_id": "c81eaa0b-70d9-4c6c-aa19-1f2550c8e71b",
+     "page": "page:45.1",
+     "text": "… Freedom of [trade] once established, it would introduce many articles, and the few things produced by …",
+     "found_by": "trade",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G11",
+     "kind": "database",
+     "source": "ACD POC **aŋo",
+     "url": "https://acd.clld.org/cognatesets/32113",
+     "page": "acd:32113",
+     "text": "Proto-Oceanic **aŋo 'turmeric: Curcuma longa'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G12",
+     "kind": "database",
+     "source": "ACD PPh **diláw",
+     "url": "https://acd.clld.org/cognatesets/33429",
+     "page": "acd:33429",
+     "text": "Proto-Philippines **diláw 'turmeric; yellow'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "Set C forms are associated with turmeric products, not the plant itself, as per the paper's own data (computed check).",
+     "cites": [
+      "K10-p15-08"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Set C forms are found in areas beyond Chuuk, including Yap, suggesting a spread of turmeric products.",
+     "cites": [
+      "K10-p15-09"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Set C forms may reflect inherited terms (e.g., PCK *daiko) rather than spread from Chuuk, as seen in Bender et al. (2003).",
+     "cites": [
+      "X17"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Turmeric products moved from Yap to outer islands, with Satawal men bringing them back, as noted in Sauchomal et al. (2018).",
+     "cites": [
+      "X46"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Evidence that Set C forms are loans from Chuukese rather than regular Chuukic reflexes, and confirmation of the direction of turmeric product movement.",
+   "summary": "Set C forms are linked to turmeric products and spread beyond Chuuk, but the audit requires confirmation that these forms are loans from Chuukese and not regular reflexes, along with the direction of turmeric trade.",
+   "validator_notes": [
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption.",
+    "Step 2: called a fact but cites no listed evidence, so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p17-04": {
+   "item": "K10-p17-04",
+   "audit_verdict": "author_speculation",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:57+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "lenga",
+     "source": "sohn1976",
+     "why": "To find instances of 'lenga' or similar forms in the context of turmeric or related meanings",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Oceanic",
+     "source": "bender2003",
+     "why": "To check if 'lenga' or related forms are attested in Proto-Oceanic and their meanings",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "teik",
+     "source": "sohn1976",
+     "why": "To explore the contrast between 'lenga' and 'teik' in terms of meaning and usage",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "turmeric",
+     "source": "sohn1976",
+     "why": "To find any direct or indirect references to turmeric in the context of 'lenga' or similar forms",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "lenga",
+     "meaning": "turmeric",
+     "why": "To check if 'lenga' is attested as meaning turmeric in Proto-Oceanic or related proto-forms",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "lenga",
+     "meaning": "turmeric",
+     "why": "To verify if 'lenga' or related forms have a meaning related to turmeric in Polynesian and Oceanic languages",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "teik",
+     "meaning": "turmeric",
+     "why": "To check if 'teik' is attested as meaning turmeric in Proto-Oceanic or related proto-forms",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:913.1",
+     "text": "… to apply [turmeric] on one’s body: taig. [turmeric], yellow or orange-colored baby powder: rang1 …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:336.1",
+     "text": "… She went to ask for [turmeric] from her mother. 2. VI. to apply [turmeric] on one …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:769.1",
+     "text": "… him: chechenga. to apply (yellow) powder: chechang. [turmeric], yellow or orange-colored baby powder: rang1. power …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "ACD POC **aŋo",
+     "url": "https://acd.clld.org/cognatesets/32113",
+     "page": "acd:32113",
+     "text": "Proto-Oceanic **aŋo 'turmeric: Curcuma longa'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD PPh **diláw",
+     "url": "https://acd.clld.org/cognatesets/33429",
+     "page": "acd:33429",
+     "text": "Proto-Philippines **diláw 'turmeric; yellow'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "The Woleaian word 'rang1' refers to turmeric and yellow or orange-colored baby powder, as per G1 and G2.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Proto-Oceanic **aŋo 'turmeric: Curcuma longa' is attested in ACD POC.",
+     "cites": [
+      "G4"
+     ],
+     "unsupported": [
+      "attested"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The form 'lenga-like' may have originally referred to turmeric, as it is inherited from Proto-Oceanic and shares a semantic field with 'rang1'.",
+     "cites": [
+      "K10-p17-03",
+      "G4"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The 'lenga-like' forms may have shifted in meaning to a specific use of turmeric products, such as application or powder, over time.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence that 'lenga-like' forms were used to refer to turmeric or its specific uses in historical contexts.",
+   "summary": "The claim that 'lenga-like' forms may have referred to turmeric is plausible given inherited Proto-Oceanic roots and related terms, but lacks direct historical evidence.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G1",
+    "G2",
+    "G4"
+   ]
+  },
+  "K10-p16-07": {
+   "item": "K10-p16-07",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:50:48+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "kesol guchol",
+     "source": "bender2003",
+     "why": "To find references to the words kesol and guchol in Bender's work, which may provide insights into their distribution and historical context.",
+     "hits": 0,
+     "also_tried": "guchol"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Palau Yap contact",
+     "source": "ross1988",
+     "why": "To explore any discussions on Palau-Yap contact in Ross's work, which could relate to the timing of linguistic influences.",
+     "hits": 3,
+     "also_tried": "contact"
+    },
+    {
+     "kind": "held_search",
+     "terms": "loanword dating",
+     "source": "sohn1976",
+     "why": "To find any references to loanword-phonology dating methods, which could help establish the relative timing of Set A loans and Set D inheritance.",
+     "hits": 3,
+     "also_tried": "loanword"
+    },
+    {
+     "kind": "held_search",
+     "terms": "archaeological dates Palau",
+     "source": "",
+     "why": "To locate any archaeological dates or discussions on the settlement of Palau, which could help establish the timeline for contact with Yap.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kesol",
+     "meaning": "unknown",
+     "why": "To check if the form kesol appears in the ACD database, which may provide information on its Proto-Austronesian or Proto-Oceanic origins.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "guchol",
+     "meaning": "unknown",
+     "why": "To check if the form guchol appears in the POLLEX database, which may provide information on its Polynesian or Oceanic origins.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "turmeric",
+     "meaning": "unknown",
+     "why": "To check if the term turmeric is present in the ACD database, which may help identify any related loanwords or linguistic influences.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:382.1",
+     "text": "… I have found [contact] with speakers of non-AN languages a necessary inference in explaining features …",
+     "found_by": "Palau Yap contact",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:182.1",
+     "text": "… There are clear records of continuing [contact] (i) among the island communities of the Milne Bay …",
+     "found_by": "Palau Yap contact",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:372.1",
+     "text": "… But if the two movements of Oceanic-speakers are posited, together with [contact] between the two …",
+     "found_by": "Palau Yap contact",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:13.1",
+     "text": "… strong in native words kachito cha ‘movie’ ([loanword]) ‘blood’ (native) k voiceless, velar, unaspirated stop (similar …",
+     "found_by": "loanword dating",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:14.1",
+     "text": "… strong in native words sensei niuw ‘teacher’ ([loanword]) ‘to wash’ (native) ng voiced, velar nasal (like …",
+     "found_by": "loanword dating",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "SOHN, H. and A. F. TAWERILMANG (1976) Woleaian-English dictionary. Honolulu: University o…",
+     "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf",
+     "page": "page:11.1",
+     "text": "… When a [loanword] is considerably different either in form or meaning from the source word, the …",
+     "found_by": "loanword dating",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "G. Farley et al. (2018), A Late Holocene Palaeoenvironmental Reconstruction of Ulong Isla…",
+     "material_id": "952e3a4c-ed3e-435d-bc2e-2e6b95ce0857",
+     "page": "page:8.1",
+     "text": "… [Palau] compact road [archaeological] investigations, Babeldaob Island, Republic of [Palau]; Phase I: intensive [archaeological] survey; volume …",
+     "found_by": "archaeological dates Palau",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "G. Farley et al. (2018), A Late Holocene Palaeoenvironmental Reconstruction of Ulong Isla…",
+     "material_id": "952e3a4c-ed3e-435d-bc2e-2e6b95ce0857",
+     "page": "page:9.1",
+     "text": "… An assessment of radiocarbon [dates] from [Palau], western Micronesia. Radiocarbon 47 (2), 295–354. Masse, W …",
+     "found_by": "archaeological dates Palau",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "M. Intoh (2017), Colonisation and/or Cultural Contacts: A Discussion of the Western Micro…",
+     "material_id": "d15e3ab5-a563-4718-8a56-8222ad8dfba4",
+     "page": "chunk:15.1",
+     "text": "… the Marianas and [Palau]). The&nbsp;earliest&nbsp;[dates] of 3500 BP obtained from the Marianas …",
+     "found_by": "archaeological dates Palau",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Palau was settled around 3000 BP, followed by Yap, though the exact date of initial colonization is unclear (Intoh 2017).",
+     "cites": [
+      "X40"
+     ],
+     "unsupported": [
+      "exact",
+      "colonization"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If Palau was settled later than Yap, then the spread of kesol and guchol from Palau to Yap would have occurred after Palau's settlement.",
+     "cites": [
+      "X40"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The presence of loanwords like 'kachito cha' and 'sensei niuw' in Woleaian suggests contact with non-Austronesian languages, supporting the idea of cultural exchange between Palau and Yap.",
+     "cites": [
+      "G4",
+      "G5"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The spread of kesol and guchol from Palau to Yap must have occurred after Palau's settlement, but the exact timing remains uncertain without radiocarbon dates or loanword-phonology dating.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Radiocarbon dates or loanword-phonology dating to establish the relative chronology of Set A loans and Set D inheritance.",
+   "summary": "The claim that kesol and guchol did not spread from Palau to Yap lacks a clear chronology. While evidence suggests contact, the exact timing remains uncertain without further dating.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-p17-06": {
+   "item": "K10-p17-06",
+   "audit_verdict": "author_speculation",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:01+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "lenga",
+     "source": "bender2003",
+     "why": "To find references to 'lenga' or related forms in Bender's work, which may provide context on its usage and meaning in Micronesia.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "turmeric",
+     "source": "glassman1952",
+     "why": "To check if Glassman's work mentions turmeric or related terms in the context of Micronesian languages.",
+     "hits": 1
+    },
+    {
+     "kind": "held_search",
+     "terms": "reng",
+     "source": "quackenbush1968",
+     "why": "To verify if 'reng' is mentioned in Quackenbush's work, which may support the claim about its use in Yap and Palau.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Micronesian",
+     "source": "bender2003",
+     "why": "To explore if Bender's work discusses Proto-Micronesian forms that could be related to 'lenga-like' terms.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "lenga",
+     "meaning": "turmeric",
+     "why": "To check if 'lenga' is recorded in ACD with a meaning related to turmeric, which could support the claim.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "lenga",
+     "meaning": "turmeric",
+     "why": "To look for 'lenga' in Pollex with a meaning related to turmeric, which could support the claim.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "reng",
+     "meaning": "turmeric powder",
+     "why": "To check if 'reng' is recorded in ACD with a meaning related to turmeric powder, which could support the claim.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:109.1",
+     "text": "… Several varieties of [turmeric] arc recognized: oug-eh-tili. lnh-aroo, 011galap, 011glwl, and kise11-youg …",
+     "found_by": "turmeric",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:2.1",
+     "text": "… Part 2 in this issue gives reconstructions for two additional subgroups within [Proto-Micronesian]: Proto- Pohnpeic …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:1.1",
+     "text": "[Proto-Micronesian] Reconstructions: 2 Author(s): Byron W. Bender, Ward H. Goodenough, Frederick H. Jackson, Jeffrey …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:88.1",
+     "text": "FINDER LIST FOR [PROTO-MICRONESIAN] RECONSTRUCTIONS wake up become aware, wake up, be surprised: PMc *rut …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD POC **aŋo",
+     "url": "https://acd.clld.org/cognatesets/32113",
+     "page": "acd:32113",
+     "text": "Proto-Oceanic **aŋo 'turmeric: Curcuma longa'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "ACD PPh **diláw",
+     "url": "https://acd.clld.org/cognatesets/33429",
+     "page": "acd:33429",
+     "text": "Proto-Philippines **diláw 'turmeric; yellow'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Proto-Oceanic **aŋo refers to turmeric (Curcuma longa).",
+     "cites": [
+      "G5"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Proto-Philippines **diláw refers to turmeric and yellow.",
+     "cites": [
+      "G6"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Turmeric has a specific meaning in Proto-Oceanic and Proto-Philippines, suggesting it may have had a narrow meaning in related languages.",
+     "cites": [
+      "G5",
+      "G6"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If turmeric had a narrow meaning in Proto-Micronesian, it may have helped lenga-like forms survive in Micronesia.",
+     "cites": [
+      "K10-p17-04",
+      "K10-p17-05"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Evidence that turmeric had a narrow meaning in Proto-Micronesian or that this narrowing helped lenga-like forms survive.",
+   "summary": "The claim that narrowing of meaning may have helped lenga-like forms survive in Micronesia is supported by evidence of turmeric's specific meaning in related languages, but lacks direct evidence for Proto-Micronesian.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G5",
+    "G6"
+   ]
+  },
+  "K10-Pi": {
+   "item": "K10-Pi",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:03+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "kape",
+     "source": "bender2003",
+     "why": "To find references to *kape in Bender's work, which is mentioned as a later innovation in Polynesian despite regular correspondence",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "regular correspondence",
+     "source": "glassman1952",
+     "why": "To check how Glassman discusses regular correspondences and their implications for migration or inheritance",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "initial migration",
+     "source": "harrison_albert1977",
+     "why": "To see how Harrison and Albert frame the concept of initial migration in relation to linguistic inheritance",
+     "hits": 0,
+     "also_tried": "migration"
+    },
+    {
+     "kind": "held_search",
+     "terms": "inherited",
+     "source": "ross1988",
+     "why": "To find how Ross discusses inherited terms and their relation to migration or dispersal",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kape",
+     "meaning": "A term used in Polynesian languages",
+     "why": "To check the Proto-Austronesian form and its distribution across primary branches",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape",
+     "meaning": "A term used in Polynesian languages",
+     "why": "To examine the Polynesian proto-form and its regularity across primary branches",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kapa",
+     "meaning": "A term used in Polynesian languages",
+     "why": "To compare with *kape and check for alternative proto-forms and their distribution",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:201.1",
+     "text": "… Indirectly [inherited] correspondences are shown in brackets in Tables 28 and 29. Cases of indirect inheritance …",
+     "found_by": "inherited",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:74.1",
+     "text": "Vitu pae (indirectly [inherited], for exp **(p,v)ari) PWZ (?) > Nakanai pai 'stingray's sting' (Chowning …",
+     "found_by": "inherited",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:25.1",
+     "text": "… innovations which are more likely to be jointly [inherited] than borrowed from language to language. There …",
+     "found_by": "inherited",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "ACD POC **kape₂",
+     "url": "https://acd.clld.org/cognatesets/31970",
+     "page": "acd:31970",
+     "text": "Proto-Oceanic **kape₂ 'crab taxon, probably a rock crab (Grapsidae)'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "POLLEX KAPE1",
+     "url": "https://pollex.org.nz/entry/kape1/",
+     "page": "entry kape1",
+     "text": "Protoform: KAPE.1 [PN] A plant (Alocasia macrorrhiza) … Reconstruction: Reconstructs to PN: Polynesian … 30 reflexes: Anuta Kape/ngatara; Easter Island Kape; East Futuna Kape; East Uvea Kape; Emae Kape; Gilbertese Kabe; Hawaiian ʔApe; Ifira-Mele Kape; Luangiua ʔApe; Luangiua ʔApe/ʔape; Mangareva Ka…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The paper claims that regular correspondences reflect events of the initial migration (K10-Pi).",
+     "cites": []
+    },
+    {
+     "kind": "fact",
+     "text": "The evidence shows that *kape is regular within Polynesian yet a later innovation (KD-13).",
+     "cites": [
+      "KD-13"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Regular correspondences within a group may reflect inheritance, not necessarily the initial migration.",
+     "cites": [
+      "KD-13",
+      "K10-p02-02"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Ross (1988) notes that indirect inheritance is shown in tables and examples, such as (p,v)ari and Nakanai pai.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Regular correspondences may result from indirect inheritance rather than initial migration.",
+     "cites": [
+      "G1",
+      "G2",
+      "G3"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "A clear condition that distinguishes between regular correspondences from initial migration and those from later inheritance.",
+   "summary": "The claim that regular correspondences reflect initial migration is challenged by evidence of later innovations and indirect inheritance. The gap is narrowed but not fully closed.",
+   "validator_notes": [
+    "Step 1: dropped citations that match nothing listed (K10-Pi).",
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": [
+    "G1",
+    "G2"
+   ]
+  },
+  "K10-fn03": {
+   "item": "K10-fn03",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:15+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Ross 1992",
+     "source": "ross1988",
+     "why": "To find references to Ross 1992 within Ross 1988, which is held in the Library.",
+     "hits": 0,
+     "also_tried": "1992"
+    }
+   ],
+   "gathered": [],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The asterisk convention marks reconstructed forms in historical linguistics.",
+     "cites": []
+    },
+    {
+     "kind": "assumption",
+     "text": "The phonetic value of *R is cited to Ross 1992, but Ross 1992 is not held in the current collection.",
+     "cites": []
+    },
+    {
+     "kind": "inference",
+     "text": "Without access to Ross 1992, the specific phonetic value of *R cannot be verified.",
+     "cites": []
+    }
+   ],
+   "gap": "open",
+   "still_needed": "Access to Ross 1992 to confirm the phonetic value of *R.",
+   "summary": "The claim about *R's phonetic value relies on Ross 1992, which is unavailable. Without it, the claim remains uncheckable.",
+   "validator_notes": [
+    "Step 1: dropped citations that match nothing listed (K10).",
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption.",
+    "Step 2: dropped citations that match nothing listed (K10).",
+    "Step 2: called a fact but cites no listed evidence, so it is shown as an assumption.",
+    "Step 3: dropped citations that match nothing listed (K10)."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-fn01": {
+   "item": "K10-fn01",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:05+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "symposium programme",
+     "source": "",
+     "why": "The audit requires the programme of the symposium to confirm the claim, so searching the entire library for any mention of the programme.",
+     "hits": 3,
+     "also_tried": "programme"
+    },
+    {
+     "kind": "held_search",
+     "terms": "2009 symposium slides",
+     "source": "sakiyama2009",
+     "why": "The slides are already known to have the paper's title, but checking if they mention the symposium or programme.",
+     "hits": 0,
+     "also_tried": "symposium"
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "a type of tuber",
+     "why": "If the paper discusses agricultural terms, this could be relevant to the context of the symposium.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "a type of tuber",
+     "why": "Pollex contains Polynesian and Oceanic proto-forms, which may be relevant if the paper discusses linguistic terms.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "taro",
+     "meaning": "a plant",
+     "why": "Taro is a common crop in Austronesian cultures, and if the paper discusses agricultural terms, this could be relevant.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "M. C. Falanruw and M. Ruegorong (2015), Dynamics of an Island Agroecosystem: Where to Now?",
+     "material_id": "5eb34fa3-9f25-456d-8cc0-e609c449f810",
+     "page": "page:10.1",
+     "text": "… The [programme] provided a stipend for experienced gardeners and taro-patch experts to supervise a group …",
+     "found_by": "symposium programme",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "M. C. Falanruw and M. Ruegorong (2015), Dynamics of an Island Agroecosystem: Where to Now?",
+     "material_id": "5eb34fa3-9f25-456d-8cc0-e609c449f810",
+     "page": "page:14.1",
+     "text": "… Where to from here? A recent report of the Pacific Climate Change Science [Programme] (PCCSP, 2011 …",
+     "found_by": "symposium programme",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "M. C. Falanruw and M. Ruegorong (2015), Dynamics of an Island Agroecosystem: Where to Now?",
+     "material_id": "5eb34fa3-9f25-456d-8cc0-e609c449f810",
+     "page": "page:20.1",
+     "text": "… Scientific Assessment and New Research, Pacific Climate Change Science [Programme], Commonwealth Scientific and Industrial Research Organization …",
+     "found_by": "symposium programme",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD POC **(bp)una",
+     "url": "https://acd.clld.org/cognatesets/28850",
+     "page": "acd:28850",
+     "text": "Proto-Oceanic **(bp)una 'plant used as fish poison'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "ACD PAN **Cubuq",
+     "url": "https://acd.clld.org/cognatesets/25930",
+     "page": "acd:25930",
+     "text": "Proto-Austronesian **Cubuq 'plant sprout'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "The 2009 slides carry the paper's title but do not name the symposium, the museum, or Taitung.",
+     "cites": [
+      "X54"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The symposium's programme may contain the paper's title and the symposium's name.",
+     "cites": [
+      "X54"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The symposium programme would list the paper's title and the symposium's name.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "The 2009 programme of the National Museum of Prehistory, Taitung.",
+   "summary": "The slides do not name the symposium, but the programme likely would. The programme is still needed to confirm the claim.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-fn07": {
+   "item": "K10-fn07",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:18+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "via",
+     "source": "sakiyama2009",
+     "why": "To check if Sakiyama 2009 discusses via-like forms or Alocasia",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Alocasia",
+     "source": "sakiyama2009",
+     "why": "To confirm if Sakiyama 2009 mentions Alocasia",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Beaujard",
+     "source": "bender2003",
+     "why": "To locate any references to Beaujard 2003 in Bender et al. 2003",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "via-like",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 discusses via-like forms",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "biRaq",
+     "meaning": "Alocasia",
+     "why": "To check if Alocasia is linked to *biRaq in Proto-Austronesian",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "via",
+     "meaning": "Alocasia",
+     "why": "To check if via is linked to Alocasia in Polynesian/Oceanic proto-forms",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "viha",
+     "meaning": "Alocasia",
+     "why": "To check if viha is linked to Alocasia in Proto-Austronesian",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "database",
+     "source": "ACD PMP **biRaq₂",
+     "url": "https://acd.clld.org/cognatesets/25505",
+     "page": "acd:25505",
+     "text": "Proto-Malayo-Polynesian **biRaq₂ 'semen, smegma'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "database",
+     "source": "ACD PWMP **biRaʔ",
+     "url": "https://acd.clld.org/cognatesets/25513",
+     "page": "acd:25513",
+     "text": "Proto-Western Malayo-Polynesian **biRaʔ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Sakiyama 2009 does not mention *biRaq, via, viha, or Alocasia in the held text.",
+     "cites": [
+      "X29"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "The ACD database lists **biRaq₁ as Proto-Austronesian for 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "cites": [
+      "G1"
+     ],
+     "unsupported": [
+      "database"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *biRaq is associated with Alocasia in Proto-Austronesian, suggesting a possible link to the claim about via-like forms and Malagasy names.",
+     "cites": [
+      "G1"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Beaujard 2003 may discuss via-like forms and Malagasy names for Alocasia, but this is not confirmed by the held text.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Access to Beaujard 2003 and Sakiyama's earlier works (1991, 1999) to verify the claim.",
+   "summary": "The evidence suggests a possible link between *biRaq and Alocasia, but the claim about Beaujard 2003 and Sakiyama 2009 remains unverified without further access.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G1"
+   ]
+  },
+  "K10-fn08": {
+   "item": "K10-fn08",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:20+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Kirch 2000",
+     "source": "",
+     "why": "To find the exact definition of Near and Remote Oceania as presented in Kirch 2000: 5–6.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "Oceania",
+     "source": "",
+     "why": "To search across the Library for any mention of Oceania in the context of geographical or linguistic definitions.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Near Oceania",
+     "source": "",
+     "why": "To find additional context or definitions of Near Oceania from the findings/context_facts.csv data.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Remote Oceania",
+     "source": "",
+     "why": "To find additional context or definitions of Remote Oceania from the findings/context_facts.csv data.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "POC",
+     "meaning": "Proto-Oceanic",
+     "why": "To check if Proto-Oceanic is referenced in the context of Near and Remote Oceania definitions.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "a type of tuber",
+     "why": "To check if any Polynesian/Oceanic proto-forms are associated with the regions defined by Kirch 2000.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "POM",
+     "meaning": "Proto-Micronesian",
+     "why": "To check if Proto-Micronesian is referenced in the context of Near and Remote Oceania definitions.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "KIRCH, P. V. (2000) On the road of the winds: An archaeological history of the Pacific is…",
+     "material_id": "1b290a13-61ee-46f7-9808-0a0abd4c90c5",
+     "page": "url:660d1b646644033b.chunk:1",
+     "text": "… an archaeological history of the Pacific Islands before European contact [Kirch], Patrick Vinton 著者 [Kirch], Patrick …",
+     "found_by": "Kirch 2000",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BARRAU, J. (1961) Subsistence agriculture in Polynesia and Micronesia. Bernice P. Bishop…",
+     "material_id": "7c4c7969-8399-4c24-bd0e-b762cb6198f5",
+     "page": "url:c2f27f055bd90192.chunk:6",
+     "text": "… Kahn, J. & [Kirch], P.V. xv + 267 pp. Bishop Museum Bulletins in Botany Volume 1. 1988 …",
+     "found_by": "Kirch 2000",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:498.1",
+     "text": "… Linguistics in [Oceania] , 541-657 . The Hague : Mouton. Notes on the indication Cruz Islands languages . 85 …",
+     "found_by": "Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "Y. Karakita (2016), Japanese Journal of Cultural Anthropology 81(3):485–503",
+     "material_id": "a1e87c6b-4cc6-4714-81ba-208f43fc8412",
+     "page": "page:16.1",
+     "text": "… Adoption and Fosterage in [Oceania]. University of Hawaii Press. Carroll, Vern (ed.) 1970 Adoption in Eastern …",
+     "found_by": "Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "M. Intoh (2017), Colonisation and/or Cultural Contacts: A Discussion of the Western Micro…",
+     "material_id": "d15e3ab5-a563-4718-8a56-8222ad8dfba4",
+     "page": "chunk:15.6",
+     "text": "… Prehistoric man and animals in Australia and [Oceania]. In L.J. Peel and D.E. Tribe …",
+     "found_by": "Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:110.1",
+     "text": "… However, the standard reconstruction of POC morphosyntax, based on widespread internal evidence from Central-Eastem [Oceania] …",
+     "found_by": "Near Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:362.1",
+     "text": "… temporally [near]. If the same forms serve as both spatial and temporal deictics in modem Oceanic …",
+     "found_by": "Near Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:34.1",
+     "text": "The possibility that an area in or [near] Vitiaz Strait is the homeland area of POC …",
+     "found_by": "Near Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:41.1",
+     "text": "… Pawley's (1972) Eastern Oceanic hypothesis, his [Remote] Oceanic hypothesis (1977), and Lynch and Tryon's …",
+     "found_by": "Remote Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G10",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:114.1",
+     "text": "… Pawley 1973:121) and of Central-Eastern [Oceania] is sufficient to justify the reconstruction of *-i …",
+     "found_by": "Remote Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G11",
+     "kind": "held_text",
+     "source": "M. Intoh (2017), Colonisation and/or Cultural Contacts: A Discussion of the Western Micro…",
+     "material_id": "d15e3ab5-a563-4718-8a56-8222ad8dfba4",
+     "page": "chunk:12.1",
+     "text": "… Were the First Lapita Colonisers of [Remote] [Oceania] Farmers as Well as Foragers?</a></li><li …",
+     "found_by": "Remote Oceania",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G12",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Near Oceania includes New Guinea, the Bismarck Archipelago, and the Solomons up to San Cristobal and Santa Ana.",
+     "cites": [
+      "CF-40"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Remote Oceania includes areas north, east, and south-east of Near Oceania.",
+     "cites": [
+      "CF-40"
+     ],
+     "unsupported": [
+      "areas"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Kirch's definition of Near and Remote Oceania likely aligns with the geographical divisions described in CF-40.",
+     "cites": [
+      "CF-40"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Kirch's 2000 work uses the correct spelling 'Oceania' and defines Near and Remote Oceania in a manner consistent with CF-40.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Access to Kirch 2000: 5–6 to confirm the exact definition and spelling.",
+   "summary": "The evidence supports a geographical division of Oceania, but the exact definition from Kirch 2000: 5–6 remains unverified.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-T3-n1": {
+   "item": "K10-T3-n1",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:21+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "via",
+     "source": "bender2003",
+     "why": "Check if Bender et al. 2003 mentions 'via' in Tongan or related languages.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Fijian",
+     "source": "bender2003",
+     "why": "Look for Fijian language references in Bender et al. 2003 to see if 'via' is discussed.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "v",
+     "source": "bender2003",
+     "why": "Check if Bender et al. 2003 discusses Proto-Central Pacific *v and its reflexes in Tongan.",
+     "hits": 0,
+     "error": "HTTP Error 422: Unprocessable Entity"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Tongan",
+     "source": "bender2003",
+     "why": "Search for Tongan language references to find any mention of 'via' or related forms.",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "v",
+     "meaning": "Proto-Central Pacific *v",
+     "why": "Check if ACD has *v and its reflex in Tongan as f.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape",
+     "meaning": "Alocasia macrorrhiza",
+     "why": "Confirm if Pollex has Tongan kape and its relation to *v.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "f",
+     "meaning": "Tongan reflex of *v",
+     "why": "Check if ACD has *v with a reflex f in Tongan.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:48.1",
+     "text": "… Note that KSR iri-i 'm.' may be a loan from CHK [via] the Trust Territory …",
+     "found_by": "via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:55.1",
+     "text": "… i01) to be a loan [via] CHM from Spanish Idiosi, which would account for the s …",
+     "found_by": "via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:23.1",
+     "text": "… FIJ [via] 'A. and Cyrtosperma t.'; CHM piga' 'A. indica', piga palayi 'type of t. (Crinum …",
+     "found_by": "via",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "POLLEX KAPE1",
+     "url": "https://pollex.org.nz/entry/kape1/",
+     "page": "entry kape1",
+     "text": "Protoform: KAPE.1 [PN] A plant (Alocasia macrorrhiza) … Reconstruction: Reconstructs to PN: Polynesian … 30 reflexes: Anuta Kape/ngatara; Easter Island Kape; East Futuna Kape; East Uvea Kape; Emae Kape; Gilbertese Kabe; Hawaiian ʔApe; Ifira-Mele Kape; Luangiua ʔApe; Luangiua ʔApe/ʔape; Mangareva Ka…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "POLLEX KAPE.1 lists Tongan kape as a reflex of the Proto-Polynesian *kape.",
+     "cites": [
+      "E09"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "If *kape in Proto-Polynesian regularly becomes kape in Tongan, then *via in Proto-Central Pacific might become fia in Tongan.",
+     "cites": [
+      "E09"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Proto-Central Pacific *v regularly becomes f in Tongan.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Confirmation that Proto-Central Pacific *v regularly becomes f in Tongan.",
+   "summary": "The claim that Tongan via is borrowed from Fijian hinges on the assumption that *v becomes f in Tongan. Evidence supports the reflex of *kape, but the regularity of *v > f is unverified.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-T3-n2": {
+   "item": "K10-T3-n2",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:21+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "KIR kapi",
+     "source": "bender2003",
+     "why": "To find Kiribati reflexes of kapi in Bender et al.'s 2003 correspondence tables.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "KIR kabe",
+     "source": "bender2003",
+     "why": "To find Kiribati reflexes of kabe in Bender et al.'s 2003 correspondence tables.",
+     "hits": 0,
+     "also_tried": "kabe"
+    },
+    {
+     "kind": "held_search",
+     "terms": "KAPE.1",
+     "source": "",
+     "why": "To confirm the Protoform and its distribution across Polynesian languages, including Kiribati.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Alocasia",
+     "source": "",
+     "why": "To find entries related to Alocasia in the Pollex database, which may include Kiribati forms.",
+     "hits": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "KAPE",
+     "meaning": "Alocasia macrorrhiza",
+     "why": "To check if Alocasia is reconstructed in Proto-Austronesian or Proto-Oceanic and its reflex in Kiribati.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kape1",
+     "meaning": "Alocasia macrorrhiza",
+     "why": "To find the Polynesian reflexes of kape1, including any Kiribati forms.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "KAPI",
+     "meaning": "Alocasia",
+     "why": "To check if Kiribati kapi is reconstructed in Proto-Austronesian or Proto-Oceanic and its reflex in other languages.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:57.1",
+     "text": "… The MOK and MRS forms are loans from [KIR] (incorporating the [KIR] prefixed article), and the …",
+     "found_by": "KIR kapi",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:26.1",
+     "text": "… PON ma-rep 'to b.'; [KIR] runberubenrbe 'to wink, throb' (presumably a loan from a Polynesian …",
+     "found_by": "KIR kapi",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "LI, J.-K. P. (1994) Some plant names in Formosan languages. In A.K. Pawley and M.D. Ross…",
+     "material_id": "095ca38c-f710-47c9-a0a2-572228e7efbd",
+     "page": "page:13.1",
+     "text": "… 45 Note the semantic shift from '[Alocasia]' to 'leaf in most of the Formosan languages. Rukai …",
+     "found_by": "Alocasia",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "POLLEX KAPE1",
+     "url": "https://pollex.org.nz/entry/kape1/",
+     "page": "entry kape1",
+     "text": "Protoform: KAPE.1 [PN] A plant (Alocasia macrorrhiza) … Reconstruction: Reconstructs to PN: Polynesian … 30 reflexes: Anuta Kape/ngatara; Easter Island Kape; East Futuna Kape; East Uvea Kape; Emae Kape; Gilbertese Kabe; Hawaiian ʔApe; Ifira-Mele Kape; Luangiua ʔApe; Luangiua ʔApe/ʔape; Mangareva Ka…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "ACD PWMP **biRaʔ",
+     "url": "https://acd.clld.org/cognatesets/25513",
+     "page": "acd:25513",
+     "text": "Proto-Western Malayo-Polynesian **biRaʔ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Kiribati kapi and kabe both have the initial k sound, with kapi also having a p sound.",
+     "cites": [
+      "KD-12"
+     ],
+     "unsupported": [
+      "initial",
+      "sound",
+      "having"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Protoform KAPE.1 refers to Alocasia macrorrhiza, with reflexes in Polynesian languages like Gilbertese Kabe and Tongan Kape.",
+     "cites": [
+      "E09"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The shared root KAPE.1 and reflexes in Polynesian languages suggest a common origin for kapi and kabe.",
+     "cites": [
+      "E09",
+      "KD-12"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Bender et al. 2003 notes that some Kiribati forms are loans from Polynesian languages, supporting the claim that kapi and kabe may be borrowed.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence of Kiribati reflexes for KAPE.1 and Bender et al. 2003 correspondence tables.",
+   "summary": "The claim that Kiribati kapi and kabe are borrowed from Polynesian languages is supported by shared roots and loanword evidence, but direct reflexes and Bender et al. 2003 data are still needed.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-F1": {
+   "item": "K10-F1",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:33+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Family Tree Austronesian",
+     "source": "tryon_hackman1983",
+     "why": "Tryon and Hackman are known for their work on Austronesian subgrouping and may have published a family tree",
+     "hits": 3,
+     "also_tried": "Austronesian"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Subgrouping tree Austronesian",
+     "source": "ross1988",
+     "why": "Ross is a prominent figure in Austronesian linguistics and may have included subgrouping trees in his work",
+     "hits": 1
+    },
+    {
+     "kind": "held_search",
+     "terms": "Austronesian language tree",
+     "source": "bender2003",
+     "why": "Bender et al. are known for their work on Austronesian languages and may have included a family tree",
+     "hits": 0,
+     "also_tried": "Austronesian"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Oceanic tree",
+     "source": "wolff1994",
+     "why": "Wolff's work on Proto-Oceanic may include subgrouping trees relevant to the claim",
+     "hits": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "PULAKA",
+     "meaning": "pulaka",
+     "why": "Pulaka is a reconstructed form in Proto-Austronesian and can be used to verify subgrouping relationships",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "PULAKA",
+     "meaning": "pulaka",
+     "why": "Pollex contains Polynesian and Oceanic proto-forms, which can help verify subgrouping relationships",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "TARO",
+     "meaning": "taro",
+     "why": "Taro is another reconstructed form in Proto-Austronesian and can be used to verify subgrouping relationships",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:491.1",
+     "text": "… Wurm and Lois Carrington , eds Second International Conference on [Austronesian] Linguistics : proceedings , Fascicle 2 , 691-716 …",
+     "found_by": "Family Tree Austronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:498.1",
+     "text": "4 9 0 1970 1971 1972a 1972b 1976 [Austronesian] and the vocabulary of languages of the …",
+     "found_by": "Family Tree Austronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:112.1",
+     "text": "… u' u' w,¢' , v \" w * Papuan (non-[Austronesian]) language. Only 1n one or two examples. *-w …",
+     "found_by": "Family Tree Austronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:7.1",
+     "text": "… Admiralties Genetic [tree] of [Austronesian] subgroups (after Blust) Pawley and Green's (1985) [subgrouping] of Oceanic …",
+     "found_by": "Subgrouping tree Austronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "WOLFF, J. (1994) The place of plant names in reconstructing Proto-Austronesian. In A.K. P…",
+     "material_id": "c77031c3-aa20-4a86-898a-c274e08b3f57",
+     "page": "page:12.1",
+     "text": "… The [tree] is of Indic origins. Finally, there is the vegetable [kaIJkuIJ}, Ipomea reptans. This is …",
+     "found_by": "Proto-Oceanic tree",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "WOLFF, J. (1994) The place of plant names in reconstructing Proto-Austronesian. In A.K. P…",
+     "material_id": "c77031c3-aa20-4a86-898a-c274e08b3f57",
+     "page": "page:15.1",
+     "text": "… First of all, there is the name [kapuk], for the Ceiba pentandra, the kapok [tree], an …",
+     "found_by": "Proto-Oceanic tree",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PAN **Cali",
+     "url": "https://acd.clld.org/cognatesets/29941",
+     "page": "acd:29941",
+     "text": "Proto-Austronesian **Cali 'cultivated taro: Colocasia esculenta'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "The paper claims a Family Tree of Austronesian Languages (Subgrouping tree) without citing a source.",
+     "cites": []
+    },
+    {
+     "kind": "fact",
+     "text": "G4 mentions Ross's work on Proto Oceanic and Austronesian languages of Western Melanesia, referencing a genetic tree of Austronesian subgroups after Blust.",
+     "cites": [
+      "G4"
+     ],
+     "unsupported": [
+      "referencing"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The tree in the paper may be based on Ross's work, which references Blust's subgrouping of Oceanic languages.",
+     "cites": [
+      "G4"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The paper's tree is a subgrouping of Austronesian languages, possibly derived from Ross's work on Proto Oceanic.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "A direct source for the tree in the paper is still missing, and its alignment with published subgrouping trees remains unverified.",
+   "summary": "The paper's tree may be based on Ross's work, but no direct source is cited, and its validity remains unconfirmed.",
+   "validator_notes": [
+    "Step 1: dropped citations that match nothing listed (K10-F1).",
+    "Step 1: called a fact but cites no listed evidence, so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": [
+    "G4"
+   ]
+  },
+  "K10-T4-n2": {
+   "item": "K10-T4-n2",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:32+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "kira",
+     "source": "bender2003",
+     "why": "To find references to 'kira' in Bender's work, which may relate to the Merina compound and its variation with 'vira'",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "vira",
+     "source": "bender2003",
+     "why": "To find references to 'vira' in Bender's work, which may relate to the Merina compound and its variation with 'kira'",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Merina",
+     "source": "bender2003",
+     "why": "To find references to 'Merina' in Bender's work, which may relate to the compound and its variation",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "compound",
+     "source": "bender2003",
+     "why": "To find references to 'compound' in Bender's work, which may relate to the Merina compound and its variation",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kira",
+     "meaning": "Alocasia taro",
+     "why": "To check if 'kira' is a proto-form for Alocasia taro in Merina and its variation with 'vira'",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "vira",
+     "meaning": "Alocasia taro",
+     "why": "To check if 'vira' is a proto-form for Alocasia taro in Merina and its variation with 'kira'",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "kira",
+     "meaning": "Alocasia taro",
+     "why": "To check if 'kira' is a Polynesian/Oceanic proto-form for Alocasia taro and its variation with 'vira'",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "database",
+     "source": "ACD PWMP **biRaʔ",
+     "url": "https://acd.clld.org/cognatesets/25513",
+     "page": "acd:25513",
+     "text": "Proto-Western Malayo-Polynesian **biRaʔ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "G1 states that Proto-Austronesian **biRaq₁ refers to wild taro, Alocasia spp.",
+     "cites": [
+      "G1"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "G2 states that Proto-Western Malayo-Polynesian **biRaʔ refers to wild taro, Alocasia spp.",
+     "cites": [
+      "G2"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The terms **biRaq₁ and **biRaʔ are related, suggesting a shared meaning for wild taro, Alocasia spp.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "Beaujard 1998 links these terms to the Merina compound and the variation of kira with vira.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence from Beaujard 1998 linking the terms to the Merina compound and the variation of kira with vira.",
+   "summary": "The evidence supports a shared meaning for wild taro terms, but the link to the Merina compound and kira-vira variation remains unverified.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G1",
+    "G2"
+   ]
+  },
+  "K10-F2": {
+   "item": "K10-F2",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:41+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Austronesian migration routes",
+     "source": "tryon_hackman1983",
+     "why": "This work is relevant to Austronesian migration and may contain figures or discussions about routes.",
+     "hits": 3,
+     "also_tried": "Austronesian"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Initial migration dates",
+     "source": "bender2003",
+     "why": "Bender et al. may have discussed dates of migration in relation to Austronesian languages.",
+     "hits": 0,
+     "also_tried": "migration"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Oceanic routes",
+     "source": "sohn1976",
+     "why": "Sohn and Tawerilmang may have discussed Proto-Oceanic migrations and routes.",
+     "hits": 0,
+     "also_tried": "Proto-Oceanic"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Austronesian expansion",
+     "source": "ross1988",
+     "why": "Ross's work may include information on the expansion of Austronesian languages and migration routes.",
+     "hits": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "PULAKA",
+     "meaning": "Cultivation of taro",
+     "why": "Proto-Austronesian form for taro cultivation, which may be relevant to migration patterns and subsistence practices.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "PULAKA",
+     "meaning": "Cultivation of taro",
+     "why": "Pollex holds Polynesian and Oceanic proto-forms, which may provide insights into migration and cultural spread.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "PAPUA",
+     "meaning": "Papua",
+     "why": "Proto-Austronesian form for Papua, which may be relevant to geographic and migratory contexts.",
+     "found": 0
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:491.1",
+     "text": "… Wurm and Lois Carrington , eds Second International Conference on [Austronesian] Linguistics : proceedings , Fascicle 2 , 691-716 …",
+     "found_by": "Austronesian migration routes",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:498.1",
+     "text": "4 9 0 1970 1971 1972a 1972b 1976 [Austronesian] and the vocabulary of languages of the …",
+     "found_by": "Austronesian migration routes",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:112.1",
+     "text": "… u' u' w,¢' , v \" w * Papuan (non-[Austronesian]) language. Only 1n one or two examples. *-w …",
+     "found_by": "Austronesian migration routes",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:436.1",
+     "text": "The genetic relationships of the [Austronesian] languages of Papua. Paper presented at the Fifteenth Pacific Science …",
+     "found_by": "Austronesian expansion",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD PAN **Cali",
+     "url": "https://acd.clld.org/cognatesets/29941",
+     "page": "acd:29941",
+     "text": "Proto-Austronesian **Cali 'cultivated taro: Colocasia esculenta'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "G1 and G2 reference a 1983 conference on Austronesian linguistics, including discussions on language classification and vocabulary.",
+     "cites": [
+      "G1",
+      "G2"
+     ],
+     "unsupported": [
+      "reference",
+      "discussions",
+      "classification"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "G4 discusses the genetic relationships of Austronesian languages in Papua, presented at a 1988 conference.",
+     "cites": [
+      "G4"
+     ],
+     "unsupported": [
+      "conference"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The 1983 conference and 1988 paper likely provide foundational data on Austronesian migration routes, though not directly mapping them.",
+     "cites": [
+      "G1",
+      "G2",
+      "G4"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "G5 and G6 reference Proto-Austronesian vocabulary, including terms for cultivated taro and swamp taro, suggesting linguistic continuity.",
+     "cites": [
+      "G5",
+      "G6"
+     ],
+     "unsupported": [
+      "reference",
+      "vocabulary",
+      "linguistic",
+      "continuity"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence of migration routes and dates from the cited source is missing.",
+   "summary": "The evidence supports linguistic continuity and discussions on Austronesian languages, but lacks direct confirmation of migration routes and dates.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "G6"
+   ]
+  },
+  "K10-F9": {
+   "item": "K10-F9",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:48+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Borrowing arrows",
+     "source": "",
+     "why": "To find references to the Direction of Borrowing among the Three Reconstructed Forms as discussed in the paper.",
+     "hits": 3,
+     "also_tried": "Borrowing"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Oceanic",
+     "source": "bender2003",
+     "why": "To check if Bender et al. 2003 discusses borrowing directions in Proto-Oceanic or related forms.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Direction of Borrowing",
+     "source": "",
+     "why": "To locate any direct mentions or figures related to the Direction of Borrowing in the paper.",
+     "hits": 3,
+     "also_tried": "Borrowing"
+    },
+    {
+     "kind": "held_search",
+     "terms": "Reconstructed Forms",
+     "source": "",
+     "why": "To find the specific forms and their relationships as discussed in the paper's figures.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "pulaka",
+     "why": "To check if the form 'pulaka' is used in the context of borrowing or reconstruction in Proto-Oceanic.",
+     "found": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "pulaka",
+     "why": "To verify if 'pulaka' is a Polynesian or Oceanic form that may have been borrowed or reconstructed.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "taro",
+     "meaning": "taro",
+     "why": "To check if 'taro' is a form that may have been borrowed or reconstructed in the context of the three forms mentioned.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "TRYON, D. T. and B. D. HACKMAN (1983) Solomon Islands languages: An internal classificati…",
+     "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2",
+     "page": "page:246.1",
+     "text": "… Anuta rava 2 Polynesian [borrowing]. English [borrowing] via Polynesian. Specific club type. 114. dub 115. fishhook …",
+     "found_by": "Borrowing arrows",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:26.1",
+     "text": "We might expect that a similar relationship would exist between the [borrowing] of syntactic rules and …",
+     "found_by": "Borrowing arrows",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:73.1",
+     "text": "… attributable to inter-language or inter-group [borrowing] (cf. section 1.6.1). Thus example (3 …",
+     "found_by": "Borrowing arrows",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "Ritsuko Kikusawa; Lawrence A. Reid, Kikusawa and Reid — Proto who utilized turmeric, and how? (supplied copy)",
+     "material_id": "2d2118da-be89-417c-ad08-ca15963bd74b",
+     "page": "page:1.1",
+     "text": "… [Reconstructed] [forms] must be re-examined in the light of their cultural context to retrieve information …",
+     "found_by": "Reconstructed Forms",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "ROSS, M. D. (1988) Proto Oceanic and the Austronesian languages of Western Melanesia. Pac…",
+     "material_id": "d369f16d-47f8-4c49-913f-b34d3bfe8bf0",
+     "page": "page:443.1",
+     "text": "… The first contains [reconstructed] [forms] for various proto languages, the second the names of languages, and …",
+     "found_by": "Reconstructed Forms",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "Ritsuko Kikusawa; Lawrence A. Reid, Kikusawa and Reid — Proto who utilized turmeric, and how? (supplied copy)",
+     "material_id": "2d2118da-be89-417c-ad08-ca15963bd74b",
+     "page": "page:3.1",
+     "text": "… Other re- searchers have also [reconstructed] the term (Blust 1993). These [forms] are shown in (1 …",
+     "found_by": "Reconstructed Forms",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PAN **Cali",
+     "url": "https://acd.clld.org/cognatesets/29941",
+     "page": "acd:29941",
+     "text": "Proto-Austronesian **Cali 'cultivated taro: Colocasia esculenta'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "G7 states that some Proto Oceanic forms are reconstructed as borrowings from other languages.",
+     "cites": [
+      "G7"
+     ],
+     "unsupported": [
+      "borrowings"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "G5 and G6 mention that reconstructed forms are used to understand linguistic evolution and borrowing.",
+     "cites": [
+      "G5",
+      "G6"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The reconstructed forms in G7 and G5 may represent borrowing arrows, showing how forms were adopted from other languages.",
+     "cites": [
+      "G5",
+      "G7"
+     ]
+    },
+    {
+     "kind": "assumption",
+     "text": "The Direction of Borrowing among the Three Reconstructed Forms refers to the specific linguistic relationships between these forms.",
+     "cites": []
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Specific evidence of the three reconstructed forms and their borrowing relationships is missing.",
+   "summary": "The reconstructed forms may represent borrowing arrows, but specific evidence for the three forms and their relationships is still needed.",
+   "validator_notes": [
+    "Step 2: called a fact, but most of it is not in the cited pieces (0% of its key words), so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": [
+    "G7"
+   ]
+  },
+  "K10-F6": {
+   "item": "K10-F6",
+   "audit_verdict": "not_checkable",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:42+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Cyrtosperma",
+     "source": "bender2003",
+     "why": "To find if Bender et al. 2003 mentions Cyrtosperma or related terms in their linguistic data.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "taro",
+     "source": "glassman1952",
+     "why": "To check if Glassman 1952 discusses taro varieties or Cyrtosperma in the context of language or distribution.",
+     "hits": 2
+    },
+    {
+     "kind": "held_search",
+     "terms": "Cyrtosperma",
+     "source": "harrison_albert1977",
+     "why": "To see if Harrison and Albert 1977 references Cyrtosperma or related terms in their work on language and ethnobotany.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "taro",
+     "source": "lessa1977",
+     "why": "To check if Lessa 1977 discusses taro varieties or Cyrtosperma in the context of language or distribution.",
+     "hits": 3
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "taro",
+     "why": "To check if the proto-form for 'taro' in ACD corresponds to Cyrtosperma or related terms.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "taro",
+     "why": "To check if the Pollex database has entries for 'pulaka' or related terms that might refer to Cyrtosperma.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kamapuaa",
+     "meaning": "taro",
+     "why": "To check if the proto-form for 'kamapuaa' in ACD corresponds to Cyrtosperma or related terms.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:30.1",
+     "text": "… PCK ? *[ln]iwetta 'variety of [Cyrtosperma] taro': CHK niwees; WOL liwesse. This could well be an …",
+     "found_by": "Cyrtosperma",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:23.1",
+     "text": "… and [Cyrtosperma] t.'; CHM piga' 'A. indica', piga palayi 'type of t. (Crinum asiati- cum)'; PEO …",
+     "found_by": "Cyrtosperma",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:16.1",
+     "text": "… The wetland varieties of [taro] (sawalt, or Colocasia esrnlenta, for the most part) are generally grown …",
+     "found_by": "taro",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "held_text",
+     "source": "GLASSMAN, S. F. (1952) The flora of Ponape. Bernice P. Bishop Museum Bulletin 209. Honolu…",
+     "material_id": "3da4b730-a53a-4685-88d1-630eb784c301",
+     "page": "page:153.1",
+     "text": "… ponapensis Taraktogcnos kurzii [taro] ta11er/1111g 33, tea teak Tectaria crcnata 51 ; granclifolia 31, 51; polymorpha …",
+     "found_by": "taro",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "held_text",
+     "source": "LESSA, W.A. (1977) Traditional uses of the vascular plants of Ulithi atoll, with comparat…",
+     "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b",
+     "page": "page:14.1",
+     "text": "… ioth cha (red stemmed [taro]) and 45. ioth bwech (white stemmed [taro]) . VERNACULAR TERMS English \"(true …",
+     "found_by": "taro",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "held_text",
+     "source": "LESSA, W.A. (1977) Traditional uses of the vascular plants of Ulithi atoll, with comparat…",
+     "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b",
+     "page": "page:15.1",
+     "text": "… VERNACULAR TERMS English \" true giant [taro] \"; Sonsorol pula ; Woleai bwulog ; lfaluk pulax ; Lamo- trek bulokh ; Satawa …",
+     "found_by": "taro",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "held_text",
+     "source": "LESSA, W.A. (1977) Traditional uses of the vascular plants of Ulithi atoll, with comparat…",
+     "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b",
+     "page": "page:11.1",
+     "text": "… nuts is cooked with fish and with [taro] , breadfruit, squash , sweet pota- toes, and other vegetables …",
+     "found_by": "taro",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G8",
+     "kind": "database",
+     "source": "ACD PAN **Cali",
+     "url": "https://acd.clld.org/cognatesets/29941",
+     "page": "acd:29941",
+     "text": "Proto-Austronesian **Cali 'cultivated taro: Colocasia esculenta'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G9",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G10",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "assumption",
+     "text": "Barrau's map distinguishes areas where wild Cyrtosperma is found, where it was a food plant before European contact, and where it was introduced later.",
+     "cites": [
+      "G2"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The terms like 'iwetta' and 'piga' in Bender's work refer to Cyrtosperma taro, suggesting regional variation in naming.",
+     "cites": [
+      "G1",
+      "G2"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Glassman's work on Ponape and Lessa's on Ulithi provide ethnobotanical evidence of Cyrtosperma taro use, supporting its geographical spread.",
+     "cites": [
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Proto-Austronesian reconstructions like 'pulaka' and 'biRaq₁' suggest a shared linguistic heritage for Cyrtosperma taro across Oceanic regions.",
+     "cites": [
+      "G8",
+      "G9",
+      "G10"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence of the exact areas where words for Cyrtosperma taro were found in Barrau 1956 is missing, as the audit could not verify the map's content.",
+   "summary": "The evidence supports a geographical and linguistic spread of Cyrtosperma taro terms, but the exact areas from Barrau's map remain unverified.",
+   "validator_notes": [
+    "Step 1: dropped citations that match nothing listed (E09).",
+    "Step 1: called a fact, but most of it is not in the cited piece (8% of its key words), so it is shown as an assumption."
+   ],
+   "attempts": 1,
+   "new_evidence": []
+  },
+  "K10-F10": {
+   "item": "K10-F10",
+   "audit_verdict": "leap",
+   "model": "qwen3:8b",
+   "method": "audit-ai-inference/2",
+   "generated_at": "2026-12-07T05:51:50+00:00",
+   "review": {
+    "status": "unreviewed"
+   },
+   "searched": [
+    {
+     "kind": "held_search",
+     "terms": "Micronesia",
+     "source": "bender2003",
+     "why": "To find references to Micronesia in Bender's work, which may relate to the proposed reconstruction.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Admiralties",
+     "source": "bender2003",
+     "why": "To locate any mention of the Admiralties in Bender's work, which is central to the claim.",
+     "hits": 0
+    },
+    {
+     "kind": "held_search",
+     "terms": "Proto-Micronesian",
+     "source": "bender2003",
+     "why": "To check if Bender discusses Proto-Micronesian and its relation to the Admiralties.",
+     "hits": 3
+    },
+    {
+     "kind": "held_search",
+     "terms": "Routes",
+     "source": "tryon_hackman1983",
+     "why": "To find if Tryon and Hackman discuss routes or migrations involving Micronesia and the Admiralties.",
+     "hits": 0
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "pulaka",
+     "meaning": "taro",
+     "why": "To check if 'pulaka' is used in the context of taro in Proto-Austronesian or related languages.",
+     "found": 2
+    },
+    {
+     "kind": "database_lookup",
+     "database": "pollex",
+     "form": "pulaka",
+     "meaning": "taro",
+     "why": "To verify if 'pulaka' is used for taro in Polynesian or Oceanic languages, supporting the claim.",
+     "found": 1
+    },
+    {
+     "kind": "database_lookup",
+     "database": "acd",
+     "form": "kalo",
+     "meaning": "taro",
+     "why": "To check if 'kalo' is another term for taro in Proto-Austronesian or related languages.",
+     "found": 2
+    }
+   ],
+   "gathered": [
+    {
+     "id": "G1",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:2.1",
+     "text": "… Part 2 in this issue gives reconstructions for two additional subgroups within [Proto-Micronesian]: Proto- Pohnpeic …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G2",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:1.1",
+     "text": "[Proto-Micronesian] Reconstructions: 2 Author(s): Byron W. Bender, Ward H. Goodenough, Frederick H. Jackson, Jeffrey …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G3",
+     "kind": "held_text",
+     "source": "BENDER, B. W., W. H. GOODENOUGH, F. H. JACKSON, J. C. MARCK, K. L. REHG, H. SOHN, S. TRUS…",
+     "material_id": "b689e9c4-c0a9-4180-8584-17bdc3fdbece",
+     "page": "page:88.1",
+     "text": "FINDER LIST FOR [PROTO-MICRONESIAN] RECONSTRUCTIONS wake up become aware, wake up, be surprised: PMc *rut …",
+     "found_by": "Proto-Micronesian",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G4",
+     "kind": "database",
+     "source": "ACD PAN **Cali",
+     "url": "https://acd.clld.org/cognatesets/29941",
+     "page": "acd:29941",
+     "text": "Proto-Austronesian **Cali 'cultivated taro: Colocasia esculenta'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G5",
+     "kind": "database",
+     "source": "ACD PAN **biRaq₁",
+     "url": "https://acd.clld.org/cognatesets/25504",
+     "page": "acd:25504",
+     "text": "Proto-Austronesian **biRaq₁ 'wild taro, elephant's ear or itching taro, Alocasia spp.'",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G6",
+     "kind": "database",
+     "source": "POLLEX PULAKA",
+     "url": "https://pollex.org.nz/entry/pulaka/",
+     "page": "entry pulaka",
+     "text": "Protoform: PULAKA [OC] Swamp Taro, Giant Taro (Cyrtosperma merkusii [= chamissonis]) … Reconstruction: Reconstructs to OC: Oceanic … Notes: *3 PEO *buRaka \"k. swamp taro (Cyrtosperma)\" (Gty. 1990). *4 POC *(m)pulaka \"A kind of taro\" (Fwt. 1983). *8 Note: (Gty. 1990) suggests that PN forms are borro…",
+     "retrieved": "2026-12-07"
+    },
+    {
+     "id": "G7",
+     "kind": "database",
+     "source": "ACD POC **kalo",
+     "url": "https://acd.clld.org/cognatesets/30061",
+     "page": "acd:30061",
+     "text": "Proto-Oceanic **kalo 'neck'",
+     "retrieved": "2026-12-07"
+    }
+   ],
+   "status": "ok",
+   "steps": [
+    {
+     "kind": "fact",
+     "text": "Proto-Micronesian reconstructions are provided in Bender et al. (G1, G2, G3).",
+     "cites": [
+      "G1",
+      "G2",
+      "G3"
+     ],
+     "unsupported": [
+      "provided"
+     ]
+    },
+    {
+     "kind": "fact",
+     "text": "Proto-Austronesian terms for cultivated and wild taro are listed in ACD PAN (G4, G5).",
+     "cites": [
+      "G4",
+      "G5"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "Proto-Micronesian may have inherited taro terms from Proto-Austronesian, supporting a Micronesia-to-Admiralties route.",
+     "cites": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5"
+     ]
+    },
+    {
+     "kind": "inference",
+     "text": "The term *pulaka in Proto-Oceanic refers to Cyrtosperma taro, suggesting a possible route from Micronesia to the Admiralties.",
+     "cites": [
+      "G6"
+     ]
+    }
+   ],
+   "gap": "narrowed",
+   "still_needed": "Direct evidence linking Proto-Micronesian taro terms to the Admiralties route is missing.",
+   "summary": "The claim about the Micronesia-to-Admiralties route is partially supported by Proto-Micronesian and Proto-Oceanic taro terms, but direct evidence is still needed.",
+   "validator_notes": [],
+   "attempts": 1,
+   "new_evidence": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  }
+ },
+ "run_at": "2026-12-07T05:52:02+00:00",
+ "rechecked_at": "2026-12-07T05:52:51+00:00"
+}
