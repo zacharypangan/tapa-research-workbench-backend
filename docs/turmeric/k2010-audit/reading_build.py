@@ -1,15 +1,18 @@
-"""Build reading.json: the data behind the paper reader's menu of reading instructions (Alocasia section, K2010).
+"""Build reading.json: the data behind the paper reader's menu of reading instructions (K2010, the whole paper).
 
     python docs/turmeric/k2010-audit/reading_build.py            # writes reading.json next to this file
     python -m app.inquiry attach-reading k2010-claim-audit docs/turmeric/k2010-audit/reading.json
 
 Request (Ohya-sensei by email, 7 Dec 2026; owner's choice "Alocasia end to end"): a reader selects a range of the
 paper and picks an instruction: extract the Fig. 1 tree, map each table, combine the maps with tree depth as
-elevation, diagram the argument, trace each point to its source, fill in what the paper leaves out.
+elevation, diagram the argument, trace each point to its source, fill in what the paper leaves out. Built first
+for Alocasia (pp. 1–8, 8 Dec 2026), then for Cyrtosperma (Figs. 6, 8, 9) and turmeric (Tables 5 and 6) on the
+owner's go "Yes, do it here".
 
 Inputs: the audit package (tables, figures, claims, references) and the findings files it already rests on
 (fig1_tree.csv, forms.csv, protoforms.csv, language_regions.csv, k2010_t1_vs_acd.csv, discrepancies.csv, the
-coordinate workbook). Open databases, read through the cached Fetcher (robots and pauses respected): Glottolog
+coordinate workbook; for the later sections fig8_tree.csv, cy_protoforms.csv, cy_map_labels.csv, routes.csv
+and the Table 5 dataset with its source checks). Open databases, read through the cached Fetcher (robots and pauses respected): Glottolog
 (classification, points, subgroups), the ACD *biRaq entry and its language pages (groups and points), and the
 POLLEX *kape entry. No model is used, and nothing of the paper's text is written.
 """
@@ -21,6 +24,7 @@ import json
 import re
 import sys
 from collections import Counter
+from itertools import takewhile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -83,10 +87,22 @@ POLLEX_NAMES = {"Society Islands": "Tahitian", "East Futunan": "East Futuna", "K
 LANGUAGE_NOTES = {"Sangil": "K2010 prints Sangil, but the ACD gives this form under Sangir (Sangihe Islands, Indonesia), and its point is used. "
                             "Glottolog's Sangil is spoken in the southern Philippines: if Sangil is meant, the point moves there and the "
                             "language goes to 'Philippines' (one level lower)."}
-REF_ALIASES = {"BB&AB": "Boiteau"}
+REF_ALIASES = {"BB&AB": "Boiteau", "Hidikata": "Hijikata", "Sofus": "Christiansen"}
 NOT_SECTIONS = {"Footnotes", "Table notes"}
 PARTS = [("first-part", "Start to the end of Alocasia", ["Abstract", "Introduction", "Alocasia"])]
 TABLES = ("K10-T1", "K10-T2", "K10-T3", "K10-T4")
+T5 = FINDINGS / "table5_dataset"
+PROTO_WHY = "A protoform belongs to a reconstructed language, which has no place."
+FIG6_WHY = ("Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, "
+            "so none is given a point.")
+PRECISION = {"island": "the island", "island_group": "the island group", "region_centroid": "a point for the region"}
+# Fig. 8 (p. 11): the three reconstructions of Kikusawa 2003 on an Oceanic tree; Fig. 9 is the same tree with two
+# borrowing arrows. A named node links to the Glottolog group whose ancestor it reconstructs.
+FIG8_GROUPS = {"POC": "Oceanic", "POC-ADM": "Admiralty Islands", "POC-MIC": "Micronesian", "POC-PN": "Polynesian"}
+FIG8_NAMES = {"POC-ADM": ("Proto-Admiralty", ""), "POC-MIC": ("Proto-Micronesian", ""), "POC-PN": ("Proto-Polynesian", ""),
+              "POC-IRR": ("irregular forms", "")}
+FIG8_EARLIER = ("CY-P-01", "CY-P-02", "CY-P-03")  # the Proto-Oceanic forms proposed before (the hypothesis K2010 tests)
+FIG9_ARROWS = {"R-CY3a": ("POC-MIC", "POC-ADM"), "R-CY3b": ("POC-MIC", "POC-PN")}
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -117,9 +133,9 @@ def lineage_of(src: Sources, code: str) -> tuple[list[str], dict[str, str], dict
     return names, codes, data
 
 
-def build_tree(src: Sources, group_codes: dict[str, str]) -> dict:
-    rows = tree_depths(read(K10 / "fig1_tree.csv"))
-    fig = next(r for r in read(HERE / "figures.csv") if r["item_id"] == "K10-F1")
+def tree_nodes(rows: list[dict], links: dict[str, tuple[str, str]], names: dict[str, tuple[str, str]],
+               geographic: tuple[str, ...] = ()) -> list[dict]:
+    """A transcribed figure's rows as reader nodes. links: node -> (Glottolog name, code); names: node -> (name, note)."""
     unlabelled = 0
     nodes = []
     for r in rows:
@@ -128,25 +144,43 @@ def build_tree(src: Sources, group_codes: dict[str, str]) -> dict:
             unlabelled += 1
             kind, name = ("ellipsis" if printed.strip() == "…" else "unlabelled"), f"unlabeled-{unlabelled}"
         else:
-            kind, name = ("geographic" if r["node_id"] in ("WMP", "WMP-PHI") else "printed"), NAMES.get(r["node_id"], (printed,))[0]
-        group = NODE_GROUPS.get(r["node_id"]) or NODE_LINKS.get(r["node_id"], ("",))[0]
-        code = group_codes.get(group) or NODE_LINKS.get(r["node_id"], ("", ""))[1]
+            kind, name = ("geographic" if r["node_id"] in geographic else "printed"), names.get(r["node_id"], (printed,))[0]
+        group, code = links.get(r["node_id"], ("", ""))
         nodes.append({"id": r["node_id"], "name": name, "printed": printed, "parent": r["parent_id"] or None,
                       "depth": r["depth"], "drawn": r["edge_as_drawn"], "style": r["label_style"], "kind": kind,
-                      "note": "; ".join(x for x in (r["note"], NAMES.get(r["node_id"], ("", ""))[1]) if x),
+                      "note": "; ".join(x for x in (r["note"], names.get(r["node_id"], ("", ""))[1]) if x),
                       "glottolog": {"name": group, "code": code, "url": GLOTTOLOG + code} if code else None})
-    printed_children = lambda node: [n for n in nodes if n["parent"] == node]  # noqa: E731
+    return nodes
+
+
+def make_fill(src: Sources, nodes: list[dict], node: str, code: str, covered: dict[str, str], note: str,
+              differences: list[str], title: str = "") -> dict:
+    """What Glottolog lists under a node the figure elides: its direct subgroups, each marked with how the figure draws it."""
+    data = src.glottolog(code)
+    kids = newick_children(data.get("newick", ""))
+    shown = [n for n in nodes if n["parent"] == node]
+    out = {"node": node, "printed": [n["printed"] or "(unlabelled line)" for n in shown],
+           "elided": [n["id"] for n in shown if n["kind"] in ("ellipsis", "unlabelled")], "note": note,
+           "source": {"name": "Glottolog", "group": data["name"], "code": code, "url": GLOTTOLOG + code,
+                      "retrieved": src.retrieved.get("Glottolog", "")},
+           "added": [{"name": n, "code": c, "url": GLOTTOLOG + c, "drawn_as": covered.get(n, "")} for n, c in kids],
+           "differences": differences}
+    if title:
+        out["title"] = title
+    return out
+
+
+def build_tree(src: Sources, group_codes: dict[str, str]) -> dict:
+    rows = tree_depths(read(K10 / "fig1_tree.csv"))
+    fig = next(r for r in read(HERE / "figures.csv") if r["item_id"] == "K10-F1")
+    links = {}
+    for r in rows:
+        group = NODE_GROUPS.get(r["node_id"]) or NODE_LINKS.get(r["node_id"], ("",))[0]
+        links[r["node_id"]] = (group, group_codes.get(group) or NODE_LINKS.get(r["node_id"], ("", ""))[1])
+    nodes = tree_nodes(rows, links, NAMES, ("WMP", "WMP-PHI"))
 
     def fill(node: str, code: str, covered: dict[str, str], note: str, differences: list[str]) -> dict:
-        data = src.glottolog(code)
-        kids = newick_children(data.get("newick", ""))
-        shown = printed_children(node)
-        return {"node": node, "printed": [n["printed"] or "(unlabelled line)" for n in shown],
-                "elided": [n["id"] for n in shown if n["kind"] in ("ellipsis", "unlabelled")], "note": note,
-                "source": {"name": "Glottolog", "group": data["name"], "code": code, "url": GLOTTOLOG + code,
-                           "retrieved": src.retrieved.get("Glottolog", "")},
-                "added": [{"name": n, "code": c, "url": GLOTTOLOG + c, "drawn_as": covered.get(n, "")} for n, c in kids],
-                "differences": differences}
+        return make_fill(src, nodes, node, code, covered, note, differences)
 
     fills = [
         fill("AN", "aust1307", {"Rukai": "Rukai", "Paiwan": "Paiwan", "East Formosan": "East-Formosan",
@@ -163,6 +197,149 @@ def build_tree(src: Sources, group_codes: dict[str, str]) -> dict:
     return {"item": "K10-F1", "caption": fig["caption"], "page": int(fig["page"]), "transcribed_from": "findings/k2010/fig1_tree.csv",
             "max_depth": max(n["depth"] for n in nodes), "nodes": nodes, "fill_ins": fills,
             "placement_rules": RULE_TEXT}
+
+
+def protoform(p: dict[str, str], refs: list[dict[str, str]], in_figure: bool) -> dict:
+    ref = find_ref(refs, p["Source_Printed"])
+    return {"id": p["ID"], "language": p["Protolanguage"], "form": p["Form"], "meaning": p["Meaning"],
+            "source": p["Source_Printed"], "ref_id": ref["ref_id"] if ref else "",
+            "holding": ref["holding"] if ref else "not in the reference list", "page": p["Page"],
+            "in_figure": in_figure, "note": p["Comment"]}
+
+
+def build_fig8(src: Sources, group_codes: dict[str, str], refs: list[dict[str, str]]) -> dict[str, dict]:
+    """Fig. 8 (the three reconstructions on an Oceanic tree) and Fig. 9 (the same tree with the borrowing arrows)."""
+    rows = tree_depths(read(K10 / "fig8_tree.csv"))
+    figs = {r["item_id"]: r for r in read(HERE / "figures.csv")}
+    oceanic = group_codes.get("Oceanic", "ocea1241")
+    codes = group_codes | dict(newick_children(src.glottolog(oceanic).get("newick", "")))
+    links = {node: (group, codes[group]) for node, group in FIG8_GROUPS.items() if group in codes}
+    nodes = tree_nodes(rows, links, FIG8_NAMES)
+    protos = {p["ID"]: p for p in read(K10 / "cy_protoforms.csv")}
+    by_id = {n["id"]: n for n in nodes}
+    for r in rows:
+        if r["proto_ref"]:
+            by_id[r["node_id"]]["forms"] = [protoform(protos[r["proto_ref"]], refs, True)]
+    root = next(n for n in nodes if n["parent"] is None)
+    root["forms"] = [protoform(protos[i], refs, False) for i in FIG8_EARLIER]
+
+    # Where Glottolog puts the two groups Fig. 8 joins under one '…'.
+    pn, pn_codes, _ = lineage_of(src, codes["Polynesian"])
+    mic, _, _ = lineage_of(src, codes["Micronesian"])
+    shared = [a for a, _ in takewhile(lambda ab: ab[0] == ab[1], zip(pn, mic))][-1]
+    holds_pn = pn[pn.index("Oceanic") + 1]
+    above_pn = pn[-2]
+    if shared == "Oceanic":
+        joined = (f"Glottolog lists Micronesian and the {holds_pn} (which holds Polynesian) side by side under Oceanic, "
+                  "with no group of their own; Fig. 8 joins them under one '…'.")
+    else:
+        joined = f"In Glottolog the nearest group that holds both Micronesian and Polynesian is {shared}."
+    fills = [
+        make_fill(src, nodes, "POC", oceanic,
+                  {"Admiralty Islands": "Proto-Admiralty", "Micronesian": "Proto-Micronesian, under the '…'",
+                   holds_pn: "the '…' that leads to Proto-Polynesian (Polynesian is within it)"},
+                  "Fig. 8 draws three lines from Proto-Oceanic: Proto-Admiralty, '(irregular forms)', which is not a "
+                  "subgroup, and a '…' that leads to Proto-Micronesian and Proto-Polynesian.", [joined]),
+        make_fill(src, nodes, "POC-X2", pn_codes[above_pn], {"Polynesian": "Proto-Polynesian"},
+                  "Fig. 8 prints '…' above Proto-Polynesian and an unlabelled line beside it. In Glottolog the group "
+                  f"directly above Polynesian is {above_pn}" + (f", within the {holds_pn}." if above_pn != holds_pn else "."),
+                  [], title="The '…' above Proto-Polynesian"),
+    ]
+    f8, f9 = figs["K10-F8"], figs["K10-F9"]
+    tree8 = {"item": "K10-F8", "caption": f8["caption"], "page": int(f8["page"]), "transcribed_from": "findings/k2010/fig8_tree.csv",
+             "max_depth": max(n["depth"] for n in nodes), "nodes": nodes, "fill_ins": fills}
+    routes = {r["route_id"]: r for r in read(FINDINGS / "routes.csv")}
+    arrows = []
+    for rid, (a, b) in FIG9_ARROWS.items():
+        r = routes[rid]
+        if "Micronesian" not in r["from_place"]:
+            raise SystemExit(f"{rid} no longer starts from Proto-Micronesian; check FIG9_ARROWS")
+        arrows.append({"from": a, "to": b, "kind": r["kind"], "route": rid, "basis": r["basis"], "status": r["status"]})
+    tree9 = {**tree8, "item": "K10-F9", "caption": f9["caption"], "page": int(f9["page"]), "same_tree_as": "K10-F8", "arrows": arrows}
+    return {"K10-F8": tree8, "K10-F9": tree9}
+
+
+def t5_languages(src: Sources, depth: dict[str, int], names: dict[str, str]) -> dict[str, dict]:
+    """Table 5's places: the dataset's point, Glottolog's classification and a place on Fig. 1 (for the elevation)."""
+    out = {}
+    for lang in read(T5 / "cldf" / "languages.csv"):
+        code = lang["Glottocode"]
+        lineage, _, data = lineage_of(src, code) if code else ([], {}, {})
+        approximate = not lang["Coord_Source"].startswith("http")
+        point = {"lat": float(lang["Latitude"]), "lon": float(lang["Longitude"]),
+                 "basis": f"Table 5 dataset: {PRECISION.get(lang['Precision'], lang['Precision'])} ({lang['Place_Name']})"
+                          + (", approximate and not verified." if approximate else "."),
+                 "url": "" if approximate else lang["Coord_Source"]}
+        placed = place_on_tree({"lineage": lineage, "acd_group": None, "area": lang["Region"]}, RULES, depth)
+        out[lang["ID"]] = {"label": lang["Place_Name"] or lang["Name"], "glottocode": code, "glottolog_name": data.get("name", ""),
+                           "area": lang["Region"], "flag": lang["Flag"], "point": point,
+                           "node": {"id": placed["node"], "name": names[placed["node"]], "depth": placed["depth"],
+                                    "rule": placed["rule"], "basis": placed["basis"]} if placed else None}
+    return out
+
+
+def cite(refs: list[dict[str, str]], cited: str) -> dict[str, str]:
+    ref = find_ref(refs, cited)
+    return {"source": cited, "ref_id": ref["ref_id"] if ref else "", "holding": ref["holding"] if ref else "not in the reference list",
+            "material_id": ref["hosted_material_id"] if ref else ""}
+
+
+def t5_table(meta: dict[str, str], langs: dict[str, dict], refs: list[dict[str, str]], max_depth: int) -> dict:
+    sets = {s["ID"]: s["Description"].split(";")[0].strip() for s in read(T5 / "cldf" / "cognatesets.csv")}
+    checks = json.loads((T5 / "corroboration.json").read_text(encoding="utf-8"))
+    rows = []
+    for f in read(T5 / "cldf" / "forms.csv"):
+        lang = langs[f["Language_ID"]]
+        cited = [c.strip() for c in f["Source_Printed"].split(";") if c.strip()]
+        rows.append({"id": f["ID"], "row": str(int(f["Row_ID"].split("-")[1])), "language": f["Language_Printed"], "label": lang["label"],
+                     "form": f["Form"], "printed": f["Value"], "gloss": f["Comment"], "meaning": f["Parameter_ID"],
+                     "etymon": f["Set"], "group_label": f"Set {f['Set']}: {sets[f['Set']]}", "status": "", "formation": "",
+                     "comment": f["Concept_Basis"] if f["Concept_Basis"] != "printed" else "",
+                     "page": re.search(r"\d+", f["Page"]).group(0), "place": lang["point"], "node": lang["node"],
+                     "language_info": {"glottocode": lang["glottocode"], "glottolog_name": lang["glottolog_name"], "area": lang["area"],
+                                       "note": f"Table 5 dataset: {lang['flag']}." if lang["flag"] else ""},
+                     "trail": {"cited": cite(refs, cited[0]) if cited else cite(refs, ""), "also_cited": [cite(refs, c) for c in cited[1:]],
+                               "database": None, "notes": [],
+                               "checks": [{"source": c["source_citation"], "url": c["url_opened"] or "", "found": c["found_form"] or "",
+                                           "gloss": c["found_gloss"] or "", "where": c["page_or_entry"] or "", "verdict": c["verdict"],
+                                           "note": c["note"] or ""} for c in checks if c["row_id"] == f["Row_ID"]]}})
+    heights: dict[str, set[str]] = {}
+    for r in rows:
+        if r["node"]:
+            heights.setdefault(f"{r['node']['name']} (elevation {max_depth - r['node']['depth']})", set()).add(r["label"])
+    biggest = max(heights, key=lambda k: len(heights[k]))
+    others = "; ".join(f"{', '.join(sorted(v))} on {k}" for k, v in heights.items() if k != biggest)
+    unplaced = sorted({r["label"] for r in rows if not r["node"]})
+    # Look-ups of a protoform or a whole set name no row; they stay with the table.
+    verb = {"supports": "found", "differs": "found a different form", "not_found": "not found", "not_checked": "not checked"}
+
+    def look_up(c: dict) -> str:
+        found = (c["found_form"] or "") + (f" '{c['found_gloss']}'" if c["found_gloss"] else "")
+        said = verb.get(c["verdict"], c["verdict"])
+        if found:
+            said = f"{said}; the source has {found}" if c["verdict"] == "not_found" else f"{said}: {found}"
+        where = f", {c['page_or_entry']}" if c["page_or_entry"] else ""
+        return f"{c['source_citation']}{where}: {said}. {c['note'] or ''}".rstrip()
+    general = [{"id": "Look-up", "text": look_up(c)} for c in checks if not c["row_id"]]
+    notes = [{"id": "Elevation", "text": f"Fig. 1 names no group below Oceanic, so on the elevation surface the {len(heights[biggest])} "
+                                          f"Oceanic places here all sit on {biggest}" + (f"; {others}." if others else ".")},
+             {"id": "Not on the tree", "text": f"{', '.join(unplaced)} have no Glottolog languoid in the Table 5 dataset (a place or "
+                                               "region name only), so they are mapped but not placed on the tree or the elevation surface."}]
+    return {"item": "K10-T5", "caption": meta["caption"], "page": int(meta["page"]), "source_given": meta["source_given"],
+            "rows": rows, "unmapped": [], "notes": (notes if unplaced else notes[:1]) + general}
+
+
+def unmapped_tables(figs: dict[str, dict], tables_meta: dict[str, dict]) -> dict[str, dict]:
+    """Fig. 6 (Barrau's word areas) and Table 6 (protoforms): offered on the menu, but nothing in them has a point."""
+    f6, t6 = figs["K10-F6"], tables_meta["K10-T6"]
+    return {
+        "K10-F6": {"item": "K10-F6", "caption": f6["caption"], "page": int(f6["page"]), "source_given": f6["source_given"], "rows": [],
+                   "unmapped": [{"id": f"F6-{i:02d}", "label": f"{r['label']}: {r['approx_area']}", "why": FIG6_WHY}
+                                for i, r in enumerate(read(K10 / "cy_map_labels.csv"), 1)], "notes": []},
+        "K10-T6": {"item": "K10-T6", "caption": t6["caption"], "page": int(t6["page"]), "source_given": t6["source_given"], "rows": [],
+                   "unmapped": [{"id": p["ID"], "label": f"{p['Protolanguage']} {p['Form']}", "why": PROTO_WHY}
+                                for p in read(T5 / "cldf" / "protoforms.csv")], "notes": []},
+    }
 
 
 def pollex_reflexes(src: Sources) -> dict[str, list[str]]:
@@ -189,7 +366,7 @@ def pollex_forms(values: list[str]) -> list[str]:
 
 def find_ref(refs: list[dict[str, str]], cited: str) -> dict[str, str] | None:
     author = re.match(r"[^\W\d]+(?:&[^\W\d]+)?", cited.strip())
-    year = re.search(r"\d{4}|n\.d\.", cited)
+    year = re.search(r"\d{4}[a-z]?|n\.d\.", cited)
     if not author or not year:
         return None
     name = REF_ALIASES.get(author.group(0), author.group(0))
@@ -316,7 +493,7 @@ def main() -> None:
             for p in read(K10 / "protoforms.csv"):
                 if p["Source_Table"] == "T2":
                     unmapped.append({"id": p["ID"], "label": f"{p['Protolanguage']} {p['Form']}".strip(),
-                                     "why": "A protoform belongs to a reconstructed language, which has no place."})
+                                     "why": PROTO_WHY})
         for f in forms:
             if f["Source_Table"] != key:
                 continue
@@ -355,21 +532,39 @@ def main() -> None:
         tables[item] = {"item": item, "caption": meta["caption"], "page": int(meta["page"]), "source_given": meta["source_given"],
                         "rows": rows, "unmapped": unmapped, "notes": table_notes}
 
+    # Cyrtosperma and turmeric: Figs. 8 and 9, Table 5 placed on Fig. 1 (the elevation tree), Fig. 6 and Table 6 unmapped.
+    figs = {r["item_id"]: r for r in read(HERE / "figures.csv")}
+    t5_langs = t5_languages(src, depth, names)
+    t5_codes = dict(group_codes)
+    for lang in t5_langs.values():
+        if lang["glottocode"]:
+            t5_codes |= lineage_of(src, lang["glottocode"])[1]
+    trees = {"K10-F1": tree} | build_fig8(src, t5_codes, refs)
+    tables["K10-T5"] = t5_table(tables_meta["K10-T5"], t5_langs, refs, tree["max_depth"])
+    tables |= unmapped_tables(figs, tables_meta)
+
     claims = read(HERE / "claims.csv")
     sections = build_sections(claims, read(HERE / "figures.csv") + read(HERE / "tables.csv"))
+    scope = ", ".join(f"{s['label']} (pp. {s['pages'][0]}–{s['pages'][1]})" for s in sections if s["label"] in ("Alocasia", "Cyrtosperma", "Turmeric"))
 
-    out = {"method": METHOD, "built_at": now(), "inquiry": "k2010-claim-audit", "scope": "Alocasia taro (pp. 1–8)",
+    out = {"method": METHOD, "built_at": now(), "inquiry": "k2010-claim-audit", "scope": f"The whole paper: {scope}",
            "sources": [{"name": "Glottolog", "url": "https://glottolog.org", "license": "CC BY 4.0", "retrieved": src.retrieved.get("Glottolog", "")},
                        {"name": "ACD", "url": ACD_BIRAQ, "license": "CC BY 4.0", "retrieved": src.retrieved.get("ACD", "")},
                        {"name": "POLLEX", "url": POLLEX_KAPE, "license": "CC BY-NC 4.0", "retrieved": src.retrieved.get("POLLEX", "")},
-                       {"name": "Coordinate workbook", "url": "docs/turmeric/findings/reference_data/languages_and_regions.csv"}],
-           "sections": sections, "trees": {"K10-F1": tree}, "elevation_tree": "K10-F1", "tables": tables}
+                       {"name": "Coordinate workbook", "url": "docs/turmeric/findings/reference_data/languages_and_regions.csv"},
+                       {"name": "Table 5 dataset", "url": "docs/turmeric/findings/table5_dataset/cldf"},
+                       {"name": "Table 5 source checks", "url": "docs/turmeric/findings/table5_dataset/corroboration.json"}],
+           "sections": sections, "trees": trees, "elevation_tree": "K10-F1", "tables": tables}
     (HERE / "reading.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     placed = [(lab, (l["node"] or {}).get("name"), (l["node"] or {}).get("rule")) for lab, l in languages.items()]
     print(f"{len(languages)} languages, {sum(1 for l in languages.values() if l['point'])} with a point; "
           f"{sum(len(t['rows']) for t in tables.values())} rows; fill-ins {[len(f['added']) for f in tree['fill_ins']]}")
     for lab, node, rule in placed:
         print(f"  {lab:28} -> {node} ({rule})")
+    print(f"Table 5: {len(tables['K10-T5']['rows'])} rows at {len(t5_langs)} places; trees {sorted(trees)}; "
+          f"Fig. 8 fill-ins {[len(f['added']) for f in trees['K10-F8']['fill_ins']]}; sections {[s['label'] for s in sections]}")
+    for key, lang in t5_langs.items():
+        print(f"  {key:14} -> {(lang['node'] or {}).get('name')} ({(lang['node'] or {}).get('rule')})")
 
 
 if __name__ == "__main__":

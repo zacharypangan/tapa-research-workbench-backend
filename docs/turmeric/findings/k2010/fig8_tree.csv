@@ -1,0 +1,9 @@
+node_id,label_as_printed,parent_id,edge_as_drawn,label_style,proto_ref,note
+POC,Proto-Oceanic,,root,plain,,"Transcribed by eye from K2010 p. 11 (Fig. 8); Fig. 9 is the same tree with two arrows added"
+POC-ADM,Proto- Admiralty,POC,solid,plain,CY-P-04,"Printed with a space after the hyphen; the box under it holds *pulak"
+POC-IRR,(irregular forms),POC,solid,plain,,"A line labelled '(irregular forms)': languages with irregular forms, not a subgroup"
+POC-X1,…,POC,solid,plain,,
+POC-MIC,Proto- Micronesian,POC-X1,solid,plain,CY-P-05,"The box under it holds *pʷulaka; fn. 9 says more specifically Proto-Chuukic-Ponapeic"
+POC-X2,…,POC-X1,solid,plain,,
+POC-PN,Proto- Polynesian,POC-X2,solid,plain,CY-P-06,"The box under it holds *pulaka"
+POC-X3,,POC-X2,solid,plain,,"An unlabelled line to the right of Proto-Polynesian"

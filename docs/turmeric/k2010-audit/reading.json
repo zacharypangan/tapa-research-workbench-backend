@@ -1,8 +1,8 @@
 {
  "method": "paper-reading-tools/1",
- "built_at": "2026-12-07T16:27:43Z",
+ "built_at": "2026-12-07T17:15:37Z",
  "inquiry": "k2010-claim-audit",
- "scope": "Alocasia taro (pp. 1–8)",
+ "scope": "The whole paper: Alocasia (pp. 2–8), Cyrtosperma (pp. 8–12), Turmeric (pp. 12–17)",
  "sources": [
   {
    "name": "Glottolog",
@@ -25,6 +25,14 @@
   {
    "name": "Coordinate workbook",
    "url": "docs/turmeric/findings/reference_data/languages_and_regions.csv"
+  },
+  {
+   "name": "Table 5 dataset",
+   "url": "docs/turmeric/findings/table5_dataset/cldf"
+  },
+  {
+   "name": "Table 5 source checks",
+   "url": "docs/turmeric/findings/table5_dataset/corroboration.json"
   }
  ],
  "sections": [
@@ -857,6 +865,667 @@
     "2. Otherwise, if the ACD lists the form under CMP, it goes to Central Malayo–Polynesian (Glottolog has no CMP group).",
     "3. Otherwise, a Malayo-Polynesian language spoken in the Philippines goes to 'Philippines', which the figure hangs from (Western Malayo–Polynesian) as a geographic label.",
     "4. Otherwise a Malayo-Polynesian language goes to the dotted (Western Malayo–Polynesian) grouping itself."
+   ]
+  },
+  "K10-F8": {
+   "item": "K10-F8",
+   "caption": "The Three Reconstructed Forms for Cyrtosperma taro shown in an Oceanic Family Tree",
+   "page": 11,
+   "transcribed_from": "findings/k2010/fig8_tree.csv",
+   "max_depth": 3,
+   "nodes": [
+    {
+     "id": "POC",
+     "name": "Proto-Oceanic",
+     "printed": "Proto-Oceanic",
+     "parent": null,
+     "depth": 0,
+     "drawn": "root",
+     "style": "plain",
+     "kind": "printed",
+     "note": "Transcribed by eye from K2010 p. 11 (Fig. 8); Fig. 9 is the same tree with two arrows added",
+     "glottolog": {
+      "name": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241"
+     },
+     "forms": [
+      {
+       "id": "CY-P-01",
+       "language": "Proto-Oceanic",
+       "form": "*(m)pulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "French-Wright 1983",
+       "ref_id": "french_wright1983",
+       "holding": "citation_only",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      },
+      {
+       "id": "CY-P-02",
+       "language": "Proto-Oceanic",
+       "form": "*bulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Ross 1996a",
+       "ref_id": "ross1996a",
+       "holding": "held_text",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      },
+      {
+       "id": "CY-P-03",
+       "language": "Proto-Oceanic",
+       "form": "*buRaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Geraghty 1990",
+       "ref_id": "geraghty1990",
+       "holding": "citation_only",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      }
+     ]
+    },
+    {
+     "id": "POC-ADM",
+     "name": "Proto-Admiralty",
+     "printed": "Proto- Admiralty",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "Printed with a space after the hyphen; the box under it holds *pulak",
+     "glottolog": {
+      "name": "Admiralty Islands",
+      "code": "admi1239",
+      "url": "https://glottolog.org/resource/languoid/id/admi1239"
+     },
+     "forms": [
+      {
+       "id": "CY-P-04",
+       "language": "Proto-Admiralty",
+       "form": "*pulak",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "10; Fig. 8; Fig. 9; slide 21",
+       "in_figure": true,
+       "note": "Slides 20 and 22 print *pulaka (DX-06)"
+      }
+     ]
+    },
+    {
+     "id": "POC-IRR",
+     "name": "irregular forms",
+     "printed": "(irregular forms)",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "A line labelled '(irregular forms)': languages with irregular forms, not a subgroup",
+     "glottolog": null
+    },
+    {
+     "id": "POC-X1",
+     "name": "unlabeled-1",
+     "printed": "…",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "ellipsis",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "POC-MIC",
+     "name": "Proto-Micronesian",
+     "printed": "Proto- Micronesian",
+     "parent": "POC-X1",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "The box under it holds *pʷulaka; fn. 9 says more specifically Proto-Chuukic-Ponapeic",
+     "glottolog": {
+      "name": "Micronesian",
+      "code": "micr1243",
+      "url": "https://glottolog.org/resource/languoid/id/micr1243"
+     },
+     "forms": [
+      {
+       "id": "CY-P-05",
+       "language": "Proto-Micronesian",
+       "form": "*pʷulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "10; Fig. 8; Fig. 9; slides 20-22",
+       "in_figure": true,
+       "note": "fn. 9: more specifically Proto-Chuukic-Ponapeic; slide 21 labels it PWM (DX-08). The PDF text layer writes pwulaka"
+      }
+     ]
+    },
+    {
+     "id": "POC-X2",
+     "name": "unlabeled-2",
+     "printed": "…",
+     "parent": "POC-X1",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "ellipsis",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "POC-PN",
+     "name": "Proto-Polynesian",
+     "printed": "Proto- Polynesian",
+     "parent": "POC-X2",
+     "depth": 3,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "The box under it holds *pulaka",
+     "glottolog": {
+      "name": "Polynesian",
+      "code": "poly1242",
+      "url": "https://glottolog.org/resource/languoid/id/poly1242"
+     },
+     "forms": [
+      {
+       "id": "CY-P-06",
+       "language": "Proto-Polynesian",
+       "form": "*pulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "Fig. 8; Fig. 9; slides 20-22",
+       "in_figure": true,
+       "note": "The text names Proto-Polynesian without a form (DX-10); fn. 10 attaches 'Proto-Lovongai-Nalik network' to it (DX-07)"
+      }
+     ]
+    },
+    {
+     "id": "POC-X3",
+     "name": "unlabeled-3",
+     "printed": "",
+     "parent": "POC-X2",
+     "depth": 3,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "unlabelled",
+     "note": "An unlabelled line to the right of Proto-Polynesian",
+     "glottolog": null
+    }
+   ],
+   "fill_ins": [
+    {
+     "node": "POC",
+     "printed": [
+      "Proto- Admiralty",
+      "(irregular forms)",
+      "…"
+     ],
+     "elided": [
+      "POC-X1"
+     ],
+     "note": "Fig. 8 draws three lines from Proto-Oceanic: Proto-Admiralty, '(irregular forms)', which is not a subgroup, and a '…' that leads to Proto-Micronesian and Proto-Polynesian.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Admiralty Islands",
+       "code": "admi1239",
+       "url": "https://glottolog.org/resource/languoid/id/admi1239",
+       "drawn_as": "Proto-Admiralty"
+      },
+      {
+       "name": "Central Pacific linkage",
+       "code": "cent2060",
+       "url": "https://glottolog.org/resource/languoid/id/cent2060",
+       "drawn_as": "the '…' that leads to Proto-Polynesian (Polynesian is within it)"
+      },
+      {
+       "name": "Micronesian",
+       "code": "micr1243",
+       "url": "https://glottolog.org/resource/languoid/id/micr1243",
+       "drawn_as": "Proto-Micronesian, under the '…'"
+      },
+      {
+       "name": "North and Central Vanuatu",
+       "code": "nort3195",
+       "url": "https://glottolog.org/resource/languoid/id/nort3195",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southeast Solomonic",
+       "code": "sout2853",
+       "url": "https://glottolog.org/resource/languoid/id/sout2853",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southern Melanesian",
+       "code": "sout3173",
+       "url": "https://glottolog.org/resource/languoid/id/sout3173",
+       "drawn_as": ""
+      },
+      {
+       "name": "St. Matthias",
+       "code": "stma1240",
+       "url": "https://glottolog.org/resource/languoid/id/stma1240",
+       "drawn_as": ""
+      },
+      {
+       "name": "Temotu",
+       "code": "temo1244",
+       "url": "https://glottolog.org/resource/languoid/id/temo1244",
+       "drawn_as": ""
+      },
+      {
+       "name": "Western Oceanic linkage",
+       "code": "west2818",
+       "url": "https://glottolog.org/resource/languoid/id/west2818",
+       "drawn_as": ""
+      },
+      {
+       "name": "Yapesic",
+       "code": "yape1250",
+       "url": "https://glottolog.org/resource/languoid/id/yape1250",
+       "drawn_as": ""
+      }
+     ],
+     "differences": [
+      "Glottolog lists Micronesian and the Central Pacific linkage (which holds Polynesian) side by side under Oceanic, with no group of their own; Fig. 8 joins them under one '…'."
+     ]
+    },
+    {
+     "node": "POC-X2",
+     "printed": [
+      "Proto- Polynesian",
+      "(unlabelled line)"
+     ],
+     "elided": [
+      "POC-X3"
+     ],
+     "note": "Fig. 8 prints '…' above Proto-Polynesian and an unlabelled line beside it. In Glottolog the group directly above Polynesian is Tokalau Fijian, within the Central Pacific linkage.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Tokalau Fijian",
+      "code": "east2445",
+      "url": "https://glottolog.org/resource/languoid/id/east2445",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Eastern Fijian",
+       "code": "east2446",
+       "url": "https://glottolog.org/resource/languoid/id/east2446",
+       "drawn_as": ""
+      },
+      {
+       "name": "Polynesian",
+       "code": "poly1242",
+       "url": "https://glottolog.org/resource/languoid/id/poly1242",
+       "drawn_as": "Proto-Polynesian"
+      }
+     ],
+     "differences": [],
+     "title": "The '…' above Proto-Polynesian"
+    }
+   ]
+  },
+  "K10-F9": {
+   "item": "K10-F9",
+   "caption": "The Direction of Borrowing among the Three Reconstructed Forms",
+   "page": 11,
+   "transcribed_from": "findings/k2010/fig8_tree.csv",
+   "max_depth": 3,
+   "nodes": [
+    {
+     "id": "POC",
+     "name": "Proto-Oceanic",
+     "printed": "Proto-Oceanic",
+     "parent": null,
+     "depth": 0,
+     "drawn": "root",
+     "style": "plain",
+     "kind": "printed",
+     "note": "Transcribed by eye from K2010 p. 11 (Fig. 8); Fig. 9 is the same tree with two arrows added",
+     "glottolog": {
+      "name": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241"
+     },
+     "forms": [
+      {
+       "id": "CY-P-01",
+       "language": "Proto-Oceanic",
+       "form": "*(m)pulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "French-Wright 1983",
+       "ref_id": "french_wright1983",
+       "holding": "citation_only",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      },
+      {
+       "id": "CY-P-02",
+       "language": "Proto-Oceanic",
+       "form": "*bulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Ross 1996a",
+       "ref_id": "ross1996a",
+       "holding": "held_text",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      },
+      {
+       "id": "CY-P-03",
+       "language": "Proto-Oceanic",
+       "form": "*buRaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Geraghty 1990",
+       "ref_id": "geraghty1990",
+       "holding": "citation_only",
+       "page": "8",
+       "in_figure": false,
+       "note": "The hypothesis tested in CY1"
+      }
+     ]
+    },
+    {
+     "id": "POC-ADM",
+     "name": "Proto-Admiralty",
+     "printed": "Proto- Admiralty",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "Printed with a space after the hyphen; the box under it holds *pulak",
+     "glottolog": {
+      "name": "Admiralty Islands",
+      "code": "admi1239",
+      "url": "https://glottolog.org/resource/languoid/id/admi1239"
+     },
+     "forms": [
+      {
+       "id": "CY-P-04",
+       "language": "Proto-Admiralty",
+       "form": "*pulak",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "10; Fig. 8; Fig. 9; slide 21",
+       "in_figure": true,
+       "note": "Slides 20 and 22 print *pulaka (DX-06)"
+      }
+     ]
+    },
+    {
+     "id": "POC-IRR",
+     "name": "irregular forms",
+     "printed": "(irregular forms)",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "A line labelled '(irregular forms)': languages with irregular forms, not a subgroup",
+     "glottolog": null
+    },
+    {
+     "id": "POC-X1",
+     "name": "unlabeled-1",
+     "printed": "…",
+     "parent": "POC",
+     "depth": 1,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "ellipsis",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "POC-MIC",
+     "name": "Proto-Micronesian",
+     "printed": "Proto- Micronesian",
+     "parent": "POC-X1",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "The box under it holds *pʷulaka; fn. 9 says more specifically Proto-Chuukic-Ponapeic",
+     "glottolog": {
+      "name": "Micronesian",
+      "code": "micr1243",
+      "url": "https://glottolog.org/resource/languoid/id/micr1243"
+     },
+     "forms": [
+      {
+       "id": "CY-P-05",
+       "language": "Proto-Micronesian",
+       "form": "*pʷulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "10; Fig. 8; Fig. 9; slides 20-22",
+       "in_figure": true,
+       "note": "fn. 9: more specifically Proto-Chuukic-Ponapeic; slide 21 labels it PWM (DX-08). The PDF text layer writes pwulaka"
+      }
+     ]
+    },
+    {
+     "id": "POC-X2",
+     "name": "unlabeled-2",
+     "printed": "…",
+     "parent": "POC-X1",
+     "depth": 2,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "ellipsis",
+     "note": "",
+     "glottolog": null
+    },
+    {
+     "id": "POC-PN",
+     "name": "Proto-Polynesian",
+     "printed": "Proto- Polynesian",
+     "parent": "POC-X2",
+     "depth": 3,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "printed",
+     "note": "The box under it holds *pulaka",
+     "glottolog": {
+      "name": "Polynesian",
+      "code": "poly1242",
+      "url": "https://glottolog.org/resource/languoid/id/poly1242"
+     },
+     "forms": [
+      {
+       "id": "CY-P-06",
+       "language": "Proto-Polynesian",
+       "form": "*pulaka",
+       "meaning": "Cyrtosperma taro",
+       "source": "Kikusawa 2003 (as summarised in K2010)",
+       "ref_id": "kikusawa2003",
+       "holding": "citation_only",
+       "page": "Fig. 8; Fig. 9; slides 20-22",
+       "in_figure": true,
+       "note": "The text names Proto-Polynesian without a form (DX-10); fn. 10 attaches 'Proto-Lovongai-Nalik network' to it (DX-07)"
+      }
+     ]
+    },
+    {
+     "id": "POC-X3",
+     "name": "unlabeled-3",
+     "printed": "",
+     "parent": "POC-X2",
+     "depth": 3,
+     "drawn": "solid",
+     "style": "plain",
+     "kind": "unlabelled",
+     "note": "An unlabelled line to the right of Proto-Polynesian",
+     "glottolog": null
+    }
+   ],
+   "fill_ins": [
+    {
+     "node": "POC",
+     "printed": [
+      "Proto- Admiralty",
+      "(irregular forms)",
+      "…"
+     ],
+     "elided": [
+      "POC-X1"
+     ],
+     "note": "Fig. 8 draws three lines from Proto-Oceanic: Proto-Admiralty, '(irregular forms)', which is not a subgroup, and a '…' that leads to Proto-Micronesian and Proto-Polynesian.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Oceanic",
+      "code": "ocea1241",
+      "url": "https://glottolog.org/resource/languoid/id/ocea1241",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Admiralty Islands",
+       "code": "admi1239",
+       "url": "https://glottolog.org/resource/languoid/id/admi1239",
+       "drawn_as": "Proto-Admiralty"
+      },
+      {
+       "name": "Central Pacific linkage",
+       "code": "cent2060",
+       "url": "https://glottolog.org/resource/languoid/id/cent2060",
+       "drawn_as": "the '…' that leads to Proto-Polynesian (Polynesian is within it)"
+      },
+      {
+       "name": "Micronesian",
+       "code": "micr1243",
+       "url": "https://glottolog.org/resource/languoid/id/micr1243",
+       "drawn_as": "Proto-Micronesian, under the '…'"
+      },
+      {
+       "name": "North and Central Vanuatu",
+       "code": "nort3195",
+       "url": "https://glottolog.org/resource/languoid/id/nort3195",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southeast Solomonic",
+       "code": "sout2853",
+       "url": "https://glottolog.org/resource/languoid/id/sout2853",
+       "drawn_as": ""
+      },
+      {
+       "name": "Southern Melanesian",
+       "code": "sout3173",
+       "url": "https://glottolog.org/resource/languoid/id/sout3173",
+       "drawn_as": ""
+      },
+      {
+       "name": "St. Matthias",
+       "code": "stma1240",
+       "url": "https://glottolog.org/resource/languoid/id/stma1240",
+       "drawn_as": ""
+      },
+      {
+       "name": "Temotu",
+       "code": "temo1244",
+       "url": "https://glottolog.org/resource/languoid/id/temo1244",
+       "drawn_as": ""
+      },
+      {
+       "name": "Western Oceanic linkage",
+       "code": "west2818",
+       "url": "https://glottolog.org/resource/languoid/id/west2818",
+       "drawn_as": ""
+      },
+      {
+       "name": "Yapesic",
+       "code": "yape1250",
+       "url": "https://glottolog.org/resource/languoid/id/yape1250",
+       "drawn_as": ""
+      }
+     ],
+     "differences": [
+      "Glottolog lists Micronesian and the Central Pacific linkage (which holds Polynesian) side by side under Oceanic, with no group of their own; Fig. 8 joins them under one '…'."
+     ]
+    },
+    {
+     "node": "POC-X2",
+     "printed": [
+      "Proto- Polynesian",
+      "(unlabelled line)"
+     ],
+     "elided": [
+      "POC-X3"
+     ],
+     "note": "Fig. 8 prints '…' above Proto-Polynesian and an unlabelled line beside it. In Glottolog the group directly above Polynesian is Tokalau Fijian, within the Central Pacific linkage.",
+     "source": {
+      "name": "Glottolog",
+      "group": "Tokalau Fijian",
+      "code": "east2445",
+      "url": "https://glottolog.org/resource/languoid/id/east2445",
+      "retrieved": "2026-12-07"
+     },
+     "added": [
+      {
+       "name": "Eastern Fijian",
+       "code": "east2446",
+       "url": "https://glottolog.org/resource/languoid/id/east2446",
+       "drawn_as": ""
+      },
+      {
+       "name": "Polynesian",
+       "code": "poly1242",
+       "url": "https://glottolog.org/resource/languoid/id/poly1242",
+       "drawn_as": "Proto-Polynesian"
+      }
+     ],
+     "differences": [],
+     "title": "The '…' above Proto-Polynesian"
+    }
+   ],
+   "same_tree_as": "K10-F8",
+   "arrows": [
+    {
+     "from": "POC-MIC",
+     "to": "POC-ADM",
+     "kind": "borrowing",
+     "route": "R-CY3a",
+     "basis": "Proto-Admiralty drops final vowels and Micronesian does not add them, so pʷulaka > pulak",
+     "status": "draft_awaiting_review"
+    },
+    {
+     "from": "POC-MIC",
+     "to": "POC-PN",
+     "kind": "borrowing",
+     "route": "R-CY3b",
+     "basis": "stated with the Admiralties route; the phonological argument for this direction is not given in K2010",
+     "status": "draft_awaiting_review"
+    }
    ]
   }
  },
@@ -3057,6 +3726,3667 @@
     }
    ],
    "unmapped": [],
+   "notes": []
+  },
+  "K10-T5": {
+   "item": "K10-T5",
+   "caption": "Forms indicating turmeric or its product listed according to shared etymology",
+   "page": 13,
+   "source_given": "Quackenbush 1968 and 13 others",
+   "rows": [
+    {
+     "id": "T5-01-v1",
+     "row": "1",
+     "language": "Ulithi",
+     "label": "Ulithi",
+     "form": "ochol",
+     "printed": "ochol, gocol",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 9.9667,
+      "lon": 139.6667,
+      "basis": "Table 5 dataset: the island group (Ulithi).",
+      "url": "https://en.wikipedia.org/wiki/Ulithi"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "ulit1238",
+      "glottolog_name": "Ulithian",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-01-v2",
+     "row": "1",
+     "language": "Ulithi",
+     "label": "Ulithi",
+     "form": "gocol",
+     "printed": "ochol, gocol",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 9.9667,
+      "lon": 139.6667,
+      "basis": "Table 5 dataset: the island group (Ulithi).",
+      "url": "https://en.wikipedia.org/wiki/Ulithi"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "ulit1238",
+      "glottolog_name": "Ulithian",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-02",
+     "row": "2",
+     "language": "Fais",
+     "label": "Fais",
+     "form": "guchol",
+     "printed": "guchol",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 9.7603,
+      "lon": 140.5208,
+      "basis": "Table 5 dataset: the island (Fais).",
+      "url": "https://en.wikipedia.org/wiki/Fais_Island"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "ulit1238",
+      "glottolog_name": "Ulithian",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Lessa 1977",
+       "ref_id": "lessa1977",
+       "holding": "held_text",
+       "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "guchol",
+        "gloss": "turmeric (Curcuma sp.)",
+        "where": "p. 148",
+        "verdict": "supports",
+        "note": "Fais guchol appears in the turmeric entry."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-03",
+     "row": "3",
+     "language": "Yap",
+     "label": "Yap",
+     "form": "guchol",
+     "printed": "guchol",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 9.5,
+      "lon": 138.1167,
+      "basis": "Table 5 dataset: the island (Yap).",
+      "url": "https://en.wikipedia.org/wiki/Yap"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "yape1248",
+      "glottolog_name": "Yapese",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Workman et al. 1994",
+        "ref_id": "workman1994",
+        "holding": "citation_only",
+        "material_id": ""
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-04",
+     "row": "4",
+     "language": "Palau",
+     "label": "Palau",
+     "form": "kesól",
+     "printed": "kesól",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.3333,
+      "lon": 134.4833,
+      "basis": "Table 5 dataset: the island group (Palau).",
+      "url": "https://en.wikipedia.org/wiki/Palau"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "pala1344",
+      "glottolog_name": "Palauan",
+      "area": "Western Micronesia",
+      "note": "Table 5 dataset: point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid."
+     },
+     "trail": {
+      "cited": {
+       "source": "McManus 1977",
+       "ref_id": "mcmanus1977",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "McManus 1977",
+        "url": "https://tekinged.com",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "tekinged.com search and entry pages did not return the reng or kesol entries; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-05-v1",
+     "row": "5",
+     "language": "Ifaluk",
+     "label": "Ifaluk (Ifalik)",
+     "form": "gerel",
+     "printed": "gerel, geval",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.25,
+      "lon": 144.45,
+      "basis": "Table 5 dataset: the island (Ifaluk (Ifalik)).",
+      "url": "https://en.wikipedia.org/wiki/Ifalik"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Lessa 1977",
+       "ref_id": "lessa1977",
+       "holding": "held_text",
+       "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "gerel; geval",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "supports",
+        "note": "Ifaluk gerel and geval appear in the turmeric entry."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-05-v2",
+     "row": "5",
+     "language": "Ifaluk",
+     "label": "Ifaluk (Ifalik)",
+     "form": "geval",
+     "printed": "gerel, geval",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.25,
+      "lon": 144.45,
+      "basis": "Table 5 dataset: the island (Ifaluk (Ifalik)).",
+      "url": "https://en.wikipedia.org/wiki/Ifalik"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Lessa 1977",
+       "ref_id": "lessa1977",
+       "holding": "held_text",
+       "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "gerel; geval",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "supports",
+        "note": "Ifaluk gerel and geval appear in the turmeric entry."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-06",
+     "row": "6",
+     "language": "Sonsoror",
+     "label": "Sonsorol",
+     "form": "galowa",
+     "printed": "galowa",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "A",
+     "group_label": "Set A: kesol/guchol-like forms (turmeric plant), western Micronesia",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 5.3244,
+      "lon": 132.2211,
+      "basis": "Table 5 dataset: the island (Sonsorol).",
+      "url": "https://en.wikipedia.org/wiki/Sonsorol"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sons1243",
+      "glottolog_name": "Sonsorolese",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-07",
+     "row": "7",
+     "language": "Satawal",
+     "label": "Satawal",
+     "form": "jafan",
+     "printed": "jafan",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.3579,
+      "lon": 147.0373,
+      "basis": "Table 5 dataset: the island (Satawal).",
+      "url": "https://en.wikipedia.org/wiki/Satawal"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sata1237",
+      "glottolog_name": "Satawalese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Hidikata 1984",
+       "ref_id": "hijikata1984",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Quackenbush 1968",
+        "ref_id": "quackenbush1968",
+        "holding": "held_text",
+        "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-08",
+     "row": "8",
+     "language": "Puluwat",
+     "label": "Puluwat",
+     "form": "jafan",
+     "printed": "jafan",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.3572,
+      "lon": 149.2003,
+      "basis": "Table 5 dataset: the island (Puluwat).",
+      "url": "https://en.wikipedia.org/wiki/Puluwat"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pulu1242",
+      "glottolog_name": "Puluwatese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-09",
+     "row": "9",
+     "language": "Namonuito",
+     "label": "Namonuito",
+     "form": "jafan",
+     "printed": "jafan",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 8.6667,
+      "lon": 150.0,
+      "basis": "Table 5 dataset: the island group (Namonuito).",
+      "url": "https://en.wikipedia.org/wiki/Namonuito_Atoll"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "namo1247",
+      "glottolog_name": "Namonuito",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-10",
+     "row": "10",
+     "language": "Pulap",
+     "label": "Pulap",
+     "form": "jafan",
+     "printed": "jafan",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.6383,
+      "lon": 149.4294,
+      "basis": "Table 5 dataset: the island group (Pulap).",
+      "url": "https://en.wikipedia.org/wiki/Pulap"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pula1265",
+      "glottolog_name": "Pulapese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-11-v1",
+     "row": "11",
+     "language": "Chuuk",
+     "label": "Chuuk Lagoon",
+     "form": "jafan",
+     "printed": "jafan, äfän",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.415,
+      "lon": 151.735,
+      "basis": "Table 5 dataset: the island group (Chuuk Lagoon).",
+      "url": "https://en.wikipedia.org/wiki/Chuuk_Lagoon"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "chuu1238",
+      "glottolog_name": "Chuukese",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: lagoon centroid, not a single island."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [
+       {
+        "source": "Lessa 1977",
+        "ref_id": "lessa1977",
+        "holding": "held_text",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       },
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "iifan",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "differs",
+        "note": "Truk entry gives iifan, not jafan or aefan as printed; orthography may differ. Chuuk jafan form not found under Lessa."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-11-v2",
+     "row": "11",
+     "language": "Chuuk",
+     "label": "Chuuk Lagoon",
+     "form": "äfän",
+     "printed": "jafan, äfän",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.415,
+      "lon": 151.735,
+      "basis": "Table 5 dataset: the island group (Chuuk Lagoon).",
+      "url": "https://en.wikipedia.org/wiki/Chuuk_Lagoon"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "chuu1238",
+      "glottolog_name": "Chuukese",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: lagoon centroid, not a single island."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [
+       {
+        "source": "Lessa 1977",
+        "ref_id": "lessa1977",
+        "holding": "held_text",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       },
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "iifan",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "differs",
+        "note": "Truk entry gives iifan, not jafan or aefan as printed; orthography may differ. Chuuk jafan form not found under Lessa."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-12",
+     "row": "12",
+     "language": "Nama",
+     "label": "Nama",
+     "form": "jafen",
+     "printed": "jafen",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "B",
+     "group_label": "Set B: jafan-like forms (turmeric plant), centred on Chuuk within the sawei exchange network area",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 6.98,
+      "lon": 152.53,
+      "basis": "Table 5 dataset: the island (Nama), approximate and not verified.",
+      "url": ""
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: coordinate unverified; language assignment unverified."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-13",
+     "row": "13",
+     "language": "Yap",
+     "label": "Yap",
+     "form": "[yunu]tsig",
+     "printed": "[yunu]tsig",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 9.5,
+      "lon": 138.1167,
+      "basis": "Table 5 dataset: the island (Yap).",
+      "url": "https://en.wikipedia.org/wiki/Yap"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "yape1248",
+      "glottolog_name": "Yapese",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Müller 1917",
+       "ref_id": "muller1917",
+       "holding": "held_text",
+       "material_id": "2861e143-1dda-4f45-a467-bc246e1b59ec"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-14",
+     "row": "14",
+     "language": "Sonsoror",
+     "label": "Sonsorol",
+     "form": "teik",
+     "printed": "teik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 5.3244,
+      "lon": 132.2211,
+      "basis": "Table 5 dataset: the island (Sonsorol).",
+      "url": "https://en.wikipedia.org/wiki/Sonsorol"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sons1243",
+      "glottolog_name": "Sonsorolese",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-15",
+     "row": "15",
+     "language": "Woleai",
+     "label": "Woleai",
+     "form": "taig",
+     "printed": "taig",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.367,
+      "lon": 143.9,
+      "basis": "Table 5 dataset: the island group (Woleai).",
+      "url": "https://en.wikipedia.org/wiki/Woleai"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-16",
+     "row": "16",
+     "language": "Satawal",
+     "label": "Satawal",
+     "form": "tajak",
+     "printed": "tajak",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.3579,
+      "lon": 147.0373,
+      "basis": "Table 5 dataset: the island (Satawal).",
+      "url": "https://en.wikipedia.org/wiki/Satawal"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sata1237",
+      "glottolog_name": "Satawalese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Hidikata 1984",
+       "ref_id": "hijikata1984",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-17",
+     "row": "17",
+     "language": "Puluwat",
+     "label": "Puluwat",
+     "form": "tajiko",
+     "printed": "tajiko",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.3572,
+      "lon": 149.2003,
+      "basis": "Table 5 dataset: the island (Puluwat).",
+      "url": "https://en.wikipedia.org/wiki/Puluwat"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pulu1242",
+      "glottolog_name": "Puluwatese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-18",
+     "row": "18",
+     "language": "Namonuito",
+     "label": "Namonuito",
+     "form": "tejik",
+     "printed": "tejik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 8.6667,
+      "lon": 150.0,
+      "basis": "Table 5 dataset: the island group (Namonuito).",
+      "url": "https://en.wikipedia.org/wiki/Namonuito_Atoll"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "namo1247",
+      "glottolog_name": "Namonuito",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-19",
+     "row": "19",
+     "language": "Pulap",
+     "label": "Pulap",
+     "form": "tejik",
+     "printed": "tejik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.6383,
+      "lon": 149.4294,
+      "basis": "Table 5 dataset: the island group (Pulap).",
+      "url": "https://en.wikipedia.org/wiki/Pulap"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pula1265",
+      "glottolog_name": "Pulapese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-20",
+     "row": "20",
+     "language": "Pulusuk",
+     "label": "Pulusuk",
+     "form": "tajik",
+     "printed": "tajik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 6.6898,
+      "lon": 149.3021,
+      "basis": "Table 5 dataset: the island (Pulusuk).",
+      "url": "https://en.wikipedia.org/wiki/Pulusuk"
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: language assignment unverified."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-21",
+     "row": "21",
+     "language": "Muriro",
+     "label": "Murilo",
+     "form": "tejik",
+     "printed": "tejik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 8.65,
+      "lon": 152.0,
+      "basis": "Table 5 dataset: the island (Murilo), approximate and not verified.",
+      "url": ""
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: coordinate unverified; language assignment unverified."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-22",
+     "row": "22",
+     "language": "Chuuk",
+     "label": "Chuuk Lagoon",
+     "form": "teik",
+     "printed": "teik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.415,
+      "lon": 151.735,
+      "basis": "Table 5 dataset: the island group (Chuuk Lagoon).",
+      "url": "https://en.wikipedia.org/wiki/Chuuk_Lagoon"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "chuu1238",
+      "glottolog_name": "Chuukese",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: lagoon centroid, not a single island."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [
+       {
+        "source": "Lessa 1977",
+        "ref_id": "lessa1977",
+        "holding": "held_text",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       },
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "iifan (Truk only)",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "not_found",
+        "note": "No teik form under Lessa's turmeric entry; only the Truk iifan form is listed."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-23",
+     "row": "23",
+     "language": "Nama",
+     "label": "Nama",
+     "form": "tejik",
+     "printed": "tejik",
+     "gloss": "powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "C",
+     "group_label": "Set C: teik/tajik-like forms (turmeric product, powdered dye), Chuuk to Yap and beyond along the sawei network",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 6.98,
+      "lon": 152.53,
+      "basis": "Table 5 dataset: the island (Nama), approximate and not verified.",
+      "url": ""
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: coordinate unverified; language assignment unverified."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-24-v1",
+     "row": "24",
+     "language": "Mariana Is.",
+     "label": "Mariana Islands",
+     "form": "[m]ango",
+     "printed": "[m]ango, [m]ango'",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 16.7,
+      "lon": 145.78,
+      "basis": "Table 5 dataset: a point for the region (Mariana Islands).",
+      "url": "https://en.wikipedia.org/wiki/Mariana_Islands"
+     },
+     "node": {
+      "id": "WMP-CHA",
+      "name": "Chamorro",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Chamorro, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "cham1312",
+      "glottolog_name": "Chamorro",
+      "area": "Western Micronesia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location; Chamorro assumed for Mariana Is.."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Workman et al. 1994",
+        "ref_id": "workman1994",
+        "holding": "citation_only",
+        "material_id": ""
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-24-v2",
+     "row": "24",
+     "language": "Mariana Is.",
+     "label": "Mariana Islands",
+     "form": "[m]ango'",
+     "printed": "[m]ango, [m]ango'",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 16.7,
+      "lon": 145.78,
+      "basis": "Table 5 dataset: a point for the region (Mariana Islands).",
+      "url": "https://en.wikipedia.org/wiki/Mariana_Islands"
+     },
+     "node": {
+      "id": "WMP-CHA",
+      "name": "Chamorro",
+      "depth": 4,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Chamorro, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "cham1312",
+      "glottolog_name": "Chamorro",
+      "area": "Western Micronesia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location; Chamorro assumed for Mariana Is.."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Workman et al. 1994",
+        "ref_id": "workman1994",
+        "holding": "citation_only",
+        "material_id": ""
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-25",
+     "row": "25",
+     "language": "Woleai",
+     "label": "Woleai",
+     "form": "jango[shing]",
+     "printed": "jango[shing]",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.367,
+      "lon": 143.9,
+      "basis": "Table 5 dataset: the island group (Woleai).",
+      "url": "https://en.wikipedia.org/wiki/Woleai"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-26-v1",
+     "row": "26",
+     "language": "Ifaluk",
+     "label": "Ifaluk (Ifalik)",
+     "form": "ango[rlk]",
+     "printed": "ango[rlk], yango[shik]",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.25,
+      "lon": 144.45,
+      "basis": "Table 5 dataset: the island (Ifaluk (Ifalik)).",
+      "url": "https://en.wikipedia.org/wiki/Ifalik"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Lessa 1977",
+       "ref_id": "lessa1977",
+       "holding": "held_text",
+       "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "angorlk; yango shik",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "supports",
+        "note": "Ifaluk angorlk and yango shik appear in the turmeric entry."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-26-v2",
+     "row": "26",
+     "language": "Ifaluk",
+     "label": "Ifaluk (Ifalik)",
+     "form": "yango[shik]",
+     "printed": "ango[rlk], yango[shik]",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "13",
+     "place": {
+      "lat": 7.25,
+      "lon": 144.45,
+      "basis": "Table 5 dataset: the island (Ifaluk (Ifalik)).",
+      "url": "https://en.wikipedia.org/wiki/Ifalik"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Lessa 1977",
+       "ref_id": "lessa1977",
+       "holding": "held_text",
+       "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "angorlk; yango shik",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "supports",
+        "note": "Ifaluk angorlk and yango shik appear in the turmeric entry."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-27-plant",
+     "row": "27",
+     "language": "Pohnpei",
+     "label": "Pohnpei",
+     "form": "ong",
+     "printed": "ong",
+     "gloss": "turmeric (plant), powdered dye",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 6.9,
+      "lon": 158.225,
+      "basis": "Table 5 dataset: the island (Pohnpei).",
+      "url": "https://en.wikipedia.org/wiki/Pohnpei"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pohn1238",
+      "glottolog_name": "Pohnpeian",
+      "area": "Eastern Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Glassman 1952",
+        "ref_id": "glassman1952",
+        "holding": "held_text",
+        "material_id": "3da4b730-a53a-4685-88d1-630eb784c301"
+       },
+       {
+        "source": "Lessa 1977",
+        "ref_id": "lessa1977",
+        "holding": "held_text",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Glassman 1952",
+        "url": "https://hbs.bishopmuseum.org/pubs-online/pdf/bull209.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Bishop Museum PDF returned client_error on two attempts; not checked."
+       },
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "not_found",
+        "note": "No Pohnpei ong form in Lessa's turmeric entry. Glassman and Barrau are cited for this row, not checked here."
+       },
+       {
+        "source": "NTBG herbarium sheet PTBG1000037655 (M. J. Balick 4029), Curcuma longa, Pohnpei",
+        "url": "https://ntbg.org/database/herbarium/detail/PTBG1000037655",
+        "found": "Ong Cik",
+        "gloss": "vernacular name [Pohnpeian] of cultivated Curcuma longa; English 'Turmeric'",
+        "where": "specimen record",
+        "verdict": "supports",
+        "note": "Botanical specimen evidence (cultivated, house garden, Nett, Pohnpei) for the Set D form; ingested into the Workbench as material 3e61cf7a."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-27-product",
+     "row": "27",
+     "language": "Pohnpei",
+     "label": "Pohnpei",
+     "form": "ong",
+     "printed": "ong",
+     "gloss": "turmeric (plant), powdered dye",
+     "meaning": "turmeric_product",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 6.9,
+      "lon": 158.225,
+      "basis": "Table 5 dataset: the island (Pohnpei).",
+      "url": "https://en.wikipedia.org/wiki/Pohnpei"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pohn1238",
+      "glottolog_name": "Pohnpeian",
+      "area": "Eastern Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [
+       {
+        "source": "Glassman 1952",
+        "ref_id": "glassman1952",
+        "holding": "held_text",
+        "material_id": "3da4b730-a53a-4685-88d1-630eb784c301"
+       },
+       {
+        "source": "Lessa 1977",
+        "ref_id": "lessa1977",
+        "holding": "held_text",
+        "material_id": "0e179cd4-1cd8-467d-bf8e-b349537f489b"
+       }
+      ],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Glassman 1952",
+        "url": "https://hbs.bishopmuseum.org/pubs-online/pdf/bull209.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Bishop Museum PDF returned client_error on two attempts; not checked."
+       },
+       {
+        "source": "Lessa 1977",
+        "url": "https://micronesica.org/sites/default/files/traditional_uses_of_the_vascular_plants_of_ulithi_atoll_with_comparative_notes-micronesica_vol._13_no._2_dec._1977o.pdf",
+        "found": "",
+        "gloss": "turmeric",
+        "where": "p. 148",
+        "verdict": "not_found",
+        "note": "No Pohnpei ong form in Lessa's turmeric entry. Glassman and Barrau are cited for this row, not checked here."
+       },
+       {
+        "source": "NTBG herbarium sheet PTBG1000037655 (M. J. Balick 4029), Curcuma longa, Pohnpei",
+        "url": "https://ntbg.org/database/herbarium/detail/PTBG1000037655",
+        "found": "Ong Cik",
+        "gloss": "vernacular name [Pohnpeian] of cultivated Curcuma longa; English 'Turmeric'",
+        "where": "specimen record",
+        "verdict": "supports",
+        "note": "Botanical specimen evidence (cultivated, house garden, Nett, Pohnpei) for the Set D form; ingested into the Workbench as material 3e61cf7a."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-28",
+     "row": "28",
+     "language": "Mokil",
+     "label": "Mokil (Mwoakilloa)",
+     "form": "oang",
+     "printed": "oang",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 6.6833,
+      "lon": 159.75,
+      "basis": "Table 5 dataset: the island (Mokil (Mwoakilloa)), approximate and not verified.",
+      "url": ""
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "moki1238",
+      "glottolog_name": "Mokilese",
+      "area": "Eastern Micronesia",
+      "note": "Table 5 dataset: coordinate unverified."
+     },
+     "trail": {
+      "cited": {
+       "source": "Harrison and Adbert 1977",
+       "ref_id": "harrison_albert1977",
+       "holding": "held_text",
+       "material_id": "968c9b5f-1dec-4fd9-b3fc-fcd45bd2803d"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Harrison and Adbert 1977",
+        "url": "https://manifold.uhpress.hawaii.edu",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Hawai'i Open landing page only; the Mokilese dictionary was not reachable; not checked. Row prints 'Adbert' for Albert."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-29",
+     "row": "29",
+     "language": "Samoa",
+     "label": "Samoa",
+     "form": "ago",
+     "printed": "ago",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -13.8333,
+      "lon": -171.7622,
+      "basis": "Table 5 dataset: a point for the region (Samoa).",
+      "url": "https://en.wikipedia.org/wiki/Samoa"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "samo1305",
+      "glottolog_name": "Samoan",
+      "area": "Polynesia",
+      "note": "Table 5 dataset: region-level label: point is the capital Apia, not a language location."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-30",
+     "row": "30",
+     "language": "Tonga",
+     "label": "Tonga",
+     "form": "ango",
+     "printed": "ango",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -21.1333,
+      "lon": -175.2,
+      "basis": "Table 5 dataset: a point for the region (Tonga).",
+      "url": "https://en.wikipedia.org/wiki/Tonga"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tong1325",
+      "glottolog_name": "Tonga (Tonga Islands)",
+      "area": "Polynesia",
+      "note": "Table 5 dataset: region-level label: point is the capital Nuku'alofa, not a language location."
+     },
+     "trail": {
+      "cited": {
+       "source": "Gifford 1929",
+       "ref_id": "gifford1929",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-31",
+     "row": "31",
+     "language": "Ontong Java",
+     "label": "Ontong Java",
+     "form": "ango",
+     "printed": "ango",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -5.2667,
+      "lon": 159.35,
+      "basis": "Table 5 dataset: the island group (Ontong Java).",
+      "url": "https://en.wikipedia.org/wiki/Ontong_Java_Atoll"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "onto1237",
+      "glottolog_name": "Luangiua",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-32",
+     "row": "32",
+     "language": "Tikopia",
+     "label": "Tikopia",
+     "form": "aŋo",
+     "printed": "aŋo",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -12.2965,
+      "lon": 168.8319,
+      "basis": "Table 5 dataset: the island (Tikopia).",
+      "url": "https://en.wikipedia.org/wiki/Tikopia"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tiko1237",
+      "glottolog_name": "Tikopia",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-33",
+     "row": "33",
+     "language": "Anuta",
+     "label": "Anuta",
+     "form": "ago",
+     "printed": "ago",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.6108,
+      "lon": 169.8503,
+      "basis": "Table 5 dataset: the island (Anuta).",
+      "url": "https://en.wikipedia.org/wiki/Anuta"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "anut1237",
+      "glottolog_name": "Anuta",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-34",
+     "row": "34",
+     "language": "Belona",
+     "label": "Bellona",
+     "form": "ago",
+     "printed": "ago",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.3,
+      "lon": 159.8,
+      "basis": "Table 5 dataset: the island (Bellona).",
+      "url": "https://en.wikipedia.org/wiki/Bellona_Island"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "renn1242",
+      "glottolog_name": "Rennell-Bellona",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Sofus 1975",
+       "ref_id": "sofus1975",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-35",
+     "row": "35",
+     "language": "Rennell",
+     "label": "Rennell",
+     "form": "ango",
+     "printed": "ango",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.667,
+      "lon": 160.167,
+      "basis": "Table 5 dataset: the island (Rennell).",
+      "url": "https://en.wikipedia.org/wiki/Rennell_Island"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "renn1242",
+      "glottolog_name": "Rennell-Bellona",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-36",
+     "row": "36",
+     "language": "PNG",
+     "label": "Papua New Guinea",
+     "form": "aŋo",
+     "printed": "aŋo",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -9.4789,
+      "lon": 147.1494,
+      "basis": "Table 5 dataset: a point for the region (Papua New Guinea).",
+      "url": "https://en.wikipedia.org/wiki/Papua_New_Guinea"
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Melanesia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location (Port Moresby)."
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-37",
+     "row": "37",
+     "language": "Fiji",
+     "label": "Fiji",
+     "form": "aŋo",
+     "printed": "aŋo",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -18.167,
+      "lon": 178.45,
+      "basis": "Table 5 dataset: a point for the region (Fiji).",
+      "url": "https://en.wikipedia.org/wiki/Fiji"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "fiji1243",
+      "glottolog_name": "Fijian",
+      "area": "Melanesia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location (Suva)."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-38-v1",
+     "row": "38",
+     "language": "Philippines",
+     "label": "Philippines",
+     "form": "thango",
+     "printed": "thango, angai, pangao",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 13.0,
+      "lon": 122.0,
+      "basis": "Table 5 dataset: a point for the region (Philippines).",
+      "url": "https://en.wikipedia.org/wiki/Philippines"
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Island SE Asia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-38-v2",
+     "row": "38",
+     "language": "Philippines",
+     "label": "Philippines",
+     "form": "angai",
+     "printed": "thango, angai, pangao",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 13.0,
+      "lon": 122.0,
+      "basis": "Table 5 dataset: a point for the region (Philippines).",
+      "url": "https://en.wikipedia.org/wiki/Philippines"
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Island SE Asia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-38-v3",
+     "row": "38",
+     "language": "Philippines",
+     "label": "Philippines",
+     "form": "pangao",
+     "printed": "thango, angai, pangao",
+     "gloss": "turmeric (plant)",
+     "meaning": "turmeric_plant",
+     "etymon": "D",
+     "group_label": "Set D: *yaŋo reflexes (yango/aŋo-like",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 13.0,
+      "lon": 122.0,
+      "basis": "Table 5 dataset: a point for the region (Philippines).",
+      "url": "https://en.wikipedia.org/wiki/Philippines"
+     },
+     "node": null,
+     "language_info": {
+      "glottocode": "",
+      "glottolog_name": "",
+      "area": "Island SE Asia",
+      "note": "Table 5 dataset: region-level label: point is a centroid, not a language location."
+     },
+     "trail": {
+      "cited": {
+       "source": "Barrau 1961",
+       "ref_id": "barrau1961",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-39",
+     "row": "39",
+     "language": "Palau",
+     "label": "Palau",
+     "form": "reng",
+     "printed": "reng",
+     "gloss": "turmeric (grated and boiled with oil and used as women's skin treatment)",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "assumed: preparation of turmeric (skin treatment) read as product",
+     "page": "14",
+     "place": {
+      "lat": 7.3333,
+      "lon": 134.4833,
+      "basis": "Table 5 dataset: the island group (Palau).",
+      "url": "https://en.wikipedia.org/wiki/Palau"
+     },
+     "node": {
+      "id": "WMP",
+      "name": "Western Malayo–Polynesian",
+      "depth": 3,
+      "rule": "fallback",
+      "basis": "Malayo-Polynesian, but in none of the groups the figure names: it sits on the dotted (Western Malayo–Polynesian) grouping, the deepest node that contains it."
+     },
+     "language_info": {
+      "glottocode": "pala1344",
+      "glottolog_name": "Palauan",
+      "area": "Western Micronesia",
+      "note": "Table 5 dataset: point is Koror (Wikipedia 7°20'N 134°29'E), not a country centroid."
+     },
+     "trail": {
+      "cited": {
+       "source": "McManus 1977",
+       "ref_id": "mcmanus1977",
+       "holding": "citation_only",
+       "material_id": ""
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "McManus 1977",
+        "url": "https://tekinged.com",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "tekinged.com search and entry pages did not return the reng or kesol entries; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-40",
+     "row": "40",
+     "language": "Yap",
+     "label": "Yap",
+     "form": "reng",
+     "printed": "reng",
+     "gloss": "turmeric powder, mainly used by women",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 9.5,
+      "lon": 138.1167,
+      "basis": "Table 5 dataset: the island (Yap).",
+      "url": "https://en.wikipedia.org/wiki/Yap"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "yape1248",
+      "glottolog_name": "Yapese",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Müller 1917",
+       "ref_id": "muller1917",
+       "holding": "held_text",
+       "material_id": "2861e143-1dda-4f45-a467-bc246e1b59ec"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": []
+     }
+    },
+    {
+     "id": "T5-41",
+     "row": "41",
+     "language": "Woleai",
+     "label": "Woleai",
+     "form": "rang",
+     "printed": "rang",
+     "gloss": "turmeric, yellow or orange-colored baby [sic.] powder",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 7.367,
+      "lon": 143.9,
+      "basis": "Table 5 dataset: the island group (Woleai).",
+      "url": "https://en.wikipedia.org/wiki/Woleai"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Sohn and Tawerilmang 1976",
+       "ref_id": "sohn1976",
+       "holding": "held_text",
+       "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Sohn and Tawerilmang 1976",
+        "url": "https://manifold.uhpress.hawaii.edu",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Hawai'i Open landing page only; the Woleaian dictionary was not reachable; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-42",
+     "row": "42",
+     "language": "Faraulep",
+     "label": "Faraulep",
+     "form": "rang",
+     "printed": "rang",
+     "gloss": "1. turmeric; 2. to apply turmeric on one's body",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+     "page": "14",
+     "place": {
+      "lat": 8.6,
+      "lon": 144.55,
+      "basis": "Table 5 dataset: the island (Faraulep).",
+      "url": "https://en.wikipedia.org/wiki/Faraulep"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Sohn and Tawerilmang 1976",
+       "ref_id": "sohn1976",
+       "holding": "held_text",
+       "material_id": "3c258f24-a7d8-4ea1-9620-35a67efa42bf"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Sohn and Tawerilmang 1976",
+        "url": "https://manifold.uhpress.hawaii.edu",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Hawai'i Open landing page only; the Woleaian dictionary was not reachable; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-43",
+     "row": "43",
+     "language": "Bellona",
+     "label": "Bellona",
+     "form": "ŋeŋa",
+     "printed": "ŋeŋa",
+     "gloss": "turmeric dye",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.3,
+      "lon": 159.8,
+      "basis": "Table 5 dataset: the island (Bellona).",
+      "url": "https://en.wikipedia.org/wiki/Bellona_Island"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "renn1242",
+      "glottolog_name": "Rennell-Bellona",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-44",
+     "row": "44",
+     "language": "Rennell",
+     "label": "Rennell",
+     "form": "ŋgeŋa",
+     "printed": "ŋgeŋa",
+     "gloss": "turmeric dye",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.667,
+      "lon": 160.167,
+      "basis": "Table 5 dataset: the island (Rennell).",
+      "url": "https://en.wikipedia.org/wiki/Rennell_Island"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "renn1242",
+      "glottolog_name": "Rennell-Bellona",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-45",
+     "row": "45",
+     "language": "Ontong Java",
+     "label": "Ontong Java",
+     "form": "āleŋa",
+     "printed": "āleŋa",
+     "gloss": "turmeric dye",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -5.2667,
+      "lon": 159.35,
+      "basis": "Table 5 dataset: the island group (Ontong Java).",
+      "url": "https://en.wikipedia.org/wiki/Ontong_Java_Atoll"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "onto1237",
+      "glottolog_name": "Luangiua",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-46",
+     "row": "46",
+     "language": "Sikaiana",
+     "label": "Sikaiana",
+     "form": "kālena",
+     "printed": "kālena",
+     "gloss": "turmeric",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+     "page": "14",
+     "place": {
+      "lat": -8.4,
+      "lon": 162.9,
+      "basis": "Table 5 dataset: the island (Sikaiana).",
+      "url": "https://en.wikipedia.org/wiki/Sikaiana"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sika1261",
+      "glottolog_name": "Sikaiana",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-47",
+     "row": "47",
+     "language": "Pileni",
+     "label": "Pileni",
+     "form": "leiŋa",
+     "printed": "leiŋa",
+     "gloss": "turmeric",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "assumed: bare gloss 'turmeric'; Set E treated as product terms (p.17.1)",
+     "page": "14",
+     "place": {
+      "lat": -10.21,
+      "lon": 166.17,
+      "basis": "Table 5 dataset: the island group (Pileni).",
+      "url": "https://en.wikipedia.org/wiki/Reef_Islands"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "pile1238",
+      "glottolog_name": "Vaeakau-Taumako",
+      "area": "Polynesian Outlier",
+      "note": "Table 5 dataset: point is Reef Islands group centre, not Pileni itself."
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-48",
+     "row": "48",
+     "language": "Tikopia",
+     "label": "Tikopia",
+     "form": "reŋa",
+     "printed": "reŋa",
+     "gloss": "turmeric dye",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -12.2965,
+      "lon": 168.8319,
+      "basis": "Table 5 dataset: the island (Tikopia).",
+      "url": "https://en.wikipedia.org/wiki/Tikopia"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tiko1237",
+      "glottolog_name": "Tikopia",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-49",
+     "row": "49",
+     "language": "Anuta",
+     "label": "Anuta",
+     "form": "reŋa",
+     "printed": "reŋa",
+     "gloss": "turmeric dye",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": -11.6108,
+      "lon": 169.8503,
+      "basis": "Table 5 dataset: the island (Anuta).",
+      "url": "https://en.wikipedia.org/wiki/Anuta"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "anut1237",
+      "glottolog_name": "Anuta",
+      "area": "Polynesian Outlier",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Tryon and Hackman 1983",
+       "ref_id": "tryon_hackman1983",
+       "holding": "held_text",
+       "material_id": "6d638414-58ee-49b8-89a0-64add91b84f2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Tryon and Hackman 1983",
+        "url": "https://openresearch-repository.anu.edu.au",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "ANU/Pacific Linguistics full text not located in the time budget; not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-50",
+     "row": "50",
+     "language": "Tobi",
+     "label": "Tobi (Hatohobei)",
+     "form": "gaaŋ",
+     "printed": "gaaŋ",
+     "gloss": "turmeric powder",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 3.0061,
+      "lon": 131.1239,
+      "basis": "Table 5 dataset: the island (Tobi (Hatohobei)).",
+      "url": "https://en.wikipedia.org/wiki/Hatohobei"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "tobi1238",
+      "glottolog_name": "Tobian",
+      "area": "Western Micronesia",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-51",
+     "row": "51",
+     "language": "Ulithi Area",
+     "label": "Ulithi (area)",
+     "form": "raaŋ",
+     "printed": "raaŋ",
+     "gloss": "turmeric powder",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 9.9667,
+      "lon": 139.6667,
+      "basis": "Table 5 dataset: the island group (Ulithi (area)).",
+      "url": "https://en.wikipedia.org/wiki/Ulithi"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "ulit1238",
+      "glottolog_name": "Ulithian",
+      "area": "Western Micronesia",
+      "note": "Table 5 dataset: area label: same point as Ulithi."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-52",
+     "row": "52",
+     "language": "Woleai Area",
+     "label": "Woleai (area)",
+     "form": "raaŋ",
+     "printed": "raaŋ",
+     "gloss": "turmeric powder",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 7.367,
+      "lon": 143.9,
+      "basis": "Table 5 dataset: the island group (Woleai (area)).",
+      "url": "https://en.wikipedia.org/wiki/Woleai"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "wole1240",
+      "glottolog_name": "Woleaian",
+      "area": "Central Carolines",
+      "note": "Table 5 dataset: area label: same point as Woleai."
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    },
+    {
+     "id": "T5-53",
+     "row": "53",
+     "language": "Satawal",
+     "label": "Satawal",
+     "form": "raaŋ",
+     "printed": "raaŋ",
+     "gloss": "turmeric powder",
+     "meaning": "turmeric_product",
+     "etymon": "E",
+     "group_label": "Set E: *deŋ(w)a / lenga-like reflexes (turmeric product, dye or powder), inherited from Proto-Oceanic",
+     "status": "",
+     "formation": "",
+     "comment": "",
+     "page": "14",
+     "place": {
+      "lat": 7.3579,
+      "lon": 147.0373,
+      "basis": "Table 5 dataset: the island (Satawal).",
+      "url": "https://en.wikipedia.org/wiki/Satawal"
+     },
+     "node": {
+      "id": "OC",
+      "name": "Oceanic",
+      "depth": 5,
+      "rule": "glottolog",
+      "basis": "Glottolog classifies it under Oceanic, which the figure names."
+     },
+     "language_info": {
+      "glottocode": "sata1237",
+      "glottolog_name": "Satawalese",
+      "area": "Central Carolines",
+      "note": ""
+     },
+     "trail": {
+      "cited": {
+       "source": "Quackenbush 1968",
+       "ref_id": "quackenbush1968",
+       "holding": "held_text",
+       "material_id": "f9b02a71-fb79-4842-bd24-0be6441a28b2"
+      },
+      "also_cited": [],
+      "database": null,
+      "notes": [],
+      "checks": [
+       {
+        "source": "Quackenbush 1968",
+        "url": "https://friendsoftobi.org/misc/documentarchive/quackenbush1968.pdf",
+        "found": "",
+        "gloss": "",
+        "where": "",
+        "verdict": "not_checked",
+        "note": "Appendix 1 word list not present in the readable text (fetch ended in the body, about 46k characters on the second offset); not checked."
+       }
+      ]
+     }
+    }
+   ],
+   "unmapped": [],
+   "notes": [
+    {
+     "id": "Elevation",
+     "text": "Fig. 1 names no group below Oceanic, so on the elevation surface the 27 Oceanic places here all sit on Oceanic (elevation 1); Palau on Western Malayo–Polynesian (elevation 3); Mariana Islands on Chamorro (elevation 2)."
+    },
+    {
+     "id": "Not on the tree",
+     "text": "Murilo, Nama, Papua New Guinea, Philippines, Pulusuk have no Glottolog languoid in the Table 5 dataset (a place or region name only), so they are mapped but not placed on the tree or the elevation surface."
+    },
+    {
+     "id": "Look-up",
+     "text": "Pollex (Biggs & Clark), reconstructions index, entry ago1: found: *AGO.A (Austronesian level) 'a plant, turmeric (Curcuma longa)'. Supports the D-set ago/ango family as a protoform gloss. Reflexes not shown on the page read."
+    },
+    {
+     "id": "Look-up",
+     "text": "Pollex (Biggs & Clark), protoforms *renga, *kesol, *reng: not checked. Not on the page read; the search box was not run for these forms."
+    },
+    {
+     "id": "Look-up",
+     "text": "Bender et al. 2003 (protoform *aŋo), p. 287: not found; the source has PCK *daiko 'turmeric'. *aŋo is not in this text. The only turmeric reconstruction is Proto-Chuukic *daiko, which is not cited by any row."
+    },
+    {
+     "id": "Look-up",
+     "text": "Austronesian Comparative Dictionary (PMP *kunij, *laŋa): not checked. The landing page and cognateset filter page did not list entries; not checked."
+    },
+    {
+     "id": "Look-up",
+     "text": "Lee Ling, Ethnobotanic flora in and around Paies, Pohnpei (College of Micronesia-FSM), Curcuma longa entry: found: Curcuma longa 'used in oil on skin and burns; powder applied to skin for dancing (Yap)'. Ethnobotanical support for the claim that turmeric powder is used on the body (cf. Set E reng, women's powder in Yap and Palau); ingested as material 84596b98."
+    }
+   ]
+  },
+  "K10-F6": {
+   "item": "K10-F6",
+   "caption": "Geographical Distribution of Words Referring to Cyrtosperma Taro Presented in Barrau 1956",
+   "page": 9,
+   "source_given": "Barrau 1956",
+   "rows": [],
+   "unmapped": [
+    {
+     "id": "F6-01",
+     "label": "galiang: Western Micronesia (Palau area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-02",
+     "label": "palau: Western Micronesia (Palau area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-03",
+     "label": "palauan: Western Micronesia (Palau area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-04",
+     "label": "baba: Western Micronesia (north; Marianas area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-05",
+     "label": "lok: Central Micronesia (western Carolines)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-06",
+     "label": "pwolok: Central Micronesia (western Carolines)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-07",
+     "label": "brak: Central Micronesia (western Carolines)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-08",
+     "label": "mwang: Central Micronesia (Carolines)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-09",
+     "label": "puna: Central Micronesia (Chuuk area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-10",
+     "label": "pura: Central Micronesia (Chuuk area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-11",
+     "label": "puraka: Central Micronesia (Chuuk area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-12",
+     "label": "iaraj: Eastern Micronesia",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-13",
+     "label": "babai: Eastern Micronesia (Kiribati area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-14",
+     "label": "ula: Near Oceania (north of New Guinea)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-15",
+     "label": "kakake: Near Oceania (Solomons area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-16",
+     "label": "brokka: Remote Oceania (south-central Pacific)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-17",
+     "label": "pulaka: Remote Oceania (south-central Pacific)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-18",
+     "label": "pulaā: Remote Oceania (south-central Pacific)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-19",
+     "label": "puraka (2): Remote Oceania (south-central Pacific)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-20",
+     "label": "via kanā: Remote Oceania (Fiji area)",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-21",
+     "label": "tao-kape: Eastern Polynesia",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-22",
+     "label": "maota: Eastern Polynesia",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    },
+    {
+     "id": "F6-23",
+     "label": "ape-veo: Eastern Polynesia",
+     "why": "Read by eye from Barrau's 1956 map as K2010 reprints it: each word has only an approximate area, so none is given a point."
+    }
+   ],
+   "notes": []
+  },
+  "K10-T6": {
+   "item": "K10-T6",
+   "caption": "Proto-Oceanic *yaŋo and *deŋ(w)a and related reconstructed forms",
+   "page": 16,
+   "source_given": "French-Wright 1983; Clark 1986; Geraghty 1990; Bender et al. 2003; Biggs and Clark 1996; Dempwolff 1938",
+   "rows": [],
+   "unmapped": [
+    {
+     "id": "T6-01",
+     "label": "Proto-Oceanic *yaŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-02",
+     "label": "Proto-Oceanic *(y)aŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-03",
+     "label": "Proto-Eastern Oceanic *yaŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-04",
+     "label": "Proto-North Central Vanuatu *aŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-05",
+     "label": "Proto-Micronesian *aŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-06",
+     "label": "Proto-Central-Pacific *yaŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-07",
+     "label": "Proto-Polynesian *aŋo",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-08",
+     "label": "Proto-Malayo-Polynesian *leŋa",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-09",
+     "label": "Proto-Oceanic *deŋ(w)a",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    },
+    {
+     "id": "T6-10",
+     "label": "Proto-Polynesian *reŋa",
+     "why": "A protoform belongs to a reconstructed language, which has no place."
+    }
+   ],
    "notes": []
   }
  }

@@ -5,8 +5,11 @@ the family tree, map each table, combine the maps with tree depth as elevation, 
 point to its source, and fill in what the paper leaves out. This module holds the pieces those instructions
 need, as a layer in the inquiry's presentation (`presentation.reading`), apart from the evidence and verdicts:
 
-- trees: a figure's family tree, each node with its depth, and what Glottolog lists where the figure elides;
-- tables: each row's form, a representative point and a tree node for its language, and its source trail.
+- trees: a figure's family tree, each node with its depth (and any protoforms printed at it), what Glottolog lists
+  where the figure elides, and arrows the figure draws between nodes (borrowing);
+- tables: each row's form, a representative point and a tree node for its language, and its source trail
+  (citations, our holding, the open database, and the source checks made for it). A figure or table with nothing
+  that has a place (protoforms, word areas read by eye) is listed with its rows unmapped and the reason.
 
 The layer is built offline from the audit package and open databases (docs/turmeric/k2010-audit/reading_build.py).
 No model is involved: every point and every placement carries the rule or source it rests on.
@@ -146,6 +149,11 @@ def reading_layer(data: dict[str, Any], labels: set[str]) -> dict[str, Any]:
         for fill in tree.get("fill_ins", []):
             if fill.get("node") not in ids:
                 raise ValueError(f"{item}: a fill-in names an unknown node {fill.get('node')}")
+        for arrow in tree.get("arrows", []):
+            if arrow.get("from") not in ids or arrow.get("to") not in ids:
+                raise ValueError(f"{item}: an arrow names an unknown node ({arrow.get('from')} -> {arrow.get('to')})")
+        if tree.get("same_tree_as") and tree["same_tree_as"] not in trees:
+            raise ValueError(f"{item}: same_tree_as names a tree that is not in the data ({tree['same_tree_as']})")
     for item, table in tables.items():
         nodes = {n["id"] for t in trees.values() for n in t["nodes"]}
         for row in table.get("rows", []):

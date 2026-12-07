@@ -76,12 +76,13 @@ class BuiltDataTests(unittest.TestCase):
         self.assertIn("Atayalic", [a["name"] for a in filled["AN"]["added"]])
 
     def test_every_mapped_row_has_a_point_a_node_and_a_trail(self):
-        rows = [r for t in READING["tables"].values() for r in t["rows"]]
+        rows = [r for k in ("K10-T1", "K10-T3", "K10-T4") for r in READING["tables"][k]["rows"]]
         self.assertEqual(len(rows), 40)
-        for r in rows:
+        for r in rows + READING["tables"]["K10-T5"]["rows"]:
             self.assertTrue(r["place"] and r["place"]["basis"], r["id"])
-            self.assertTrue(r["node"] and r["node"]["basis"], r["id"])
             self.assertTrue(r["trail"]["cited"]["source"], r["id"])
+        for r in rows:
+            self.assertTrue(r["node"] and r["node"]["basis"], r["id"])
         node = {r["label"]: r["node"]["id"] for r in rows}
         # The placements Ohya-sensei made by hand in his elevation chart, and the one this data changes (Sangil).
         self.assertEqual({k: node[k] for k in ("Rukai (Tona)", "Toba Batak", "Cebuano", "Bima", "Hawaiian", "Sangil")},
@@ -89,6 +90,42 @@ class BuiltDataTests(unittest.TestCase):
                           "Hawaiian": "OC", "Sangil": "WMP"})
         self.assertEqual(READING["tables"]["K10-T2"]["rows"], [])
         self.assertEqual(len(READING["tables"]["K10-T2"]["unmapped"]), 9)
+
+    def test_fig8_and_fig9_carry_the_reconstructions_and_the_borrowing_arrows(self):
+        tree = READING["trees"]["K10-F8"]
+        by_id = {n["id"]: n for n in tree["nodes"]}
+        self.assertEqual(tree["max_depth"], 3)
+        self.assertEqual({k: [f["form"] for f in by_id[k]["forms"]] for k in ("POC-ADM", "POC-MIC", "POC-PN")},
+                         {"POC-ADM": ["*pulak"], "POC-MIC": ["*pʷulaka"], "POC-PN": ["*pulaka"]})
+        # The earlier Proto-Oceanic proposals sit on the root, marked as not printed in the figure.
+        self.assertEqual([(f["form"], f["in_figure"]) for f in by_id["POC"]["forms"]],
+                         [("*(m)pulaka", False), ("*bulaka", False), ("*buRaka", False)])
+        filled = {f["node"]: f for f in tree["fill_ins"]}
+        self.assertEqual(sorted(filled), ["POC", "POC-X2"])
+        self.assertIn("side by side under Oceanic", filled["POC"]["differences"][0])
+        fig9 = READING["trees"]["K10-F9"]
+        self.assertEqual((fig9["same_tree_as"], fig9["nodes"]), ("K10-F8", tree["nodes"]))
+        self.assertEqual([(a["from"], a["to"], a["route"]) for a in fig9["arrows"]],
+                         [("POC-MIC", "POC-ADM", "R-CY3a"), ("POC-MIC", "POC-PN", "R-CY3b")])
+
+    def test_table5_rows_carry_their_set_citations_and_source_checks(self):
+        t5 = READING["tables"]["K10-T5"]
+        self.assertEqual((len(t5["rows"]), len({r["row"] for r in t5["rows"]})), (61, 53))
+        self.assertEqual(sorted({r["etymon"] for r in t5["rows"]}), ["A", "B", "C", "D", "E"])
+        by_id = {r["id"]: r for r in t5["rows"]}
+        # A row citing two works keeps both; 'Hidikata' and 'Sofus' are found under Hijikata and Christiansen.
+        cited = {r["trail"]["cited"]["source"]: r["trail"]["cited"]["ref_id"] for r in t5["rows"]}
+        self.assertEqual((cited["Hidikata 1984"], cited["Sofus 1975"]), ("hijikata1984", "sofus1975"))
+        self.assertTrue(any(r["trail"]["also_cited"] for r in t5["rows"]))
+        self.assertEqual([c["verdict"] for c in by_id["T5-02"]["trail"]["checks"]], ["supports"])
+        # Places without a Glottolog languoid stay on the map but off the tree, and the table says so.
+        unplaced = {r["label"] for r in t5["rows"] if not r["node"]}
+        self.assertEqual(unplaced, {"Murilo", "Nama", "Papua New Guinea", "Philippines", "Pulusuk"})
+        self.assertEqual([n["id"] for n in t5["notes"]][:2], ["Elevation", "Not on the tree"])
+        # Look-ups that name no row (a protoform or a whole set) stay with the table.
+        self.assertTrue(any(n["id"] == "Look-up" and "Bender" in n["text"] for n in t5["notes"]))
+        for key, count in (("K10-F6", 23), ("K10-T6", 10)):
+            self.assertEqual((READING["tables"][key]["rows"], len(READING["tables"][key]["unmapped"])), ([], count))
 
     def test_sections_hold_their_own_items_on_a_shared_page(self):
         sections = {s["id"]: s for s in READING["sections"]}
@@ -100,6 +137,8 @@ class BuiltDataTests(unittest.TestCase):
         self.assertIn("K10-F1", sections["introduction"]["items"])
         self.assertEqual(sections["first-part"]["pages"], [1, 8])
         self.assertTrue({"K10-F1", "K10-T1", "K10-T4"} <= set(sections["first-part"]["items"]))
+        self.assertTrue({"K10-F6", "K10-F8", "K10-F9"} <= cyrtosperma)
+        self.assertTrue({"K10-T5", "K10-T6"} <= set(sections["turmeric"]["items"]))
 
 
 class LayerTests(unittest.TestCase):
@@ -114,9 +153,10 @@ class LayerTests(unittest.TestCase):
     def test_the_layer_reaches_the_view_and_changes_no_evidence(self):
         before = build_view(self.store, self.ref, True)
         result = attach_reading(self.store, self.ref, READING)
-        self.assertEqual((result["trees"], result["tables"], result["rows"]), (1, 4, 40))
+        self.assertEqual((result["trees"], result["tables"], result["rows"]), (3, 7, 101))
         after = build_view(self.store, self.ref, True)
-        self.assertEqual(sorted(after["reading"]["tables"]), ["K10-T1", "K10-T2", "K10-T3", "K10-T4"])
+        self.assertEqual(sorted(after["reading"]["tables"]), ["K10-F6", "K10-T1", "K10-T2", "K10-T3", "K10-T4", "K10-T5", "K10-T6"])
+        self.assertEqual(sorted(after["reading"]["trees"]), ["K10-F1", "K10-F8", "K10-F9"])
         self.assertEqual(after["reading"]["elevation_tree"], "K10-F1")
         self.assertIn("Nothing here was written by a model", after["reading"]["note"])
         for old, new in zip(before["findings"], after["findings"]):
@@ -131,10 +171,12 @@ class LayerTests(unittest.TestCase):
         bad_point["tables"]["K10-T1"]["rows"][0]["place"]["lat"] = 123
         bad_section = copy.deepcopy(READING)
         bad_section["sections"][0]["items"].append("K10-NOPE")
+        bad_arrow = copy.deepcopy(READING)
+        bad_arrow["trees"]["K10-F9"]["arrows"][0]["to"] = "NOPE"
         for bad in (bad_item, bad_section):
             with self.assertRaises(KeyError):
                 attach_reading(self.store, self.ref, bad)
-        for bad in (bad_node, bad_point):
+        for bad in (bad_node, bad_point, bad_arrow):
             with self.assertRaises(ValueError):
                 attach_reading(self.store, self.ref, bad)
         self.assertEqual(self.store.get(self.ref)["revision"], revision)
