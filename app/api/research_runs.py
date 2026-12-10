@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from app.repository.document_graph_runtime import get_scheduler
+from app.api.library_guard import OWNER_ONLY
 from app.repository.knowledge_pipeline.service import ResearchPipeline
 from app.repository.knowledge_pipeline.store import now, read_json, write_json
 from app.repository.graph_generation_profiles import prepare_generation_config, prepare_derived_generation_config, generation_ontology, GENERATION_PROFILE_VERSION
@@ -149,7 +150,7 @@ async def queue_run(run_id: str) -> dict:
         raise mapped_error(exc) from exc
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, dependencies=OWNER_ONLY)
 async def create_run(body: RunCreate, idempotency_key: str | None = Header(default=None, max_length=255)):
     try:
         config = prepare_generation_config(source_only(body.config), experimental_graphify=body.graph_method == "graphify_v2", english_first=body.graph_method == "english_first_v3", atomic_research=body.graph_method == "atomic_research_v4")
@@ -171,7 +172,7 @@ def list_runs(limit: int = Query(default=20, ge=1, le=100), offset: int = Query(
     return pipeline_for().store.list_runs(limit, offset, material_id=material_id)
 
 
-@router.post("/from-extraction", status_code=201)
+@router.post("/from-extraction", status_code=201, dependencies=OWNER_ONLY)
 async def create_extraction_run(body: ExtractionRunCreate, idempotency_key: str | None = Header(default=None, max_length=255)):
     """Use registered text for any extracted format; preserve its original file attribution."""
     from app.repository.knowledge_pipeline.registered_extraction import registered_documents
@@ -274,7 +275,7 @@ def download_artifact(run_id: str, name: str):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/resume", status_code=202)
+@router.post("/{run_id}/resume", status_code=202, dependencies=OWNER_ONLY)
 async def resume_run(run_id: str):
     try:
         run = pipeline_for().store.describe(run_id)
@@ -316,7 +317,7 @@ async def cancel_run(run_id: str, x_workbench_admin_token: str | None = Header(d
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/retry", status_code=201)
+@router.post("/{run_id}/retry", status_code=201, dependencies=OWNER_ONLY)
 async def retry_run(run_id: str, body: RetryRunRequest,
                     idempotency_key: str | None = Header(default=None, max_length=255)):
     try:
@@ -332,7 +333,7 @@ async def retry_run(run_id: str, body: RetryRunRequest,
     return {**pipeline.store.describe(run["run_id"]), **await queue_run(run["run_id"])}
 
 
-@router.post("/{run_id}/improve", status_code=201)
+@router.post("/{run_id}/improve", status_code=201, dependencies=OWNER_ONLY)
 async def improve_run(run_id: str, body: ImproveRunRequest,
                       idempotency_key: str | None = Header(default=None, max_length=255)):
     """Generate a fresh, bounded source-relationship draft without editing its parent."""
@@ -358,7 +359,7 @@ async def improve_run(run_id: str, body: ImproveRunRequest,
     return {**pipeline.store.describe(run["run_id"]), **await queue_run(run["run_id"])}
 
 
-@router.post("/{run_id}/annotations")
+@router.post("/{run_id}/annotations", dependencies=OWNER_ONLY)
 def submit_annotations(run_id: str, body: AnnotationSubmission):
     try:
         if len(body.responses) > 100 or len(body.model_dump_json()) > 5 * 1024 * 1024:
@@ -368,7 +369,7 @@ def submit_annotations(run_id: str, body: AnnotationSubmission):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/frontier")
+@router.post("/{run_id}/frontier", dependencies=OWNER_ONLY)
 def submit_frontier(run_id: str, body: FrontierSubmission):
     try:
         from app.repository.turmeric_pilot.augmentation import validate_frontier
@@ -382,7 +383,7 @@ def submit_frontier(run_id: str, body: FrontierSubmission):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/discover", status_code=202)
+@router.post("/{run_id}/discover", status_code=202, dependencies=OWNER_ONLY)
 async def discover_run_sources(run_id: str):
     try:
         pipeline = pipeline_for()
@@ -394,7 +395,7 @@ async def discover_run_sources(run_id: str):
     return {**run, **await queue_run(run_id)}
 
 
-@router.post("/{run_id}/skip-enrichment")
+@router.post("/{run_id}/skip-enrichment", dependencies=OWNER_ONLY)
 def skip_enrichment(run_id: str, body: SkipEnrichmentRequest):
     try:
         return pipeline_for().skip_augmentation(run_id, body.reason, ACTOR)
@@ -402,7 +403,7 @@ def skip_enrichment(run_id: str, body: SkipEnrichmentRequest):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/review")
+@router.post("/{run_id}/review", dependencies=OWNER_ONLY)
 def review_candidates(run_id: str, body: ReviewSubmission):
     try:
         return pipeline_for().review(run_id, [item.model_dump() for item in body.decisions], ACTOR)
@@ -410,7 +411,7 @@ def review_candidates(run_id: str, body: ReviewSubmission):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{run_id}/release", status_code=201)
+@router.post("/{run_id}/release", status_code=201, dependencies=OWNER_ONLY)
 def release_run(run_id: str, body: ReleaseRequest):
     try:
         return pipeline_for().release(run_id, ACTOR, body.allow_pending)

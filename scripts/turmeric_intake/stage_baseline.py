@@ -51,6 +51,10 @@ def main():
     app = FastAPI()
     app.include_router(repository.router, prefix="/api/v1")
     app.include_router(research_runs.router, prefix="/api/v1")
+    # A local, in-process staging run is the owner's own: skip the hosted sign-in checks.
+    from app.api import library_guard
+    for guard in (library_guard.require_library_owner, library_guard.require_owner, library_guard.require_observation_writer):
+        app.dependency_overrides[guard] = lambda: None
     sources = []
     with TestClient(app) as client, patch.object(research_runs, "get_scheduler", return_value=scheduler):
         # Skip optional indexing/model work; the native graph scheduler below

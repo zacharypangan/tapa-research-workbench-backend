@@ -14,6 +14,7 @@ import time
 from app.runtime.state import ConversationState
 from app.runtime.engine import run_turn
 from app.infra.settings import OLLAMA_BASE_URL, REDIS_URL
+from app.api.library_guard import OWNER_ONLY
 import json
 import redis.asyncio as redis
 
@@ -179,7 +180,7 @@ async def call_llm(
 # ---- chat endpoint ----
 
 
-@router.post("/chat", response_model=ChatResponse)
+@router.post("/chat", response_model=ChatResponse, dependencies=OWNER_ONLY)
 async def chat_with_llm(request: ChatRequest):
     """
     Pipeline chat endpoint.

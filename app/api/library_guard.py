@@ -1,9 +1,12 @@
-"""Owner-only changes to the shared Library.
+"""Owner-only changes on the hosted Workbench.
 
 The hosted Workbench is open to read. Changing the Library (materials, files, extraction, keywords,
 processing, translations, index builds) needs the same owner credential as inquiries: the
 `X-Workbench-Admin-Token` header, compared with MODEL_GATEWAY_TOKEN. Searches, asks and reports use POST
 but change nothing, so they stay open.
+
+Graph research runs, turmeric editions, graph networks and the chat model proxy are owner-only as well
+(`OWNER_ONLY`): they start model work, record review decisions or release results.
 
 Source observations are the one exception. An invited contributor saves an observation on a source and then
 adds it to their inquiry's Compare forms, so the observation routes also accept an enabled inquiry
@@ -43,6 +46,13 @@ async def require_library_owner(
         raise HTTPException(403, "Changing the Library requires the owner's sign-in")
 
 
+async def require_owner(
+    x_workbench_admin_token: str | None = Header(default=None, alias="X-Workbench-Admin-Token", max_length=512),
+) -> None:
+    if not owner_token_ok(x_workbench_admin_token):
+        raise HTTPException(403, "This change requires the owner's sign-in")
+
+
 async def require_observation_writer(
     x_workbench_admin_token: str | None = Header(default=None, alias="X-Workbench-Admin-Token", max_length=512),
     x_inquiry_contribution_key: str | None = Header(default=None, alias="X-Inquiry-Contribution-Key", max_length=512),
@@ -54,4 +64,5 @@ async def require_observation_writer(
 
 
 LIBRARY_OWNER = [Depends(require_library_owner)]
+OWNER_ONLY = [Depends(require_owner)]
 OBSERVATION_WRITER = [Depends(require_observation_writer)]

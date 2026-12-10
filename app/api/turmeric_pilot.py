@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from app.repository.knowledge_pipeline.store import read_json
+from app.api.library_guard import OWNER_ONLY
 from app.repository.turmeric_pilot import augmentation, draft, editions, interop
 from app.repository.turmeric_pilot.connection import evaluate_rankings, related_records
 from app.repository.turmeric_pilot.contracts import (
@@ -84,7 +85,7 @@ def read_draft_csv(run_id: str):
     })
 
 
-@router.post("/draft/apply")
+@router.post("/draft/apply", dependencies=OWNER_ONLY)
 def apply_draft(run_id: str, body: DraftApplyRequest):
     with _errors():
         result, baseline = _released_draft(run_id)
@@ -109,7 +110,7 @@ def edition_index(run_id: str):
         return editions.list_editions(_store(), run_id)
 
 
-@router.post("/editions", status_code=201)
+@router.post("/editions", status_code=201, dependencies=OWNER_ONLY)
 def create_edition(run_id: str, body: EditionInput):
     with _errors():
         return editions.create_edition(_store(), run_id, body)
@@ -154,19 +155,19 @@ async def get_related_records(run_id: str, edition_id: str, record_id: str):
         return result
 
 
-@router.post("/editions/{edition_id}/match-reviews", status_code=201)
+@router.post("/editions/{edition_id}/match-reviews", status_code=201, dependencies=OWNER_ONLY)
 def review_match(run_id: str, edition_id: str, body: MatchReview):
     with _errors():
         return editions.record_review(_store(), run_id, edition_id, "matches", body.model_dump())
 
 
-@router.post("/editions/{edition_id}/assessments", status_code=201)
+@router.post("/editions/{edition_id}/assessments", status_code=201, dependencies=OWNER_ONLY)
 def record_assessment(run_id: str, edition_id: str, body: Assessment):
     with _errors():
         return editions.record_review(_store(), run_id, edition_id, "assessments", body.model_dump())
 
 
-@router.post("/editions/{edition_id}/augmentation", status_code=201)
+@router.post("/editions/{edition_id}/augmentation", status_code=201, dependencies=OWNER_ONLY)
 async def create_augmentation(run_id: str, edition_id: str):
     from .research_runs import ACTOR, queue_run
 
@@ -179,7 +180,7 @@ async def create_augmentation(run_id: str, edition_id: str):
     return {**store.describe(run["run_id"]), **queued}
 
 
-@router.post("/leads")
+@router.post("/leads", dependencies=OWNER_ONLY)
 async def discover_leads(run_id: str):
     with _errors():
         return await augmentation.leads(_store(), run_id)

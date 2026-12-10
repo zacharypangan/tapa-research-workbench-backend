@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from app.repository.graph_networks import shared_network_store
+from app.api.library_guard import OWNER_ONLY
 
 router = APIRouter(prefix="/graph-networks", tags=["graph-networks"])
 
@@ -35,7 +36,7 @@ def list_networks(limit: int = Query(default=20, ge=1, le=100), offset: int = Qu
         raise mapped_error(exc) from exc
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, dependencies=OWNER_ONLY)
 async def create_network(body: NetworkCreate):
     try:
         return await run_in_threadpool(shared_network_store().create, body.title, body.run_ids, body.scope, body.infer_connections)
@@ -106,7 +107,7 @@ def get_network(network_id: str):
         raise mapped_error(exc) from exc
 
 
-@router.post("/{network_id}/refresh", status_code=201)
+@router.post("/{network_id}/refresh", status_code=201, dependencies=OWNER_ONLY)
 async def refresh_network(network_id: str):
     """Build a new snapshot with current saved candidates and connection methods."""
     try:
