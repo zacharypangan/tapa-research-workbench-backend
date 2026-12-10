@@ -13,6 +13,12 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import batch_graph as graph
+
+
+def library_headers(content_type: str) -> dict[str, str]:
+    # Library writes are owner-only on the hosted Workbench; set WORKBENCH_ADMIN_TOKEN to the owner token.
+    token = os.environ.get("WORKBENCH_ADMIN_TOKEN", "").strip()
+    return {"Content-Type": content_type, **({"X-Workbench-Admin-Token": token} if token else {})}
 from batch_verify import verify
 
 COLLECTION = "TAPA / Micronesian Turmeric"
@@ -57,7 +63,7 @@ def upload(mid: str, source: Path, expected: str):
         raise ValueError("Existing attachment differs; use a new explicitly scoped source record")
     query = urlencode({"filename": source.name, "mime_type": "application/pdf"})
     req = Request(graph.api + route + "/files?" + query, data=source.read_bytes(), method="POST",
-                  headers={"Content-Type": "application/pdf"})
+                  headers=library_headers("application/pdf"))
     with urlopen(req, timeout=60) as response:
         item = json.load(response)
     with urlopen(graph.api + route + "/files/" + item["id"], timeout=60) as reply:
@@ -129,7 +135,7 @@ def recover(manifest: Path, apply: bool):
                 if note not in notes:
                     patch = Request(graph.api + material_path(mid), method="PATCH",
                                     data=json.dumps({"abstract_or_notes": notes.rstrip() + "\n" + note}).encode(),
-                                    headers={"Content-Type": "application/json"})
+                                    headers=library_headers("application/json"))
                     with urlopen(patch, timeout=30) as response:
                         response.read()
                 receipt.update(ingest="bytes_verified", file_id=upload(mid, path, expected))

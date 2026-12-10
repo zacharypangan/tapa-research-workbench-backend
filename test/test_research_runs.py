@@ -11,6 +11,8 @@ from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from test.library_owner import act_as_owner
+
 from app.api import repository, research_runs
 from app.repository.knowledge_pipeline.jobs import GraphScheduler, SHARED_WORKSPACE, execution_lock
 from app.repository.knowledge_pipeline.service import ResearchPipeline, validate_config
@@ -33,6 +35,7 @@ class ResearchRunApiTests(unittest.TestCase):
         app = FastAPI()
         app.include_router(repository.router, prefix="/api/v1")
         app.include_router(research_runs.router, prefix="/api/v1")
+        act_as_owner(app)
         self.client = self.stack.enter_context(TestClient(app))
 
     def create(self, *, key="first", title="Barkcloth tools"):

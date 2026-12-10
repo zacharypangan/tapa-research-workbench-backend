@@ -2,6 +2,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
+from app.api.library_guard import LIBRARY_OWNER
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -16,7 +17,7 @@ class TranslationRequest(BaseModel):
     file_id: str | None = Field(default=None, min_length=1, max_length=255)
 
 
-@router.post("/materials/{material_id}/translations", status_code=202)
+@router.post("/materials/{material_id}/translations", status_code=202, dependencies=LIBRARY_OWNER)
 async def create_translation(material_id: str, payload: TranslationRequest):
     try:
         return await run_in_threadpool(get_translation_scheduler().enqueue, material_id, payload.file_id)
@@ -45,7 +46,7 @@ def translation_job(job_id: str):
         raise HTTPException(404, "Translation job not found.") from exc
 
 
-@router.post("/translation-jobs/{job_id}/retry", status_code=202)
+@router.post("/translation-jobs/{job_id}/retry", status_code=202, dependencies=LIBRARY_OWNER)
 async def retry_translation(job_id: str):
     try:
         return await run_in_threadpool(get_translation_scheduler().retry, job_id)

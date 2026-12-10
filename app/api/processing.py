@@ -2,6 +2,7 @@
 
 from typing import Literal
 from fastapi import APIRouter, HTTPException
+from app.api.library_guard import LIBRARY_OWNER
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -15,7 +16,7 @@ class ProcessRequest(BaseModel):
     force: bool = False
 
 
-@router.post("/materials/{material_id}/process", status_code=202)
+@router.post("/materials/{material_id}/process", status_code=202, dependencies=LIBRARY_OWNER)
 async def process_material(material_id: str, payload: ProcessRequest):
     try:
         if payload.force and "image_describe" in payload.stages:
@@ -47,7 +48,7 @@ def get_processing_job(job_id: str):
         raise HTTPException(404, "Processing job not found") from exc
 
 
-@router.post("/processing-jobs/{job_id}/retry", status_code=202)
+@router.post("/processing-jobs/{job_id}/retry", status_code=202, dependencies=LIBRARY_OWNER)
 def retry_processing_job(job_id: str):
     try:
         return get_processing_scheduler().retry(job_id)

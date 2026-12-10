@@ -13,6 +13,8 @@ from unittest.mock import AsyncMock, patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from test.library_owner import act_as_owner
+
 from app.api import repository, research_runs
 from app.repository.knowledge_pipeline.adapters import _unit
 from app.repository.knowledge_pipeline.jobs import GraphScheduler, SHARED_WORKSPACE
@@ -39,6 +41,7 @@ class TurmericPilotTests(unittest.TestCase):
         app = FastAPI()
         app.include_router(repository.router, prefix="/api/v1")
         app.include_router(research_runs.router, prefix="/api/v1")
+        act_as_owner(app)
         self.client = stack.enter_context(TestClient(app))
         self.fetched = []
 

@@ -15,6 +15,8 @@ import uuid
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from test.library_owner import act_as_owner
+
 from app.api import graph_networks, repository
 from app.repository.graph_networks import NetworkStore, _all_runs, load_saved_graph, namespace_graph
 from app.repository import graph_networks as network_storage
@@ -37,6 +39,7 @@ class GraphNetworkTests(unittest.TestCase):
         app = FastAPI()
         app.include_router(repository.router, prefix="/api/v1")
         app.include_router(graph_networks.router, prefix="/api/v1")
+        act_as_owner(app)
         self.client = self.stack.enter_context(TestClient(app))
 
     def source(self, title="Barkcloth paper"):

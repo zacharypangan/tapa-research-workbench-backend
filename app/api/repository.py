@@ -19,6 +19,7 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
+from app.api.library_guard import LIBRARY_OWNER, OBSERVATION_WRITER
 from fastapi.responses import FileResponse
 from app.repository import embedding_index, image_descriptions, lexical_search
 from app.repository.service_readiness import READINESS_DEFERRED_PREFIX, deferred_probe_verification, local_ocr_runtime, service_capabilities
@@ -2983,7 +2984,7 @@ async def get_statuses():
     return {"statuses": sorted(STATUSES)}
 
 
-@router.post("/materials")
+@router.post("/materials", dependencies=LIBRARY_OWNER)
 async def create_material(payload: MaterialCreate):
     validate_source_type(payload.source_type)
     validate_status(payload.status)
@@ -3158,7 +3159,7 @@ async def get_material(material_id: str):
 
     return material
 
-@router.patch("/materials/{material_id}")
+@router.patch("/materials/{material_id}", dependencies=LIBRARY_OWNER)
 async def update_material(material_id: str, payload: MaterialUpdate):
     updates = payload.model_dump(exclude_unset=True)
     if not updates:
@@ -3198,7 +3199,7 @@ async def update_material(material_id: str, payload: MaterialUpdate):
     return result
 
 
-@router.delete("/materials/{material_id}")
+@router.delete("/materials/{material_id}", dependencies=LIBRARY_OWNER)
 async def delete_material(material_id: str):
     with get_connection() as con:
         ensure_material(con, material_id)
@@ -3216,7 +3217,7 @@ async def delete_material(material_id: str):
     return {"deleted": True}
 
 
-@router.post("/materials/{material_id}/files")
+@router.post("/materials/{material_id}/files", dependencies=LIBRARY_OWNER)
 async def add_file(
     material_id: str,
     request: Request,
@@ -3340,7 +3341,7 @@ async def list_collections():
     return {"collections": [dict(row) for row in rows]}
 
 
-@router.post("/materials/{material_id}/extract")
+@router.post("/materials/{material_id}/extract", dependencies=LIBRARY_OWNER)
 async def extract_material_text(
     material_id: str,
     background_tasks: BackgroundTasks,
@@ -3657,7 +3658,7 @@ async def extract_material_text(
         "document_representations": document_representations,
     }
 
-@router.post("/extract-ready")
+@router.post("/extract-ready", dependencies=LIBRARY_OWNER)
 async def extract_ready_materials(
     background_tasks: BackgroundTasks,
     limit: int = Query(25, ge=1, le=100),
@@ -3910,7 +3911,7 @@ async def get_ai_status():
         "embedding_status_detail": embedding_status_detail,
     }
 
-@router.post("/ai/index")
+@router.post("/ai/index", dependencies=LIBRARY_OWNER)
 async def build_semantic_index(payload: BuildSemanticIndexRequest):
     is_ready, detail = await check_embedding_readiness()
     if not is_ready:
@@ -3932,7 +3933,7 @@ async def build_semantic_index(payload: BuildSemanticIndexRequest):
     return result
 
 
-@router.post("/ai/image-index")
+@router.post("/ai/image-index", dependencies=LIBRARY_OWNER)
 async def build_image_index(payload: BuildSemanticIndexRequest):
     is_ready, detail = await check_embedding_readiness()
     if not is_ready:
@@ -3960,7 +3961,7 @@ async def run_image_index_job(job_id: str, payload: BuildSemanticIndexRequest):
     return await start_image_index_job(payload, BackgroundTasks())
 
 
-@router.post("/ai/image-index/start")
+@router.post("/ai/image-index/start", dependencies=LIBRARY_OWNER)
 async def start_image_index_job(payload: BuildSemanticIndexRequest, background_tasks: BackgroundTasks):
     from app.repository.processing_jobs import get_processing_scheduler, enqueue_material
     if payload.material_id:
@@ -4310,7 +4311,7 @@ async def list_material_observations(
     }
 
 
-@router.post("/materials/{material_id}/observations")
+@router.post("/materials/{material_id}/observations", dependencies=OBSERVATION_WRITER)
 async def create_material_observation(material_id: str, payload: ObservationCreate):
     validate_observation_type(payload.observation_type)
 
@@ -4405,7 +4406,7 @@ async def queue_observation_image_index(material_id: str):
         return None
 
 
-@router.patch("/materials/{material_id}/observations/{observation_id}")
+@router.patch("/materials/{material_id}/observations/{observation_id}", dependencies=OBSERVATION_WRITER)
 async def update_material_observation(
     material_id: str,
     observation_id: str,
@@ -4482,7 +4483,7 @@ async def update_material_observation(
     return dict(row)
 
 
-@router.delete("/materials/{material_id}/observations/{observation_id}")
+@router.delete("/materials/{material_id}/observations/{observation_id}", dependencies=OBSERVATION_WRITER)
 async def delete_material_observation(material_id: str, observation_id: str):
     with get_connection() as con:
         ensure_material(con, material_id)
@@ -4515,7 +4516,7 @@ async def delete_material_observation(material_id: str, observation_id: str):
         await queue_observation_image_index(material_id)
     return {"deleted": True}
 
-@router.post("/materials/{material_id}/auto-keywords")
+@router.post("/materials/{material_id}/auto-keywords", dependencies=LIBRARY_OWNER)
 async def generate_material_auto_keywords(
     material_id: str,
     limit: int = Query(12, ge=3, le=30),

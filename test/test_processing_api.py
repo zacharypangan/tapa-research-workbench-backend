@@ -8,6 +8,8 @@ from unittest.mock import MagicMock, patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from test.library_owner import act_as_owner
+
 from app.api import processing
 from app.repository.processing_jobs import ProcessingScheduler
 
@@ -25,6 +27,7 @@ class ProcessingApiTests(TestCase):
         self.stack.enter_context(patch("app.api.repository.embedding_coverage", return_value={"embedded_segment_count": 1}))
         app = FastAPI()
         app.include_router(processing.router, prefix="/api/v1")
+        act_as_owner(app)
         self.client = self.stack.enter_context(TestClient(app))
 
     def test_material_status_returns_current_replacement_and_keeps_history(self):

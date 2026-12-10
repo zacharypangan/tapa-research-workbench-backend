@@ -6,6 +6,8 @@ from unittest.mock import MagicMock, patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from test.library_owner import act_as_owner
+
 from app.api import translations
 from app.repository.translations import TranslationScheduler
 
@@ -24,6 +26,7 @@ class TranslationApiTests(TestCase):
         self.stack.enter_context(patch("app.api.repository.ensure_material", return_value={"id": "fixture"}))
         app = FastAPI()
         app.include_router(translations.router, prefix="/api/v1")
+        act_as_owner(app)
         self.client = self.stack.enter_context(TestClient(app))
 
     def test_create_is_idempotent_and_queued_artifact_is_available(self):
